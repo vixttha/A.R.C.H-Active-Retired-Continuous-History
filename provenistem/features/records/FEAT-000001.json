@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000001",
+  "title": "Repository-wide Branch Discovery & Inventory",
+  "summary": "Discover the branches visible in a selected repository and maintain a source-backed inventory of their identities and observable Git or GitHub facts.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: A user or compatible agent can obtain an inventory of branches within the explicitly selected repository scope.",
+    "Proposed acceptance criterion: Each discovered branch is associated with its exact branch name and the observable revision information available from the selected source.",
+    "Proposed acceptance criterion: The inventory identifies its observation source and time and distinguishes unavailable information from confirmed absence."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

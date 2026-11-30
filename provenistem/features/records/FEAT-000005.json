@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000005",
+  "title": "Continuous Branch Lifecycle History",
+  "summary": "Preserve meaningful changes in branch identity, classification, activity, decisions and disposition so the repository's branch history remains understandable over time.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: Meaningful lifecycle transitions can be inspected with their prior and resulting states.",
+    "Proposed acceptance criterion: Historical entries preserve available timestamps, sources, reasons and actor claims without presenting unverified claims as authenticated facts.",
+    "Proposed acceptance criterion: Renames, retirement, archival and supersession do not erase the ability to trace the branch's earlier identity and context."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000004",
+  "title": "Persistent Branch Records",
+  "summary": "Maintain a durable record for each tracked branch, preserving its identity, purpose, lifecycle information, relationships, provenance and relevant next steps across sessions.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: Each tracked branch has a stable record that can be resolved to the corresponding repository branch.",
+    "Proposed acceptance criterion: A record distinguishes observed repository facts from declared purpose, status, decisions and recommendations.",
+    "Proposed acceptance criterion: Records retain source references and enough context for a later human or agent to continue without relying on the previous chat session."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000007",
+  "title": "Cross-Agent Branch Lifecycle Reporting",
+  "summary": "Allow compatible agents and humans to report branch work, progress, pauses, blockers and completion into a shared repository-native lifecycle record while retaining provenance and authority boundaries.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: A compatible agent can report a branch activity or progress change against the correct branch identity.",
+    "Proposed acceptance criterion: Reports preserve the reporting actor claim, source, time and supporting references where available.",
+    "Proposed acceptance criterion: Conflicting or incomplete reports remain visible for reconciliation instead of being silently overwritten.",
+    "Proposed acceptance criterion: Agent reporting does not grant the agent authority to approve implementation, merge, release, retirement or other owner-controlled decisions."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

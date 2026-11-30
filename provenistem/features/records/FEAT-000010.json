@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000010",
+  "title": "Branch Lifecycle Intelligence & Repository Health",
+  "summary": "Identify branches that may need attention, including forgotten, dormant, blocked, incomplete, duplicated, superseded or conflicting work, and present evidence-backed recommendations for human review.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: The system can surface configurable or explainable signals for branches that may be stale, blocked, incomplete, duplicated, superseded or otherwise need attention.",
+    "Proposed acceptance criterion: Each recommendation explains the observations and limitations that support it.",
+    "Proposed acceptance criterion: Inactivity or a heuristic never automatically classifies a branch as abandoned, retired, safe to delete or complete.",
+    "Proposed acceptance criterion: Recommendations remain advisory until the appropriate human authority makes a decision."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000009",
+  "title": "Repository Lifecycle Dashboard & Filtering",
+  "summary": "Present an understandable overview of repository branches, their lifecycle dimensions and attention needs, with filters that help humans and agents find relevant work.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: The overview can summarize tracked branches by their recorded lifecycle dimensions without conflating those dimensions.",
+    "Proposed acceptance criterion: Users can locate branches by relevant properties such as purpose, activity, completion, disposition and restriction.",
+    "Proposed acceptance criterion: The display identifies stale or unavailable observations and does not imply that a dashboard classification is an authorization to act."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

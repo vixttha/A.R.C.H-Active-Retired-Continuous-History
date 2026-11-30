@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000006",
+  "title": "Automatic Branch State Observation & Reconciliation",
+  "summary": "Observe changes in repository branch references and reconcile those observations with the lifecycle information recorded by A.R.C.H, surfacing drift and uncertainty for review.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: The system can compare current branch observations with the latest recorded inventory and identify additions, removals, renames or revision changes where observable.",
+    "Proposed acceptance criterion: Observed Git or GitHub facts remain distinguishable from human- or agent-declared lifecycle states.",
+    "Proposed acceptance criterion: Conflicts, missing permissions and incomplete observations are surfaced for review rather than silently resolved into lifecycle decisions.",
+    "Proposed acceptance criterion: Observation alone does not authorize branch renaming, deletion, retirement or other destructive changes."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

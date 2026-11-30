@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000002",
+  "title": "Central Branch Lifecycle Hub",
+  "summary": "Provide one dedicated, repository-native and agent-readable entry point where the lifecycle information for the repository can be discovered and navigated.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: A human or agent can locate the repository's authoritative branch-lifecycle entry point from one documented location.",
+    "Proposed acceptance criterion: The entry point provides navigation to branch records, lifecycle definitions, current inventory and relevant history.",
+    "Proposed acceptance criterion: The hub remains understandable from the repository itself without requiring a particular AI provider or agent session."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

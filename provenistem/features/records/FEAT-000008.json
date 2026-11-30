@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000008",
+  "title": "Branch Naming & Disposition Conventions",
+  "summary": "Define consistent branch naming and disposition conventions that distinguish permanent classifications such as Retired, Legacy and Historical from temporary activity or restriction states.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: Naming guidance distinguishes permanent disposition prefixes from temporary conditions such as Paused, Blocked, Dormant and Frozen.",
+    "Proposed acceptance criterion: Candidate prefixes such as retired/, legacy/ and historical/ are documented with distinct meanings and are not treated as approved until their definitions are owner-approved.",
+    "Proposed acceptance criterion: A branch rename preserves the prior name and identity in lifecycle history and requires the applicable authorization.",
+    "Proposed acceptance criterion: Existing branch names are not changed merely because their activity or completion state changes."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000003",
+  "title": "Multidimensional Branch Lifecycle Classification",
+  "summary": "Represent branch purpose, lifecycle disposition, current activity, completion and operational restrictions as distinct dimensions rather than collapsing them into one status.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: The classification model keeps branch purpose, lifecycle disposition, activity, completion and restrictions independently representable.",
+    "Proposed acceptance criterion: Retired, Legacy and Historical remain distinguishable from temporary conditions such as Paused, Dormant, Blocked, Incomplete and Frozen.",
+    "Proposed acceptance criterion: Definitions and allowed transitions are documented so an observation such as inactivity does not silently become an abandonment or retirement decision."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

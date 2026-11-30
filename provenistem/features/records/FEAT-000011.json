@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000011",
+  "title": "Owner-Controlled Non-Destructive Lifecycle Operations",
+  "summary": "Support authorized branch lifecycle actions such as freezing, preserving, archiving, retiring and renaming while protecting branch content, history and owner decision authority.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: Lifecycle operations clearly identify the target branch, proposed transition, expected effects and preservation implications before execution.",
+    "Proposed acceptance criterion: Operations that change branch references or disposition require the applicable explicit owner or delegated authorization.",
+    "Proposed acceptance criterion: Preservation of branch content and traceable history is preferred; destructive deletion is not an implicit part of freezing, retirement or archival.",
+    "Proposed acceptance criterion: The system records the outcome and evidence of an authorized operation and reports failures without claiming success."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}
