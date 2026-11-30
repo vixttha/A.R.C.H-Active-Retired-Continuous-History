@@ -15,3 +15,4 @@
 | [FEAT-000009](records/FEAT-000009.json) | Repository Lifecycle Overview &amp; Filtering | proposed | not_planned |
 | [FEAT-000010](records/FEAT-000010.json) | Branch Attention &amp; Dependency Signals | proposed | not_planned |
 | [FEAT-000011](records/FEAT-000011.json) | Owner-Controlled Non-Destructive Lifecycle Operations | proposed | not_planned |
+| [FEAT-000012](records/FEAT-000012.json) | Workspace Branch Coordination &amp; Context Routing | proposed | not_planned |

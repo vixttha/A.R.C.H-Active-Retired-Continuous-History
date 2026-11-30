@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000003",
   "title": "Multidimensional Branch Lifecycle Classification",
-  "summary": "Classify each branch using separate dimensions for its purpose, standing, historical role, work condition, completion and operating restrictions so one label does not obscure another.",
+  "summary": "Classify each branch using separate dimensions for its purpose, standing, historical role, work condition, completion and operating restrictions so one label does not obscure another. Both pillars — shared lifecycle vocabulary.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -16,7 +16,9 @@
     "Proposed acceptance criterion: Work activity distinguishes conditions such as In Progress, Paused, Blocked, Dormant and Unknown; completion separately distinguishes Incomplete, Complete and Unknown.",
     "Proposed acceptance criterion: Restrictions are recorded separately from activity and disposition, including Frozen, Read-only, Protected and Owner Approval Required; a restriction label alone does not claim that provider permissions have been enforced.",
     "Proposed acceptance criterion: Definitions, required context and permitted transitions are documented; age, inactivity, merge state or an automated heuristic cannot silently classify a branch as Retired, Legacy, Historical or Complete.",
-    "Proposed acceptance criterion: Valid combinations remain possible, including a Legacy branch under active maintenance, a Retired branch preserved as development history, and a Historical snapshot that is read-only."
+    "Proposed acceptance criterion: Valid combinations remain possible, including a Legacy branch under active maintenance, a Retired branch preserved as development history, and a Historical snapshot that is read-only.",
+    "Proposed acceptance criterion: Age and observed activity, purpose, disposition, historical role, completion, integration and release/workspace participation must not be conflated; merged work may remain unreleased, and old work may still be maintained.",
+    "Proposed acceptance criterion: Workspace inclusion is independent of lifecycle classification; paused, blocked or incomplete work may still participate in current unreleased development. Unknown state must remain representable rather than inferred from inactivity."
   ],
   "testing": {
     "status": "untested"

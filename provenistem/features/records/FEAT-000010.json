@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000010",
   "title": "Branch Attention & Dependency Signals",
-  "summary": "Surface evidence-backed signals that a branch may need review, including stale or incomplete work, possible duplication or supersession, unmerged work and dependencies that could be affected by a lifecycle decision.",
+  "summary": "Surface evidence-backed signals that a branch may need review, including stale or incomplete work, possible duplication or supersession, unmerged work and dependencies that could be affected by a lifecycle decision. Both pillars — branch-focused attention and dependency signals.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,9 @@
     "Proposed acceptance criterion: Each signal identifies its source, observation time, supporting facts, confidence or uncertainty and unavailable checks; a partial scan is never presented as an exhaustive dependency audit.",
     "Proposed acceptance criterion: Recommendations distinguish confirmed references from possible matches and human/agent declarations; branch age, inactivity, merge status or name similarity alone cannot establish that a branch is useless, abandoned, safe to retire or safe to delete.",
     "Proposed acceptance criterion: Attention signals are advisory and help a human decide what to inspect next; they do not automatically change branch disposition, work condition, completion, restrictions or branch refs.",
-    "Proposed acceptance criterion: The feature remains focused on branch lifecycle attention and dependency risk, not general issue tracking, task scheduling, project health scoring or project management."
+    "Proposed acceptance criterion: The feature remains focused on branch lifecycle attention and dependency risk, not general issue tracking, task scheduling, project health scoring or project management.",
+    "Proposed acceptance criterion: For current unreleased work, surface evidenced cross-branch dependencies, blockers, overlapping work and possible integration-order constraints; recommendations route users to relevant branches but do not schedule tasks, approve merges or assert release readiness.",
+    "Proposed acceptance criterion: For historical investigation, identify relevant prior branches and source references based on the recorded context and available evidence; a candidate relationship or similarity alone cannot establish a root cause."
   ],
   "testing": {
     "status": "untested"

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000005",
   "title": "Continuous Branch Lifecycle & Retirement History",
-  "summary": "Preserve a traceable history of branch identity, lifecycle transitions, decisions, dependency reviews, retirement reasons and lessons learned, including when the original branch reference is later renamed or no longer present.",
+  "summary": "Preserve a traceable history of branch identity, lifecycle transitions, decisions, dependency reviews, retirement reasons and lessons learned, including when the original branch reference is later renamed or no longer present. Pillar 1 — Repository Branch Library; historical evidence also supports Pillar 2.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,10 @@
     "Proposed acceptance criterion: The history records creation or discovery, purpose changes, renames, work-state changes, disposition changes, freezes, unfreezes, dependency reviews, retirement, replacement/supersession and externally observed disappearance where applicable.",
     "Proposed acceptance criterion: A retirement history entry preserves the original branch name and purpose, branch-tip SHA at review/retirement, reason for retirement, merge or unmerged-work assessment, dependency-review result and coverage, replacement branch if any, owner authorization reference and lessons learned.",
     "Proposed acceptance criterion: Earlier names, revisions, decisions and retirement explanations remain navigable after a branch rename or external deletion; A.R.C.H does not require the original branch ref to remain available to preserve its record.",
-    "Proposed acceptance criterion: Corrections to historical information are recorded as attributable corrections or superseding events; prior recorded entries are not silently rewritten to hide what was previously recorded."
+    "Proposed acceptance criterion: Corrections to historical information are recorded as attributable corrections or superseding events; prior recorded entries are not silently rewritten to hide what was previously recorded.",
+    "Proposed acceptance criterion: Historical and retired branch records are searchable by purpose, prior implementation, decisions, experiment, defect or related work where recorded; results link to relevant branch names, exact commits and available evidence for on-demand inspection.",
+    "Proposed acceptance criterion: An agent investigating a current problem can locate relevant previous implementations, fixes and unsuccessful approaches, inspect or compare their available source, and form evidence-backed root-cause or regression hypotheses without loading all historical branches.",
+    "Proposed acceptance criterion: Historical evidence is not current implementation authority; conclusions distinguish observed historical facts from hypotheses, disclose missing or unreachable source, and do not reactivate, merge or modify historical work merely to inspect it."
   ],
   "testing": {
     "status": "untested"

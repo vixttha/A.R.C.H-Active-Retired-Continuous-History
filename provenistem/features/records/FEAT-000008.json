@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000008",
   "title": "Branch Naming & Disposition Conventions",
-  "summary": "Define optional, consistent branch naming conventions that communicate permanent disposition without confusing branch names with temporary work conditions, historical roles or operating restrictions.",
+  "summary": "Define optional, consistent branch naming conventions that communicate durable disposition or preservation role without confusing branch names with temporary work conditions, historical roles or operating restrictions. Pillar 1 — Repository Branch Library; stable names support workspace continuity.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,12 +10,13 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: Naming guidance distinguishes candidate permanent-disposition prefixes such as retired/, legacy/ and historical/ from temporary conditions such as Paused, Blocked, Dormant, Incomplete and Frozen.",
+    "Proposed acceptance criterion: Naming guidance distinguishes candidate durable-disposition or preservation-role prefixes such as retired/, legacy/ and historical/ from temporary conditions such as Paused, Blocked, Dormant, Incomplete and Frozen.",
     "Proposed acceptance criterion: Retired, Legacy and Historical have separate documented meanings; the naming convention explains that Historical is a preservation role and may coexist in the record with a Retired or Legacy disposition.",
     "Proposed acceptance criterion: A prefix communicates only the selected naming convention; the canonical branch record remains authoritative for full purpose, historical role, activity, completion, restrictions and transition history.",
     "Proposed acceptance criterion: Temporary work conditions and restrictions do not automatically trigger branch renaming; a paused, blocked, dormant, incomplete or frozen branch keeps its current name unless a separate naming decision is authorized.",
     "Proposed acceptance criterion: Prefix selection and mapping are owner-approved before use; existing branch names and historical snapshot names are not bulk-renamed merely to conform to a proposed convention.",
-    "Proposed acceptance criterion: An authorized rename preserves the stable branch record identity, prior names, relevant branch-tip SHAs, reason, authorization and outcome in continuous history."
+    "Proposed acceptance criterion: An authorized rename preserves the stable branch record identity, prior names, relevant branch-tip SHAs, reason, authorization and outcome in continuous history.",
+    "Proposed acceptance criterion: Workspace inclusion, exclusion, release or temporary work-state changes do not themselves require renaming; preserve stable branch names and explicit history. Historical prefixes communicate a preservation role, not necessarily a permanent disposition."
   ],
   "testing": {
     "status": "untested"

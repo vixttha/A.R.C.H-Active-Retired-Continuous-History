@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000009",
   "title": "Repository Lifecycle Overview & Filtering",
-  "summary": "Provide a simple, generated and navigable overview of the repository's branch lifecycle for humans and agents, derived from canonical branch records and clearly qualified repository observations.",
+  "summary": "Provide a simple, generated and navigable overview of the repository's branch lifecycle for humans and agents, derived from canonical branch records and clearly qualified repository observations. Both pillars — generated, at-a-glance navigation.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,9 @@
     "Proposed acceptance criterion: Each listed branch links to its canonical branch record and relevant lifecycle history; the entry point makes the dedicated A.R.C.H branch and its role clear.",
     "Proposed acceptance criterion: The overview identifies the time, source and coverage of its underlying observations and clearly marks stale, partial, unavailable or conflicting information.",
     "Proposed acceptance criterion: The primary presentation can be a simple repository-native README and generated Markdown/JSON views; a hosted dashboard, database, separate project-management application or manually maintained BRANCHES.md is not required.",
-    "Proposed acceptance criterion: Regenerating a view does not change canonical branch records, branch refs, classifications or owner decisions."
+    "Proposed acceptance criterion: Regenerating a view does not change canonical branch records, branch refs, classifications or owner decisions.",
+    "Proposed acceptance criterion: Provide distinct, linked views of the complete observed Branch Library and the current unreleased Workspace, with purpose, state, disposition and relevant context links; workspace membership and release uncertainty are visible separately from branch lifecycle.",
+    "Proposed acceptance criterion: An agent beginning at the normal repository entry point can use the compact overview to select relevant active or historical branches, without opening every branch or routinely ingesting retired source. Search and filtering may be implemented with repository-native views; no hosted UI is required."
   ],
   "testing": {
     "status": "untested"

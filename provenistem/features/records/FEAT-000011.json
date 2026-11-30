@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000011",
   "title": "Owner-Controlled Non-Destructive Lifecycle Operations",
-  "summary": "Support explicitly authorized, non-destructive branch lifecycle actions while preserving branch refs, commit history, canonical records and owner authority; branch deletion is outside the supported A.R.C.H operation set.",
+  "summary": "Support explicitly authorized, non-destructive branch lifecycle actions while preserving branch refs, commit history, canonical records and owner authority; branch deletion is outside the supported A.R.C.H operation set. Pillar 1 — preservation and lifecycle operations; workspace decisions remain separate.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -11,7 +11,7 @@
   ],
   "acceptance_criteria": [
     "Proposed acceptance criterion: Supported lifecycle operations are limited to non-destructive actions such as recording a disposition, marking a branch frozen/read-only, preserving or archiving its lifecycle record, and an explicitly authorized branch rename; classification alone does not change provider permissions.",
-    "Proposed acceptance criterion: Branch retirement means formally marking the branch as no longer in active use while retaining its branch reference, tip, record and history; retirement never means deletion.",
+    "Proposed acceptance criterion: Branch retirement means formally marking the branch as no longer in active use while retaining a branch reference at the preserved tip, its record and history (the reference name may change only through an authorized verified rename); retirement never means deletion.",
     "Proposed acceptance criterion: Branch deletion is explicitly unsupported: A.R.C.H must not expose, execute, schedule, queue, automate or recommend deletion of a branch reference as part of retirement, archival, cleanup or any other lifecycle operation.",
     "Proposed acceptance criterion: If a branch is deleted or disappears through an external action, A.R.C.H records the observed absence and preserves its last known branch record, tip SHA, prior names, history and retirement context; A.R.C.H does not attempt to delete or erase the record.",
     "Proposed acceptance criterion: Before an authorized retirement or rename, the operation requires a dependency-review receipt covering available open pull requests, unmerged commits, branch relationships and references in workflows/automation, scripts, configuration, documentation and deployment settings; unavailable checks and coverage limits must be disclosed, and the review must not claim completeness beyond its evidence.",
@@ -19,7 +19,9 @@
     "Proposed acceptance criterion: Branch-reference changes require explicit owner authorization or a separately documented delegation; agent reports, heuristics, inactivity and automated observations do not grant operation authority.",
     "Proposed acceptance criterion: A rename changes only the explicitly authorized branch reference and its A.R.C.H lifecycle records; it does not merge branches, alter branch contents, publish releases or modify the host repository's main branch or unrelated project files.",
     "Proposed acceptance criterion: Frozen, read-only and protected labels describe recorded restrictions only; applying provider-side branch protection or permission changes is outside ordinary lifecycle classification and requires separate explicit authorization.",
-    "Proposed acceptance criterion: A.R.C.H records the actual operation result and post-operation readback, including failures; it never claims a rename, retirement or preservation action succeeded without verifying the resulting state."
+    "Proposed acceptance criterion: A.R.C.H records the actual operation result and post-operation readback, including failures; it never claims a rename, retirement or preservation action succeeded without verifying the resulting state.",
+    "Proposed acceptance criterion: Retirement may remove a branch from current workspace participation only through an explicit recorded disposition/membership decision; the branch remains in the library. Completing or releasing work does not automatically retire or rename its branch.",
+    "Proposed acceptance criterion: An authorized provider-native rename must preserve the same exact tip and commit tree under the new reference, maintain recorded identity and prior name, and verify readback; disappearance of the old name as part of a verified native rename is distinct from standalone deletion. No create/delete substitution, force-update or automatic recreation of externally missing branches is permitted. Uncertain outcomes require reconciliation, not blind retries."
   ],
   "testing": {
     "status": "untested"

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000006",
   "title": "Repository Branch Observation & Reconciliation",
-  "summary": "Observe repository branch references and reconcile verified provider facts with the A.R.C.H inventory, identifying changes, missing information and possible drift without making lifecycle decisions.",
+  "summary": "Observe repository branch references and reconcile verified provider facts with the A.R.C.H inventory, identifying changes, missing information and possible drift without making lifecycle decisions. Both pillars — shared observation and freshness.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,9 @@
     "Proposed acceptance criterion: Provider-observed facts remain separate from human/agent declarations and derived attention signals; automatic observation may refresh observed fields but cannot silently overwrite declared purpose, work condition, completion, disposition or restrictions.",
     "Proposed acceptance criterion: A missing branch reference is recorded as an observed absence or unresolved discrepancy; its branch record and historical record remain preserved.",
     "Proposed acceptance criterion: A possible rename is presented as a candidate until supported by explicit history or an authorized declaration; a matching commit SHA or similar name alone does not prove branch identity continuity.",
-    "Proposed acceptance criterion: Observation does not rename, retire, freeze, merge or delete any branch and does not modify branch content or the host repository's main branch."
+    "Proposed acceptance criterion: Observation does not rename, retire, freeze, merge or delete any branch and does not modify host project branch contents or the host repository's main branch.",
+    "Proposed acceptance criterion: Configured refresh and manual refresh can update observed branch facts used by both pillars; the last successful observation and stale or partial coverage remain visible. The scheduling or event mechanism is not yet selected.",
+    "Proposed acceptance criterion: Observe available integration and release evidence independently; do not treat a merge, tag, branch name or recent commit alone as proof of release membership or current workspace participation. Observation may update recorded facts and derived views in the dedicated A.R.C.H branch, never host branch contents or refs."
   ],
   "testing": {
     "status": "untested"

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000012",
+  "title": "Workspace Branch Coordination & Context Routing",
+  "summary": "Pillar 2 — Workspace Branch Coordination. Maintain a coordinated view of branches participating in the repository's current unreleased development, including their work conditions, relationships, blockers and relevant source context. Reuse the canonical Repository Branch Library rather than creating a parallel registry.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "Proposed acceptance criterion: Workspace means branches participating in current unreleased development in the selected repository, not Git worktrees, physical folders, arbitrary named workstreams or a separate project-management platform.",
+    "Proposed acceptance criterion: Current workspace participation references stable canonical branch identities and records the supporting evidence or authorized declaration, source, time and uncertainty; membership is not inferred solely from branch name, age, open PR or recent activity.",
+    "Proposed acceptance criterion: The workspace view distinguishes participating, non-participating and unresolved membership, and separately records work condition, completion, integration and release facts; paused, blocked, incomplete or awaiting-review work may remain in the current workspace.",
+    "Proposed acceptance criterion: An agent can see at a glance which branches participate in current unreleased work, their purpose, available work status, dependencies, blockers, related branches and relevant next context, with links to the canonical library records.",
+    "Proposed acceptance criterion: An agent can identify which branch or branches to inspect for a given development task, including historical context when relevant, without opening every repository branch; routing is advisory and does not grant write authority.",
+    "Proposed acceptance criterion: Available release evidence and authorized declarations distinguish released from unreleased work; merged work can remain unreleased and lack of a GitHub release or tag alone does not prove work is unreleased. Unknown or disputed release evidence remains explicit.",
+    "Proposed acceptance criterion: When work is released or formally withdrawn from current development, reconcile the workspace view with the evidenced or authorized membership transition while retaining the library record and history; branches participating in later unreleased work can be included again. Do not rename or retire a branch merely because membership changes.",
+    "Proposed acceptance criterion: Changes in observed refs, authorized human/agent reports and release context can refresh the workspace view while retaining conflicts and prior recorded transitions; concurrent or unobserved work is not presented as known.",
+    "Proposed acceptance criterion: Coordination identifies branch-level relationships, potential overlapping work, dependencies and integration context; it does not assign tasks, orchestrate agents, decide release membership for the host, merge branches, or authorize implementation.",
+    "Proposed acceptance criterion: The workspace view is derived from the same canonical branch records and relevant observations as the Repository Branch Library. It remains independently usable in each adopting repository and does not require edits to main or mandatory VIB, Provenistem or other integrations."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

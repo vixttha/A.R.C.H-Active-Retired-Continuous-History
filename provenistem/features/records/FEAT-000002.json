@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000002",
   "title": "Dedicated Repository Lifecycle Branch & Agent Entry Point",
-  "summary": "Provide one dedicated A.R.C.H branch in each adopting repository as the authoritative, usable entry point for the repository's branch lifecycle and its project-specific A.R.C.H agent identity.",
+  "summary": "Provide one dedicated A.R.C.H branch in each adopting repository as the authoritative, usable entry point for the repository's branch lifecycle and its project-specific A.R.C.H agent identity. Both pillars — one discoverable entry point.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,9 @@
     "Proposed acceptance criterion: The branch contains a project-specific A.R.C.H agent identity or operating instruction that defines its purpose, responsibilities, repository context and authority limits; it is useful to a new compatible agent without relying on prior chat history.",
     "Proposed acceptance criterion: Any compatible human or AI agent can read the entry point and understand the repository lifecycle without requiring a particular model, provider, plugin or agent runtime.",
     "Proposed acceptance criterion: The README and overview are usable product documentation, not a manually maintained developer-only BRANCHES.md or a second canonical registry; generated views link to the authoritative records.",
-    "Proposed acceptance criterion: Installing or updating the A.R.C.H lifecycle branch does not modify the host repository's main branch, application source, project configuration or unrelated branches unless a separate, explicit authorization identifies those changes."
+    "Proposed acceptance criterion: Installing or updating the A.R.C.H lifecycle branch does not modify the host repository's main branch, application source, project configuration or unrelated branches unless a separate, explicit authorization identifies those changes.",
+    "Proposed acceptance criterion: A human or agent starting from the repository's normal main-only context can discover the designated A.R.C.H branch using a predictable repository-native discovery convention, without requiring edits to main or reading every branch.",
+    "Proposed acceptance criterion: The entry point provides both a compact repository-wide Branch Library overview and a current unreleased Workspace overview, with navigation to relevant branch content on demand. The exact discovery mechanism remains an architectural decision."
   ],
   "testing": {
     "status": "untested"

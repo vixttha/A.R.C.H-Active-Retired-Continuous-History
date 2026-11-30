@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000001",
   "title": "Repository-wide Branch Discovery & Inventory",
-  "summary": "Discover the branches visible in one explicitly selected repository and maintain a source-backed inventory of their exact identities, revisions and available repository facts.",
+  "summary": "Discover the branches visible in one explicitly selected repository and maintain a source-backed inventory of their exact identities, revisions and available repository facts. Both pillars — shared branch discovery.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -14,7 +14,9 @@
     "Proposed acceptance criterion: Each inventory entry records the exact repository identity, branch name and observed branch-tip commit SHA; additional facts such as default-branch status, last observed activity, upstream relationship or pull-request association are included only when the source makes them available.",
     "Proposed acceptance criterion: Every observation records its source, observation time, scope and available coverage information, and distinguishes confirmed absence from unavailable, inaccessible, incomplete or not-requested information.",
     "Proposed acceptance criterion: The inventory can identify the dedicated A.R.C.H lifecycle branch separately from the project branches it describes.",
-    "Proposed acceptance criterion: A branch that disappears from a later provider observation is reported as missing or externally absent; its lifecycle record and historical information are not deleted."
+    "Proposed acceptance criterion: A branch that disappears from a later provider observation is reported as missing or externally absent; its lifecycle record and historical information are not deleted.",
+    "Proposed acceptance criterion: Discover the complete visible repository branch landscape, not only main or branches in current development; include retired, legacy, historical, infrastructure and currently unreleased branches without assuming their purpose from names.",
+    "Proposed acceptance criterion: Discovery provides the shared inventory for the Repository Branch Library and Workspace Branch Coordination; it does not assign workspace membership or infer release status."
   ],
   "testing": {
     "status": "untested"

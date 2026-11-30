@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000007",
   "title": "Human & Agent Lifecycle Reporting",
-  "summary": "Allow the project owner, authorized humans and compatible AI agents to report branch purpose, progress, pauses, blockers, completion and continuation context into the repository's shared A.R.C.H records while preserving provenance and authority boundaries.",
+  "summary": "Allow the project owner, authorized humans and compatible AI agents to report branch purpose, progress, pauses, blockers, completion and continuation context into the repository's shared A.R.C.H records while preserving provenance and authority boundaries. Both pillars — human and agent context reporting.",
   "kind": "workflow",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,9 @@
     "Proposed acceptance criterion: Reports can describe work started, paused, blocked, incomplete, completed or needing attention without automatically changing the branch's permanent disposition.",
     "Proposed acceptance criterion: Conflicting, stale or incomplete reports remain visible for reconciliation; later reports do not silently erase earlier reports or their provenance.",
     "Proposed acceptance criterion: The project-specific A.R.C.H agent identity provides consistent repository context and bounded responsibilities, but A.R.C.H does not require a multi-agent runtime, agent swarm, task scheduler, orchestration service or specific AI provider.",
-    "Proposed acceptance criterion: Agent reporting alone does not authorize branch renaming, retirement, freezing, permission changes, merge, release, branch deletion or modification of the host project's main branch."
+    "Proposed acceptance criterion: Agent reporting alone does not authorize branch renaming, retirement, freezing, permission changes, merge, release, branch deletion or modification of the host project's main branch.",
+    "Proposed acceptance criterion: Authorized reports may identify current unreleased work, branch participation, work condition, relevant dependencies, blockers and continuation context; a report is a source claim, not proof of release or authority to change workspace membership or execute operations.",
+    "Proposed acceptance criterion: Reading the Branch Library or Workspace overview does not require write privileges. Submitting reports and accepting authoritative changes have separate authority; unreported local work and agent sessions remain unknown."
   ],
   "testing": {
     "status": "untested"

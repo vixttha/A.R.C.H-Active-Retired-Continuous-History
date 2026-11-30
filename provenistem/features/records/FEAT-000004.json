@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000004",
   "title": "Persistent Branch Identity & Records",
-  "summary": "Maintain a durable record for each tracked branch, preserving its identity across renames and retaining its purpose, observed facts, lifecycle dimensions, relationships, provenance and continuation context.",
+  "summary": "Maintain a durable record for each tracked branch, preserving its identity across renames and retaining its purpose, observed facts, lifecycle dimensions, relationships, provenance and continuation context. Both pillars — shared canonical branch identity and context.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -15,7 +15,9 @@
     "Proposed acceptance criterion: Observed repository facts, human/agent declarations, derived classifications and advisory recommendations are distinguishable and carry their own provenance or source context.",
     "Proposed acceptance criterion: Records can describe relationships such as upstream/downstream, related work, supersedes/superseded-by, replacement and known pull-request references without assuming those relationships from similar names or matching commits.",
     "Proposed acceptance criterion: The record preserves enough context for a later human or agent to understand why the branch exists, what happened, what remains incomplete and what may safely happen next.",
-    "Proposed acceptance criterion: A rename, retirement or externally observed disappearance does not erase the record, prior names, exact known revisions or historical relationships."
+    "Proposed acceptance criterion: A rename, retirement or externally observed disappearance does not erase the record, prior names, exact known revisions or historical relationships.",
+    "Proposed acceptance criterion: Branch records expose concise purpose, relevant contents or source pointers, known development relationships, latest available work condition, historical context and continuation information for selective inspection by humans and agents.",
+    "Proposed acceptance criterion: Workspace participation references these stable branch identities and their source-backed context rather than creating duplicate branch records."
   ],
   "testing": {
     "status": "untested"
