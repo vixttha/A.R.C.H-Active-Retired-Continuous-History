@@ -2,11 +2,11 @@
   "schema_version": 1,
   "id": "IDEA-000001",
   "title": "A.R.C.H — Repository-wide Branch Lifecycle Awareness & Continuous History",
-  "summary": "Provide a repository-native, persistent and agent-readable system for discovering branches, recording their purpose and multidimensional lifecycle, preserving historical transitions, and presenting evidence-backed status and owner-controlled next actions.",
+  "summary": "A.R.C.H is a repository-native, branch-native lifecycle system. Each adopting repository has one dedicated A.R.C.H branch that serves as the authoritative entry point for its branch inventory, lifecycle records, definitions, history, attention overview and project-specific A.R.C.H agent identity. Humans and compatible AI agents can understand what each branch is for, its current condition and disposition, what happened to it and what needs attention. A.R.C.H preserves branch history; branch deletion is not a supported operation.",
   "kind": "product",
   "origin": {
     "created_by": "joint",
-    "source": "Owner-approved A.R.C.H Branch Lifecycle discussion in this ChatGPT conversation (2026-11-30)."
+    "source": "Owner-approved A.R.C.H Branch Lifecycle discussion in this ChatGPT conversation (2026-11-30), refined against the original branch-cleanup, retirement, dedicated-branch and agent-continuity requirements."
   },
   "lifecycle_status": "captured",
   "implementation_status": "not_planned",
@@ -19,17 +19,22 @@
     "branch-lifecycle",
     "repository-intelligence",
     "history",
-    "agent-workflows"
+    "agent-continuity",
+    "non-destructive-preservation"
   ],
   "benefits": [
-    "Give humans and AI agents one reliable place to understand the purpose, current condition and history of repository branches.",
-    "Reduce repeated reconstruction of branch context across development sessions and agents.",
-    "Help identify incomplete, blocked, dormant, superseded and preservation-worthy work without confusing observation with authorization."
+    "Give every repository one dedicated, repository-native place where humans and compatible agents can understand the purpose, current condition, disposition and history of its branches.",
+    "Preserve retired, legacy and historical branches as useful records of prior development, including why work was retired and what was learned.",
+    "Help identify active, paused, blocked, incomplete, dormant, superseded and dependency-sensitive work without turning observations into unauthorized decisions.",
+    "Allow a new compatible agent to understand and continue repository work from the A.R.C.H branch without depending on a previous chat session or a particular AI provider.",
+    "Make the lifecycle approach repeatable across independent repositories without requiring a central hosted service."
   ],
   "risks": [
-    "Branch lifecycle dimensions can become ambiguous or contradictory without explicit definitions and transition rules.",
-    "Automated observations may be mistaken for human decisions unless provenance and authority are kept separate.",
-    "Repository-wide discovery and history can become stale or incomplete when provider visibility, permissions or branch references are limited."
+    "Disposition, historical purpose, activity, completion and restrictions can be confused unless they are modeled as separate dimensions with clear definitions.",
+    "Git provider observations, human/agent declarations and advisory recommendations can conflict and must retain separate provenance.",
+    "Repository visibility, permissions and provider APIs may make dependency checks or branch inventories incomplete; uncertainty must be explicit.",
+    "Retirement can be misunderstood as deletion unless the product contract explicitly prohibits A.R.C.H branch-deletion operations and preserves records after externally observed disappearance.",
+    "An overly broad scope could turn A.R.C.H into a general project-management, issue-scheduling, permission-management or agent-orchestration product."
   ],
   "related_ideas": [],
   "evidence": []

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "FEAT-000010",
-  "title": "Branch Lifecycle Intelligence & Repository Health",
-  "summary": "Identify branches that may need attention, including forgotten, dormant, blocked, incomplete, duplicated, superseded or conflicting work, and present evidence-backed recommendations for human review.",
+  "title": "Branch Attention & Dependency Signals",
+  "summary": "Surface evidence-backed signals that a branch may need review, including stale or incomplete work, possible duplication or supersession, unmerged work and dependencies that could be affected by a lifecycle decision.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,10 +10,12 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: The system can surface configurable or explainable signals for branches that may be stale, blocked, incomplete, duplicated, superseded or otherwise need attention.",
-    "Proposed acceptance criterion: Each recommendation explains the observations and limitations that support it.",
-    "Proposed acceptance criterion: Inactivity or a heuristic never automatically classifies a branch as abandoned, retired, safe to delete or complete.",
-    "Proposed acceptance criterion: Recommendations remain advisory until the appropriate human authority makes a decision."
+    "Proposed acceptance criterion: A.R.C.H can identify explainable attention signals such as stale observations, long inactivity, incomplete work, blocked reports, open or unmerged work, possible duplicates, superseded branches and conflicting lifecycle declarations.",
+    "Proposed acceptance criterion: Where source access permits, dependency signals consider open pull requests, unmerged commits, upstream/downstream branch relationships, workflow and automation references, scripts, configuration, documentation and deployment references.",
+    "Proposed acceptance criterion: Each signal identifies its source, observation time, supporting facts, confidence or uncertainty and unavailable checks; a partial scan is never presented as an exhaustive dependency audit.",
+    "Proposed acceptance criterion: Recommendations distinguish confirmed references from possible matches and human/agent declarations; branch age, inactivity, merge status or name similarity alone cannot establish that a branch is useless, abandoned, safe to retire or safe to delete.",
+    "Proposed acceptance criterion: Attention signals are advisory and help a human decide what to inspect next; they do not automatically change branch disposition, work condition, completion, restrictions or branch refs.",
+    "Proposed acceptance criterion: The feature remains focused on branch lifecycle attention and dependency risk, not general issue tracking, task scheduling, project health scoring or project management."
   ],
   "testing": {
     "status": "untested"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "FEAT-000002",
-  "title": "Central Branch Lifecycle Hub",
-  "summary": "Provide one dedicated, repository-native and agent-readable entry point where the lifecycle information for the repository can be discovered and navigated.",
+  "title": "Dedicated Repository Lifecycle Branch & Agent Entry Point",
+  "summary": "Provide one dedicated A.R.C.H branch in each adopting repository as the authoritative, usable entry point for the repository's branch lifecycle and its project-specific A.R.C.H agent identity.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,9 +10,12 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: A human or agent can locate the repository's authoritative branch-lifecycle entry point from one documented location.",
-    "Proposed acceptance criterion: The entry point provides navigation to branch records, lifecycle definitions, current inventory and relevant history.",
-    "Proposed acceptance criterion: The hub remains understandable from the repository itself without requiring a particular AI provider or agent session."
+    "Proposed acceptance criterion: Each adopting repository can maintain one designated A.R.C.H lifecycle branch containing that repository's lifecycle information; installations remain independent and no central hosted service is required.",
+    "Proposed acceptance criterion: The A.R.C.H branch has a human- and agent-readable README that explains how to use the lifecycle information and navigates to the inventory, lifecycle definitions, branch records, history and current overview.",
+    "Proposed acceptance criterion: The branch contains a project-specific A.R.C.H agent identity or operating instruction that defines its purpose, responsibilities, repository context and authority limits; it is useful to a new compatible agent without relying on prior chat history.",
+    "Proposed acceptance criterion: Any compatible human or AI agent can read the entry point and understand the repository lifecycle without requiring a particular model, provider, plugin or agent runtime.",
+    "Proposed acceptance criterion: The README and overview are usable product documentation, not a manually maintained developer-only BRANCHES.md or a second canonical registry; generated views link to the authoritative records.",
+    "Proposed acceptance criterion: Installing or updating the A.R.C.H lifecycle branch does not modify the host repository's main branch, application source, project configuration or unrelated branches unless a separate, explicit authorization identifies those changes."
   ],
   "testing": {
     "status": "untested"

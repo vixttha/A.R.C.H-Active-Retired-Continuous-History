@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "FEAT-000009",
-  "title": "Repository Lifecycle Dashboard & Filtering",
-  "summary": "Present an understandable overview of repository branches, their lifecycle dimensions and attention needs, with filters that help humans and agents find relevant work.",
+  "title": "Repository Lifecycle Overview & Filtering",
+  "summary": "Provide a simple, generated and navigable overview of the repository's branch lifecycle for humans and agents, derived from canonical branch records and clearly qualified repository observations.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,9 +10,12 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: The overview can summarize tracked branches by their recorded lifecycle dimensions without conflating those dimensions.",
-    "Proposed acceptance criterion: Users can locate branches by relevant properties such as purpose, activity, completion, disposition and restriction.",
-    "Proposed acceptance criterion: The display identifies stale or unavailable observations and does not imply that a dashboard classification is an authorization to act."
+    "Proposed acceptance criterion: A.R.C.H can present a readable repository-wide overview derived from canonical branch records and the latest available observations; the overview is a view, not a second source of truth.",
+    "Proposed acceptance criterion: The overview helps users find branches by disposition, historical role, activity, completion, restrictions, purpose and attention status without collapsing those dimensions into one label.",
+    "Proposed acceptance criterion: Each listed branch links to its canonical branch record and relevant lifecycle history; the entry point makes the dedicated A.R.C.H branch and its role clear.",
+    "Proposed acceptance criterion: The overview identifies the time, source and coverage of its underlying observations and clearly marks stale, partial, unavailable or conflicting information.",
+    "Proposed acceptance criterion: The primary presentation can be a simple repository-native README and generated Markdown/JSON views; a hosted dashboard, database, separate project-management application or manually maintained BRANCHES.md is not required.",
+    "Proposed acceptance criterion: Regenerating a view does not change canonical branch records, branch refs, classifications or owner decisions."
   ],
   "testing": {
     "status": "untested"

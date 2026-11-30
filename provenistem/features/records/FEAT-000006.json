@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "FEAT-000006",
-  "title": "Automatic Branch State Observation & Reconciliation",
-  "summary": "Observe changes in repository branch references and reconcile those observations with the lifecycle information recorded by A.R.C.H, surfacing drift and uncertainty for review.",
+  "title": "Repository Branch Observation & Reconciliation",
+  "summary": "Observe repository branch references and reconcile verified provider facts with the A.R.C.H inventory, identifying changes, missing information and possible drift without making lifecycle decisions.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,10 +10,12 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: The system can compare current branch observations with the latest recorded inventory and identify additions, removals, renames or revision changes where observable.",
-    "Proposed acceptance criterion: Observed Git or GitHub facts remain distinguishable from human- or agent-declared lifecycle states.",
-    "Proposed acceptance criterion: Conflicts, missing permissions and incomplete observations are surfaced for review rather than silently resolved into lifecycle decisions.",
-    "Proposed acceptance criterion: Observation alone does not authorize branch renaming, deletion, retirement or other destructive changes."
+    "Proposed acceptance criterion: On an authorized or configured observation, A.R.C.H can compare the currently visible branch references and revisions with its prior inventory and identify additions, tip changes, disappearances and possible rename candidates where observable.",
+    "Proposed acceptance criterion: Each observation records its source, time, repository scope, pagination/coverage and permission limitations; partial or failed observations cannot be represented as a complete inventory.",
+    "Proposed acceptance criterion: Provider-observed facts remain separate from human/agent declarations and derived attention signals; automatic observation may refresh observed fields but cannot silently overwrite declared purpose, work condition, completion, disposition or restrictions.",
+    "Proposed acceptance criterion: A missing branch reference is recorded as an observed absence or unresolved discrepancy; its branch record and historical record remain preserved.",
+    "Proposed acceptance criterion: A possible rename is presented as a candidate until supported by explicit history or an authorized declaration; a matching commit SHA or similar name alone does not prove branch identity continuity.",
+    "Proposed acceptance criterion: Observation does not rename, retire, freeze, merge or delete any branch and does not modify branch content or the host repository's main branch."
   ],
   "testing": {
     "status": "untested"

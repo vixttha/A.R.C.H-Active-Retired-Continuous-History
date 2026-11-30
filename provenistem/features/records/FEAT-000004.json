@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "FEAT-000004",
-  "title": "Persistent Branch Records",
-  "summary": "Maintain a durable record for each tracked branch, preserving its identity, purpose, lifecycle information, relationships, provenance and relevant next steps across sessions.",
+  "title": "Persistent Branch Identity & Records",
+  "summary": "Maintain a durable record for each tracked branch, preserving its identity across renames and retaining its purpose, observed facts, lifecycle dimensions, relationships, provenance and continuation context.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,9 +10,12 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: Each tracked branch has a stable record that can be resolved to the corresponding repository branch.",
-    "Proposed acceptance criterion: A record distinguishes observed repository facts from declared purpose, status, decisions and recommendations.",
-    "Proposed acceptance criterion: Records retain source references and enough context for a later human or agent to continue without relying on the previous chat session."
+    "Proposed acceptance criterion: Each tracked branch has a stable A.R.C.H record identity that is not derived solely from its mutable branch name; the record resolves to the repository and current branch reference when available.",
+    "Proposed acceptance criterion: A branch record retains its current name, known previous names, observed tip SHA, purpose, separate lifecycle dimensions, relevant relationships, source references and next-step context.",
+    "Proposed acceptance criterion: Observed repository facts, human/agent declarations, derived classifications and advisory recommendations are distinguishable and carry their own provenance or source context.",
+    "Proposed acceptance criterion: Records can describe relationships such as upstream/downstream, related work, supersedes/superseded-by, replacement and known pull-request references without assuming those relationships from similar names or matching commits.",
+    "Proposed acceptance criterion: The record preserves enough context for a later human or agent to understand why the branch exists, what happened, what remains incomplete and what may safely happen next.",
+    "Proposed acceptance criterion: A rename, retirement or externally observed disappearance does not erase the record, prior names, exact known revisions or historical relationships."
   ],
   "testing": {
     "status": "untested"

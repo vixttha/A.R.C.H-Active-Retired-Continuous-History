@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "FEAT-000005",
-  "title": "Continuous Branch Lifecycle History",
-  "summary": "Preserve meaningful changes in branch identity, classification, activity, decisions and disposition so the repository's branch history remains understandable over time.",
+  "title": "Continuous Branch Lifecycle & Retirement History",
+  "summary": "Preserve a traceable history of branch identity, lifecycle transitions, decisions, dependency reviews, retirement reasons and lessons learned, including when the original branch reference is later renamed or no longer present.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,9 +10,12 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: Meaningful lifecycle transitions can be inspected with their prior and resulting states.",
-    "Proposed acceptance criterion: Historical entries preserve available timestamps, sources, reasons and actor claims without presenting unverified claims as authenticated facts.",
-    "Proposed acceptance criterion: Renames, retirement, archival and supersession do not erase the ability to trace the branch's earlier identity and context."
+    "Proposed acceptance criterion: Meaningful branch events can be inspected in chronological or recorded sequence, with prior and resulting values where applicable; the current branch record is not a substitute for its event history.",
+    "Proposed acceptance criterion: Events retain available timestamps, actor or source claims, reasons, affected branch identity, exact relevant commit SHAs and supporting references without presenting unverified claims as authenticated facts.",
+    "Proposed acceptance criterion: The history records creation or discovery, purpose changes, renames, work-state changes, disposition changes, freezes, unfreezes, dependency reviews, retirement, replacement/supersession and externally observed disappearance where applicable.",
+    "Proposed acceptance criterion: A retirement history entry preserves the original branch name and purpose, branch-tip SHA at review/retirement, reason for retirement, merge or unmerged-work assessment, dependency-review result and coverage, replacement branch if any, owner authorization reference and lessons learned.",
+    "Proposed acceptance criterion: Earlier names, revisions, decisions and retirement explanations remain navigable after a branch rename or external deletion; A.R.C.H does not require the original branch ref to remain available to preserve its record.",
+    "Proposed acceptance criterion: Corrections to historical information are recorded as attributable corrections or superseding events; prior recorded entries are not silently rewritten to hide what was previously recorded."
   ],
   "testing": {
     "status": "untested"

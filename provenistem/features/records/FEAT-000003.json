@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000003",
   "title": "Multidimensional Branch Lifecycle Classification",
-  "summary": "Represent branch purpose, lifecycle disposition, current activity, completion and operational restrictions as distinct dimensions rather than collapsing them into one status.",
+  "summary": "Classify each branch using separate dimensions for its purpose, standing, historical role, work condition, completion and operating restrictions so one label does not obscure another.",
   "kind": "capability",
   "lifecycle_status": "proposed",
   "implementation_status": "not_planned",
@@ -10,9 +10,13 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: The classification model keeps branch purpose, lifecycle disposition, activity, completion and restrictions independently representable.",
-    "Proposed acceptance criterion: Retired, Legacy and Historical remain distinguishable from temporary conditions such as Paused, Dormant, Blocked, Incomplete and Frozen.",
-    "Proposed acceptance criterion: Definitions and allowed transitions are documented so an observation such as inactivity does not silently become an abandonment or retirement decision."
+    "Proposed acceptance criterion: Branch classification keeps purpose, disposition, historical role, activity, completion and restrictions independently representable; the model does not force them into one mutually exclusive status.",
+    "Proposed acceptance criterion: Disposition distinguishes Active (current intended work), Legacy (older work retained for compatibility or limited maintenance) and Retired (formally taken out of active use but preserved).",
+    "Proposed acceptance criterion: Historical is represented as a preservation role, such as historical snapshot, audit record or development history, rather than being forced to replace Retired or Legacy; a branch may be Retired and Historical at the same time.",
+    "Proposed acceptance criterion: Work activity distinguishes conditions such as In Progress, Paused, Blocked, Dormant and Unknown; completion separately distinguishes Incomplete, Complete and Unknown.",
+    "Proposed acceptance criterion: Restrictions are recorded separately from activity and disposition, including Frozen, Read-only, Protected and Owner Approval Required; a restriction label alone does not claim that provider permissions have been enforced.",
+    "Proposed acceptance criterion: Definitions, required context and permitted transitions are documented; age, inactivity, merge state or an automated heuristic cannot silently classify a branch as Retired, Legacy, Historical or Complete.",
+    "Proposed acceptance criterion: Valid combinations remain possible, including a Legacy branch under active maintenance, a Retired branch preserved as development history, and a Historical snapshot that is read-only."
   ],
   "testing": {
     "status": "untested"
