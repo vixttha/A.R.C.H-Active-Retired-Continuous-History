@@ -10,14 +10,14 @@
     "IDEA-000001"
   ],
   "acceptance_criteria": [
-    "Proposed acceptance criterion: Any compatible agent can read the dedicated A.R.C.H entry point, understand the repository's recorded lifecycle and submit a report against the correct branch identity.",
+    "Proposed acceptance criterion: A compatible human or agent with repository read access can inspect the A.R.C.H entry point and lifecycle records; only authorized reporters can submit reports against the correct stable branch identity. Read access does not imply reporting, acceptance or execution authority.",
     "Proposed acceptance criterion: Human and agent reports preserve the declared actor, source, time, affected branch, stated reason and supporting references where available; a report is not mislabeled as a provider-observed fact.",
     "Proposed acceptance criterion: Reports can describe work started, paused, blocked, incomplete, completed or needing attention without automatically changing the branch's permanent disposition.",
     "Proposed acceptance criterion: Conflicting, stale or incomplete reports remain visible for reconciliation; later reports do not silently erase earlier reports or their provenance.",
     "Proposed acceptance criterion: The project-specific A.R.C.H agent identity provides consistent repository context and bounded responsibilities, but A.R.C.H does not require a multi-agent runtime, agent swarm, task scheduler, orchestration service or specific AI provider.",
     "Proposed acceptance criterion: Agent reporting alone does not authorize branch renaming, retirement, freezing, permission changes, merge, release, branch deletion or modification of the host project's main branch.",
-    "Proposed acceptance criterion: Authorized reports may identify current unreleased work, branch participation, work condition, relevant dependencies, blockers and continuation context; a report is a source claim, not proof of release or authority to change workspace membership or execute operations.",
-    "Proposed acceptance criterion: Reading the Branch Library or Workspace overview does not require write privileges. Submitting reports and accepting authoritative changes have separate authority; unreported local work and agent sessions remain unknown."
+    "Proposed acceptance criterion: Authorized reports may identify current unreleased work, branch participation, work condition, dependencies, blockers and continuation context. Reports are attributable source claims; authorized acceptance of authoritative classification, release evidence or workspace membership is a separate decision. Reports do not grant operational authority.",
+    "Proposed acceptance criterion: Keep four authority boundaries distinct: read, submit reports, accept authoritative changes, and execute explicitly approved operations. Record applicable authority and provenance for accepted changes; competing, stale or unreported local work remains unresolved rather than silently overwritten or asserted as known."
   ],
   "testing": {
     "status": "untested"
