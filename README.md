@@ -27,6 +27,6 @@ Workspace means current unreleased development in the repository. It does not me
 
 ## Current status
 
-The product requirements are frozen at ARCH-PRR-R2. Architecture Revision 1 is a design candidate pending owner review. This branch contains architecture documentation only: no runtime, workflow, schema implementation, repository automation or product installation is included.
+The product requirements are frozen at ARCH-PRR-R2. Architecture Revision 1 is a design candidate pending owner review. This architecture work adds documentation only: no runtime, workflow, schema implementation, repository automation or product installation is included. The branch retains the frozen Provenistem catalog as its requirements baseline.
 
 The canonical A.R.C.H branch described by the architecture has not been installed in this repository. No changes to the default branch are authorized or implied by this document.
