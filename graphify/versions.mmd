@@ -1,0 +1,9 @@
+flowchart TD
+  R["A.R.C.H repository"]
+  B["Instructions-HQ branch"]
+  S["Instructions HQ upstream v0.0.3 candidate"]
+  P["A.R.C.H project instructions v0.0.1 candidate"]
+  R -->|hosts| B
+  B -->|preserves exact source| S
+  B -->|contains| P
+  P -->|uses framework| S

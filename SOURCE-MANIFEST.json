@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "product": "Instructions HQ",
+  "installation": {
+    "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+    "branch": "Instructions-HQ",
+    "base_branch": "main",
+    "base_commit": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+    "tree_scope": "dedicated installation branch; no A.R.C.H product source integration"
+  },
+  "upstream": {
+    "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+    "branch": "chatgpt-project-instructions",
+    "commit": "b63b7b68495abcce76dfbc4341aa149ea15e0049",
+    "version": "v0.0.3",
+    "status": "candidate",
+    "license_path": "upstream/LICENSE",
+    "file_count": 23,
+    "files": [
+      {
+        "source_path": "README.md",
+        "installed_path": "upstream/README.md",
+        "blob_sha1": "04a38a561718e4c54318b01da63d4fee378465cf"
+      },
+      {
+        "source_path": "LICENSE",
+        "installed_path": "upstream/LICENSE",
+        "blob_sha1": "3a31b6b1dcedea9bb0ca27243d3d7b0cb504a4f5"
+      },
+      {
+        "source_path": ".github/workflows/instructions-archive.yml",
+        "installed_path": "upstream/.github/workflows/instructions-archive.yml",
+        "blob_sha1": "c921471edda7bf7d36ab1dc843b2519e8842786c"
+      },
+      {
+        "source_path": "graphify/README.md",
+        "installed_path": "upstream/graphify/README.md",
+        "blob_sha1": "91fc13d2f1572867f96a88df4f71d4db1818ad1d"
+      },
+      {
+        "source_path": "graphify/versions.json",
+        "installed_path": "upstream/graphify/versions.json",
+        "blob_sha1": "a6265a130b70b7e6f2e33a3c7031467e6e87696a"
+      },
+      {
+        "source_path": "graphify/versions.mmd",
+        "installed_path": "upstream/graphify/versions.mmd",
+        "blob_sha1": "ccb5a010419a651901b0010a470cb775ce72807d"
+      },
+      {
+        "source_path": "graphify/instructions/v0.0.2/graph.json",
+        "installed_path": "upstream/graphify/instructions/v0.0.2/graph.json",
+        "blob_sha1": "d57f553062468c0fb67293174def280a84613efa"
+      },
+      {
+        "source_path": "graphify/instructions/v0.0.2/receipt.json",
+        "installed_path": "upstream/graphify/instructions/v0.0.2/receipt.json",
+        "blob_sha1": "65c947082f9cfd8f61f0a5f016823a22fdc035af"
+      },
+      {
+        "source_path": "scripts/build_instructions_graph.py",
+        "installed_path": "upstream/scripts/build_instructions_graph.py",
+        "blob_sha1": "fdafdd5793891488aa6c120f36619fc8fdfa82ea"
+      },
+      {
+        "source_path": "scripts/test_validate_archive.py",
+        "installed_path": "upstream/scripts/test_validate_archive.py",
+        "blob_sha1": "e3e7b11fffd70e3feb68128f080f5ea992e650c7"
+      },
+      {
+        "source_path": "scripts/validate_archive.py",
+        "installed_path": "upstream/scripts/validate_archive.py",
+        "blob_sha1": "c0e8dd4c86ac409b959bf5d5dc077f653799377d"
+      },
+      {
+        "source_path": "v0.0.1/ACCEPTANCE.md",
+        "installed_path": "upstream/v0.0.1/ACCEPTANCE.md",
+        "blob_sha1": "79ce5b20448fc2a3d2cf194c0f0cb6f0861227df"
+      },
+      {
+        "source_path": "v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "installed_path": "upstream/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "blob_sha1": "0eb257f57441bff3880d9584e521605835adb7e5"
+      },
+      {
+        "source_path": "v0.0.1/README.md",
+        "installed_path": "upstream/v0.0.1/README.md",
+        "blob_sha1": "351a6fc05b8878603d1ab417edcc5f1f9e3069f2"
+      },
+      {
+        "source_path": "v0.0.1/VERIFICATION.md",
+        "installed_path": "upstream/v0.0.1/VERIFICATION.md",
+        "blob_sha1": "9e1e1570fc0c06c837fa5fdf6764714595189f8a"
+      },
+      {
+        "source_path": "v0.0.2/ACCEPTANCE.md",
+        "installed_path": "upstream/v0.0.2/ACCEPTANCE.md",
+        "blob_sha1": "6115e6a121c55a0ece9b97d372573fa81d89a955"
+      },
+      {
+        "source_path": "v0.0.2/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "installed_path": "upstream/v0.0.2/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "blob_sha1": "6c7b75a5e45e5da93ea25f90d702d7d3eccb3b47"
+      },
+      {
+        "source_path": "v0.0.2/README.md",
+        "installed_path": "upstream/v0.0.2/README.md",
+        "blob_sha1": "31452924b127d4127e58438cb3c472f2a19d3531"
+      },
+      {
+        "source_path": "v0.0.2/VERIFICATION.md",
+        "installed_path": "upstream/v0.0.2/VERIFICATION.md",
+        "blob_sha1": "ae825e27d9b424c5dfa29f81cc6f27b9400c936b"
+      },
+      {
+        "source_path": "v0.0.3/ACCEPTANCE.md",
+        "installed_path": "upstream/v0.0.3/ACCEPTANCE.md",
+        "blob_sha1": "7aa4604ac5f88859966dc3a61ee86705b30f0692"
+      },
+      {
+        "source_path": "v0.0.3/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "installed_path": "upstream/v0.0.3/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "blob_sha1": "e946e9f9f179eed604f537a852c4941786d5a1cd"
+      },
+      {
+        "source_path": "v0.0.3/README.md",
+        "installed_path": "upstream/v0.0.3/README.md",
+        "blob_sha1": "ed7fc5f1bcbfbd99256a09457c679ab2d6ba2a96"
+      },
+      {
+        "source_path": "v0.0.3/VERIFICATION.md",
+        "installed_path": "upstream/v0.0.3/VERIFICATION.md",
+        "blob_sha1": "28377b5f5729b1be6f7eb0fd131268b6a9032fe2"
+      }
+    ]
+  },
+  "local_profile": {
+    "project": "A.R.C.H",
+    "version": "v0.0.1",
+    "status": "candidate",
+    "instruction_path": "projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md",
+    "source": "Owner-selected BNAI Branch Product Designer & Engineer project instructions v3",
+    "character_count": 7276,
+    "character_limit": 8000
+  },
+  "provenance_note": "Upstream BART-specific versions and Graphify receipts are preserved as source material, not asserted as A.R.C.H instructions or A.R.C.H execution evidence."
+}

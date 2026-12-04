@@ -1,0 +1,68 @@
+{
+  "directed": true,
+  "multigraph": false,
+  "graph": {
+    "schema_version": 1,
+    "kind": "instructions-version-lineage",
+    "product": "Instructions HQ",
+    "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+    "archive_branch": "Instructions-HQ",
+    "upstream_repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+    "upstream_branch": "chatgpt-project-instructions",
+    "upstream_commit": "b63b7b68495abcce76dfbc4341aa149ea15e0049",
+    "generator": "manual installation lineage",
+    "mcp_verified": false,
+    "active_project": "A.R.C.H",
+    "active_version": "v0.0.1"
+  },
+  "nodes": [
+    {
+      "id": "repo:a-r-c-h",
+      "label": "A.R.C.H repository",
+      "kind": "product-repository",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "id": "branch:Instructions-HQ",
+      "label": "Instructions HQ dedicated installation branch",
+      "kind": "installation-branch"
+    },
+    {
+      "id": "source:Instructions-HQ:v0.0.3",
+      "label": "Instructions HQ upstream v0.0.3 candidate",
+      "kind": "upstream-source",
+      "repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+      "branch": "chatgpt-project-instructions",
+      "commit": "b63b7b68495abcce76dfbc4341aa149ea15e0049"
+    },
+    {
+      "id": "project:A.R.C.H:v0.0.1",
+      "label": "A.R.C.H project instructions v0.0.1 candidate",
+      "kind": "instructions-version",
+      "directory": "projects/a-r-c-h/v0.0.1",
+      "status": "candidate"
+    }
+  ],
+  "links": [
+    {
+      "source": "repo:a-r-c-h",
+      "target": "branch:Instructions-HQ",
+      "relation": "hosts-dedicated-installation"
+    },
+    {
+      "source": "branch:Instructions-HQ",
+      "target": "source:Instructions-HQ:v0.0.3",
+      "relation": "preserves-exact-upstream-source"
+    },
+    {
+      "source": "branch:Instructions-HQ",
+      "target": "project:A.R.C.H:v0.0.1",
+      "relation": "contains"
+    },
+    {
+      "source": "project:A.R.C.H:v0.0.1",
+      "target": "source:Instructions-HQ:v0.0.3",
+      "relation": "uses-instruction-engineering-framework"
+    }
+  ]
+}

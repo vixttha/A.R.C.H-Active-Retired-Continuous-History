@@ -1,0 +1,45 @@
+name: Instructions HQ — A.R.C.H validation
+
+on:
+  push:
+    branches:
+      - Instructions-HQ
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate / public Ubuntu / exact SHA
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      REPO_VISIBILITY: ${{ github.event.repository.visibility }}
+    steps:
+      - name: Enforce public repository and free GitHub-hosted runner
+        shell: bash
+        env:
+          RUNNER_KIND: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          test "$REPO_VISIBILITY" = "public"
+          test "$RUNNER_KIND" = "github-hosted"
+          echo "PUBLIC_RUNNER_POLICY=PASS"
+      - name: Fetch exact triggering commit
+        shell: bash
+        env:
+          REPO_FULL_NAME: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git init --quiet .
+          git remote add origin "https://github.com/$REPO_FULL_NAME.git"
+          git fetch --no-tags origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "CHECKED_OUT_SHA=$GITHUB_SHA"
+      - name: Run installation regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -v
+          python3 scripts/validate_install.py
