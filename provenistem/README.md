@@ -1,6 +1,6 @@
 # Provenistem — v0.0.2
 
-**Product:** Provenistem · **Versioning:** independent · **Mode:** portable, standalone and optionally host-integrated. Governance-Branch can offer a separately authorized optional adapter without becoming dependent on Provenistem; Provenistem does not require Governance. This branch documents a future neutral package contract and does not republish the historical v0.0.2 release.
+**Product:** Provenistem · **Versioning:** independent · **Mode:** portable, standalone and optionally host-integrated. Governance-Branch can offer a separately authorized optional adapter without becoming dependent on Provenistem; Provenistem does not require Governance. This is a populated, host-specific Provenistem installation in A.R.C.H's Provenistem branch. It documents a future neutral package contract and does not republish the historical v0.0.2 release.
 
 The earlier v0.0.1 design remains a historical baseline; the v0.0.2 private tag is immutable. See the [product-neutral provenance boundary](docs/PROVENANCE.md) and [owner-locked optional integration rules](docs/PORTABILITY-AND-MODULE-CONTRACT.md). Internal development audit reports and CI machinery are excluded from portable packages.
 
@@ -13,7 +13,20 @@ Provenistem contains exactly two portable record libraries:
 
 A human can use the files directly in GitHub. An LLM can read and suggest edits by following [the agent guide](LIBRARY-AGENT-GUIDE.md). No plugin, Governance installation, cloud service, runner, Python, or local environment is required to *use the records*.
 
-**Starts empty.** `ideas/records/` and `features/records/` intentionally contain no real adopter records. Documents in `templates/` are synthetic examples only, never canonical project data.
+## This A.R.C.H installation is populated
+
+The **neutral Provenistem starter distribution** intentionally starts with empty canonical record folders. This A.R.C.H host installation is different: it contains real, host-owned canonical records and derived indexes.
+
+- **Ideas:** 1 canonical record, [IDEA-000001](ideas/records/IDEA-000001.json).
+- **Features:** 12 canonical records, [FEAT-000001–FEAT-000012](features/INDEX.md).
+- **Frozen requirements:** 102 acceptance criteria across the 12 feature records, at baseline [ARCH-PRR-R2](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/eb954e2879a525a0e94e3cdb99bdded6b3832aba).
+- **Recorded state:** the idea is captured / not planned / untested; all features are proposed / not planned / untested. No implementation, test-pass, verification or release claim is made by this catalog.
+
+This folder is a Provenistem installation and idea/feature catalog; it is **not** the A.R.C.H runtime or the canonical A.R.C.H lifecycle branch. Do not copy this populated host catalog as a starter for another project, overwrite its records with a neutral package, or use starter-only empty-catalog checks against it. The optional host-owned [IDEA-000001 context dossier](context/ideas/IDEA-000001.md) records the product decision sources and installation provenance.
+
+The installed Tools profile is Provenistem **v0.0.2.16**, sourced from exact upstream commit [7f16b164](https://github.com/vixttha/Provenistem/commit/7f16b16415fcc3620106c18eaac1b3e47211569b) and introduced into this repository by [installation commit 983d63b](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/983d63b1250ea2111fdced93315e882e692b2e3c). It has not been silently upgraded. See the context dossier for the 2026-12-04 comparison with current upstream and the upgrade boundary.
+
+Documents in **templates/** remain synthetic examples only; they are never canonical project data.
 
 ## Quick use (GitHub website only)
 
