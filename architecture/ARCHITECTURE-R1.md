@@ -170,7 +170,7 @@ Reasons:
 
 The name is reserved for the canonical A.R.C.H installation. A case-insensitive or provider-specific collision, an existing unrelated branch with that name, or ambiguity about ownership blocks installation. A.R.C.H must never overwrite, adopt or rename an existing branch merely because its name matches.
 
-The canonical A.R.C.H branch is itself visible in the Branch Library and identified as the system branch. It is excluded from ordinary retirement and rename operations. Canonical migration is a separate owner-authorized process.
+The canonical A.R.C.H branch is itself visible in the Branch Library and identified as the system branch. It is excluded from ordinary retirement and rename operations. Canonical migration is a separate process that only the repository owner may authorize; this authority is not delegated through ordinary branch-operation permissions.
 
 ### 4.2 Discovery from a main-only starting point
 
@@ -360,7 +360,7 @@ An immutable history entry:
 - Authorization reference when the event changes accepted state.
 - Superseded/corrected event references when applicable.
 
-Events include discovery, purpose changes, reports, accepted lifecycle transitions, workspace membership changes, freezes/unfreezes as recorded labels, observations, rename requests/results, retirement, reinstatement, replacement and externally observed disappearance.
+Events include discovery, purpose changes, reports, accepted lifecycle transitions, workspace membership changes, freezes/unfreezes as recorded labels, observations, rename requests/results, retirement, reinstatement, replacement and externally observed disappearance. A retirement event additionally preserves the original name and purpose, exact tip at review/retirement, reason, merge/unmerged-work assessment, dependency-review receipt and coverage, replacement branch if any, owner-authorization reference and lessons learned where known; unknown facts remain explicitly unknown.
 
 Corrections append a correction or superseding event. Historical entries are not silently edited to make the past appear different.
 
@@ -370,7 +370,7 @@ Human and agent reports are stored separately from accepted facts:
 
 - Report ID and stable target branch ID.
 - Reporter/source, submission time and stated authority.
-- Proposed purpose, activity, completion, blocker, dependency or continuation update.
+- Proposed purpose, activity, completion, blocker, dependency or continuation update, including work started, paused, blocked, incomplete, completed or requiring attention.
 - Supporting references and exact revisions where available.
 - Confidence/uncertainty and known coverage limitations.
 - Review status: pending, accepted, rejected, superseded or unresolved.
@@ -435,6 +435,10 @@ A.R.C.H does not compress branch meaning into a single status.
 | Release condition | Unreleased, Released, Mixed, Unknown, Not Applicable — for a work scope/revision |
 
 Age, last observed activity, last commit time and observation freshness are measurements, not lifecycle decisions. Attention signals are derived recommendations, not another lifecycle status.
+
+### 7.6 Naming and disposition conventions
+
+Branch prefixes are optional communication hints, not canonical state. Owner-approved conventions may use prefixes such as retired/, legacy/ and historical/ to signal a durable disposition or preservation role. Retired, Legacy and Historical retain distinct meanings in the record; Historical is a preservation role and can coexist with Retired or Legacy. Temporary conditions such as Paused, Blocked, Dormant, Incomplete and Frozen do not trigger a rename. Existing branch names and historical snapshots are not bulk-renamed to satisfy a convention. Workspace membership or release changes do not themselves rename a branch; any rename is a separate authorized operation recorded in history.
 
 ### 7.2 Initial and unknown states
 
@@ -515,13 +519,15 @@ A provider adapter must not fabricate unavailable metadata or translate provider
 2. Enumerate all visible refs, recording pages and access limitations.
 3. Read supported metadata in bounded requests.
 4. Create an immutable observation receipt.
-5. Compare observed refs with prior branch records.
+5. Compare observed refs with prior branch records and identify additions, tip changes, disappearances and possible rename candidates.
 6. Resolve exact known identities; mark possible renames unresolved unless supported by provider history or explicit authorized declaration.
 7. Create new stable records for genuinely new branch instances with unknown classifications.
 8. Preserve records for missing refs; mark absent only when coverage supports that conclusion.
 9. Refresh only observed fields; do not overwrite declared purpose, disposition, completion, restrictions or accepted workspace membership.
 10. Regenerate the Branch Library and Workspace views.
 11. Commit the complete observation update using a non-force, expected-head write. If the branch changed concurrently, stop and reconcile.
+
+Observation is read-only against host branch refs and project source. It may persist observation receipts, changed observed facts and derived views on the A.R.C.H branch only; it never performs lifecycle or provider operations.
 
 ### 8.3 Rename versus name reuse
 
@@ -630,7 +636,7 @@ Where accessible, it checks:
 - Known replacement, supersession and upstream/downstream relations.
 - Provider-specific side effects of a proposed rename.
 
-Every result includes source, observation time, coverage, confidence/uncertainty and unavailable checks. Similar names or matching content are candidate signals only. A partial scan never becomes a clean bill of health.
+Every result includes source, observation time, supporting facts, confidence/uncertainty and unavailable checks. Confirmed provider references, possible matches and human/agent declarations remain distinguishable. Similar names or matching content are candidate signals only. A partial scan never becomes a clean bill of health.
 
 Attention signals may include stale observations, long inactivity, blocked reports, incomplete work, unresolved dependencies, duplicate candidates, possible supersession and contradictory lifecycle claims. They recommend inspection; they never change a branch's lifecycle state.
 
@@ -642,6 +648,7 @@ R1 supports the architecture for:
 
 - Recording an accepted purpose or lifecycle transition.
 - Recording workspace membership changes.
+- Preserving or archiving lifecycle records and history without deleting branch references or canonical records.
 - Recording Frozen, Read-only or Protected labels.
 - Recording retirement and reinstatement while retaining the branch.
 - A verified provider-native branch rename.
@@ -678,7 +685,7 @@ flowchart TD
 
 ### 13.4 Rename safety
 
-A rename is allowed only through a provider-native identity-preserving operation after exact preflight. The operation must preserve the same branch tip and tree, retain the stable branch ID and prior name, and record the authorization and result.
+A rename is allowed only through a provider-native identity-preserving operation after exact preflight. The operation must preserve the same branch tip and tree, retain the stable branch ID and prior name, and record the authorization and result. The only intended host-ref change is the branch-name transition; project source, commit content, unrelated refs and the default branch remain unchanged. Provider-managed side effects are separately identified and disclosed before approval.
 
 For GitHub specifically, branch rename is asynchronous after the API responds. The provider also documents side effects: an open pull request using the branch as its head is closed; raw file URLs are not redirected; GitHub Actions references do not follow the rename; other references and local clones may require updates. These effects must be discovered and disclosed before approval. If the effects violate the preservation plan or cannot be understood, stop rather than rename.
 
