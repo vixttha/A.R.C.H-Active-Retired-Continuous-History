@@ -68,13 +68,13 @@ This matrix maps every one of the 102 frozen acceptance criteria to the architec
 | FEAT-000007 AC-06 | Reports do not authorize destructive or provider operations | §§10.1, 13 |
 | FEAT-000007 AC-07 | Allow reports about unreleased work and dependencies | §§6.5, 7.3, 10.1 |
 | FEAT-000007 AC-08 | Separate reader, reporter, approver and operator authority | §§10.1, 13.3 |
-| FEAT-000008 AC-01 | Separate durable naming roles from temporary work conditions | §§7.1, 13 |
-| FEAT-000008 AC-02 | Keep Retired, Legacy and Historical meanings distinct | §7.1 |
-| FEAT-000008 AC-03 | Treat prefixes as hints; canonical records remain authoritative | §§4.1, 7.1, 11 |
-| FEAT-000008 AC-04 | Do not rename automatically on pause, block or freeze | §§7.3, 13.1–13.2 |
-| FEAT-000008 AC-05 | Require owner approval for naming conventions | §§13.3, 18 ADR-010 |
+| FEAT-000008 AC-01 | Separate durable naming roles from temporary work conditions | §7.6 |
+| FEAT-000008 AC-02 | Keep Retired, Legacy and Historical meanings distinct | §§7.1, 7.6 |
+| FEAT-000008 AC-03 | Treat prefixes as hints; canonical records remain authoritative | §§4.1, 7.1, 7.6, 11 |
+| FEAT-000008 AC-04 | Do not rename automatically on pause, block or freeze | §§7.6, 13.1–13.2 |
+| FEAT-000008 AC-05 | Require owner approval for naming conventions | §§7.6, 13.3, 18 ADR-010 |
 | FEAT-000008 AC-06 | Preserve rename lineage and authorization in history | §§6.4, 13.4 |
-| FEAT-000008 AC-07 | Workspace/release changes do not themselves rename branches | §§7.3, 13.2 |
+| FEAT-000008 AC-07 | Workspace/release changes do not themselves rename branches | §§7.3, 7.6, 13.2 |
 | FEAT-000009 AC-01 | Generate a repository-wide overview from canonical records | §§5.3, 11 |
 | FEAT-000009 AC-02 | Filter by independent lifecycle dimensions | §§7.1, 11.1 |
 | FEAT-000009 AC-03 | Link each entry to its canonical record and history | §§4.3, 11.1 |
@@ -97,7 +97,7 @@ This matrix maps every one of the 102 frozen acceptance criteria to the architec
 | FEAT-000011 AC-04 | External disappearance preserves records and last known facts | §§8.2, 16 |
 | FEAT-000011 AC-05 | Require revision-bound dependency review before retirement/rename | §§12, 13.3 |
 | FEAT-000011 AC-06 | Bind requests to repository, identity, exact tip, effects and approval | §§6.7, 13.3 |
-| FEAT-000011 AC-07 | Require explicit owner authority for accepted changes and operations | §§10.1, 13.3 |
+| FEAT-000011 AC-07 | Require explicit owner authority for accepted changes and operations | §§4.1, 10.1, 13.3 |
 | FEAT-000011 AC-08 | Disclose GitHub rename side effects before approval | §13.4 |
 | FEAT-000011 AC-09 | Do not claim descriptive restrictions enforce provider protections | §§7.1, 13.1 |
 | FEAT-000011 AC-10 | Verify actual operation result by post-operation readback | §§6.7, 13.3 |
