@@ -209,7 +209,7 @@ The A.R.C.H branch stores metadata and references, not copies of every project b
 
 ### 5.2 Proposed branch tree
 
-The following is the R1 target layout. It is an architecture contract, not a created implementation tree.
+The following is the R1 target layout. It is an architecture contract, not a created implementation tree. Optional portable helper code and synthetic tests live with the A.R.C.H branch; neither is required for manual reading or reporting.
 
 ~~~text
 A.R.C.H (canonical branch)
@@ -252,6 +252,11 @@ A.R.C.H (canonical branch)
 │   │   └── <operation-id>.json
 │   └── receipts/
 │       └── <operation-id>.json
+├── tools/
+│   └── README.md
+├── tests/
+│   ├── fixtures/
+│   └── README.md
 └── views/
     ├── REPOSITORY-OVERVIEW.md
     ├── WORKSPACE.md
@@ -720,6 +725,18 @@ Private repositories have plan-specific included compute and possible additional
 
 Scheduled events can be delayed or dropped during high load. Public-repository scheduled workflows can be automatically disabled after 60 days without repository activity. The last successful observation, stale threshold and manual fallback must remain visible. A scheduled run is not proof that a complete scan succeeded.
 
+### 14.6 Automation job boundaries
+
+When optional automation is separately approved, the workflow has distinct jobs:
+
+1. **Preflight:** read-only; verify repository identity, canonical A.R.C.H ref, source SHA and workflow inputs.
+2. **Observe:** read-only; enumerate refs and permitted metadata, capture pagination and coverage, and emit a bounded observation result.
+3. **Validate:** read-only; validate observation shape and canonical record compatibility before persistence.
+4. **Persist:** separately permissioned; update only the canonical A.R.C.H branch with the observation receipt, changed observed facts and regenerated views. It performs no retirement, rename, merge, release or permission change.
+5. **Readback:** verify the published A.R.C.H commit and report the exact result. A denied or failed write remains a failed persistence attempt, not a successful refresh.
+
+The workflow records the exact A.R.C.H source commit used for the run. It does not treat artifacts as canonical storage, and it does not store secrets in branch records. The precise language, tool packaging and action pins are implementation choices; the job boundaries and least-privilege requirements are architectural.
+
 ## 15. Git consistency, concurrency and recovery
 
 Git is the persistence and revision mechanism; there is no distributed lock service.
@@ -760,7 +777,7 @@ For recovery, the previous A.R.C.H branch commits remain inspectable. If a gener
 
 ## 17. Requirements traceability
 
-Every frozen feature has a defined architectural home.
+Every frozen feature has a defined architectural home. The companion [criterion-level traceability matrix](TRACEABILITY-R1.md) maps all 102 individual acceptance criteria to the relevant architecture sections. This is design coverage, not implementation or test evidence.
 
 | Feature | Requirement responsibility | Architectural components |
 |---|---|---|

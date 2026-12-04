@@ -10,7 +10,11 @@
 
 [Read A.R.C.H Product Architecture — Revision 1](ARCHITECTURE-R1.md).
 
-The architecture defines the repository-native branch library, the current unreleased workspace, canonical data and event history, identity, observation, agent entry point, authority boundaries, provider adapters, optional automation, safe lifecycle operations, failure handling and requirements traceability.
+The architecture defines the repository-native branch library, the current unreleased workspace, canonical data and event history, identity, observation, agent entry point, authority boundaries, provider adapters, optional automation, safe lifecycle operations, failure handling and requirements traceability. The companion matrix maps all 102 frozen acceptance criteria to the architecture.
+
+## Companion verification artifact
+
+[102-criterion architecture traceability matrix](TRACEABILITY-R1.md).
 
 ## Guardrails
 
