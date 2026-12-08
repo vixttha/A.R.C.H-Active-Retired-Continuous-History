@@ -1,2 +1,94 @@
-# A.R.C.H-Active-Retired-Continuous-History
-A.R.C.H-Active-Retired-Continuous-History — A branch-native tool for persistent Git branch lifecycle awareness, auditing, and non-destructive preservation.
+# A.R.C.H
+
+**Active · Retired · Continuous History**
+
+A Repository Branch Library and Workspace Coordination System.
+
+A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
+
+**Project status: pre-release design.** The requirements and first architecture revision are documented. The installable product, runtime and adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
+
+## Two pillars, one source of branch knowledge
+
+| Pillar | Intended purpose |
+| --- | --- |
+| Repository Branch Library | Understand every known branch, including its identity, purpose, lifecycle, relationships, history and evidence. |
+| Workspace Branch Coordination | Understand current unreleased development, participating branches, dependencies, progress, blockers and integration readiness. |
+
+The two pillars are designed to use the same canonical records rather than maintain competing inventories.
+
+## What A.R.C.H is designed to do
+
+- Discover repository branches and distinguish incomplete observations from confirmed absence.
+- Preserve stable branch identities, previous names, exact revisions and lifecycle events.
+- Keep active, retired, legacy and historical information understandable and searchable.
+- Help a developer or agent resume unfinished work using recorded context and evidence.
+- Generate distinct library and workspace views from canonical records.
+- Support owner-authorized, non-destructive lifecycle operations while preserving history.
+
+These are design commitments, not currently available runtime features.
+
+## How adoption is intended to work
+
+Each adopting repository will have one dedicated `A.R.C.H` branch containing its own canonical branch intelligence, observation evidence and derived views. The host repository remains authoritative for its application source, tests, issues and releases.
+
+The architecture proposes this sequence:
+
+1. Verify the target repository and a reviewed A.R.C.H distribution revision.
+2. Check permissions and existing branch or installation conflicts.
+3. Establish the dedicated branch without changing the host's default branch.
+4. Observe visible branch references, retain evidence and initialize repository-local records.
+5. Validate the branch library and workspace views against those records.
+
+**Installation is not available yet.** There is no verified installer, command sequence, reusable package or supported consumer release. Do not copy this development repository or its project records into an adopter as an installation.
+
+## Start here
+
+| Reader task | Reference |
+| --- | --- |
+| Understand the system design | [Product Architecture — Revision 1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/ARCHITECTURE-R1.md) |
+| Review requirements | [Provenistem feature records](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/eb954e2879a525a0e94e3cdb99bdded6b3832aba/provenistem/features/records) |
+| Inspect acceptance-criterion design coverage | [Traceability matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
+| Understand the current project operating contract | [A.R.C.H project instructions](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cecf7b1751e044a498661575334f11a48f32d67b/projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md) |
+| Check distribution availability | [Releases](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/releases) |
+
+For now, the first useful action is to inspect the architecture and requirements at the linked revisions. Adoption and product verification must wait for a qualified distribution.
+
+## Preservation and authority
+
+A.R.C.H is designed around Git-native persistence and owner control.
+
+- Branch deletion is outside its product scope.
+- Provider observations, agent reports, accepted decisions and recommendations remain distinct.
+- Unknown or unresolved states are preferable to invented certainty.
+- Historical records are preserved; corrections retain provenance.
+- Generated indexes help navigate canonical records but do not replace them.
+- A recorded proposal or passing documentation check does not authorize a merge, release or lifecycle operation.
+
+The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. Optional automation and its permissions require separate review. Compatibility and operational behavior remain unverified.
+
+## Development and verification
+
+The current requirements baseline contains one idea, twelve features and 102 acceptance criteria. Architecture R1 maps all 102 criteria to proposed design components; it does not demonstrate that those components work.
+
+| Evidence | Status |
+| --- | --- |
+| Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
+| Architecture approval | Repository record still pending reconciliation |
+| Product implementation and acceptance tests | Not run |
+| Clean consumer adoption | Not run |
+| Product release | Not published |
+
+The next work is to reconcile architecture approval, define a bounded implementation plan, build the product, and validate its installation and preservation behavior in a clean consumer repository before release.
+
+## License and reuse
+
+A.R.C.H has no verified operative product distribution license at the reviewed homepage revision. Public visibility alone is not a grant of reuse rights. Distribution terms and the approved installable file set must be established before adoption.
+
+<!--
+Documentation provenance: original A.R.C.H prose authored using README HQ's guide at b1bbc9a72a5193afcaeaf823f097753070bfa43f.
+Technique library revision: 88feb6971d2f49c530535f09d0defb1e9e1808bf.
+Adapted technique IDs: project-purpose-statement, project-status-and-maturity, role-based-entry-points, declared-versus-observed-evidence, license-and-reuse-link.
+Applicability: purpose, maturity, reader navigation, scoped evidence, and distribution boundary.
+No README HQ templates, code, assets, or source text copied.
+-->
