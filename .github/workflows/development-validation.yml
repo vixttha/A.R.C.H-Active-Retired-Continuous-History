@@ -1,7 +1,7 @@
 name: A.R.C.H development validation
 on:
   push:
-    branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4', 'development/v0.0.0.5', 'development/v0.0.0.6']
+    branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4', 'development/v0.0.0.5', 'development/v0.0.0.6', 'development/v0.0.0.7']
 permissions:
   contents: read
 jobs:
@@ -11,6 +11,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Verify exact candidate
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Run ordinary regression tests

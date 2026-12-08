@@ -1,6 +1,6 @@
 """Internal observation, workspace and lifecycle metadata publisher for an explicitly authorized bare Git store.
 
-No network, GitHub write, installation, force-push or lifecycle operation.
+No network, live GitHub write, force-push or native lifecycle ref operation.
 An approval reference records a caller claim; it does not authenticate authority.
 """
 from pathlib import Path
@@ -370,3 +370,240 @@ def publish_authorized_decision(store, *, operation, verifier, **decision):
     # separate attestation in the returned receipt, not as a fabricated credential.
     result = publisher(store, **decision)
     return {**result, "authority_reference": reference}
+
+
+# Installation and upgrade are deliberately limited to a trusted isolated bare
+# store. The caller independently binds that store to its intended repository.
+DISTRIBUTION_REPOSITORY = "vixttha/A.R.C.H-Active-Retired-Continuous-History"
+PREDECESSOR = "53de42e9cd500641b024a597828ed4a26a4b6f02"
+PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "3e1213e4561311f4346f16b4691f8872775a024e",
+    "README.md": "7c23cc309d2c0477344d90546747ee038e6119cd",
+    "schemas/v1/branch-record.schema.json": "84d602ec4b40298887ec05137a8d37133c370945",
+    "schemas/v1/event.schema.json": "ad85ef072a7de178386093a204938091f899a1c9",
+    "schemas/v1/observation.schema.json": "e618dd5c0bb90250a06c35c01c9e623c29d1ffaa",
+    "schemas/v1/operation.schema.json": "49f43caa25197bfa8548bb471b3943346f86f068",
+    "schemas/v1/policy.schema.json": "d8122fb6266689454e7976c3b64baf63e1c8187b",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "4ef3c228ad7dd6c085f4f7a75c659561b62306c4",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "20b4f0cf275d27eeee8fabcfc07baa303629b81e",
+    "tools/arch_core.py": "12ab8a78eca191f1489caf7053500dbf304585d2",
+    "tools/arch_storage.py": "9cb2c7df67401fa3c10a117d20db1f61f3044cde"
+}
+
+def inventory_heads(store):
+    core.require(isinstance(store, BareGitStore), "unsupported store")
+    refs = {}
+    for line in store.git("for-each-ref", "--format=%(refname)%09%(objectname)%09%(symref)", "refs/heads").decode("utf-8").splitlines():
+        name, tip, symbolic = line.split("\t")
+        core.require(name.startswith("refs/heads/") and not symbolic and core.sha(tip), "unresolved branch reference")
+        name = core.branch_name(name[len("refs/heads/"):])
+        core.require(name not in refs, "duplicate branch")
+        refs[name] = tip
+    default = store.default_ref()
+    core.require(default.startswith("refs/heads/") and default[len("refs/heads/"):] in refs, "default unavailable")
+    return {"default_branch": default[len("refs/heads/"):], "refs": refs}
+
+def discover_installation(snapshot, read_manifest=None, *, provider_id, repository):
+    """Read-only discovery from caller-verified visible inventory.
+
+    A partial inventory or unreadable manifest is never evidence of absence.
+    Presence alone is not a verified installation.
+    """
+    if type(snapshot) is not dict or snapshot.get("coverage") not in ("complete", "partial"):
+        return {"status": "unavailable"}
+    refs = snapshot.get("refs")
+    if type(refs) is not dict or any(not core.sha(v) for v in refs.values()):
+        return {"status": "unavailable"}
+    try:
+        for name in refs:
+            core.branch_name(name)
+    except ValueError:
+        return {"status": "unavailable"}
+    collisions = [n for n in refs if n.casefold() == "a.r.c.h" or n.casefold().startswith("a.r.c.h/")]
+    if any(n != "A.R.C.H" for n in collisions):
+        return {"status": "collision", "names": sorted(collisions)}
+    if "A.R.C.H" not in refs:
+        return {"status": "not_found" if snapshot["coverage"] == "complete" and snapshot.get("limitations") == [] and type(snapshot.get("pages")) is int and snapshot["pages"] > 0 else "unavailable"}
+    head = refs["A.R.C.H"]
+    try:
+        manifest = read_manifest(head)
+    except Exception:
+        return {"status": "unavailable", "head": head}
+    try:
+        core.check_schema(manifest, core.strict_json(core.schema_documents()["schemas/v1/repository.schema.json"]))
+        core.require(type(provider_id) is int and manifest["provider_id"] == provider_id and manifest["repository"] == repository, "identity mismatch")
+    except (ValueError, TypeError, KeyError):
+        return {"status": "unresolved", "head": head}
+    return {"status": "manifest_found", "head": head, "source_revision": manifest["source_revision"],
+            "repository_id": manifest["id"], "full_installation_verified": False}
+
+def verify_distribution(package, blobs, source_revision):
+    core.require(core.sha(source_revision), "pinned source required")
+    core.require(type(package) is dict and type(blobs) is dict and set(package) == set(blobs) == core.PACKAGE_PATHS, "distribution allowlist mismatch")
+    core.require(all(type(v) is str and core.git_blob_sha(v) == blobs[p] for p,v in package.items()), "distribution blob mismatch")
+    core.require(blobs["LICENSE"] == core.LICENSE_BLOB, "license mismatch")
+    # Verify all running-package content, not just the Python files.
+    for p in core.PACKAGE_PATHS - {"LICENSE"}:
+        core.require(package[p] == (core.SCHEMA_ROOT / p).read_text(encoding="utf-8"), "distribution differs from running package")
+    return core.library_digest({"source_repository": DISTRIBUTION_REPOSITORY, "source_revision": source_revision, "blobs": blobs})
+
+def adoption_authority(verifier, *, operation, repository, provider_id, actor, authorization, rights_reference,
+                       source_revision, package_digest, expected_head, inventory, recorded_at, previous_source=None):
+    """Trusted external callback attests rights, provenance and operation scope.
+
+    This is an interface, not a credential validator or sandbox. Never use an
+    untrusted callback. No default allow, no automatic approval or retry.
+    """
+    core.require(operation in ("install", "upgrade", "recover_views") and callable(verifier), "authority unavailable")
+    core.require(type(provider_id) is int and provider_id > 0 and all(core._nonblank(x) for x in (repository, actor, authorization, rights_reference)), "adoption identity/rights required")
+    core.require(core.sha(source_revision) and core.sha(expected_head), "exact revisions required")
+    core.instant(recorded_at)
+    request = {"operation": operation, "repository": repository, "provider_id": provider_id,
+               "actor": actor, "authorization": authorization, "rights_reference": rights_reference,
+               "source_repository": DISTRIBUTION_REPOSITORY, "source_revision": source_revision,
+               "previous_source": previous_source, "package_digest": package_digest,
+               "expected_head": expected_head, "inventory_digest": core.library_digest(inventory),
+               "recorded_at": recorded_at}
+    try:
+        receipt = verifier(core.deepcopy(request))
+    except Exception as error:
+        raise ValueError("adoption authority unavailable") from error
+    core.require(type(receipt) is dict and set(receipt) == {"request", "allowed", "reference"}
+                 and receipt["allowed"] is True and core.json_text(receipt["request"]) == core.json_text(request)
+                 and core._nonblank(receipt["reference"]), "adoption authority denied or unbound")
+    return receipt["reference"]
+
+def _adoption_transaction(store, before, candidate, parent, *, create=False):
+    core.require(core.sha(candidate) and core.sha(parent), "invalid candidate")
+    core.require(store.git("rev-list", "--parents", "-n", "1", candidate).decode("ascii").split() == [candidate, parent], "invalid candidate ancestry")
+    core.require(inventory_heads(store) == before, "host ref drift")
+    # Verify every existing project ref, then create or update only A.R.C.H.
+    lines = ["start"]
+    for name, tip in sorted(before["refs"].items()):
+        if name == "A.R.C.H":
+            continue
+        lines += ["option no-deref", "verify refs/heads/" + name + " " + tip]
+    if create:
+        lines += ["option no-deref", "create " + REF + " " + candidate]
+    else:
+        store.reject_symbolic_canonical()
+        lines += ["option no-deref", "update " + REF + " " + candidate + " " + parent]
+    lines += ["prepare", "commit", ""]
+    try:
+        store.git("update-ref", "--stdin", data="\n".join(lines).encode("utf-8"))
+    except subprocess.CalledProcessError as error:
+        raise ValueError("publication rejected; reconcile without retry") from error
+
+def _adoption_readback(store, before, candidate, files):
+    expected = {"default_branch": before["default_branch"], "refs": {**before["refs"], "A.R.C.H": candidate}}
+    core.require(inventory_heads(store) == expected and store.head() == candidate and store.tree(candidate) == files,
+                 "publication outcome unresolved; inspect actual refs; do not retry")
+    load_tree(files)
+
+def install_consumer(store, *, provider_id, repository, expected_default_head, expected_inventory,
+                     source_revision, package, blobs, actor, authorization, rights_reference,
+                     recorded_at, verifier):
+    """Create only the canonical ref; no existing installation is overwritten."""
+    before = inventory_heads(store)
+    core.require(before == expected_inventory and before["refs"][before["default_branch"]] == expected_default_head, "host inventory drift")
+    digest = verify_distribution(package, blobs, source_revision)
+    snapshot = {"refs": before["refs"], "coverage": "complete", "pages": 1, "limitations": []}
+    staged = core.prepare_installation(provider_id, repository, before["default_branch"], expected_default_head,
+               source_revision, snapshot, package, blobs, recorded_at)
+    reference = adoption_authority(verifier, operation="install", repository=repository, provider_id=provider_id,
+                 actor=actor, authorization=authorization, rights_reference=rights_reference,
+                 source_revision=source_revision, package_digest=digest, expected_head=expected_default_head,
+                 inventory=before, recorded_at=recorded_at)
+    files = staged["files"]
+    load_tree(files)
+    candidate = store.create(files, expected_default_head)
+    core.require(store.tree(candidate) == files, "candidate tree mismatch")
+    _adoption_transaction(store, before, candidate, expected_default_head, create=True)
+    _adoption_readback(store, before, candidate, files)
+    return {"status": "bootstrap_verified", "candidate": candidate, "source_revision": source_revision,
+            "package_digest": digest, "authority_reference": reference, "observation_required": True}
+
+def _read_predecessor(files, old_package):
+    core.require(type(old_package) is dict and set(old_package) == core.PACKAGE_PATHS, "previous package incomplete")
+    core.require(all(core.git_blob_sha(v) == PREDECESSOR_BLOBS[p] and files.get(p) == v for p,v in old_package.items()), "previous source mismatch")
+    canonical = {}
+    for p,v in files.items():
+        if p in core.PACKAGE_PATHS or p in VIEW_PATHS:
+            continue
+        core.schema_name(p)
+        canonical[p] = core.strict_json(v)
+    core.validate(canonical)
+    core.require(canonical["manifest.json"]["source_revision"] == PREDECESSOR, "unsupported predecessor")
+    return canonical
+
+def _bind_installed(state, before, provider_id, repository):
+    m = state["manifest.json"]
+    core.require(type(provider_id) is int and m["provider_id"] == provider_id and m["repository"] == repository
+                 and m["default_branch"] == before["default_branch"], "installed repository binding mismatch")
+    core.require(not any(n != "A.R.C.H" and (n.casefold() == "a.r.c.h" or n.casefold().startswith("a.r.c.h/")) for n in before["refs"]), "canonical collision")
+    return m
+
+def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_inventory,
+                     source_revision, package, blobs, old_package, actor, authorization,
+                     rights_reference, recorded_at, verifier):
+    """One supported pre-release path: exact v0.0.0.6 to this candidate.
+
+    No schema transformation. All canonical records except source-revision
+    metadata remain byte-identical. Prior package stays in Git ancestry.
+    """
+    before = inventory_heads(store)
+    core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
+    core.require(source_revision != PREDECESSOR, "new source revision required")
+    original = store.tree(expected_head)
+    state = _read_predecessor(original, old_package)
+    m = _bind_installed(state, before, provider_id, repository)
+    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS), "schema migration unsupported")
+    digest = verify_distribution(package, blobs, source_revision)
+    reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,
+                 actor=actor, authorization=authorization, rights_reference=rights_reference,
+                 source_revision=source_revision, package_digest=digest, expected_head=expected_head,
+                 inventory=before, recorded_at=recorded_at, previous_source=m["source_revision"])
+    updated = core.deepcopy(state)
+    for p in ("manifest.json", "repository/repository.json"):
+        updated[p]["source_revision"] = source_revision
+    files = {**package, **core.prepare_files(updated, expected_head, recorded_at)}
+    for p in state:
+        if p not in ("manifest.json", "repository/repository.json"):
+            core.require(updated[p] == state[p], "canonical records changed")
+            files[p] = original[p]
+    load_tree(files)
+    candidate = store.create(files, expected_head)
+    core.require(store.tree(candidate) == files, "candidate tree mismatch")
+    _adoption_transaction(store, before, candidate, expected_head)
+    _adoption_readback(store, before, candidate, files)
+    return {"status": "upgrade_verified", "candidate": candidate, "previous_head": expected_head,
+            "previous_source": PREDECESSOR, "source_revision": source_revision,
+            "package_digest": digest, "authority_reference": reference}
+
+def recover_views(store, *, provider_id, repository, expected_head, expected_inventory,
+                  package, blobs, actor, authorization, rights_reference, recorded_at, verifier):
+    """Regenerate only derived views; malformed canonical state stops recovery."""
+    before = inventory_heads(store)
+    core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
+    original = store.tree(expected_head)
+    state = load_tree(original)
+    m = _bind_installed(state, before, provider_id, repository)
+    digest = verify_distribution(package, blobs, m["source_revision"])
+    core.require(all(original[p] == package[p] for p in core.PACKAGE_PATHS), "installed package mismatch")
+    reference = adoption_authority(verifier, operation="recover_views", repository=repository, provider_id=provider_id,
+                 actor=actor, authorization=authorization, rights_reference=rights_reference,
+                 source_revision=m["source_revision"], package_digest=digest, expected_head=expected_head,
+                 inventory=before, recorded_at=recorded_at)
+    files = {**original, **core.generate_views(state, expected_head, recorded_at)}
+    core.require(all(files[p] == original[p] for p in original if p not in VIEW_PATHS), "canonical data changed")
+    load_tree(files)
+    candidate = store.create(files, expected_head)
+    core.require(store.tree(candidate) == files, "candidate tree mismatch")
+    _adoption_transaction(store, before, candidate, expected_head)
+    _adoption_readback(store, before, candidate, files)
+    return {"status": "views_recovered", "candidate": candidate, "previous_head": expected_head,
+            "authority_reference": reference, "observation_refreshed": False}
