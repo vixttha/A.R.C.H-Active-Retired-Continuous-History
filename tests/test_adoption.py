@@ -1,0 +1,214 @@
+"""Ordinary Git installation/upgrade/recovery regressions. No live provider."""
+import copy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "distribution/tools"))
+import arch_core as core
+import arch_storage as storage
+
+A = "a" * 40
+T0,T1,T2,T3,T4,T5 = [f"2026-12-08T00:0{i}:00Z" for i in range(6)]
+
+def snapshot(refs, coverage="complete"):
+    return {"refs": refs, "pages": 1, "coverage": coverage, "limitations": [] if coverage == "complete" else ["partial"]}
+
+def attest(request):
+    return {"request": request, "allowed": True, "reference": "synthetic adoption approval"}
+
+def package_current():
+    return {p: (ROOT / ("LICENSE" if p == "LICENSE" else "distribution/" + p)).read_text(encoding="utf-8") for p in core.PACKAGE_PATHS}
+
+def package_previous():
+    result = {}
+    for p in core.PACKAGE_PATHS:
+        source = "LICENSE" if p == "LICENSE" else "distribution/" + p
+        result[p] = subprocess.check_output(["git", "show", storage.PREDECESSOR + ":" + source], cwd=ROOT).decode("utf-8")
+    assert {p: core.git_blob_sha(v) for p,v in result.items()} == storage.PREDECESSOR_BLOBS
+    return result
+
+class AdoptionTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        subprocess.run(["git", "init", "--bare", "--initial-branch=main", self.directory.name], check=True, capture_output=True)
+        self.store = storage.BareGitStore(self.directory.name)
+        tree = self.store.git("mktree", data=b"").decode().strip()
+        seed = self.store.git("commit-tree", tree, "-m", "fixture seed").decode().strip()
+        self.main = self.store.create({"app.py": "print('fixture')\n", ".github/workflows/host.yml": "fixture\n"}, seed)
+        self.store.git("update-ref", "refs/heads/main", self.main)
+        self.store.git("update-ref", "refs/heads/work", self.main)
+        self.before = storage.inventory_heads(self.store)
+        self.package = package_current()
+        self.blobs = {p: core.git_blob_sha(v) for p,v in self.package.items()}
+        self.source = os.environ.get("GITHUB_SHA", A)
+
+    def common(self, **kw):
+        return {"provider_id": 42, "repository": "fixture/consumer", "package": self.package,
+                "blobs": self.blobs, "actor": "fixture owner", "authorization": "fixture approval",
+                "rights_reference": "synthetic reuse permission", "recorded_at": T0, "verifier": attest,
+                "expected_inventory": storage.inventory_heads(self.store), **kw}
+
+    def install(self, **kw):
+        return storage.install_consumer(self.store, **(self.common(expected_default_head=self.main, source_revision=self.source) | kw))
+
+    def refresh(self, head, when=T1):
+        return storage.refresh_observation(self.store, expected_head=head, provider_id=42, repository="fixture/consumer",
+                    snapshot=snapshot(storage.inventory_heads(self.store)["refs"]), recorded_at=when,
+                    authorization="synthetic observation approval")["candidate"]
+
+    def preserved(self):
+        self.assertEqual({n:v for n,v in storage.inventory_heads(self.store)["refs"].items() if n != "A.R.C.H"}, self.before["refs"])
+        self.assertEqual(self.store.tree(self.main)["app.py"], "print('fixture')\n")
+        self.assertEqual(self.store.default_ref(), "refs/heads/main")
+
+    def test_fresh_install_and_manual_refresh(self):
+        result = self.install()
+        self.assertEqual(result["status"], "bootstrap_verified")
+        self.assertTrue(result["observation_required"])
+        files = self.store.tree(result["candidate"])
+        self.assertEqual(set(files), core.PACKAGE_PATHS | storage.VIEW_PATHS | {"manifest.json", "repository/repository.json", "config/policy.json"})
+        self.assertNotIn("app.py", files)
+        manifest = json.loads(files["manifest.json"])
+        self.assertEqual(manifest["source_revision"], self.source)
+        self.assertEqual(json.loads(files["views/branch-index.json"])["coverage"], "unavailable")
+        head = self.refresh(result["candidate"])
+        self.assertEqual(json.loads(self.store.tree(head)["views/branch-index.json"])["coverage"], "complete")
+        self.preserved()
+        with self.assertRaises(ValueError):
+            self.install()
+        self.assertEqual(self.store.head(), head)
+
+    def test_discovery_distinguishes_absence_permission_and_collision(self):
+        def discover(refs, coverage="complete", reader=None):
+            return storage.discover_installation(snapshot(refs, coverage), reader, provider_id=42, repository="fixture/consumer")
+        self.assertEqual(discover(self.before["refs"])["status"], "not_found")
+        self.assertEqual(discover(self.before["refs"], "partial")["status"], "unavailable")
+        self.assertEqual(discover({**self.before["refs"], "a.r.c.h": self.main})["status"], "collision")
+        head = self.install()["candidate"]
+        refs = storage.inventory_heads(self.store)["refs"]
+        self.assertEqual(discover(refs)["status"], "unavailable")
+        reader = lambda h: json.loads(self.store.tree(h)["manifest.json"])
+        found = discover(refs, reader=reader)
+        self.assertEqual(found["head"], head)
+        self.assertEqual(found["status"], "manifest_found")
+        self.assertFalse(found["full_installation_verified"])
+        self.assertEqual(discover(refs, reader=lambda h: {**reader(h), "provider_id": 99})["status"], "unresolved")
+
+    def test_denial_drift_and_package_tampering_reject_installation(self):
+        for kw in ({"rights_reference": ""}, {"verifier": None},
+                   {"verifier": lambda req: {"request": req, "allowed": False, "reference": "denied"}},
+                   {"verifier": lambda req: {"request": {**req, "source_revision": "b" * 40}, "allowed": True, "reference": "wrong"}},
+                   {"package": {**self.package, "foreign.py": "bad"}},
+                   {"blobs": {**self.blobs, "README.md": A}}):
+            with self.assertRaises(ValueError):
+                self.install(**kw)
+            self.assertEqual(storage.inventory_heads(self.store), self.before)
+        modified = {**self.package, "README.md": "changed"}
+        with self.assertRaises(ValueError):
+            self.install(package=modified, blobs={p: core.git_blob_sha(v) for p,v in modified.items()})
+        with self.assertRaises(ValueError):
+            self.install(expected_inventory={**self.before, "refs": {"main": self.main}})
+        self.preserved()
+
+    def test_collision_and_race_no_overwrite(self):
+        self.store.git("update-ref", "refs/heads/a.r.c.h/old", self.main)
+        with self.assertRaises(ValueError):
+            self.install()
+        # A separate fixture creates a canonical ref during authority verification.
+        self.store.git("update-ref", "-d", "refs/heads/a.r.c.h/old", self.main)
+        def racing(request):
+            self.store.git("update-ref", storage.REF, self.main, "0" * 40)
+            return attest(request)
+        with self.assertRaises(ValueError):
+            self.install(verifier=racing)
+        self.assertEqual(self.store.head(), self.main)
+        self.preserved()
+
+    def previous_instance(self):
+        old = package_previous()
+        staged = core.prepare_installation(42, "fixture/consumer", "main", self.main, storage.PREDECESSOR,
+                    snapshot(self.before["refs"]), old, storage.PREDECESSOR_BLOBS, T0)
+        initial = self.store.create(staged["files"], self.main)
+        self.store.git("update-ref", storage.REF, initial, "0" * 40)
+        # The record contract and core code are unchanged from predecessor.
+        state = {p: json.loads(v) for p,v in staged["files"].items() if p not in core.PACKAGE_PATHS | storage.VIEW_PATHS}
+        state = core.prepare_observation(state, snapshot(storage.inventory_heads(self.store)["refs"]), 42, initial, T1)
+        bid = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["name"] == "work")
+        state = core.prepare_report(state, provider_id=42, repository="fixture/consumer", expected_head=initial,
+                    branch_id=bid, expected_tip=self.main, reporter="fixture reporter", source="fixture",
+                    authorization="fixture approval", proposed_field="activity", proposed_value="Paused", reason="fixture",
+                    evidence=[{"reference":"fixture", "revision":self.main}], confidence="Medium", limitations=[],
+                    recorded_at=T2, verifier=attest)
+        files = {**old, **core.prepare_files(state, initial, T2)}
+        # Preserve intentionally noncanonical formatting of a historical record.
+        receipt = next(p for p in state if p.startswith("observations/"))
+        files[receipt] = json.dumps(state[receipt], separators=(",", ":"))
+        prior = self.store.create(files, initial)
+        self.store.compare_and_swap(initial, prior)
+        return prior, old, state
+
+    def test_exact_predecessor_upgrade_preserves_records_and_history(self):
+        prior, old, state = self.previous_instance()
+        before = self.store.tree(prior)
+        result = storage.upgrade_consumer(self.store, **self.common(expected_head=prior, source_revision=self.source,
+                    old_package=old, recorded_at=T3))
+        self.assertEqual(result["status"], "upgrade_verified")
+        after = self.store.tree(result["candidate"])
+        for p in state:
+            if p not in ("manifest.json", "repository/repository.json"):
+                self.assertEqual(after[p], before[p])
+            else:
+                self.assertEqual(json.loads(after[p]), {**json.loads(before[p]), "source_revision": self.source})
+        self.assertEqual(self.store.tree(prior), before)
+        self.assertEqual(self.store.git("rev-list", "--parents", "-n", "1", result["candidate"]).decode().split()[1:], [prior])
+        self.assertEqual(storage.load_tree(after)["manifest.json"]["id"], state["manifest.json"]["id"])
+        self.preserved()
+
+    def test_upgrade_rejects_unsupported_or_modified_source_and_drift(self):
+        prior, old, state = self.previous_instance()
+        for kw in ({"old_package": {**old, "README.md":"modified"}}, {"source_revision": storage.PREDECESSOR},
+                   {"expected_head":self.main}, {"provider_id":43}, {"verifier":None}):
+            req = self.common(expected_head=prior, source_revision=self.source, old_package=old, recorded_at=T3) | kw
+            with self.assertRaises(ValueError):
+                storage.upgrade_consumer(self.store, **req)
+            self.assertEqual(self.store.head(), prior)
+        self.preserved()
+
+    def test_recovery_repairs_views_without_changing_observations(self):
+        head = self.refresh(self.install()["candidate"])
+        before = self.store.tree(head)
+        damaged = dict(before)
+        damaged.pop("views/WORKSPACE.md")
+        damaged["views/branch-index.json"] = "broken"
+        corrupt = self.store.create(damaged, head)
+        self.store.compare_and_swap(head, corrupt)
+        result = storage.recover_views(self.store, **self.common(expected_head=corrupt, recorded_at=T3))
+        after = self.store.tree(result["candidate"])
+        self.assertFalse(result["observation_refreshed"])
+        self.assertTrue(all(after[p] == v for p,v in damaged.items() if p not in storage.VIEW_PATHS))
+        self.assertEqual(json.loads(after["views/branch-index.json"])["last_observed_at"], T1)
+        self.assertEqual(self.store.tree(corrupt), damaged)
+        self.preserved()
+
+    def test_recovery_blocks_corrupt_canonical_records(self):
+        head = self.refresh(self.install()["candidate"])
+        files = self.store.tree(head)
+        receipt = next(p for p in files if p.startswith("observations/"))
+        files[receipt] = "{"
+        corrupt = self.store.create(files, head)
+        self.store.compare_and_swap(head, corrupt)
+        with self.assertRaises(ValueError):
+            storage.recover_views(self.store, **self.common(expected_head=corrupt, recorded_at=T3))
+        self.assertEqual(self.store.head(), corrupt)
+        self.assertEqual(self.store.tree(corrupt)[receipt], "{")
+        self.preserved()
+
+if __name__ == "__main__":
+    unittest.main()
