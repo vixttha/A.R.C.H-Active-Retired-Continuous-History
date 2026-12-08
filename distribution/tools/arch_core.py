@@ -38,7 +38,7 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 def branch_name(name):
-    require(isinstance(name, str) and name and not name.startswith("-"), "invalid branch")
+    require(isinstance(name, str) and name and name != "@" and not name.startswith("-"), "invalid branch")
     require(not any(c in name for c in "~^:?*[\\") and not any(ord(c) < 33 or ord(c) == 127 for c in name), "invalid ref characters")
     require(".." not in name and "@{" not in name and not name.endswith(".") and all(p and not p.startswith(".") and not p.endswith(".lock") for p in name.split("/")), "invalid ref components")
     return name
@@ -97,6 +97,7 @@ def validate(state):
             name = branch_name(record.get("name"))
             require(sha(record.get("tip")) and record.get("presence") in ("present", "absent"), "invalid branch observation")
             require(record.get("identity_state") in ("observed", "unresolved"), "invalid continuity")
+            require(record.get("system_branch") is (name == "A.R.C.H"), "canonical branch identification mismatch")
             require(isinstance(record.get("previous_names"), list) and all(isinstance(n, str) for n in record["previous_names"]), "invalid previous names")
             require(isinstance(record.get("possible_predecessors"), list) and all(ident(i, "br") for i in record["possible_predecessors"]), "invalid candidates")
             require(ident(record.get("last_observation"), "obs"), "observation reference required")
@@ -111,7 +112,7 @@ def validate(state):
                     and isinstance(record.get("pages"), int) and not isinstance(record.get("pages"), bool)
                     and record["pages"] >= 0 and isinstance(record.get("limitations"), list)
                     and all(isinstance(x, str) for x in record["limitations"])
-                    and record.get("source") == "github:branches", "invalid observation")
+                    and record.get("source") == "github:branches" and sha(record.get("expected_head")), "invalid observation")
             require(record["coverage"] != "complete" or (record["pages"] > 0 and not record["limitations"]), "false complete coverage")
             for name, tip in record["refs"].items():
                 branch_name(name); require(sha(tip), "invalid observed tip")
@@ -136,6 +137,11 @@ def validate(state):
     scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
     for r in records.values():
         require(r["last_observation"] in obs and all(i in records and i != r["id"] for i in r["possible_predecessors"]), "dangling branch evidence")
+        evidence = obs[r["last_observation"]]
+        if r["presence"] == "present":
+            require(evidence["refs"].get(r["name"]) == r["tip"] and evidence["recorded_at"] == r["last_seen"], "branch facts contradict receipt")
+        else:
+            require(evidence["coverage"] == "complete" and r["name"] not in evidence["refs"], "absence lacks complete receipt")
     for _, r in entries(state, "history/events/"):
         require(r["branch_id"] in records and r["observation_id"] in obs, "dangling event")
     for r in scopes.values():
@@ -210,7 +216,7 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
             # Reused names are never silently reattached, even if the tip is unchanged.
             candidates += [r["id"] for _, r in prior if r["name"] == name and r["presence"] == "absent"]
             record = {"schema_version": 1, "id": bid, "repository_id": rid, "name": name, "tip": tip,
-                      "presence": "present", "identity_state": "unresolved" if candidates else "observed",
+                      "presence": "present", "system_branch": name == "A.R.C.H", "identity_state": "unresolved" if candidates else "observed",
                       "possible_predecessors": sorted(set(candidates)), "previous_names": [],
                       "first_seen": recorded_at, "last_seen": recorded_at, "last_observation": oid,
                       **{f: "Unknown" for f in ("purpose", "disposition", "historical_role", "activity",
@@ -235,6 +241,7 @@ def generate_views(state, source_head, generated_at):
     branches = [deepcopy(r) for _, r in entries(state, "branches/records/")]
     observations = [r for _, r in entries(state, "observations/runs/")]
     latest = max(observations, key=lambda r: instant(r["recorded_at"]), default=None)
+    require(latest is None or instant(generated_at) >= instant(latest["recorded_at"]), "view predates observation")
     members = {}
     for _, r in entries(state, "workspace/memberships/"):
         prev = members.get(r["branch_id"])
@@ -249,7 +256,7 @@ def generate_views(state, source_head, generated_at):
     header = "Derived view. Source head: " + source_head + "\n\nCoverage: " + meta["coverage"] + ".\n\n"
     lib = ["# Repository Branch Library\n\n" + header]
     for r in branches:
-        lib.append("- [" + markdown_literal(r["name"]) + "](../branches/records/" + r["id"] + ".json) — " + r["presence"] + "; " + markdown_literal(r["disposition"]) + "; " + r["identity_state"])
+        lib.append("- [" + markdown_literal(r["name"]) + "](../branches/records/" + r["id"] + ".json) — " + r["presence"] + "; " + markdown_literal(r["disposition"]) + "; " + r["identity_state"] + ("; canonical system branch" if r["system_branch"] else ""))
     ws = ["# Workspace Branch Coordination\n\n" + header, "Confirmed participating memberships: " + str(len(participants)) + ".", "Unresolved branch identities: " + str(len(unresolved)) + "."]
     for r in participants:
         ws.append("- [" + r["branch_id"] + "](../branches/records/" + r["branch_id"] + ".json)")

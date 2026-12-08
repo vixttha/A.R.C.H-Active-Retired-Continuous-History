@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: pre-release design.** The requirements and first architecture revision are documented. The installable product, runtime and adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
+**Project status: pre-release development.** The requirements and first architecture revision are documented, and an initial record/observation/view core is in development. An installable consumer product and live adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -26,7 +26,7 @@ The two pillars are designed to use the same canonical records rather than maint
 - Generate distinct library and workspace views from canonical records.
 - Support owner-authorized, non-destructive lifecycle operations while preserving history.
 
-These are design commitments, not currently available runtime features.
+These are full-product design commitments. The initial helper implements a subset; see the [candidate template](distribution/README.md) for exact limits.
 
 ## How adoption is intended to work
 
@@ -75,7 +75,8 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Repository record still pending reconciliation |
-| Product implementation and acceptance tests | Not run |
+| Product implementation | Initial record/observation/view helper candidate; full product unfinished |
+| Full product acceptance tests | Not run |
 | Clean consumer adoption | Not run |
 | Product release | Not published |
 

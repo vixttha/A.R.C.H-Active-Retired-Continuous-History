@@ -127,6 +127,15 @@ class CoreTests(unittest.TestCase):
         self.assertIn("&#60;", files["views/REPOSITORY-OVERVIEW.md"])
         self.assertEqual(json.loads(files["manifest.json"]), state["manifest.json"])
 
+    def test_system_branch_identified_and_evidence_checked(self):
+        state = self.observe(self.initial, {"A.R.C.H": SHA, "main": NEXT})
+        canonical = next(r for r in records(state) if r["name"] == "A.R.C.H")
+        self.assertTrue(canonical["system_branch"])
+        self.assertIn("canonical system branch", core.generate_views(state, SHA, T2)["views/REPOSITORY-OVERVIEW.md"])
+        canonical["tip"] = NEXT
+        with self.assertRaises(ValueError):
+            core.validate(state)
+
     def test_incomplete_data_does_not_claim_success(self):
         with self.assertRaises(ValueError):
             core.prepare_observation(self.initial, {"refs": {}, "pages": 0, "coverage": "complete", "limitations": []}, 42, SHA, T1)
