@@ -186,6 +186,22 @@ class ReportingTests(unittest.TestCase):
         self.assertIn("accepted_classification_changed", claim["uncertainty"])
         self.assertEqual(changed[self.path]["activity"], "Blocked")
 
+    def test_accepted_membership_report_becomes_unresolved_after_withdrawal(self):
+        from test_workspace import args as membership_args
+        first = self.submit(proposed_field="membership", proposed_value="Participating")
+        rid = latest_report(first,self.state)
+        decided = core.prepare_workspace_decision(first, **membership_args(first,self.bid,recorded_at=T3))
+        member = core.latest_memberships(decided)[self.bid]
+        path = "workspace/memberships/" + member["id"] + ".json"
+        accepted = core.prepare_report_review(decided, **report_review(decided,self.bid,rid,review_status="accepted",decision_path=path))
+        self.assertEqual(core.inspect_library_record(accepted,A,T4,self.bid)["reports"][0]["effective_status"],"accepted")
+        withdrawn = core.prepare_workspace_decision(accepted, **membership_args(accepted,self.bid,
+                 membership="Not Participating",basis="withdrawn",scopes=[],expected_previous=member["id"],recorded_at=T5))
+        claim = core.inspect_library_record(withdrawn,A,T5,self.bid)["reports"][0]
+        self.assertEqual(claim["recorded_status"],"accepted")
+        self.assertEqual(claim["effective_status"],"unresolved")
+        self.assertIn("accepted_workspace_context_changed",claim["uncertainty"])
+
     def test_multiple_blockers_are_not_mutually_exclusive(self):
         first = self.submit(proposed_field="blocker", proposed_value="missing dependency")
         second = self.submit(first, proposed_field="blocker", proposed_value="awaiting review", recorded_at=T3)

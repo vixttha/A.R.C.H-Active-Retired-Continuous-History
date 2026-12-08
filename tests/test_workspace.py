@@ -197,6 +197,21 @@ class WorkspaceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.repository_library(state, A, T1)
 
+    def test_relationship_cycle_and_unresolved_target_are_advisory(self):
+        state = self.decide(scopes=[scope(relationships=[
+                    {"branch_id":self.oid,"kind":"depends_on","evidence":evidence(B)}])])
+        first = core.workspace_relationship_analysis(state,A,T2)
+        self.assertEqual(first["edges"][0]["status"],"requires_reconciliation")
+        self.assertEqual(first["possible_cycle_branch_ids"],[])
+        other = scope(head=C,relationships=[{"branch_id":self.bid,"kind":"depends_on","evidence":evidence(C)}])
+        both = core.prepare_workspace_decision(state, **args(state,self.oid,scopes=[other],recorded_at=T3))
+        analysis = core.workspace_relationship_analysis(both,A,T3)
+        self.assertEqual(set(analysis["possible_cycle_branch_ids"]),{self.bid,self.oid})
+        self.assertEqual(analysis["integration_order"],"not_established")
+        self.assertFalse(analysis["execution_authorized"])
+        self.assertEqual({e["status"] for e in analysis["edges"]},{"current_recorded_claim"})
+        self.assertEqual(core.workspace_view(state,A,T2)["counts"]["participating"],1)
+
     def test_workspace_saved_view_verification(self):
         state = self.decide()
         files = core.prepare_files(state, A, T2)
