@@ -659,6 +659,7 @@ def validate_workspace_records(state, records, scopes):
             require(relation["branch_id"] in records and relation["branch_id"] != scope["branch_id"], "invalid workspace relationship")
             _check_evidence([relation["evidence"]], when, scope["head"])
     previous = {}
+    last_current = {}
     memberships = sorted((r for _, r in entries(state, "workspace/memberships/")),
                          key=lambda r: (instant(r["recorded_at"]), r["id"]))
     for member in memberships:
@@ -679,17 +680,22 @@ def validate_workspace_records(state, records, scopes):
                               "Not Participating": ("released", "withdrawn", "excluded")}[member["state"]], "decision basis conflicts with membership")
             if member["state"] == "Participating":
                 require(any(s["release_condition"] in ("Unreleased", "Mixed") for s in selected), "participation requires evidenced unreleased scope")
+            outstanding = last_current.get(branch["id"])
             if basis == "released":
                 require(bool(selected) and all(s["release_condition"] == "Released" for s in selected), "release closure requires released scopes")
-                if old:
-                    former = [scopes[sid] for sid in old["scope_ids"] if scopes[sid]["release_condition"] != "Released"]
+                if outstanding:
+                    former = [scopes[sid] for sid in outstanding["scope_ids"] if scopes[sid]["release_condition"] != "Released"]
                     require(all(any((s["base"], s["head"]) == (p["base"], p["head"]) for s in selected) for p in former),
                             "release closure leaves prior scope unreconciled")
             if basis == "excluded":
-                require(not old or old["state"] != "Participating", "participating work requires release or explicit withdrawal")
+                require(outstanding is None, "participating work requires release or explicit withdrawal")
                 require(not any(s["release_condition"] in ("Unreleased", "Mixed") for s in selected), "exclusion conflicts with unreleased scope")
         else:
             require(old is None or not _extended(old, WORKSPACE_DECISION_FIELDS), "legacy decision cannot supersede evidenced decision")
+        if member["state"] == "Participating":
+            last_current[branch["id"]] = member
+        elif member["state"] == "Not Participating":
+            last_current.pop(branch["id"], None)
         previous[branch["id"]] = member
 
 def latest_memberships(state):

@@ -161,6 +161,20 @@ class WorkspaceTests(unittest.TestCase):
         for p,v in first.items():
             self.assertEqual(withdrawn[p], v)
 
+    def test_unresolved_decision_cannot_bypass_prior_scope_closure(self):
+        first = self.decide(scopes=[scope(), scope(head=C, base=B)])
+        previous = core.latest_memberships(first)[self.bid]["id"]
+        uncertain = self.decide(first, membership="Unresolved", scopes=[], expected_previous=previous, recorded_at=T3)
+        latest = core.latest_memberships(uncertain)[self.bid]["id"]
+        common = dict(membership="Not Participating", expected_previous=latest, recorded_at=T4)
+        with self.assertRaises(ValueError):
+            self.decide(uncertain, **common, basis="excluded", scopes=[])
+        with self.assertRaises(ValueError):
+            self.decide(uncertain, **common, basis="released", scopes=[scope(release="Released")])
+        released = self.decide(uncertain, **common, basis="released",
+                               scopes=[scope(release="Released"), scope(head=C, base=B, release="Released")])
+        self.assertEqual(core.workspace_view(released, A, T4)["counts"]["not_participating"], 1)
+
     def test_workspace_saved_view_verification(self):
         state = self.decide()
         files = core.prepare_files(state, A, T2)
