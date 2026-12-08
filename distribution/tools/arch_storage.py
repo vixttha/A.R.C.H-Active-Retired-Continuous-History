@@ -576,7 +576,8 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
-    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS), "schema migration unsupported")
+    # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
+    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p != "schemas/v1/observation.schema.json"), "schema migration unsupported")
     package, blobs = core.deepcopy(package), core.deepcopy(blobs)
     digest = verify_distribution(package, blobs, source_revision)
     reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,
@@ -782,3 +783,28 @@ def compare_historical_sources(store, *, source_head, left_branch_id, left_revis
             result.update(coverage="unavailable", changes=[])
     core.require(store.head() == source_head, "canonical revision drift during comparison")
     return result
+
+
+def collect_bare_observation(store, *, provider_id, repository, expected_head, started_at,
+                             completed_at, include_activity=False):
+    """Read actual refs and optional commit timestamp claims from a bound store."""
+    core.require(isinstance(store, BareGitStore) and type(include_activity) is bool, "invalid observation input")
+    core.require(store.head() == expected_head, "canonical revision drift")
+    state = load_tree(store.tree(expected_head))
+    before = inventory_heads(store)
+    _bind_installed(state, before, provider_id, repository)
+    activity = {}
+    if include_activity:
+        for name, tip in before["refs"].items():
+            try:
+                stamp = store.git("show", "-s", "--format=%cI", tip).decode("ascii").strip()
+                core.instant(stamp)
+                activity[name] = {"tip": tip, "committed_at": stamp}
+            except (subprocess.CalledProcessError, ValueError, UnicodeError):
+                continue
+    core.require(inventory_heads(store) == before and store.head() == expected_head, "inventory drift")
+    return core.observation_provenance(source="git:bare", refs=before["refs"], pages=1,
+            coverage="complete", limitations=[], started_at=started_at, completed_at=completed_at,
+            permission_scope="authorized_visible", reference="isolated bare Git heads",
+            activity=activity, activity_coverage=("not_requested" if not include_activity else
+                        "complete" if len(activity) == len(before["refs"]) else "partial"))

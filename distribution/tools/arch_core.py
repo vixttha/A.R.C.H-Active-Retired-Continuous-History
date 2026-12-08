@@ -206,14 +206,15 @@ def validate(state):
                 require(name not in live_names, "duplicate present branch")
                 live_names.add(name)
         elif prefix == "observations/runs/":
-            require(record.get("coverage") in ("complete", "partial") and isinstance(record.get("refs"), dict)
+            require(record.get("coverage") in ("complete", "partial", "failed", "unavailable") and isinstance(record.get("refs"), dict)
                     and isinstance(record.get("pages"), int) and not isinstance(record.get("pages"), bool)
                     and record["pages"] >= 0 and isinstance(record.get("limitations"), list)
                     and all(isinstance(x, str) for x in record["limitations"])
-                    and record.get("source") == "github:branches" and sha(record.get("expected_head")), "invalid observation")
+                    and record.get("source") in ("github:branches", "git:ls-remote", "git:bare", "github:rest") and sha(record.get("expected_head")), "invalid observation")
             require(record["coverage"] != "complete" or (record["pages"] > 0 and not record["limitations"]), "false complete coverage")
             require(record["coverage"] != "complete" or ("A.R.C.H" in record["refs"] and m["default_branch"] in record["refs"]), "complete inventory lacks canonical or default ref")
-            require(record["coverage"] != "partial" or bool(record["limitations"]), "partial inventory lacks limitation")
+            require(record["coverage"] == "complete" or bool(record["limitations"]), "incomplete inventory lacks limitation")
+            validate_observation_provenance(record)
             require(record["pages"] > 0 or not record["refs"], "refs without completed pages")
             require("A.R.C.H" not in record["refs"] or record["refs"]["A.R.C.H"] == record["expected_head"], "canonical head disagrees with observation")
             for name, tip in record["refs"].items():
@@ -345,6 +346,36 @@ def collect_pages(fetch_page, max_pages=100):
         limitations.append("page bound reached")
     return {"refs": refs, "pages": pages, "coverage": "partial", "limitations": limitations}
 
+def validate_observation_provenance(record):
+    p = record.get("provenance")
+    if p is None:
+        require(record["source"] == "github:branches" and record["coverage"] in ("complete", "partial"), "new observation requires provenance")
+        return
+    require(instant(p["started_at"]) <= instant(p["completed_at"]) <= instant(record["recorded_at"]), "invalid observation time range")
+    require(_nonblank(p["reference"]), "observation source reference required")
+    if record["coverage"] in ("failed", "unavailable"):
+        require(not record["refs"] and record["pages"] == 0 and not p["activity"], "failed observation cannot claim visible refs")
+    if record["coverage"] == "complete":
+        require(p["permission_scope"] in ("public", "authorized_visible"), "complete observation lacks access scope")
+    if p["permission_scope"] == "unavailable":
+        require(record["coverage"] in ("failed", "unavailable"), "unavailable permission cannot establish inventory")
+    metadata = p["metadata"]["activity"]
+    require(metadata not in ("unavailable", "not_requested") or not p["activity"], "activity not accessible")
+    require(metadata != "complete" or (record["coverage"] == "complete" and set(p["activity"]) == set(record["refs"])), "activity coverage incomplete")
+    for name, fact in p["activity"].items():
+        require(record["refs"].get(name) == fact["tip"], "activity revision mismatch")
+
+def observation_provenance(*, source, refs, pages, coverage, limitations, started_at,
+                           completed_at, permission_scope, reference, activity=None,
+                           activity_coverage="not_requested"):
+    """Build normalized receipt input; caller verifies provider and access."""
+    return {"source": source, "refs": deepcopy(refs), "pages": pages, "coverage": coverage,
+            "limitations": deepcopy(limitations), "provenance": {
+            "scope": "visible_repository_heads", "started_at": started_at, "completed_at": completed_at,
+            "permission_scope": permission_scope, "reference": reference,
+            "metadata": {"activity": activity_coverage, "integration": "not_requested", "release": "not_requested"},
+            "activity": deepcopy(activity or {})}}
+
 def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at):
     """Return a complete candidate mapping; input and host are unchanged."""
     validate(state)
@@ -353,13 +384,14 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
     require(instant(recorded_at) >= instant(state["manifest.json"]["installed_at"]), "observation predates installation")
     for _, previous in entries(state, "observations/runs/"):
         require(instant(recorded_at) > instant(previous["recorded_at"]), "observation must advance time")
-    require(type(snapshot) is dict and set(snapshot) == {"refs", "pages", "coverage", "limitations"}, "malformed observation snapshot")
+    require(type(snapshot) is dict and set(snapshot) in ({"refs", "pages", "coverage", "limitations"}, {"refs", "pages", "coverage", "limitations", "source", "provenance"}), "malformed observation snapshot")
     result = deepcopy(state)
     rid = result["manifest.json"]["id"]
     oid = allocate("obs", result)
     obs = {"schema_version": 1, "id": oid, "repository_id": rid, "source": "github:branches",
            "recorded_at": recorded_at, "expected_head": expected_head,
-           **{key: deepcopy(snapshot[key]) for key in ("refs", "pages", "coverage", "limitations")}}
+           **{key: deepcopy(snapshot[key]) for key in ("refs", "pages", "coverage", "limitations")},
+           **{key: deepcopy(snapshot[key]) for key in ("source", "provenance") if key in snapshot}}
     check_schema(obs, strict_json((SCHEMA_ROOT / "schemas/v1/observation.schema.json").read_text(encoding="utf-8")))
     result["observations/runs/" + oid + ".json"] = obs
     prior = entries(result, "branches/records/")
@@ -420,6 +452,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     manifest = state["manifest.json"]
     observations = {r["id"]: r for _, r in entries(state, "observations/runs/")}
     latest = max(observations.values(), key=lambda r: instant(r["recorded_at"]), default=None)
+    successful = max((o for o in observations.values() if o["coverage"] == "complete"), key=lambda r: instant(r["recorded_at"]), default=None)
     require(latest is None or at >= instant(latest["recorded_at"]), "view predates observation")
     require(at >= instant(manifest["installed_at"]), "view predates installation")
     require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
@@ -454,6 +487,17 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             attention.append("recorded_blocked")
         if record["completion"] == "Incomplete":
             attention.append("recorded_incomplete")
+        activity = None
+        for o in sorted(observations.values(), key=lambda x: instant(x["recorded_at"]), reverse=True):
+            if instant(o["recorded_at"]) < instant(record["first_seen"]):
+                break
+            fact = o.get("provenance", {}).get("activity", {}).get(record["name"])
+            if fact and fact["tip"] == record["tip"]:
+                age = (at - instant(fact["committed_at"])).total_seconds()
+                activity = {**fact, "observation_id": o["id"], "source": o["source"], "age_seconds": int(age) if age >= 0 else None, "status": "commit_timestamp_claim" if age >= 0 else "future_timestamp_unresolved"}
+                if age >= 30 * 86400:
+                    attention.append("old_commit_timestamp")
+                break
         claims = reports.get(record["id"], [])
         if any(c["effective_status"] == "unresolved" for c in claims):
             attention.append("report_reconciliation_required")
@@ -461,6 +505,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             attention.append("reported_blocker")
         row.update({
             "reports": claims,
+            "observed_activity": activity,
             "record_path": path,
             "current_presence": current,
             "freshness": fresh,
@@ -494,6 +539,9 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             "observation_id": latest["id"] if latest else None,
             "last_observed_at": latest["recorded_at"] if latest else None,
             "observation_source": latest["source"] if latest else None,
+            "observation_provenance": deepcopy(latest.get("provenance")) if latest else None,
+            "last_successful_observation_id": successful["id"] if successful else None,
+            "last_successful_observation_at": successful["recorded_at"] if successful else None,
             "observation_path": "observations/runs/" + latest["id"] + ".json" if latest else None,
             "limitations": deepcopy(latest["limitations"]) if latest else ["no observation recorded"],
             "counts": {"total": len(rows),
@@ -607,13 +655,20 @@ def render_repository_library(index):
              "", "Generated: " + markdown_literal(index["generated_at"]),
              "", "Coverage: " + index["coverage"] + " | Freshness: " + index["freshness"],
              "", "Observation source: " + markdown_literal(index["observation_source"] or "unavailable"),
-             "", "Last observed: " + markdown_literal(index["last_observed_at"] or "unavailable"),
+             "", "Last attempted observation: " + markdown_literal(index["last_observed_at"] or "unavailable"),
+             "", "Last complete observation: " + markdown_literal(index["last_successful_observation_at"] or "unavailable"),
              "", "[Workspace Branch Coordination](WORKSPACE.md) · [Machine-readable index](branch-index.json)", "",
              "Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.",
              "", "Known identities: " + str(index["counts"]["total"]) + " | Present: " + str(index["counts"]["present"]) +
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
     if index["observation_path"]:
         lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
+    if index["observation_provenance"]:
+        p = index["observation_provenance"]
+        lines += ["", "Scope: " + markdown_literal(p["scope"]) + " | Access: " + markdown_literal(p["permission_scope"]),
+                  "", "Metadata: " + markdown_literal(", ".join(k + ": " + v for k,v in sorted(p["metadata"].items())))]
+    else:
+        lines += ["", "Detailed source/access provenance unavailable (legacy receipt or no observation)."]
     for limitation in index["limitations"]:
         lines.append("- Coverage limitation: " + markdown_literal(limitation))
     lines += ["", "## Inventory", "",
@@ -1361,7 +1416,8 @@ def _workspace_projection(state, library):
         groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
-                     "last_observed_at", "observation_source", "observation_path", "limitations")},
+                     "last_observed_at", "observation_source", "observation_path", "limitations", "observation_provenance",
+                     "last_successful_observation_id", "last_successful_observation_at")},
             "view_version": 1, "workspace_id": state["manifest.json"]["workspace_id"],
             **groups, "counts": {k: len(v) for k, v in groups.items()},
             "dependency_coverage": "recorded_scope_relationships_only"}

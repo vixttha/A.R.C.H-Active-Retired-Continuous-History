@@ -15,7 +15,12 @@
       "pattern": "^repo_[0-9a-f]{32}$"
     },
     "source": {
-      "const": "github:branches"
+      "enum": [
+        "github:branches",
+        "git:ls-remote",
+        "git:bare",
+        "github:rest"
+      ]
     },
     "recorded_at": {
       "type": "string",
@@ -39,7 +44,9 @@
     "coverage": {
       "enum": [
         "complete",
-        "partial"
+        "partial",
+        "failed",
+        "unavailable"
       ]
     },
     "limitations": {
@@ -48,6 +55,96 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "const": "visible_repository_heads"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "permission_scope": {
+          "enum": [
+            "public",
+            "authorized_visible",
+            "unavailable",
+            "unknown"
+          ]
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "activity": {
+              "enum": [
+                "complete",
+                "partial",
+                "unavailable",
+                "not_requested"
+              ]
+            },
+            "integration": {
+              "enum": [
+                "unavailable",
+                "not_requested"
+              ]
+            },
+            "release": {
+              "enum": [
+                "unavailable",
+                "not_requested"
+              ]
+            }
+          },
+          "required": [
+            "activity",
+            "integration",
+            "release"
+          ],
+          "additionalProperties": false
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "activity": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "tip": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "committed_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "tip",
+              "committed_at"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "started_at",
+        "completed_at",
+        "permission_scope",
+        "metadata",
+        "reference",
+        "activity"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -62,5 +159,6 @@
     "coverage",
     "limitations"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Backward-compatible pre-release extension; legacy receipts retain original claims."
 }

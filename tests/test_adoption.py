@@ -146,7 +146,8 @@ class AdoptionTests(unittest.TestCase):
     def previous_instance(self):
         old = package_previous()
         staged = core.prepare_installation(42, "fixture/consumer", "main", self.main, storage.PREDECESSOR,
-                    snapshot(self.before["refs"]), old, storage.PREDECESSOR_BLOBS, T0)
+                    snapshot(self.before["refs"]), self.package, self.blobs, T0)
+        staged["files"].update(old)
         initial = self.store.create(staged["files"], self.main)
         self.store.git("update-ref", storage.REF, initial, "0" * 40)
         # The record contract and core code are unchanged from predecessor.
