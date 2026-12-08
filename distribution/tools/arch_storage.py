@@ -244,3 +244,103 @@ def publish_lifecycle_decision(store, **decision):
     return {"status": "verified", "previous_head": expected, "candidate": candidate,
             "event_path": next(p for p in additions if p.startswith("history/events/")),
             "preserved_tip": tip, "preserved_tree": tree, "authorization": decision["authorization"]}
+
+
+def publish_report_record(store, *, review=False, **request):
+    """Publish a proposal or review only, with external exact-request verification."""
+    core.require(type(review) is bool and isinstance(store, BareGitStore), "invalid report store")
+    expected = request.get("expected_head")
+    core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
+    original = store.tree(expected)
+    state = load_tree(original)
+    core.require(store.default_ref() == "refs/heads/" + state["manifest.json"]["default_branch"], "default ref binding mismatch")
+    prepare = core.prepare_report_review if review else core.prepare_report
+    updated = prepare(state, **request)
+    additions = set(updated) - set(state)
+    core.require(len(additions) == 1 and all(p.startswith("reports/proposals/") for p in additions)
+                 and all(updated.get(p) == v for p,v in state.items()), "report changed canonical facts")
+    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
+             **core.prepare_files(updated, expected, request["recorded_at"])}
+    for p in state:
+        files[p] = original[p]
+    load_tree(files)
+    candidate = store.create(files, expected)
+    core.require(store.tree(candidate) == files, "candidate tree mismatch")
+    try:
+        store.compare_and_swap(expected, candidate)
+    except subprocess.CalledProcessError as error:
+        raise ValueError("publication rejected; reconcile without retry") from error
+    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
+    return {"status": "verified", "candidate": candidate, "previous_head": expected,
+            "report_path": next(iter(additions))}
+
+def collect_git_dependencies(store, state, *, source_head, branch_id, comparison_head, recorded_at,
+                             max_files=500, max_bytes=262144, max_matches=1000):
+    """Inspect one pinned tree and commit comparison, never execute repository files."""
+    core.require(isinstance(store, BareGitStore) and core.sha(comparison_head), "invalid Git comparison")
+    core.require(all(type(n) is int and 0 < n <= bound for n,bound in
+                     ((max_files, 10000), (max_bytes, 1048576), (max_matches, 10000))), "invalid scan bounds")
+    core.require(store.head() == source_head, "canonical revision drift")
+    # Bind the supplied state to the actual pinned tree, not arbitrary input.
+    core.require(core.json_text(load_tree(store.tree(source_head))) == core.json_text(state), "canonical input mismatch")
+    row = core.inspect_library_record(state, source_head, recorded_at, branch_id)
+    m = state["manifest.json"]
+    matches, limitations = [], []
+    try:
+        count = int(store.git("rev-list", "--count", comparison_head + ".." + row["tip"]).decode().strip())
+    except (subprocess.CalledProcessError, ValueError):
+        count = None
+        limitations.append("commit comparison unavailable")
+    def category(path):
+        lower = path.lower()
+        if lower.startswith(".github/workflows/"):
+            return "workflow_automation"
+        if lower.startswith(("deploy/", "deployment/", "infra/")) or lower.endswith(("dockerfile", "docker-compose.yml")):
+            return "deployment"
+        if lower.startswith("scripts/") or lower.endswith((".sh", ".ps1", ".py", ".js", ".ts")):
+            return "scripts"
+        if lower.endswith((".yaml", ".yml", ".json", ".toml", ".ini", ".cfg")):
+            return "configuration"
+        if lower.startswith("docs/") or lower.endswith((".md", ".rst", ".txt")):
+            return "documentation"
+        return None
+    try:
+        items = store.git("ls-tree", "-r", "-z", "--full-tree", comparison_head).split(b"\0")
+    except subprocess.CalledProcessError:
+        items = []
+        limitations.append("comparison tree unavailable")
+    scanned = 0
+    for item in items:
+        if not item:
+            continue
+        meta, raw = item.split(b"\t", 1)
+        mode, kind, blob = meta.decode("ascii").split()
+        path = raw.decode("utf-8", errors="replace")
+        group = category(path)
+        if group is None:
+            continue
+        if scanned >= max_files or len(matches) >= max_matches:
+            limitations.append("scan bound reached")
+            break
+        scanned += 1
+        if kind != "blob" or mode not in ("100644", "100755"):
+            limitations.append("unsupported source entry")
+            continue
+        try:
+            size = int(store.git("cat-file", "-s", blob).decode().strip())
+            if size > max_bytes:
+                limitations.append("source size bound reached")
+                continue
+            text = store.git("cat-file", "blob", blob).decode("utf-8")
+        except (subprocess.CalledProcessError, UnicodeError, ValueError):
+            limitations.append("source unreadable")
+            continue
+        for number, line in enumerate(text.splitlines(), 1):
+            if row["name"] in line:
+                matches.append({"category": group, "path": path, "line": number})
+                if len(matches) >= max_matches:
+                    limitations.append("match bound reached")
+                    break
+    return {"provider_id": m["provider_id"], "repository": m["repository"], "source_head": source_head,
+            "tip": row["tip"], "comparison_head": comparison_head, "recorded_at": recorded_at,
+            "unmerged_count": count, "matches": matches, "limitations": sorted(set(limitations))}

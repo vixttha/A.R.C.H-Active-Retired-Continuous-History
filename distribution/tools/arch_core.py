@@ -637,6 +637,8 @@ def render_repository_library(index):
             evidence += " · [" + row["history"][-1]["kind"] + "](../" + row["history"][-1]["path"] + ") · " + str(len(row["history"])) + " event(s)"
         if row["previous_names"]:
             evidence += " · prior names: " + ", ".join(markdown_literal(n) for n in row["previous_names"])
+        if row["reports"]:
+            evidence += " · " + " · ".join("[report " + c["effective_status"] + "](../" + c["proposal_path"] + ")" for c in row["reports"])
         lines.append("| " + " | ".join((label, status, lifecycle, condition, evidence)) + " |")
     lines += ["", "Each row links to the latest branch receipt and most recent event; the machine-readable index lists every recorded event and its evidence. Recorded classifications are not authenticated decisions.", ""]
     return "\n".join(lines).rstrip() + "\n"
@@ -815,6 +817,7 @@ def validate_reports(state, branches):
             require(previous is None or previous["review_status"] == "unresolved", "terminal review cannot be overwritten")
             require(all(_nonblank(review[k]) for k in ("reviewer", "reason", "authorization", "authority_reference")), "blank review provenance")
             if review["review_status"] == "accepted":
+                require(bool(p["evidence"]) and not p["limitations"] and any(e["revision"] == p["expected_tip"] for e in p["evidence"]), "accepted report evidence incomplete")
                 _accepted_report_matches(state, p, review)
             else:
                 require(review["decision_path"] is None, "nonaccepted review claims authority")
@@ -878,6 +881,8 @@ def prepare_report_review(state, *, provider_id, repository, expected_head, bran
         row = inspect_library_record(state, expected_head, recorded_at, branch_id)
         require(row["current_presence"] == "present" and row["freshness"] == "fresh" and
                 row["identity_state"] == "observed", "report target unresolved")
+        claim = next(c for c in row["reports"] if c["proposal"]["id"] == report_id)
+        require(not claim["uncertainty"], "report requires reconciliation before acceptance")
         require(bool(p["evidence"]) and not p["limitations"] and any(e["revision"] == expected_tip for e in p["evidence"]),
                 "report evidence incomplete")
     result = deepcopy(state)
@@ -899,19 +904,20 @@ def prepare_report_review(state, *, provider_id, repository, expected_head, bran
 def report_projection(state, generated_at):
     proposals, reviews = _report_records(state)
     grouped = {}
+    latest = max((o for _,o in entries(state, "observations/runs/")), key=lambda o: instant(o["recorded_at"]), default=None)
     for p in proposals.values():
         chain = reviews.get(p["id"], [])
         last = chain[-1] if chain else None
         status = last["review_status"] if last else "pending"
         row = state["branches/records/" + p["branch_id"] + ".json"]
         gaps = []
-        if p["expected_tip"] != row["tip"] or row["presence"] != "present" or row["identity_state"] != "observed":
+        if p["expected_tip"] != row["tip"] or row["presence"] != "present" or row["identity_state"] != "observed" or latest is None or latest["refs"].get(row["name"]) != row["tip"]:
             gaps.append("target_changed_or_unresolved")
         if p["limitations"] or not p["evidence"] or not any(e["revision"] == p["expected_tip"] for e in p["evidence"]):
             gaps.append("evidence_incomplete")
         if (instant(generated_at) - instant(p["submitted_at"])).total_seconds() >= 604800:
             gaps.append("report_stale")
-        if status in ("pending", "unresolved"):
+        if status in ("pending", "unresolved", "accepted"):
             others = [q for q in proposals.values() if q["id"] != p["id"] and
                       (q["branch_id"], q["expected_tip"], q["proposed_field"]) ==
                       (p["branch_id"], p["expected_tip"], p["proposed_field"]) and q["proposed_value"] != p["proposed_value"]
@@ -921,7 +927,7 @@ def report_projection(state, generated_at):
         grouped.setdefault(p["branch_id"], []).append({"proposal": deepcopy(p),
               "proposal_path": "reports/proposals/" + p["id"] + ".json",
               "review_paths": ["reports/proposals/" + e["id"] + ".json" for e in chain],
-              "recorded_status": status, "effective_status": "unresolved" if gaps and status in ("pending", "unresolved") else status,
+              "recorded_status": status, "effective_status": "unresolved" if gaps and status in ("pending", "unresolved", "accepted") else status,
               "uncertainty": gaps, "authority_status": "externally_attested_not_authenticated_here"})
     for claims in grouped.values():
         claims.sort(key=lambda c: (instant(c["proposal"]["submitted_at"]), c["proposal"]["id"]))
@@ -1089,6 +1095,121 @@ def prepare_lifecycle_decision(state, *, provider_id, repository, expected_head,
     result["history/events/" + eid + ".json"] = event
     validate(result)
     return result
+
+
+def dependency_analysis(state, source_head, generated_at, branch_id, *, pull_requests=None,
+                        git_evidence=None):
+    """Advisory analysis of normalized read-only evidence, not retirement clearance.
+
+    All provider inputs are source claims until verified by the caller. Missing
+    inputs or finite source scans never establish exhaustive dependency absence.
+    """
+    row = inspect_library_record(state, source_head, generated_at, branch_id)
+    m = state["manifest.json"]
+    checks = {k: {"coverage": "unavailable", "findings": [], "limitations": ["not collected"]}
+              for k in DEPENDENCY_CHECKS}
+    def signal(category, kind, source, reference, fact, confidence, recorded_at):
+        checks[category]["findings"].append({"kind": kind, "source": source, "reference": reference,
+                     "fact": fact, "confidence": confidence, "recorded_at": recorded_at,
+                     "branch_id": branch_id, "tip": row["tip"]})
+    def binding(data):
+        require(type(data) is dict and data.get("provider_id") == m["provider_id"] and
+                type(data.get("provider_id")) is int and data.get("repository") == m["repository"]
+                and data.get("tip") == row["tip"] and data.get("source_head") == source_head,
+                "dependency evidence target mismatch")
+        require(instant(data.get("recorded_at")) <= instant(generated_at), "dependency evidence postdates evaluation")
+    if pull_requests is not None:
+        binding(pull_requests)
+        require(pull_requests.get("coverage") in ("complete", "partial") and type(pull_requests.get("items")) is list
+                and type(pull_requests.get("limitations")) is list and
+                (pull_requests["coverage"] == "partial") == bool(pull_requests["limitations"]), "invalid PR coverage")
+        checks["open_pull_requests"] = {"coverage": pull_requests["coverage"], "findings": [],
+                                       "limitations": deepcopy(pull_requests["limitations"])}
+        seen = set()
+        for pr in pull_requests["items"]:
+            require(type(pr) is dict and set(pr) == {"number", "base", "head", "base_repository_id", "head_repository_id", "state", "reference"}
+                    and type(pr["number"]) is int and pr["number"] > 0 and pr["number"] not in seen
+                    and pr["state"] == "open" and _nonblank(pr["reference"]), "invalid PR evidence")
+            seen.add(pr["number"])
+            branch_name(pr["base"]); branch_name(pr["head"])
+            require(all(type(pr[k]) is int and pr[k] > 0 for k in ("base_repository_id", "head_repository_id")), "invalid PR repository identity")
+            roles = [side for side in ("base", "head") if pr[side + "_repository_id"] == m["provider_id"] and pr[side] == row["name"]]
+            if roles:
+                signal("open_pull_requests", "provider_reference_claim", "github:pulls", pr["reference"],
+                       "Open PR #" + str(pr["number"]) + " references target as " + "/".join(roles), "reported", pull_requests["recorded_at"])
+    if git_evidence is not None:
+        binding(git_evidence)
+        require(sha(git_evidence.get("comparison_head")) and type(git_evidence.get("unmerged_count")) in (int, type(None))
+                and (git_evidence["unmerged_count"] is None or git_evidence["unmerged_count"] >= 0)
+                and type(git_evidence.get("matches")) is list and type(git_evidence.get("limitations")) is list, "invalid Git evidence")
+        checks["unmerged_work"] = {"coverage": "partial", "findings": [],
+                                   "limitations": ["comparison to one pinned commit only"]}
+        if git_evidence["unmerged_count"] is not None:
+            signal("unmerged_work", "git_comparison_claim", "git:rev-list", git_evidence["comparison_head"],
+                   str(git_evidence["unmerged_count"]) + " commits not reachable from comparison head", "reported", git_evidence["recorded_at"])
+        for category in ("workflow_automation", "scripts", "configuration", "documentation", "deployment"):
+            checks[category] = {"coverage": "partial", "findings": [], "limitations":
+                                ["one pinned comparison tree; literal references only"] + deepcopy(git_evidence["limitations"])}
+        for match in git_evidence["matches"]:
+            require(type(match) is dict and set(match) == {"category", "path", "line"} and
+                    match["category"] in ("workflow_automation", "scripts", "configuration", "documentation", "deployment")
+                    and _nonblank(match["path"]) and type(match["line"]) is int and match["line"] > 0, "invalid source match")
+            signal(match["category"], "possible_literal_reference", "git:tree",
+                   git_evidence["comparison_head"] + ":" + match["path"] + ":" + str(match["line"]),
+                   "Literal target name found; semantics not verified", "possible", git_evidence["recorded_at"])
+    checks["branch_relationships"] = {"coverage": "partial", "findings": [], "limitations": ["recorded scope and lifecycle relationships only"]}
+    view = workspace_view(state, source_head, generated_at)
+    for group in ("participating", "not_participating", "unresolved"):
+        for entry in view[group]:
+            for scope in entry["scopes"]:
+                for relation in scope.get("relationships", []):
+                    if branch_id in (entry["branch_id"], relation["branch_id"]):
+                        signal("branch_relationships", "declared_relationship", "workspace:scope", scope["path"],
+                               relation["kind"] + ": " + entry["branch_id"] + " -> " + relation["branch_id"],
+                               "reported", relation["evidence"]["recorded_at"])
+    for _, event in entries(state, "history/events/"):
+        if event["kind"] == "retirement" and event.get("replacement_branch_id") and branch_id in (event["branch_id"], event["replacement_branch_id"]):
+            signal("branch_relationships", "recorded_replacement", "lifecycle:event",
+                   "history/events/" + event["id"] + ".json", event["branch_id"] + " replaced by " + event["replacement_branch_id"],
+                   "reported", event["recorded_at"])
+    attention = [{"kind": label, "source": "canonical_library", "reference": row["record_path"],
+                  "recorded_at": row["observation_recorded_at"], "confidence": "advisory"} for label in row["attention"]]
+    for claim in row["reports"]:
+        if claim["effective_status"] in ("pending", "unresolved"):
+            attention.append({"kind": "reported_" + claim["proposal"]["proposed_field"], "source": "report_claim",
+                              "reference": claim["proposal_path"], "recorded_at": claim["proposal"]["submitted_at"],
+                              "confidence": claim["proposal"]["confidence"]})
+    return {"repository": m["repository"], "branch_id": branch_id, "tip": row["tip"],
+            "source_head": source_head, "generated_at": generated_at, "coverage": "partial",
+            "checks": checks, "attention": attention, "advisory_only": True,
+            "retirement_clearance": False, "recommendation": "Inspect cited evidence and unresolved checks; no operation authorized."}
+
+def collect_open_pr_pages(fetch_page, *, manifest, source_head, tip, recorded_at, max_pages=100):
+    """Read-only callback returns (normalized list, has_next). No implicit coverage."""
+    require(callable(fetch_page) and type(max_pages) is int and 0 < max_pages <= 10000, "invalid PR collector")
+    require(sha(source_head) and sha(tip), "revision required")
+    instant(recorded_at)
+    items, seen, limitations = [], set(), []
+    for page in range(1, max_pages + 1):
+        try:
+            batch, more = fetch_page(page)
+            require(type(batch) is list and type(more) is bool and (not more or bool(batch)), "invalid page")
+            local = set()
+            for pr in batch:
+                require(type(pr) is dict and type(pr.get("number")) is int and pr["number"] > 0
+                        and pr["number"] not in seen and pr["number"] not in local, "duplicate or invalid PR")
+                local.add(pr["number"])
+            items.extend(deepcopy(batch)); seen.update(local)
+            if not more:
+                break
+        except Exception:
+            limitations.append("PR page unavailable or invalid: " + str(page))
+            break
+    else:
+        limitations.append("PR page bound reached")
+    return {"provider_id": manifest["provider_id"], "repository": manifest["repository"],
+            "source_head": source_head, "tip": tip, "recorded_at": recorded_at,
+            "coverage": "partial" if limitations else "complete", "limitations": limitations, "items": items}
 
 def historical_context(state, source_head, generated_at, *, query="", limit=100):
     """Find recorded history without fetching, restoring or executing old code."""
@@ -1264,6 +1385,8 @@ def render_workspace(view):
                 lines.append("  - [Latest decision](../" + row["decision_path"] + ") · basis " + markdown_literal(row["decision"].get("basis", "legacy/unverified")))
             if row["uncertainty"]:
                 lines.append("  - Uncertainty: " + ", ".join(row["uncertainty"]))
+            for claim in row["reports"]:
+                lines.append("  - [Report](../" + claim["proposal_path"] + "): " + markdown_literal(claim["proposal"]["proposed_value"]) + " — " + claim["effective_status"] + " (source claim)")
             for scope in row["scopes"]:
                 lines.append("  - [Scope](../" + scope["path"] + "): " + markdown_literal(scope["description"]) +
                              "; work " + markdown_literal(scope.get("work_condition", "Unknown")) +
