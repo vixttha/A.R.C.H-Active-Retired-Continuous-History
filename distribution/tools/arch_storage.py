@@ -577,7 +577,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
     # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
-    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p != "schemas/v1/observation.schema.json"), "schema migration unsupported")
+    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json")), "schema migration unsupported")
     package, blobs = core.deepcopy(package), core.deepcopy(blobs)
     digest = verify_distribution(package, blobs, source_revision)
     reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,

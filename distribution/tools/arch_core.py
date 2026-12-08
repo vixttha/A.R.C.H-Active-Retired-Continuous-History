@@ -12,7 +12,7 @@ from uuid import uuid4
 from pathlib import Path
 
 SHA = re.compile(r"[0-9a-f]{40}")
-ID = re.compile(r"(br|obs|evt|repo|ws|mem|scope|report)_[0-9a-f]{32}")
+ID = re.compile(r"(br|obs|evt|repo|ws|mem|scope|report|op)_[0-9a-f]{32}")
 
 def require(ok, message):
     if not ok:
@@ -140,7 +140,6 @@ def validate_shapes(state):
     for path, value in state.items():
         require(isinstance(path, str), "invalid canonical path")
         name = schema_name(path)
-        require(name != "operation", "record workflow is not enabled")
         check_schema(value, schemas[name], path)
 
 def initial_state(provider_id, repository, default_branch, source_revision, recorded_at):
@@ -179,7 +178,7 @@ def validate(state):
     require(state.get("config/policy.json") == {"schema_version": 1, "observation_mode": "manual",
             "branch_deletion": False, "provider_writes": False, "automatic_membership": False}, "unsupported policy")
     known_prefixes = {"branches/records/": "br", "observations/runs/": "obs",
-                      "history/events/": "evt", "workspace/memberships/": "mem", "workspace/scopes/": "scope", "reports/proposals/": "report"}
+                      "history/events/": "evt", "workspace/memberships/": "mem", "workspace/scopes/": "scope", "reports/proposals/": "report", "operations/requests/": "op", "operations/receipts/": "op"}
     seen = set()
     live_names = set()
     for path, record in state.items():
@@ -222,7 +221,7 @@ def validate(state):
             instant(record.get("recorded_at"))
         elif prefix == "history/events/":
             require(ident(record.get("branch_id"), "br") and ident(record.get("observation_id"), "obs")
-                    and record.get("kind") in ("discovered", "tip_changed", "absent", "classification", "retirement", "reinstatement", "correction"), "invalid event")
+                    and record.get("kind") in ("discovered", "tip_changed", "absent", "renamed", "classification", "retirement", "reinstatement", "correction"), "invalid event")
             instant(record.get("recorded_at"))
         elif prefix == "workspace/memberships/":
             require(record.get("workspace_id") == m["workspace_id"] and ident(record.get("branch_id"), "br")
@@ -257,17 +256,18 @@ def validate(state):
     validate_workspace_records(state, records, scopes)
     validate_lifecycle(state, records, obs)
     validate_reports(state, records)
+    validate_operations(state, records, obs)
     return True
 
 
 def validate_history(state, records, observations):
-    """Replay observation-only history, not accepted lifecycle or rename events."""
+    """Replay observations and verified rename transitions, separately from classifications."""
     installed = instant(state["manifest.json"]["installed_at"])
     ordered = sorted(observations.values(), key=lambda o: instant(o["recorded_at"]))
     seen_times = set()
     by_obs = {}
     for _, event in entries(state, "history/events/"):
-        if event["kind"] in ("discovered", "tip_changed", "absent"):
+        if event["kind"] in ("discovered", "tip_changed", "absent", "renamed"):
             by_obs.setdefault(event["observation_id"], []).append(event)
     replay = {}
     for observation in ordered:
@@ -283,6 +283,20 @@ def validate_history(state, records, observations):
         live = {r["name"]: bid for bid, r in prior.items() if r["presence"] == "present"}
         refs = observation["refs"]
         stamp = observation["recorded_at"]
+        renames = [(bid,e) for bid,e in pending.items() if e["kind"] == "renamed"]
+        require(len(renames) <= 1, "multiple renames in one receipt unsupported")
+        for bid,e in renames:
+            before,after = e["before"],e["after"]
+            old,new = before["name"],after["name"]
+            require(observation["coverage"] == "complete" and live.get(old) == bid and new not in live
+                    and old not in refs and refs.get(new) == before["tip"] == after["tip"]
+                    and before == {k:replay[bid][k] for k in ("name","tip","presence")}
+                    and after["presence"] == "present", "invalid rename replay")
+            live.pop(old)
+            live[new] = bid
+            replay[bid]["name"] = new
+            replay[bid]["previous_names"] = list(dict.fromkeys(replay[bid]["previous_names"] + [old]))
+            del pending[bid]
         for name, tip in refs.items():
             bid = live.get(name)
             after = {"name": name, "tip": tip, "presence": "present"}
@@ -292,9 +306,9 @@ def validate_history(state, records, observations):
                 bid, event = matches[0]
                 require(bid not in replay and event["before"] is None, "discovery reuses identity")
                 del pending[bid]
-                candidates = sorted(i for i, r in prior.items() if ((r["name"] == name or r["tip"] == tip) and r["name"] not in refs) or (r["name"] == name and r["presence"] == "absent"))
+                candidates = sorted(i for i, r in prior.items() if ((r["name"] == name or r["tip"] == tip) and r["name"] not in refs) or (r["name"] == name and r["presence"] == "absent") or name in r["previous_names"])
                 replay[bid] = {**after, "first_seen": stamp, "last_seen": stamp, "last_observation": observation["id"],
-                               "possible_predecessors": candidates, "identity_state": "unresolved" if candidates else "observed"}
+                               "possible_predecessors": candidates, "previous_names": [], "identity_state": "unresolved" if candidates else "observed"}
             else:
                 previous = replay[bid]
                 before = {k: previous[k] for k in ("name", "tip", "presence")}
@@ -316,7 +330,6 @@ def validate_history(state, records, observations):
     require(set(replay) == set(records), "missing branch history or record")
     for bid, expected in replay.items():
         require(all(records[bid][k] == v for k, v in expected.items()), "canonical branch contradicts replay")
-        require(not records[bid]["previous_names"], "rename history unsupported in this checkpoint")
 
 def collect_pages(fetch_page, max_pages=100):
     """Read-only adapter boundary. Callback returns (list of GitHub branch objects, has_next).
@@ -394,7 +407,7 @@ def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False):
             "last_coverage": last["coverage"] if last else "unavailable",
             "write_authorized": False}
 
-def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at):
+def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at, *, _rename_receipt=None):
     """Return a complete candidate mapping; input and host are unchanged."""
     validate(state)
     require(sha(expected_head), "expected canonical head required")
@@ -414,11 +427,26 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
     result["observations/runs/" + oid + ".json"] = obs
     prior = entries(result, "branches/records/")
     by_name = {r["name"]: (p, r) for p, r in prior if r["presence"] == "present"}
-    def event(kind, record, before):
+    def event(kind, record, before, **extra):
         eid = allocate("evt", result)
         result["history/events/" + eid + ".json"] = {"schema_version": 1, "id": eid, "repository_id": rid,
             "branch_id": record["id"], "observation_id": oid, "kind": kind, "recorded_at": recorded_at,
-            "before": before, "after": {"name": record["name"], "tip": record["tip"], "presence": record["presence"]}}
+            "before": before, "after": {"name": record["name"], "tip": record["tip"], "presence": record["presence"]}, **extra}
+    if _rename_receipt is not None:
+        receipt = deepcopy(_rename_receipt)
+        require(receipt["outcome"] == "verified", "rename is not verified")
+        receipt["result_observation_id"] = oid
+        result["operations/receipts/" + receipt["id"] + ".json"] = receipt
+        old, new = receipt["old_ref"], receipt["new_ref"]
+        require(old in by_name and new not in by_name and old not in obs["refs"]
+                and obs["refs"].get(new) == receipt["old_tip"], "rename readback mismatch")
+        path, record = by_name.pop(old)
+        require(record["id"] == receipt["branch_id"] and record["tip"] == receipt["old_tip"], "rename lineage mismatch")
+        before = {"name":old,"tip":record["tip"],"presence":"present"}
+        record["name"] = new
+        record["previous_names"] = list(dict.fromkeys(record["previous_names"] + [old]))
+        by_name[new] = (path,record)
+        event("renamed",record,before,operation_receipt_id=receipt["id"])
     for name, tip in sorted(obs["refs"].items()):
         branch_name(name); require(sha(tip), "invalid observed tip")
         if name in by_name:
@@ -431,7 +459,7 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
             bid = allocate("br", result)
             candidates = [r["id"] for _, r in prior if (r["name"] == name or r["tip"] == tip) and r["name"] not in obs["refs"]]
             # Reused names are never silently reattached, even if the tip is unchanged.
-            candidates += [r["id"] for _, r in prior if r["name"] == name and r["presence"] == "absent"]
+            candidates += [r["id"] for _, r in prior if (r["name"] == name and r["presence"] == "absent") or name in r["previous_names"]]
             record = {"schema_version": 1, "id": bid, "repository_id": rid, "name": name, "tip": tip,
                       "presence": "present", "system_branch": name == "A.R.C.H", "identity_state": "unresolved" if candidates else "observed",
                       "possible_predecessors": sorted(set(candidates)), "previous_names": [],
@@ -476,6 +504,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
     require(all(at >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "view predates workspace history")
+    require(all(at >= instant(d["recorded_at"]) for prefix in ("operations/requests/", "operations/receipts/") for _,d in entries(state,prefix)), "view predates operation history")
     by_branch = {}
     for path, event in entries(state, "history/events/"):
         by_branch.setdefault(event["branch_id"], []).append((path, event))
@@ -805,7 +834,7 @@ def validate_workspace_records(state, records, scopes):
 # Authority is externally established, never derived from a report or role label.
 AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
-                        "lifecycle_decision": "Approver"}
+                        "lifecycle_decision": "Approver", "rename_request": "Operator", "rename_result": "Operator"}
 
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
@@ -1066,9 +1095,9 @@ def validate_lifecycle(state, records, observations):
             require(e["before"] == e["after"] and e["before"]["presence"] == "present"
                     and receipt["refs"].get(e["before"]["name"]) == e["before"]["tip"],
                     "lifecycle decision changes or contradicts observed ref")
-            require(e["before"]["name"] == row["name"] and when >= instant(row["first_seen"]), "lifecycle identity mismatch")
+            require(when >= instant(row["first_seen"]), "lifecycle identity mismatch")
             observed_events = [o for _, o in entries(state, "history/events/")
-                               if o["branch_id"] == bid and o["kind"] in ("discovered", "tip_changed", "absent")
+                               if o["branch_id"] == bid and o["kind"] in ("discovered", "tip_changed", "absent", "renamed")
                                and instant(o["recorded_at"]) <= when]
             latest_fact = max(observed_events, key=lambda o: instant(o["recorded_at"]), default=None)
             require(latest_fact is not None and latest_fact["after"] == e["before"]
@@ -1306,6 +1335,155 @@ def collect_open_pr_pages(fetch_page, *, manifest, source_head, tip, recorded_at
     return {"provider_id": manifest["provider_id"], "repository": manifest["repository"],
             "source_head": source_head, "tip": tip, "recorded_at": recorded_at,
             "coverage": "partial" if limitations else "complete", "limitations": limitations, "items": items}
+
+
+OP_FIELDS = frozenset(("actor","authority_reference","expected_head","preflight_observation_id","reason","review"))
+
+def _rename_names(manifest, old, new, refs):
+    branch_name(old); branch_name(new)
+    protected = ("a.r.c.h", manifest["default_branch"].casefold())
+    require(old.casefold() not in protected and new.casefold() not in protected
+            and not new.casefold().startswith("a.r.c.h/"), "protected rename target")
+    require(old.casefold() != new.casefold(), "case-only rename unsupported")
+    for name in refs:
+        folded = name.casefold()
+        require(folded != new.casefold() and not folded.startswith(new.casefold()+"/")
+                and not new.casefold().startswith(folded+"/"), "destination collision")
+
+def _operation_common(record):
+    require(OP_FIELDS <= set(record) and record["kind"] == "rename" and
+            all(_nonblank(record[k]) for k in ("actor","authorization","authority_reference","reason","preservation_plan")),
+            "operation requires active contract and authority")
+    require(record["coverage"] == "complete" and record["preflight"] == "passed", "operation preflight incomplete")
+    _check_review(record["review"], record["expected_tip"], record["expected_tree"], instant(record["recorded_at"]))
+    require(record["dependency_review"] == [{"reference":record["review"]["checks"][k]["reference"],
+                "revision":record["expected_tip"]} for k in sorted(DEPENDENCY_CHECKS)], "dependency references mismatch")
+
+def _rename_expected_refs(request, before, canonical_head):
+    refs = deepcopy(before["refs"])
+    refs["A.R.C.H"] = canonical_head
+    refs[request["destination"]] = refs.pop(request["name"])
+    return refs
+
+def validate_operations(state, records, observations):
+    m = state["manifest.json"]
+    requests = {v["id"]:v for _,v in entries(state,"operations/requests/")}
+    results = {}
+    rename_events = {e["operation_receipt_id"]:e for _,e in entries(state,"history/events/") if e["kind"]=="renamed"}
+    for q in requests.values():
+        _operation_common(q)
+        require(q["record_type"]=="request" and q["branch_id"] in records, "invalid operation request")
+        before = observations.get(q["preflight_observation_id"])
+        require(before is not None and before["coverage"]=="complete" and before["refs"].get(q["name"])==q["expected_tip"]
+                and instant(before["recorded_at"])<=instant(q["recorded_at"]), "request lacks complete preflight observation")
+        require(instant(q["review"]["recorded_at"]) >= instant(before["recorded_at"]), "dependency review predates preflight")
+        _rename_names(m,q["name"],q["destination"],before["refs"])
+        facts = [e for _,e in entries(state,"history/events/") if e["branch_id"]==q["branch_id"]
+                 and e["kind"] in ("discovered","tip_changed","absent","renamed")
+                 and instant(e["recorded_at"])<=instant(q["recorded_at"])]
+        latest = max(facts,key=lambda e:instant(e["recorded_at"]),default=None)
+        require(latest is not None and latest["after"]=={"name":q["name"],"tip":q["expected_tip"],"presence":"present"},
+                "request does not bind stable historical identity")
+    for p in (v for _,v in entries(state,"operations/receipts/")):
+        _operation_common(p)
+        require(p["record_type"]=="receipt" and p["request_id"] in requests and p["request_id"] not in results,
+                "receipt requires one unique request")
+        q = requests[p["request_id"]]
+        shared = ("repository_id","branch_id","name","destination","expected_tip","expected_tree","kind","dependency_review",
+                  "coverage","preservation_plan","expected_side_effects","authorization","actor","reason","review","preflight_observation_id")
+        require(all(p[k]==q[k] for k in shared) and instant(p["recorded_at"])>instant(q["recorded_at"]), "receipt contradicts request")
+        require(p["old_ref"]==q["name"] and p["old_tip"]==q["expected_tip"],"receipt old target mismatch")
+        if p["outcome"]=="verified":
+            require(p["provider_outcome"]=="succeeded" and p["side_effects_verified"] is True and _nonblank(p["native_reference"])
+                    and p["new_ref"]==q["destination"] and p["new_tip"]==q["expected_tip"] and p["new_tree"]==q["expected_tree"]
+                    and bool(p["readback"]), "unverified native outcome")
+            obs = observations.get(p["result_observation_id"])
+            require(obs is not None and obs["coverage"]=="complete" and obs["expected_head"]==p["expected_head"]
+                    and obs["recorded_at"]==p["recorded_at"] and obs["refs"]==_rename_expected_refs(q,observations[q["preflight_observation_id"]],p["expected_head"]),
+                    "rename post-operation inventory mismatch")
+            e = rename_events.pop(p["id"],None)
+            require(e is not None and e["branch_id"]==q["branch_id"] and e["observation_id"]==obs["id"]
+                    and e["before"]=={"name":q["name"],"tip":q["expected_tip"],"presence":"present"}
+                    and e["after"]=={"name":q["destination"],"tip":q["expected_tip"],"presence":"present"},"rename history missing")
+        else:
+            require(p["result_observation_id"] is None and p["id"] not in rename_events, "failed/unresolved rename changes identity")
+            require(p["outcome"]!="failed" or p["provider_outcome"]=="failed", "failed outcome lacks provider failure")
+        results[p["request_id"]]=p
+    require(not rename_events,"rename event has no verified operation receipt")
+
+def prepare_rename_request(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
+                           expected_tree, destination, actor, authorization, reason, review,
+                           preservation_plan, expected_side_effects, recorded_at, verifier):
+    m,row = _report_target(state,provider_id,repository,expected_head,branch_id,expected_tip,recorded_at)
+    require(row["tip"]==expected_tip and sha(expected_tree), "rename target drift")
+    lib = repository_library(state,expected_head,recorded_at)
+    projected = next(x for x in lib["branches"] if x["id"]==branch_id)
+    require(lib["coverage"]=="complete" and projected["current_presence"]=="present" and projected["freshness"]=="fresh"
+            and row["identity_state"]=="observed" and row["restrictions"] not in ("Frozen","Read-only","Protected"), "rename target unresolved or restricted")
+    requests = [v for _,v in entries(state,"operations/requests/")]
+    receipts = {v["request_id"]:v for _,v in entries(state,"operations/receipts/")}
+    require(all(q["id"] in receipts and receipts[q["id"]]["outcome"]!="unresolved" for q in requests),
+            "prior operation requires reconciliation")
+    before = state[lib["observation_path"]]
+    _rename_names(m,row["name"],destination,before["refs"])
+    _check_review(review,expected_tip,expected_tree,instant(recorded_at))
+    require(instant(review["recorded_at"])>=instant(before["recorded_at"]), "stale dependency review")
+    result = deepcopy(state)
+    oid = allocate("op",result)
+    q = {"schema_version":1,"id":oid,"repository_id":m["id"],"branch_id":branch_id,"record_type":"request",
+         "name":row["name"],"expected_tip":expected_tip,"expected_tree":expected_tree,"kind":"rename","destination":destination,
+         "dependency_review":[{"reference":review["checks"][k]["reference"],"revision":expected_tip} for k in sorted(DEPENDENCY_CHECKS)],
+         "coverage":"complete","preservation_plan":preservation_plan,"expected_side_effects":deepcopy(expected_side_effects),
+         "authorization":authorization,"recorded_at":recorded_at,"preflight":"passed","actor":actor,"expected_head":expected_head,
+         "preflight_observation_id":before["id"],"reason":reason,"review":deepcopy(review)}
+    q["authority_reference"] = require_authority(verifier,operation="rename_request",manifest=m,actor=actor,
+        authorization=authorization,expected_head=expected_head,branch_id=branch_id,expected_tip=expected_tip,
+        recorded_at=recorded_at,payload={k:v for k,v in q.items() if k!="id"})
+    result["operations/requests/"+oid+".json"]=q
+    validate(result)
+    return result
+
+def prepare_rename_result(state, *, provider_id, repository, expected_head, request_id, recorded_at,
+                          snapshot, native_method, native_reference, provider_outcome, new_tree,
+                          side_effects_verified, readback, verifier):
+    """Reconcile an externally executed native operation; never call a provider.
+
+    The trusted verifier must independently check current authority, actual native
+    operation evidence, complete refs/tree and provider-managed side effects.
+    """
+    validate(state)
+    q=state.get("operations/requests/"+str(request_id)+".json")
+    require(q is not None and ident(request_id,"op"),"unknown rename request")
+    m,row=_report_target(state,provider_id,repository,expected_head,q["branch_id"],q["expected_tip"],recorded_at)
+    require(not any(p["request_id"]==request_id for _,p in entries(state,"operations/receipts/")),"request already reconciled")
+    require(type(side_effects_verified) is bool and type(snapshot) is dict and type(readback) is list, "invalid result evidence")
+    before=state["observations/runs/"+q["preflight_observation_id"]+".json"]
+    latest=max((v for _,v in entries(state,"observations/runs/")),key=lambda v:instant(v["recorded_at"]))
+    refs=snapshot.get("refs",{})
+    require(type(refs) is dict,"invalid readback refs")
+    complete=snapshot.get("coverage")=="complete" and not snapshot.get("limitations") and type(snapshot.get("pages")) is int and snapshot["pages"]>0
+    verified=(provider_outcome=="succeeded" and complete and latest["id"]==before["id"]
+              and row["name"]==q["name"] and row["tip"]==q["expected_tip"]
+              and refs==_rename_expected_refs(q,before,expected_head) and new_tree==q["expected_tree"]
+              and side_effects_verified and _nonblank(native_reference) and bool(readback))
+    # A failed provider response alone is not proof that no change happened.
+    unchanged=complete and refs=={**before["refs"],"A.R.C.H":expected_head} and new_tree==q["expected_tree"]
+    outcome="verified" if verified else "failed" if provider_outcome=="failed" and unchanged and side_effects_verified and bool(readback) else "unresolved"
+    result=deepcopy(state)
+    p={**deepcopy(q),"id":allocate("op",result),"record_type":"receipt","request_id":request_id,
+       "recorded_at":recorded_at,"expected_head":expected_head,"outcome":outcome,"old_ref":q["name"],"old_tip":q["expected_tip"],
+       "new_ref":q["destination"] if q["destination"] in refs else None,
+       "new_tip":refs.get(q["destination"]),"new_tree":new_tree,"readback":deepcopy(readback),
+       "native_method":native_method,"native_reference":native_reference,"provider_outcome":provider_outcome,
+       "result_observation_id":None,"side_effects_verified":side_effects_verified}
+    p["authority_reference"]=require_authority(verifier,operation="rename_result",manifest=m,actor=q["actor"],
+       authorization=q["authorization"],expected_head=expected_head,branch_id=q["branch_id"],expected_tip=q["expected_tip"],
+       recorded_at=recorded_at,payload={"receipt":{k:v for k,v in p.items() if k not in ("id","authority_reference")},"snapshot":snapshot})
+    if verified:
+        return prepare_observation(state,snapshot,provider_id,expected_head,recorded_at,_rename_receipt=p)
+    result["operations/receipts/"+p["id"]+".json"]=p
+    validate(result)
+    return result
 
 def historical_context(state, source_head, generated_at, *, query="", limit=100):
     """Find recorded history without fetching, restoring or executing old code."""
