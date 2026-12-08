@@ -650,3 +650,120 @@ def verify_consumer(store, *, provider_id, repository, expected_head, expected_i
             "library": library, "workspace": workspace,
             "observation_required": library["coverage"] != "complete" or library["freshness"] != "fresh",
             "live_provider_verified": False}
+
+
+def _historical_input(store, source_head, branch_id, revision, recorded_at):
+    core.require(isinstance(store, BareGitStore) and core.sha(source_head) and core.sha(revision), "invalid historical target")
+    core.require(store.head() == source_head, "canonical revision drift")
+    state = load_tree(store.tree(source_head))
+    row = core.inspect_library_record(state, source_head, recorded_at, branch_id)
+    known = {row["tip"]}
+    for event in row["history"]:
+        for fact in (event["before"], event["after"]):
+            if fact:
+                known.add(fact["tip"])
+    core.require(revision in known, "revision not recorded for selected identity")
+    return state, row
+
+def _historical_commit(store, revision):
+    try:
+        kind = store.git("cat-file", "-t", revision).decode("ascii").strip()
+        if kind != "commit":
+            return {"status": "unavailable", "reason": "recorded object is not a commit"}
+        tree = store.git("rev-parse", revision + "^{tree}").decode("ascii").strip()
+        core.require(core.sha(tree), "invalid historical tree")
+        store.git("cat-file", "-e", tree)
+        return {"status": "commit_and_root_tree_available", "tree": tree}
+    except subprocess.CalledProcessError:
+        return {"status": "unavailable", "reason": "commit or root tree not available in supplied store"}
+
+def _historical_entries(store, revision, max_entries):
+    # No checkout, diff drivers, filters, submodule recursion or code execution.
+    rows = {}
+    for item in store.git("ls-tree", "-r", "-z", "--full-tree", revision).split(b"\0"):
+        if not item:
+            continue
+        if len(rows) >= max_entries:
+            return rows, False
+        meta, name = item.split(b"\t", 1)
+        mode, kind, oid = meta.decode("ascii").split()
+        path = name.decode("utf-8", errors="strict")
+        core.require(core.sha(oid) and path not in rows, "invalid source tree entry")
+        rows[path] = {"mode": mode, "kind": kind, "oid": oid}
+    return rows, True
+
+def inspect_historical_source(store, *, source_head, branch_id, revision, recorded_at,
+                              path=None, max_bytes=262144, max_entries=10000):
+    """Read only an exact recorded commit, optionally one literal regular text file.
+
+    Availability here means local object availability, not provider reachability
+    or a durable backup. No automatic fetch or ref recreation is performed.
+    """
+    core.require(type(max_bytes) is int and 0 < max_bytes <= 1048576 and
+                 type(max_entries) is int and 0 < max_entries <= 100000, "invalid inspection bounds")
+    core.require(path is None or (type(path) is str and path and all(x not in ("", ".", "..") for x in path.split("/"))
+                 and "\\" not in path and not any(ord(c) < 32 or ord(c) == 127 for c in path)), "invalid literal path")
+    state, row = _historical_input(store, source_head, branch_id, revision, recorded_at)
+    result = {"repository": state["manifest.json"]["repository"], "source_head": source_head,
+              "branch_id": branch_id, "record_path": row["record_path"], "revision": revision,
+              "recorded_at": recorded_at, "availability": _historical_commit(store, revision),
+              "provider_reachability": "unverified", "advisory_only": True, "file": None}
+    if result["availability"]["status"] != "unavailable" and path is not None:
+        try:
+            entries, complete = _historical_entries(store, revision, max_entries)
+            entry = entries.get(path)
+            file = {"path": path, "status": "unavailable"}
+            if entry is None:
+                file["reason"] = "path absent from tree" if complete else "entry bound reached; path unresolved"
+            elif entry["kind"] != "blob" or entry["mode"] not in ("100644", "100755"):
+                file["reason"] = "not a regular file"
+            else:
+                size = int(store.git("cat-file", "-s", entry["oid"]).decode().strip())
+                file["size"] = size
+                file["blob"] = entry["oid"]
+                if size > max_bytes:
+                    file["reason"] = "byte bound reached"
+                else:
+                    content = store.git("cat-file", "blob", entry["oid"])
+                    if b"\0" in content:
+                        file["reason"] = "binary content"
+                    else:
+                        try:
+                            file.update(status="available", content=content.decode("utf-8"))
+                        except UnicodeError:
+                            file["reason"] = "non-UTF-8 content"
+            result["file"] = file
+        except (subprocess.CalledProcessError, UnicodeError):
+            result["file"] = {"path": path, "status": "unavailable", "reason": "tree or blob unavailable"}
+    core.require(store.head() == source_head, "canonical revision drift during inspection")
+    return result
+
+def compare_historical_sources(store, *, source_head, left_branch_id, left_revision,
+                               right_branch_id, right_revision, recorded_at, max_entries=10000):
+    """Compare exact recorded trees by literal path, blob and mode. Never run source."""
+    core.require(type(max_entries) is int and 0 < max_entries <= 100000, "invalid comparison bound")
+    _historical_input(store, source_head, left_branch_id, left_revision, recorded_at)
+    _historical_input(store, source_head, right_branch_id, right_revision, recorded_at)
+    left = _historical_commit(store, left_revision)
+    right = _historical_commit(store, right_revision)
+    result = {"source_head": source_head, "left_branch_id": left_branch_id, "left_revision": left_revision,
+              "right_branch_id": right_branch_id, "right_revision": right_revision,
+              "left_availability": left, "right_availability": right, "recorded_at": recorded_at,
+              "coverage": "unavailable", "changes": [], "provider_reachability": "unverified",
+              "advisory_only": True, "root_cause": "not_established"}
+    if all(x["status"] != "unavailable" for x in (left, right)):
+        try:
+            a, ac = _historical_entries(store, left_revision, max_entries)
+            b, bc = _historical_entries(store, right_revision, max_entries)
+            result["coverage"] = "complete" if ac and bc else "partial"
+            for path in sorted(set(a) | set(b)):
+                if a.get(path) == b.get(path):
+                    continue
+                # Under partial coverage, only compare two actually seen entries.
+                if path not in a and not ac or path not in b and not bc:
+                    continue
+                result["changes"].append({"path": path, "before": a.get(path), "after": b.get(path)})
+        except (subprocess.CalledProcessError, UnicodeError):
+            result.update(coverage="unavailable", changes=[])
+    core.require(store.head() == source_head, "canonical revision drift during comparison")
+    return result

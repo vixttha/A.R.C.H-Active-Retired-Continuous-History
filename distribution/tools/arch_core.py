@@ -927,6 +927,16 @@ def report_projection(state, generated_at):
             gaps.append("report_stale")
         if status == "accepted" and p["proposed_field"] in ("purpose", "activity", "completion") and row[p["proposed_field"]] != p["proposed_value"]:
             gaps.append("accepted_classification_changed")
+        if status == "accepted" and p["proposed_field"] not in ("purpose", "activity", "completion"):
+            member = latest_memberships(state).get(p["branch_id"])
+            decision = state[last["decision_path"]]
+            if member is None or not _extended(member, WORKSPACE_DECISION_FIELDS):
+                gaps.append("accepted_workspace_context_changed")
+            elif p["proposed_field"] == "membership":
+                if member["id"] != decision["id"]:
+                    gaps.append("accepted_workspace_context_changed")
+            elif decision["id"] not in member["scope_ids"] or member["state"] != "Participating":
+                gaps.append("accepted_workspace_context_changed")
         if status in ("pending", "unresolved", "accepted") and p["proposed_field"] in ("purpose", "activity", "completion", "membership"):
             others = [q for q in proposals.values() if q["id"] != p["id"] and
                       (q["branch_id"], q["expected_tip"], q["proposed_field"]) ==
@@ -1382,6 +1392,47 @@ def route_workspace(state, source_head, generated_at, *, query="", include_unres
     return {"advisory_only": True, "coverage": view["coverage"], "match_count": len(matched),
             "branches": matched[:limit], "library_matches": historical["branches"],
             "library_match_count": historical["match_count"]}
+
+
+def workspace_relationship_analysis(state, source_head, generated_at):
+    """Advisory graph of currently supported work; no inferred execution order.
+
+    A scope declaration is not a proven integration dependency. Unresolved
+    targets and historical scopes remain visible, not silently promoted.
+    """
+    view = workspace_view(state, source_head, generated_at)
+    current = {r["branch_id"]: r for r in view["participating"]}
+    edges = []
+    adjacency = {bid: set() for bid in current}
+    for row in view["participating"]:
+        for scope in row["scopes"]:
+            active = scope["head"] == row["tip"] and scope["release_condition"] in ("Unreleased", "Mixed")
+            for relation in scope.get("relationships", []):
+                target = relation["branch_id"]
+                supported = active and target in current
+                edge = {"from": row["branch_id"], "to": target, "kind": relation["kind"],
+                        "scope_path": scope["path"], "evidence": deepcopy(relation["evidence"]),
+                        "status": "current_recorded_claim" if supported else "requires_reconciliation"}
+                edges.append(edge)
+                if supported and relation["kind"] == "depends_on":
+                    adjacency[row["branch_id"]].add(target)
+    # Iterative traversal avoids recursion on long branch chains.
+    cycles = []
+    for start in sorted(adjacency):
+        seen = set()
+        todo = list(adjacency[start])
+        while todo:
+            node = todo.pop()
+            if node in seen:
+                continue
+            seen.add(node)
+            todo.extend(adjacency[node] - seen)
+        if start in seen:
+            cycles.append(start)
+    return {"source_head": source_head, "generated_at": generated_at, "coverage": "recorded_claims_only",
+            "edges": sorted(edges, key=lambda e: (e["from"], e["to"], e["kind"], e["scope_path"])),
+            "possible_cycle_branch_ids": cycles, "advisory_only": True,
+            "integration_order": "not_established", "execution_authorized": False}
 
 def render_workspace(view):
     lines = ["# Workspace Branch Coordination", "", "Derived navigation; one current unreleased workspace per repository.",
