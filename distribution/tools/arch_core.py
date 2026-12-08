@@ -221,7 +221,7 @@ def validate(state):
             instant(record.get("recorded_at"))
         elif prefix == "history/events/":
             require(ident(record.get("branch_id"), "br") and ident(record.get("observation_id"), "obs")
-                    and record.get("kind") in ("discovered", "tip_changed", "absent"), "invalid event")
+                    and record.get("kind") in ("discovered", "tip_changed", "absent", "classification", "retirement", "reinstatement", "correction"), "invalid event")
             instant(record.get("recorded_at"))
         elif prefix == "workspace/memberships/":
             require(record.get("workspace_id") == m["workspace_id"] and ident(record.get("branch_id"), "br")
@@ -254,6 +254,7 @@ def validate(state):
             require(bool(r["scope_ids"]), "participation requires work scope")
     validate_history(state, records, obs)
     validate_workspace_records(state, records, scopes)
+    validate_lifecycle(state, records, obs)
     return True
 
 
@@ -264,7 +265,8 @@ def validate_history(state, records, observations):
     seen_times = set()
     by_obs = {}
     for _, event in entries(state, "history/events/"):
-        by_obs.setdefault(event["observation_id"], []).append(event)
+        if event["kind"] in ("discovered", "tip_changed", "absent"):
+            by_obs.setdefault(event["observation_id"], []).append(event)
     replay = {}
     for observation in ordered:
         when = instant(observation["recorded_at"])
@@ -419,6 +421,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     latest = max(observations.values(), key=lambda r: instant(r["recorded_at"]), default=None)
     require(latest is None or at >= instant(latest["recorded_at"]), "view predates observation")
     require(at >= instant(manifest["installed_at"]), "view predates installation")
+    require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
     by_branch = {}
     for path, event in entries(state, "history/events/"):
         by_branch.setdefault(event["branch_id"], []).append((path, event))
@@ -461,11 +464,12 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             "observation_limitations": deepcopy(receipt["limitations"]),
             "history": [{"path": p, "id": e["id"], "kind": e["kind"], "recorded_at": e["recorded_at"],
                          "before": deepcopy(e["before"]), "after": deepcopy(e["after"]),
-                         "observation_path": "observations/runs/" + e["observation_id"] + ".json"}
+                         "observation_path": "observations/runs/" + e["observation_id"] + ".json",
+                         **({"decision": deepcopy(e)} if e["kind"] in LIFECYCLE_KINDS else {})}
                         for p, e in history],
             "source_reference": {"repository": manifest["repository"], "commit": record["tip"],
                                  "reachability": "unverified"},
-            "classification_provenance": "recorded_not_authenticated",
+            "classification_provenance": "decision_recorded_not_authenticated" if any(e["kind"] in LIFECYCLE_KINDS for _, e in history) else "recorded_not_authenticated",
             "relationship_status": "not_evaluated",
             "context_status": "not_recorded"
         })
@@ -518,6 +522,11 @@ def search_library(state, source_head, generated_at, *, query="", filters=None,
             for transition in (event["before"], event["after"]):
                 if transition:
                     values.extend(transition.values())
+            if "decision" in event:
+                decision = event["decision"]
+                values.extend([decision["reason"], decision["lessons"] or "", decision["tree"]])
+                values.extend(decision["before_classification"].values())
+                values.extend(decision["after_classification"].values())
         haystack = "\n".join(values).casefold()
         if all(term in haystack for term in terms):
             matches.append(row)
@@ -697,6 +706,168 @@ def validate_workspace_records(state, records, scopes):
         elif member["state"] == "Not Participating":
             last_current.pop(branch["id"], None)
         previous[branch["id"]] = member
+
+
+CLASSIFICATION_FIELDS = ("purpose", "disposition", "historical_role", "activity",
+                         "completion", "integration", "restrictions")
+LIFECYCLE_KINDS = ("classification", "retirement", "reinstatement", "correction")
+DEPENDENCY_CHECKS = ("open_pull_requests", "unmerged_work", "branch_relationships",
+                     "workflow_automation", "scripts", "configuration", "documentation",
+                     "deployment", "provider_side_effects")
+
+def classifications(record):
+    return {k: record[k] for k in CLASSIFICATION_FIELDS}
+
+def lifecycle_events(state, branch_id):
+    return sorted((e for _, e in entries(state, "history/events/") if e["branch_id"] == branch_id
+                   and e["kind"] in LIFECYCLE_KINDS), key=lambda e: (instant(e["recorded_at"]), e["id"]))
+
+def _check_review(review, tip, tree, when):
+    require(review is not None and review["tip"] == tip and review["tree"] == tree,
+            "retirement requires revision-bound dependency review")
+    require(instant(review["recorded_at"]) <= when and review["coverage"] == "complete"
+            and not review["limitations"], "dependency review incomplete")
+    require(set(review["checks"]) == set(DEPENDENCY_CHECKS) and
+            all(v["outcome"] == "clear" and _nonblank(v["reference"]) for v in review["checks"].values()),
+            "unresolved dependency or unmerged work")
+
+def validate_lifecycle(state, records, observations):
+    m = state["manifest.json"]
+    memberships = {d["id"]: d for _, d in entries(state, "workspace/memberships/")}
+    for bid, row in records.items():
+        events = lifecycle_events(state, bid)
+        previous = None
+        retired = None
+        known = {}
+        for e in events:
+            when = instant(e["recorded_at"])
+            receipt = observations[e["observation_id"]]
+            eligible = [o for o in observations.values() if instant(o["recorded_at"]) <= when]
+            require(bool(eligible) and max(eligible, key=lambda o: instant(o["recorded_at"]))["id"] == receipt["id"],
+                    "lifecycle decision does not reference latest observation at decision time")
+            require(e["before"] == e["after"] and e["before"]["presence"] == "present"
+                    and receipt["refs"].get(e["before"]["name"]) == e["before"]["tip"],
+                    "lifecycle decision changes or contradicts observed ref")
+            require(e["before"]["name"] == row["name"] and when >= instant(row["first_seen"]), "lifecycle identity mismatch")
+            require(previous is None or when > instant(previous["recorded_at"]), "lifecycle time must advance")
+            require(e["previous_lifecycle_id"] == (previous["id"] if previous else None), "lifecycle ancestry mismatch")
+            require(previous is None or e["before_classification"] == previous["after_classification"], "lifecycle chain mismatch")
+            require(all(_nonblank(e[k]) for k in ("actor", "authorization", "reason")) and bool(e["evidence"]), "decision provenance required")
+            _check_evidence(e["evidence"], when, e["before"]["tip"])
+            require(e["occurred_at"] is None or instant(e["occurred_at"]) <= when, "event occurrence postdates recording")
+            before, after = e["before_classification"], e["after_classification"]
+            require(before != after or e["kind"] == "correction", "empty lifecycle change")
+            protected = e["before"]["name"] in ("A.R.C.H", m["default_branch"])
+            if e["kind"] == "retirement":
+                require(not protected and before["disposition"] != "Retired" and after["disposition"] == "Retired", "invalid retirement")
+                require(receipt["coverage"] == "complete", "retirement requires complete observation")
+                _check_review(e["dependency_review"], e["before"]["tip"], e["tree"], when)
+                require(instant(e["dependency_review"]["recorded_at"]) >= instant(receipt["recorded_at"]), "dependency review predates observation")
+                require(_nonblank(e["preservation_plan"]), "preservation plan required")
+                member = memberships.get(e["workspace_membership_id"])
+                require(member is not None and member["branch_id"] == bid and member["state"] == "Not Participating"
+                        and member.get("basis") == "withdrawn" and member["recorded_at"] == e["recorded_at"]
+                        and member.get("expected_head") == e["expected_head"] and member.get("expected_tip") == e["before"]["tip"]
+                        and member["authorization"] == e["authorization"], "retirement requires reconciled workspace withdrawal")
+                require(e["replacement_branch_id"] is None or (e["replacement_branch_id"] in records and e["replacement_branch_id"] != bid), "invalid replacement")
+                require(e["retirement_id"] is None and e["corrects"] is None, "invalid retirement links")
+                retired = e
+            elif e["kind"] == "reinstatement":
+                require(not protected and before["disposition"] == "Retired" and after["disposition"] in ("Active", "Legacy"), "invalid reinstatement")
+                require(retired is not None and e["retirement_id"] == retired["id"], "reinstatement requires recorded retirement")
+                require(e["corrects"] is None, "invalid reinstatement correction")
+                retired = None
+            else:
+                require(before["disposition"] != "Retired" or after["disposition"] == "Retired", "retired branch requires reinstatement")
+                require(after["disposition"] != "Retired" or before["disposition"] == "Retired", "retirement requires explicit transition")
+                require(e["retirement_id"] is None, "invalid retirement reference")
+                if e["kind"] == "correction":
+                    require(e["corrects"] in known, "correction requires earlier lifecycle event")
+                else:
+                    require(e["corrects"] is None, "unexpected correction reference")
+            if e["kind"] != "retirement":
+                require(all(e[k] is None for k in ("dependency_review", "preservation_plan", "workspace_membership_id", "replacement_branch_id", "lessons")),
+                        "retirement-only context outside retirement")
+            previous = e
+            known[e["id"]] = e
+        if previous:
+            require(classifications(row) == previous["after_classification"], "canonical classification contradicts lifecycle history")
+        # An accepted participation decision after retirement requires a prior
+        # reinstatement. Keep older participating decisions as history.
+        for member in memberships.values():
+            if member["branch_id"] != bid or member["state"] != "Participating":
+                continue
+            prior = [e for e in events if instant(e["recorded_at"]) <= instant(member["recorded_at"])]
+            require(not prior or prior[-1]["after_classification"]["disposition"] != "Retired",
+                    "participation while retired")
+
+def prepare_lifecycle_decision(state, *, provider_id, repository, expected_head,
+                               branch_id, expected_tip, expected_tree, expected_previous,
+                               kind, changes, actor, authorization, reason, evidence,
+                               recorded_at, occurred_at=None, dependency_review=None,
+                               preservation_plan=None, replacement_branch_id=None,
+                               lessons=None, corrects=None, retirement_id=None,
+                               expected_membership=None, stale_after_seconds=604800):
+    """Stage authorized metadata decisions; never perform a provider ref operation.
+
+    Approval and dependency references are external claims, not credentials or
+    independently verified host facts. Isolated publication verifies tip/tree.
+    """
+    validate(state)
+    m = state["manifest.json"]
+    require(type(provider_id) is int and provider_id == m["provider_id"] and repository == m["repository"], "repository identity mismatch")
+    require(sha(expected_head) and sha(expected_tip) and sha(expected_tree) and ident(branch_id, "br"), "invalid lifecycle target")
+    require(kind in LIFECYCLE_KINDS, "unsupported lifecycle operation")
+    require(type(changes) is dict and bool(changes) and set(changes) <= set(CLASSIFICATION_FIELDS), "invalid classification changes")
+    require(all(_nonblank(x) for x in (actor, authorization, reason)), "explicit authority provenance required")
+    when = instant(recorded_at)
+    require(all(when > instant(e["recorded_at"]) for _, e in entries(state, "history/events/") if e["kind"] in LIFECYCLE_KINDS),
+            "decision predates existing lifecycle history")
+    require(all(when >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "decision predates workspace history")
+    row = inspect_library_record(state, expected_head, recorded_at, branch_id, stale_after_seconds)
+    require(row["tip"] == expected_tip and row["current_presence"] == "present" and row["freshness"] == "fresh"
+            and row["identity_state"] == "observed", "lifecycle target unresolved or stale")
+    history = lifecycle_events(state, branch_id)
+    require(expected_previous == (history[-1]["id"] if history else None), "stale lifecycle decision")
+    result = deepcopy(state)
+    member_id = None
+    if kind == "retirement":
+        require(row["name"] not in ("A.R.C.H", m["default_branch"]), "protected branch")
+        # Explicit withdrawal is scoped to this decision, not an inferred release.
+        result = prepare_workspace_decision(result, provider_id=provider_id, repository=repository,
+                     expected_head=expected_head, branch_id=branch_id, expected_tip=expected_tip,
+                     expected_previous=expected_membership, membership="Not Participating",
+                     scopes=[], actor=actor, authorization=authorization, reason=reason,
+                     evidence=[{"source": actor, "reference": authorization, "revision": expected_head,
+                                "kind": "owner_declaration", "recorded_at": recorded_at}],
+                     recorded_at=recorded_at, basis="withdrawn", stale_after_seconds=stale_after_seconds)
+        member_id = latest_memberships(result)[branch_id]["id"]
+    else:
+        require(expected_membership is None, "unexpected membership change")
+    current = result[row["record_path"]]
+    before = classifications(current)
+    after = {**before, **deepcopy(changes)}
+    current.update(after)
+    eid = allocate("evt", result)
+    ref = {k: row[k] for k in ("name", "tip", "presence")}
+    event = {"schema_version": 1, "id": eid, "repository_id": m["id"], "branch_id": branch_id,
+             "observation_id": row["last_observation"], "kind": kind, "recorded_at": recorded_at,
+             "before": ref, "after": deepcopy(ref), "actor": actor, "authorization": authorization,
+             "reason": reason, "expected_head": expected_head, "tree": expected_tree, "occurred_at": occurred_at,
+             "before_classification": before, "after_classification": after,
+             "previous_lifecycle_id": expected_previous, "corrects": corrects, "retirement_id": retirement_id,
+             "workspace_membership_id": member_id, "dependency_review": deepcopy(dependency_review),
+             "preservation_plan": preservation_plan, "replacement_branch_id": replacement_branch_id,
+             "lessons": lessons, "evidence": deepcopy(evidence)}
+    result["history/events/" + eid + ".json"] = event
+    validate(result)
+    return result
+
+def historical_context(state, source_head, generated_at, *, query="", limit=100):
+    """Find recorded history without fetching, restoring or executing old code."""
+    result = search_library(state, source_head, generated_at, query=query, limit=limit)
+    return {**result, "advisory_only": True, "source_reachability": "unverified",
+            "historical_evidence_is_not_current_authority": True}
 
 def latest_memberships(state):
     result = {}

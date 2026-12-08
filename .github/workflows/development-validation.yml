@@ -1,7 +1,7 @@
 name: A.R.C.H development validation
 on:
   push:
-    branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4']
+    branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4', 'development/v0.0.0.5']
 permissions:
   contents: read
 jobs:
