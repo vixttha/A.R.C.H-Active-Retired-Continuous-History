@@ -1,0 +1,11 @@
+{
+  "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+  "provider_id": 1478127836,
+  "source_revision": "0af1359131119b16bd2ddfc1a486fdf48efb2f41",
+  "expected_event_before": "0af1359131119b16bd2ddfc1a486fdf48efb2f41",
+  "name": "arch-validation/native-after-v0.0.0.9",
+  "destination": "arch-validation/native-integrated-v0.0.0.9",
+  "tip": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+  "tree": "c842e9c3d6771d0da01e99e8e3f650fcaef5272a",
+  "authorization": "Owner-approved canonical self-installation and dedicated live native rename validation; one attempt; preserve all other refs"
+}
