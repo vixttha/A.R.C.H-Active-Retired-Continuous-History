@@ -31,12 +31,194 @@
         "Unreleased",
         "Released",
         "Mixed",
-        "Unknown"
+        "Unknown",
+        "Not Applicable"
       ]
     },
     "description": {
       "type": "string",
       "minLength": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "integration": {
+      "enum": [
+        "Unknown",
+        "Unintegrated",
+        "Partially Integrated",
+        "Integrated"
+      ]
+    },
+    "work_condition": {
+      "enum": [
+        "Unknown",
+        "In Progress",
+        "Paused",
+        "Blocked",
+        "Awaiting Review",
+        "Incomplete",
+        "Complete"
+      ]
+    },
+    "release_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "kind": {
+            "enum": [
+              "owner_declaration",
+              "host_evidence"
+            ]
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "source",
+          "reference",
+          "revision",
+          "kind",
+          "recorded_at"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "context_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "kind": {
+            "enum": [
+              "owner_declaration",
+              "host_evidence"
+            ]
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "source",
+          "reference",
+          "revision",
+          "kind",
+          "recorded_at"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "next_context": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "branch_id": {
+            "type": "string",
+            "pattern": "^br_[0-9a-f]{32}$"
+          },
+          "kind": {
+            "enum": [
+              "depends_on",
+              "related",
+              "possible_overlap"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "kind": {
+                "enum": [
+                  "owner_declaration",
+                  "host_evidence"
+                ]
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "source",
+              "reference",
+              "revision",
+              "kind",
+              "recorded_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "branch_id",
+          "kind",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
     }
   },
   "required": [
@@ -49,5 +231,6 @@
     "release_condition",
     "description"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Initial v1 contract extended for workspace coordination before release. Legacy draft records remain readable but cannot establish supported participation."
 }

@@ -92,7 +92,8 @@ class CoreTests(unittest.TestCase):
         state["workspace/scopes/" + sid + ".json"] = {"schema_version": 1, "id": sid, "repository_id": m["id"], "branch_id": r["id"], "base": SHA, "head": NEXT, "release_condition": "Unreleased", "description": "fixture only"}
         state["workspace/memberships/" + mid + ".json"] = {"schema_version": 1, "id": mid, "repository_id": m["id"], "workspace_id": m["workspace_id"], "branch_id": r["id"], "state": "Participating", "decision_status": "accepted", "authorization": "synthetic owner fixture", "scope_ids": [sid], "recorded_at": T2}
         views = core.generate_views(state, SHA, T3)
-        self.assertEqual(len(json.loads(views["views/workspace-index.json"])["participating"]), 1)
+        self.assertEqual(len(json.loads(views["views/workspace-index.json"])["participating"]), 0)
+        self.assertEqual(len(json.loads(views["views/workspace-index.json"])["unresolved"]), 3)
         del state["workspace/scopes/" + sid + ".json"]
         with self.assertRaises(ValueError):
             core.generate_views(state, SHA, T3)

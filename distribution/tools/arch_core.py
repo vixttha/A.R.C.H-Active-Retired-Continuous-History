@@ -232,7 +232,7 @@ def validate(state):
             instant(record.get("recorded_at"))
         elif prefix == "workspace/scopes/":
             require(ident(record.get("branch_id"), "br") and sha(record.get("base")) and sha(record.get("head"))
-                    and record.get("release_condition") in ("Unreleased", "Released", "Mixed", "Unknown")
+                    and record.get("release_condition") in ("Unreleased", "Released", "Mixed", "Unknown", "Not Applicable")
                     and isinstance(record.get("description"), str) and bool(record["description"].strip()), "invalid scope")
     records = {r["id"]: r for _, r in entries(state, "branches/records/")}
     obs = {r["id"]: r for _, r in entries(state, "observations/runs/")}
@@ -253,6 +253,7 @@ def validate(state):
         if r["state"] == "Participating":
             require(bool(r["scope_ids"]), "participation requires work scope")
     validate_history(state, records, obs)
+    validate_workspace_records(state, records, scopes)
     return True
 
 
@@ -620,32 +621,244 @@ def render_repository_library(index):
     lines += ["", "Each row links to the latest branch receipt and most recent event; the machine-readable index lists every recorded event and its evidence. Recorded classifications are not authenticated decisions.", ""]
     return "\n".join(lines).rstrip() + "\n"
 
+
+# One repository-local workspace. Accepted decisions and observation confidence
+# are separate; no provider or lifecycle operation is implied by a decision.
+WORKSPACE_DECISION_FIELDS = frozenset(("actor", "reason", "expected_head", "previous_membership_id", "evidence"))
+WORK_SCOPE_FIELDS = frozenset(("recorded_at", "integration", "work_condition", "release_evidence",
+                              "context_evidence", "blockers", "next_context", "relationships"))
+
+def _extended(record, fields):
+    present = fields & set(record)
+    require(not present or present == fields, "incomplete workspace provenance")
+    return bool(present)
+
+def _nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+def _check_evidence(items, when, revision=None):
+    for item in items:
+        require(_nonblank(item["source"]) and _nonblank(item["reference"]), "blank evidence")
+        require(instant(item["recorded_at"]) <= when, "evidence postdates record")
+        require(revision is None or item["revision"] == revision, "evidence revision mismatch")
+
+def validate_workspace_records(state, records, scopes):
+    installed = instant(state["manifest.json"]["installed_at"])
+    for scope in scopes.values():
+        if not _extended(scope, WORK_SCOPE_FIELDS):
+            continue
+        when = instant(scope["recorded_at"])
+        require(when >= instant(records[scope["branch_id"]]["first_seen"]), "scope predates branch discovery")
+        _check_evidence(scope["release_evidence"], when, scope["head"])
+        _check_evidence(scope["context_evidence"], when, scope["head"])
+        require(scope["release_condition"] in ("Unknown", "Not Applicable") or bool(scope["release_evidence"]), "release condition lacks revision evidence")
+        require(bool(scope["context_evidence"]), "work scope lacks revision evidence")
+        require(all(_nonblank(x) for x in scope["blockers"]), "blank blocker")
+        require(scope["next_context"] is None or _nonblank(scope["next_context"]), "blank continuation")
+        for relation in scope["relationships"]:
+            require(relation["branch_id"] in records and relation["branch_id"] != scope["branch_id"], "invalid workspace relationship")
+            _check_evidence([relation["evidence"]], when, scope["head"])
+    previous = {}
+    memberships = sorted((r for _, r in entries(state, "workspace/memberships/")),
+                         key=lambda r: (instant(r["recorded_at"]), r["id"]))
+    for member in memberships:
+        branch = records[member["branch_id"]]
+        when = instant(member["recorded_at"])
+        old = previous.get(branch["id"])
+        require(when >= installed and when >= instant(branch["first_seen"]), "decision predates discovery")
+        require(old is None or when > instant(old["recorded_at"]), "ambiguous membership chronology")
+        if _extended(member, WORKSPACE_DECISION_FIELDS):
+            require(member["previous_membership_id"] == (old["id"] if old else None), "membership ancestry mismatch")
+            require(_nonblank(member["actor"]) and _nonblank(member["reason"]), "decision provenance required")
+            require(bool(member["evidence"]), "decision evidence required")
+            _check_evidence(member["evidence"], when, member["expected_head"])
+            selected = [scopes[sid] for sid in member["scope_ids"]]
+            require(all(_extended(s, WORK_SCOPE_FIELDS) and instant(s["recorded_at"]) <= when for s in selected), "decision scope lacks provenance or postdates decision")
+            if member["state"] == "Participating":
+                require(any(s["release_condition"] in ("Unreleased", "Mixed") for s in selected), "participation requires evidenced unreleased scope")
+        else:
+            require(old is None or not _extended(old, WORKSPACE_DECISION_FIELDS), "legacy decision cannot supersede evidenced decision")
+        previous[branch["id"]] = member
+
+def latest_memberships(state):
+    result = {}
+    for _, member in entries(state, "workspace/memberships/"):
+        prev = result.get(member["branch_id"])
+        if prev is None or instant(prev["recorded_at"]) < instant(member["recorded_at"]):
+            result[member["branch_id"]] = member
+    return result
+
+def prepare_workspace_decision(state, *, provider_id, repository, expected_head, branch_id,
+                               expected_tip, expected_previous, membership, scopes,
+                               actor, authorization, reason, evidence, recorded_at,
+                               stale_after_seconds=604800):
+    """Stage append-only scope and decision records, never authenticate authority.
+
+    Caller independently verifies owner/delegate approval for this exact input,
+    repository, source head, branch tip and decision. No report is auto-accepted.
+    """
+    validate(state)
+    m = state["manifest.json"]
+    require(type(provider_id) is int and provider_id == m["provider_id"] and repository == m["repository"], "repository identity mismatch")
+    require(sha(expected_head) and sha(expected_tip) and ident(branch_id, "br"), "invalid target")
+    require(membership in ("Participating", "Not Participating", "Unresolved"), "invalid membership")
+    require(all(_nonblank(x) for x in (actor, authorization, reason)), "explicit decision provenance required")
+    require(type(scopes) is list and type(evidence) is list, "invalid decision input")
+    when = instant(recorded_at)
+    library = repository_library(state, expected_head, recorded_at, stale_after_seconds)
+    row = next((r for r in library["branches"] if r["id"] == branch_id), None)
+    require(row is not None and row["tip"] == expected_tip, "branch identity or tip drift")
+    old = latest_memberships(state).get(branch_id)
+    require(expected_previous == (old["id"] if old else None), "stale prior membership")
+    require(old is None or when > instant(old["recorded_at"]), "decision time must advance")
+    result = deepcopy(state)
+    selected = []
+    # Existing scope IDs retain exact history; new scopes are immutable records.
+    for item in scopes:
+        if isinstance(item, str):
+            scope = result.get("workspace/scopes/" + item + ".json")
+            require(scope is not None and scope["branch_id"] == branch_id, "foreign scope")
+            selected.append(item)
+        else:
+            require(type(item) is dict and set(item) == (WORK_SCOPE_FIELDS - {"recorded_at"}) | {"base", "head", "description", "release_condition"}, "invalid scope input")
+            sid = allocate("scope", result)
+            scope = {**deepcopy(item), "schema_version": 1, "id": sid, "repository_id": m["id"],
+                     "branch_id": branch_id, "recorded_at": recorded_at}
+            result["workspace/scopes/" + sid + ".json"] = scope
+            selected.append(sid)
+    mid = allocate("mem", result)
+    decision = {"schema_version": 1, "id": mid, "repository_id": m["id"], "workspace_id": m["workspace_id"],
+                "branch_id": branch_id, "state": membership, "decision_status": "accepted",
+                "authorization": authorization, "scope_ids": selected, "recorded_at": recorded_at,
+                "actor": actor, "reason": reason, "expected_head": expected_head,
+                "previous_membership_id": expected_previous, "evidence": deepcopy(evidence)}
+    result["workspace/memberships/" + mid + ".json"] = decision
+    validate(result)
+    if membership == "Participating":
+        projected = _workspace_projection(result, library)
+        require(any(r["branch_id"] == branch_id for r in projected["participating"]), "participation unresolved or ineligible")
+    return result
+
+def _workspace_projection(state, library):
+    members = latest_memberships(state)
+    scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
+    when = instant(library["generated_at"])
+    groups = {"participating": [], "not_participating": [], "unresolved": []}
+    for row in library["branches"]:
+        bid = row["id"]
+        decision = members.get(bid)
+        selected = [deepcopy(scopes[s]) for s in decision["scope_ids"]] if decision else []
+        recorded = decision["state"] if decision else "Unresolved"
+        effective = recorded
+        gaps = []
+        if not decision or not _extended(decision, WORKSPACE_DECISION_FIELDS):
+            gaps.append("membership_not_evidenced")
+        elif instant(decision["recorded_at"]) > when:
+            gaps.append("decision_postdates_view")
+        if recorded == "Participating":
+            if row["disposition"] == "Retired":
+                gaps.append("retired_requires_reinstatement")
+            if row["system_branch"]:
+                gaps.append("system_branch_not_project_work")
+            if row["identity_state"] == "unresolved":
+                gaps.append("identity_unresolved")
+            if row["current_presence"] != "present" or row["freshness"] != "fresh":
+                gaps.append("current_ref_unverified")
+            current_scopes = [s for s in selected if _extended(s, WORK_SCOPE_FIELDS)
+                              and instant(s["recorded_at"]) <= when and s["head"] == row["tip"]
+                              and s["release_condition"] in ("Unreleased", "Mixed")]
+            if not current_scopes:
+                gaps.append("no_current_evidenced_unreleased_scope")
+        elif recorded == "Not Participating" and decision and _extended(decision, WORKSPACE_DECISION_FIELDS):
+            # A later change at the observed tip does not prove renewed membership.
+            if selected and any(s["head"] != row["tip"] for s in selected):
+                gaps.append("scope_tip_changed")
+        if gaps:
+            effective = "Unresolved"
+        decision_path = "workspace/memberships/" + decision["id"] + ".json" if decision else None
+        item = {"branch_id": bid, "name": row["name"], "record_path": row["record_path"],
+                "tip": row["tip"], "purpose": row["purpose"], "activity": row["activity"],
+                "completion": row["completion"], "disposition": row["disposition"],
+                "integration": row["integration"], "current_presence": row["current_presence"],
+                "freshness": row["freshness"], "recorded_membership": recorded,
+                "effective_membership": effective, "uncertainty": gaps,
+                "decision_path": decision_path, "decision": deepcopy(decision),
+                "scopes": [{**s, "path": "workspace/scopes/" + s["id"] + ".json"} for s in selected],
+                "observation_path": row["observation_path"],
+                "membership_history": ["workspace/memberships/" + d["id"] + ".json" for _, d in
+                    sorted(entries(state, "workspace/memberships/"), key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"]))
+                    if d["branch_id"] == bid],
+                "authority_status": "external_verification_required"}
+        groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
+    return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
+                     "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
+                     "last_observed_at", "observation_source", "observation_path", "limitations")},
+            "view_version": 1, "workspace_id": state["manifest.json"]["workspace_id"],
+            **groups, "counts": {k: len(v) for k, v in groups.items()},
+            "dependency_coverage": "recorded_scope_relationships_only"}
+
+def workspace_view(state, source_head, generated_at, stale_after_seconds=604800):
+    return _workspace_projection(state, repository_library(state, source_head, generated_at, stale_after_seconds))
+
+def route_workspace(state, source_head, generated_at, *, query="", include_unresolved=False, limit=100,
+                    stale_after_seconds=604800):
+    """Advisory route to current scope context; never grants authority."""
+    require(type(query) is str and type(include_unresolved) is bool and type(limit) is int and 1 <= limit <= 1000, "invalid route request")
+    view = workspace_view(state, source_head, generated_at, stale_after_seconds)
+    terms = query.casefold().split()
+    candidates = view["participating"] + (view["unresolved"] if include_unresolved else [])
+    matched = []
+    for row in candidates:
+        values = [row["name"], row["branch_id"], row["purpose"], row["activity"]]
+        for scope in row["scopes"]:
+            values.extend([scope["description"], scope["head"], scope["base"]])
+            values.extend(scope.get("blockers", []))
+            values.append(scope.get("next_context") or "")
+        if all(t in "\n".join(values).casefold() for t in terms):
+            matched.append(row)
+    historical = search_library(state, source_head, generated_at, query=query, limit=limit,
+                                stale_after_seconds=stale_after_seconds)
+    return {"advisory_only": True, "coverage": view["coverage"], "match_count": len(matched),
+            "branches": matched[:limit], "library_matches": historical["branches"],
+            "library_match_count": historical["match_count"]}
+
+def render_workspace(view):
+    lines = ["# Workspace Branch Coordination", "", "Derived navigation; one current unreleased workspace per repository.",
+             "", "[Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)",
+             "", "Source head: " + view["source_head"], "", "Generated: " + markdown_literal(view["generated_at"]),
+             "", "Coverage: " + view["coverage"] + " | Freshness: " + view["freshness"],
+             "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
+    for group, title in (("participating", "Supported participating decisions"), ("not_participating", "Recorded exclusions"), ("unresolved", "Unresolved or requiring reconciliation")):
+        lines += ["## " + title + " (" + str(view["counts"][group]) + ")", ""]
+        for row in view[group]:
+            lines += ["- [" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ") — " + row["effective_membership"] +
+                      "; recorded membership " + row["recorded_membership"] + "; " + markdown_literal(row["activity"]) + "; " + row["current_presence"]]
+            if row["decision_path"]:
+                lines.append("  - [Latest decision](../" + row["decision_path"] + ")")
+            if row["uncertainty"]:
+                lines.append("  - Uncertainty: " + ", ".join(row["uncertainty"]))
+            for scope in row["scopes"]:
+                lines.append("  - [Scope](../" + scope["path"] + "): " + markdown_literal(scope["description"]) +
+                             "; integration " + markdown_literal(scope.get("integration", "Unknown")) +
+                             "; release " + markdown_literal(scope["release_condition"]) + "; revision " + scope["head"])
+                for blocker in scope.get("blockers", []):
+                    lines.append("    - Recorded blocker: " + markdown_literal(blocker))
+                if scope.get("next_context"):
+                    lines.append("    - Next context: " + markdown_literal(scope["next_context"]))
+                for relation in scope.get("relationships", []):
+                    lines.append("    - Recorded " + relation["kind"] + ": [branch](../branches/records/" + relation["branch_id"] + ".json)")
+        if not view[group]:
+            lines.append("None recorded.")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
 def generate_views(state, source_head, generated_at):
-    validate(state); require(sha(source_head), "source head required"); instant(generated_at)
-    branches = [deepcopy(r) for _, r in entries(state, "branches/records/")]
-    observations = [r for _, r in entries(state, "observations/runs/")]
-    latest = max(observations, key=lambda r: instant(r["recorded_at"]), default=None)
-    require(latest is None or instant(generated_at) >= instant(latest["recorded_at"]), "view predates observation")
-    members = {}
-    for _, r in entries(state, "workspace/memberships/"):
-        prev = members.get(r["branch_id"])
-        require(prev is None or instant(prev["recorded_at"]) != instant(r["recorded_at"]), "ambiguous membership decisions")
-        if prev is None or instant(prev["recorded_at"]) < instant(r["recorded_at"]):
-            members[r["branch_id"]] = r
-    participants = [deepcopy(r) for r in members.values() if r["state"] == "Participating"]
-    participants.sort(key=lambda r: r["branch_id"])
-    unresolved = sorted(r["id"] for r in branches if r["id"] not in members or members[r["id"]]["state"] == "Unresolved")
-    meta = {"source_head": source_head, "generated_at": generated_at, "coverage": latest["coverage"] if latest else "unavailable",
-            "observation_id": latest["id"] if latest else None, "last_observed_at": latest["recorded_at"] if latest else None}
-    header = "Derived view. Source head: " + source_head + "\n\nCoverage: " + meta["coverage"] + ".\n\n"
-    library = _library_projection(state, source_head, generated_at, 604800)
-    ws = ["# Workspace Branch Coordination\n\n" + header, "Confirmed participating memberships: " + str(len(participants)) + ".", "Unresolved branch identities: " + str(len(unresolved)) + "."]
-    for r in participants:
-        ws.append("- [" + r["branch_id"] + "](../branches/records/" + r["branch_id"] + ".json)")
+    library = repository_library(state, source_head, generated_at)
+    workspace = _workspace_projection(state, library)
     return {"views/branch-index.json": json_text(library),
-            "views/workspace-index.json": json_text({**meta, "participating": participants, "unresolved": unresolved}),
+            "views/workspace-index.json": json_text(workspace),
             "views/REPOSITORY-OVERVIEW.md": render_repository_library(library),
-            "views/WORKSPACE.md": "\n".join(ws) + "\n"}
+            "views/WORKSPACE.md": render_workspace(workspace)}
 
 def prepare_files(state, source_head, generated_at):
     """Serialize an atomic candidate; never write or delete any files or refs."""
