@@ -442,6 +442,7 @@ def prepare_observation_policy(state, *, provider_id, repository, expected_head,
                                interval_seconds, expected_policy_digest, actor, authorization,
                                recorded_at, verifier):
     """Configure an opt-in interval, not a GitHub schedule or provider grant."""
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state), "prior operation requires reconciliation")
     validate(state)
     m=state["manifest.json"]
     require(type(provider_id) is int and provider_id==m["provider_id"] and repository==m["repository"],"repository identity mismatch")
@@ -1092,6 +1093,7 @@ def _report_target(state, provider_id, repository, expected_head, branch_id, exp
 def prepare_report(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
                    reporter, source, authorization, proposed_field, proposed_value, reason,
                    evidence, confidence, limitations, recorded_at, verifier):
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state), "prior operation requires reconciliation")
     m, branch = _report_target(state, provider_id, repository, expected_head, branch_id, expected_tip, recorded_at)
     require(expected_tip == branch["tip"], "report revision drift; preserve old report or re-evaluate")
     result = deepcopy(state)
@@ -1114,6 +1116,7 @@ def prepare_report(state, *, provider_id, repository, expected_head, branch_id, 
 def prepare_report_review(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
                           report_id, expected_previous, reviewer, authorization, reason,
                           review_status, recorded_at, verifier, decision_path=None, superseded_by=None):
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state), "prior operation requires reconciliation")
     m, branch = _report_target(state, provider_id, repository, expected_head, branch_id, expected_tip, recorded_at)
     proposals, reviews = _report_records(state)
     p = proposals.get(report_id)
@@ -1301,6 +1304,7 @@ def prepare_lifecycle_decision(state, *, provider_id, repository, expected_head,
     Approval and dependency references are external claims, not credentials or
     independently verified host facts. Isolated publication verifies tip/tree.
     """
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state), "prior operation requires reconciliation")
     validate(state)
     m = state["manifest.json"]
     require(type(provider_id) is int and provider_id == m["provider_id"] and repository == m["repository"], "repository identity mismatch")
@@ -1525,6 +1529,7 @@ def prepare_context_decision(state, *, provider_id, repository, expected_head, b
                              expected_previous, data, actor, authorization, reason, evidence,
                              recorded_at, verifier, occurred_at=None):
     """Append attributable context to a stable branch identity, not a provider fact."""
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state), "prior operation requires reconciliation")
     m,row=_report_target(state,provider_id,repository,expected_head,branch_id,expected_tip,recorded_at)
     require(row["tip"]==expected_tip and not row["system_branch"], "context target mismatch")
     old=row.get("context")
@@ -1829,6 +1834,7 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
     Caller independently verifies owner/delegate approval for this exact input,
     repository, source head, branch tip and decision. No report is auto-accepted.
     """
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state), "prior operation requires reconciliation")
     validate(state)
     m = state["manifest.json"]
     require(type(provider_id) is int and provider_id == m["provider_id"] and repository == m["repository"], "repository identity mismatch")

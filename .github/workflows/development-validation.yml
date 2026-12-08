@@ -4,6 +4,7 @@ on:
     branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4', 'development/v0.0.0.5', 'development/v0.0.0.6', 'development/v0.0.0.7', 'development/v0.0.0.8', 'development/v0.0.0.9']
 permissions:
   contents: read
+  actions: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -24,6 +25,11 @@ jobs:
       - name: Read-only upgraded live pilot verification
         if: github.ref == 'refs/heads/development/v0.0.0.9'
         run: python3 tools/verify_live_pilot.py
+      - name: Actual authenticated workflow role delegation in isolated store
+        if: github.ref == 'refs/heads/development/v0.0.0.9'
+        env:
+          ARCH_TOKEN: ${{ github.token }}
+        run: python3 tools/validate_workflow_authority.py
   native-rename-validation:
     needs: validate
     if: github.ref == 'refs/heads/development/v0.0.0.9' && github.event.before == '323c6536a0cd3666a186869ac7ae2baba55e7fc7' && github.run_attempt == 1

@@ -127,6 +127,37 @@ class ReceiptTests(unittest.TestCase):
         self.assertNotIn("arch-preserved/generation-1",storage.inventory_heads(self.store)["refs"])
         self.assertNotIn("canonical_generation",storage.load_tree(self.store.tree(result["candidate"]))["manifest.json"])
         self.assert_project_refs()
+    def test_workspace_context_and_report_review_have_uniform_receipts(self):
+        ev={"source":"fixture","reference":"fixture","revision":self.tip,"kind":"owner_declaration","recorded_at":T1}
+        scope={"base":self.tip,"head":self.tip,"description":"fixture work","release_condition":"Unreleased",
+               "integration":"Unknown","work_condition":"In Progress","release_evidence":[ev],"context_evidence":[ev],
+               "blockers":[],"next_context":None,"relationships":[]}
+        common={"provider_id":42,"repository":"fixture/consumer","branch_id":self.bid,"expected_tip":self.tip,
+                "authorization":"fixture","reason":"fixture"}
+        w=storage.publish_receipted_metadata(self.store,operation="workspace_decision",verifier=grant("Approver"),
+                 **common,expected_head=self.head,expected_previous=None,membership="Participating",scopes=[scope],
+                 actor="fixture owner",evidence=[{**ev,"revision":self.head}],recorded_at=core.now())
+        self.assertEqual(w["status"],"verified")
+        data={"description":"fixture context","what_happened":None,"remaining":None,"next_context":"fixture next",
+              "source_references":[],"relationships":[],"pull_requests":[]}
+        ctx=storage.publish_receipted_metadata(self.store,operation="context_decision",verifier=grant("Approver"),
+                 **common,expected_head=w["candidate"],expected_previous=None,data=data,
+                 actor="fixture owner",evidence=[ev],recorded_at=core.now())
+        self.assertEqual(ctx["status"],"verified")
+        prop=storage.publish_receipted_metadata(self.store,operation="submit_report",verifier=grant("Reporter"),
+                 **common,expected_head=ctx["candidate"],reporter="fixture reporter",source="fixture",proposed_field="activity",
+                 proposed_value="Paused",evidence=[],confidence="Unknown",limitations=["fixture"],recorded_at=core.now())
+        state=storage.load_tree(self.store.tree(prop["candidate"]))
+        rid=next(v["id"] for _,v in core.entries(state,"reports/proposals/") if v["record_type"]=="proposal")
+        review=storage.publish_receipted_metadata(self.store,operation="review_report",verifier=grant("Approver"),
+                 **common,expected_head=prop["candidate"],report_id=rid,expected_previous=None,reviewer="fixture reviewer",
+                 review_status="rejected",recorded_at=core.now())
+        self.assertEqual(review["status"],"verified")
+        final=storage.load_tree(self.store.tree(review["candidate"]))
+        self.assertEqual(len(core.entries(final,"operations/requests/")),4)
+        self.assertEqual(len(core.entries(final,"operations/receipts/")),4)
+        self.assert_project_refs()
+
     def test_configured_metadata_and_report_have_uniform_receipts(self):
         result=storage.publish_receipted_metadata(self.store,operation="configure_observation",verifier=grant("Approver"),
              provider_id=42,repository="fixture/consumer",expected_head=self.head,mode="interval",interval_seconds=3600,

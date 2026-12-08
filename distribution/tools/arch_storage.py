@@ -371,29 +371,12 @@ def collect_git_dependencies(store, state, *, source_head, branch_id, comparison
 
 
 def publish_authorized_decision(store, *, operation, verifier, **decision):
-    """Externally attested entry point for existing lifecycle/workspace publishers.
-
-    Internal legacy staging/publishing primitives are not an access-control
-    boundary. Integrations must route authorized operations through this entry
-    point and establish real host permissions outside this Python process.
-    """
-    core.require(isinstance(store, BareGitStore) and operation in ("workspace_decision", "lifecycle_decision"), "unsupported operation")
-    expected = decision.get("expected_head")
-    core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
-    state = load_tree(store.tree(expected))
-    m = state["manifest.json"]
-    core.require(decision.get("repository") == m["repository"] and type(decision.get("provider_id")) is int
-                 and decision["provider_id"] == m["provider_id"], "repository identity mismatch")
-    request = {k: v for k,v in decision.items()}
-    reference = core.require_authority(verifier, operation=operation, manifest=m, actor=decision.get("actor"),
-               authorization=decision.get("authorization"), expected_head=expected,
-               branch_id=decision.get("branch_id"), expected_tip=decision.get("expected_tip"),
-               recorded_at=decision.get("recorded_at"), payload=request)
-    publisher = publish_workspace_decision if operation == "workspace_decision" else publish_lifecycle_decision
-    # Preserve the caller's approval reference and attach the verifier's
-    # separate attestation in the returned receipt, not as a fabricated credential.
-    result = publisher(store, **decision)
-    return {**result, "authority_reference": reference}
+    """Authorized lifecycle/workspace host entry point with durable receipts."""
+    core.require(operation in ("workspace_decision","lifecycle_decision"),"unsupported operation")
+    result=publish_receipted_metadata(store,operation=operation,verifier=verifier,**decision)
+    state=load_tree(store.tree(result["candidate"]))
+    request=state["operations/requests/"+result["request_id"]+".json"]
+    return {**result,"authority_reference":request["authority_reference"]}
 
 
 # Installation and upgrade are deliberately limited to a trusted isolated bare
@@ -1865,6 +1848,8 @@ def verify_metadata_receipt(store, *, expected_head, request_id):
         path=change["path"]
         core.require((core.git_blob_sha(original[path]) if path in original else None)==change["before"] and
                      path in observed and core.git_blob_sha(observed[path])==change["after"],"receipt record digest mismatch")
+    changed={x["path"] for x in p["changed_records"]}
+    core.require(all(observed.get(path)==value for path,value in original.items() if path not in VIEW_PATHS and path not in changed),"unrelated historical bytes changed")
     if p["outcome"]=="verified":
         core.require(store.git("rev-list","--parents","-n","1",p["observed_head"]).decode().split()==[p["observed_head"],p["intent_head"]],
                      "verified result ancestry mismatch")
@@ -1874,3 +1859,46 @@ def verify_metadata_receipt(store, *, expected_head, request_id):
     core.require(store.head()==expected_head,"verification head drift")
     return {"status":p["outcome"],"request_id":request_id,"receipt_id":p["id"],
             "historical_commit_tree_verified":True,"current_provider_reachability":"not_established"}
+
+
+def workflow_authority_verifier(client, *, workflow_path, head_sha, head_branch, run_id,
+                                run_attempt, event, actor, operations, approve):
+    """Verify a real owner-triggered GitHub Actions delegation, separate from /user.
+
+    Trusted host code must supply the exact owner-approved grant and expected
+    workflow context. Run metadata is obtained from GitHub, not a claimed user
+    login. This cannot confer the Owner role or turn write access into a grant.
+    """
+    core.require(isinstance(client,GitHubReadClient) and client._token is not None and callable(approve),
+                 "authenticated workflow transport and independent grant required")
+    core.require(type(run_id) is int and run_id>0 and type(run_attempt) is int and run_attempt>0 and
+                 core.sha(head_sha) and type(workflow_path) is str and workflow_path.startswith(".github/workflows/") and
+                 core._nonblank(actor) and type(operations) is set and bool(operations) and
+                 all(op in core.AUTHORITY_OPERATIONS and core.AUTHORITY_OPERATIONS[op]!="Owner" for op in operations),
+                 "invalid delegated workflow scope")
+    core.branch_name(head_branch)
+    core.require(event in ("push","workflow_dispatch","schedule"),"unsupported workflow event")
+    def verify(request):
+        try:
+            repo=client.identity()
+            run,_=client._get("/actions/runs/"+str(run_id))
+            owner=repo["owner"]["id"]
+            core.require(type(owner) is int and owner>0 and run["id"]==run_id and run["run_attempt"]==run_attempt
+                         and run["repository"]["id"]==client.provider_id and run["head_repository"]["id"]==client.provider_id
+                         and run["head_sha"]==head_sha and run["head_branch"]==head_branch and run["event"]==event
+                         and run["path"].split("@",1)[0]==workflow_path and run["actor"]["id"]==owner
+                         and run["triggering_actor"]["id"]==owner and run["status"]=="in_progress",
+                         "actual owner-triggered workflow context mismatch")
+            core.require(request["repository"]==client.repository and request["provider_id"]==client.provider_id
+                         and request["actor"]==actor and request["operation"] in operations and
+                         request["required_role"]==core.AUTHORITY_OPERATIONS[request["operation"]],
+                         "delegated operation outside scope")
+            grant=approve(core.deepcopy(request))
+            core.require(type(grant) is dict and set(grant)=={"request","allowed","reference"} and
+                         grant["allowed"] is True and core.json_text(grant["request"])==core.json_text(request)
+                         and core._nonblank(grant["reference"]),"exact independent workflow grant denied")
+            return {"request":core.deepcopy(request),"allowed":True,
+                    "reference":grant["reference"]+"; verified owner-triggered GitHub Actions run "+str(run_id)+"/"+str(run_attempt)}
+        except Exception:
+            return {"request":core.deepcopy(request),"allowed":False,"reference":"workflow context or grant unavailable"}
+    return verify
