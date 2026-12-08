@@ -1,0 +1,5 @@
+# R1 initial record contract
+
+Candidate field definitions are implemented in tools/arch_core.py under validate(), initial_state(), prepare_observation() and generate_views(). They use the R1 manifest, repository, policy, branch, event, observation, membership, scope and views paths. They are deliberately incomplete and not a released compatibility promise. Separate JSON Schema documents, full domain enums, authorization and identity-resolution workflows, reports, operation requests/receipts, evidence validation and upgrade migration are pending. Do not initialize real consumer data from this candidate.
+
+Coverage is explicit; partial observation cannot mark unobserved refs absent. Previously absent names receive new identities, possible predecessors remain unresolved, matching SHA alone never joins identities. A continuously observed name is a provisional lineage, not evidence that no deletion/recreation occurred between observations. Workspace membership is never inferred; acceptance and authentication remain external and unimplemented. The helper never writes Git refs or files. All canonical publication is pending a verified installer and atomic publisher.

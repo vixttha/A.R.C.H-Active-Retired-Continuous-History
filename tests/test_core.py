@@ -1,0 +1,135 @@
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("arch_core", ROOT / "distribution/tools/arch_core.py")
+core = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(core)
+SHA = "a" * 40
+NEXT = "b" * 40
+T0 = "2026-12-08T00:00:00+00:00"
+T1 = "2026-12-08T00:01:00+00:00"
+T2 = "2026-12-08T00:02:00+00:00"
+T3 = "2026-12-08T00:03:00+00:00"
+
+def snapshot(refs, coverage="complete"):
+    return {"refs": refs, "pages": 1, "coverage": coverage, "limitations": [] if coverage == "complete" else ["partial"]}
+
+def records(state):
+    return [r for p, r in core.entries(state, "branches/records/")]
+
+class CoreTests(unittest.TestCase):
+    def setUp(self):
+        self.initial = core.initial_state(42, "owner/example", "main", SHA, T0)
+
+    def observe(self, state, refs, time=T1, coverage="complete"):
+        return core.prepare_observation(state, snapshot(refs, coverage), 42, SHA, time)
+
+    def test_initial_identity_and_no_mutation(self):
+        before = copy.deepcopy(self.initial)
+        updated = self.observe(self.initial, {"main": SHA, "feature/a": NEXT})
+        self.assertEqual(self.initial, before)
+        self.assertEqual(len(records(updated)), 2)
+        self.assertTrue(all(r["disposition"] == "Unknown" for r in records(updated)))
+        self.assertEqual(len(core.entries(updated, "history/events/")), 2)
+        self.assertEqual(len(core.entries(updated, "observations/runs/")), 1)
+
+    def test_partial_never_marks_absent(self):
+        old = self.observe(self.initial, {"main": SHA, "feature/a": NEXT})
+        updated = self.observe(old, {"main": SHA}, T2, "partial")
+        self.assertTrue(all(r["presence"] == "present" for r in records(updated)))
+        self.assertEqual(json.loads(core.generate_views(updated, SHA, T3)["views/branch-index.json"])["coverage"], "partial")
+
+    def test_absence_and_name_reuse_preserve_history(self):
+        old = self.observe(self.initial, {"main": SHA, "work": NEXT})
+        absent = self.observe(old, {"main": SHA}, T2)
+        original = next(r for r in records(absent) if r["name"] == "work")
+        self.assertEqual(original["presence"], "absent")
+        reused = self.observe(absent, {"main": SHA, "work": NEXT}, T3)
+        work = [r for r in records(reused) if r["name"] == "work"]
+        self.assertEqual(len(work), 2)
+        new = next(r for r in work if r["presence"] == "present")
+        self.assertNotEqual(new["id"], original["id"])
+        self.assertEqual(new["identity_state"], "unresolved")
+        self.assertIn(original["id"], new["possible_predecessors"])
+
+    def test_matching_sha_does_not_merge_rename(self):
+        old = self.observe(self.initial, {"old": SHA})
+        new = self.observe(old, {"new": SHA}, T2)
+        self.assertEqual(len(records(new)), 2)
+        self.assertEqual(next(r for r in records(new) if r["name"] == "new")["identity_state"], "unresolved")
+
+    def test_tip_change_and_classification_preserved(self):
+        old = self.observe(self.initial, {"work": SHA})
+        record = records(old)[0]
+        record["purpose"] = "Feature"
+        updated = self.observe(old, {"work": NEXT}, T2)
+        r = records(updated)[0]
+        self.assertEqual(r["id"], record["id"])
+        self.assertEqual(r["purpose"], "Feature")
+        self.assertEqual(r["tip"], NEXT)
+
+    def test_empty_workspace_is_not_inferred(self):
+        state = self.observe(self.initial, {"main": SHA, "active/feature": NEXT})
+        views = core.generate_views(state, SHA, T2)
+        index = json.loads(views["views/workspace-index.json"])
+        self.assertEqual(index["participating"], [])
+        self.assertEqual(len(index["unresolved"]), 2)
+        self.assertEqual(views, core.generate_views(state, SHA, T2))
+
+    def test_explicit_membership_and_scopes(self):
+        state = self.observe(self.initial, {"work": SHA})
+        m = state["manifest.json"]
+        r = records(state)[0]
+        sid, mid = core.allocate("scope", state), core.allocate("mem", state)
+        state["workspace/scopes/" + sid + ".json"] = {"schema_version": 1, "id": sid, "repository_id": m["id"], "branch_id": r["id"], "base": SHA, "head": NEXT, "release_condition": "Unreleased", "description": "fixture only"}
+        state["workspace/memberships/" + mid + ".json"] = {"schema_version": 1, "id": mid, "repository_id": m["id"], "workspace_id": m["workspace_id"], "branch_id": r["id"], "state": "Participating", "decision_status": "accepted", "authorization": "synthetic owner fixture", "scope_ids": [sid], "recorded_at": T2}
+        views = core.generate_views(state, SHA, T3)
+        self.assertEqual(len(json.loads(views["views/workspace-index.json"])["participating"]), 1)
+        del state["workspace/scopes/" + sid + ".json"]
+        with self.assertRaises(ValueError):
+            core.generate_views(state, SHA, T3)
+
+    def test_pagination_failure_preserves_only_completed_pages(self):
+        def fetch(n):
+            if n == 1:
+                return [{"name": "main", "commit": {"sha": SHA}}], True
+            raise RuntimeError("unavailable")
+        result = core.collect_pages(fetch)
+        self.assertEqual(result["coverage"], "partial")
+        self.assertEqual(result["pages"], 1)
+        self.assertEqual(result["refs"], {"main": SHA})
+
+    def test_pagination_complete_and_duplicate(self):
+        def fetch(n):
+            return [{"name": str(n), "commit": {"sha": SHA}}], n == 1
+        self.assertEqual(core.collect_pages(fetch)["coverage"], "complete")
+        self.assertEqual(core.collect_pages(lambda n: ([{"name": "main", "commit": {"sha": SHA}}], True))["coverage"], "partial")
+
+    def test_bad_repository_timestamp_and_tip_rejected(self):
+        with self.assertRaises(ValueError):
+            core.prepare_observation(self.initial, snapshot({"main": SHA}), 43, SHA, T1)
+        with self.assertRaises(ValueError):
+            self.observe(self.initial, {"main": "bad"})
+        old = self.observe(self.initial, {"main": SHA})
+        with self.assertRaises(ValueError):
+            self.observe(old, {"main": NEXT}, T1)
+        with self.assertRaises(ValueError):
+            self.observe(self.initial, {"bad..name": SHA})
+
+    def test_no_unsafe_markup_and_serialization(self):
+        state = self.observe(self.initial, {"feature/<tag>": SHA})
+        files = core.prepare_files(state, SHA, T2)
+        self.assertNotIn("<tag>", files["views/REPOSITORY-OVERVIEW.md"])
+        self.assertIn("&#60;", files["views/REPOSITORY-OVERVIEW.md"])
+        self.assertEqual(json.loads(files["manifest.json"]), state["manifest.json"])
+
+    def test_incomplete_data_does_not_claim_success(self):
+        with self.assertRaises(ValueError):
+            core.prepare_observation(self.initial, {"refs": {}, "pages": 0, "coverage": "complete", "limitations": []}, 42, SHA, T1)
+
+if __name__ == "__main__":
+    unittest.main()
