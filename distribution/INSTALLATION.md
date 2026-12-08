@@ -11,6 +11,8 @@ This is an agent-driven installation design for the first consumer trial. Do not
    - LICENSE → LICENSE
    - distribution/tools/README.md → tools/README.md
    - distribution/tools/arch_core.py → tools/arch_core.py
+   - distribution/tools/arch_storage.py → tools/arch_storage.py
+   - distribution/schemas/v1/*.schema.json → schemas/v1/ (exact allowlist in arch_core.py)
 3. Verify the source blob hashes against the pinned commit. Use prepare_installation() with the verified provider ID, default head, complete snapshot, source revision, mapped files and hashes. The result is a staged fresh file tree, not a write. The manifest contains new repository-local identities and no development project records. Coverage starts unavailable because the canonical ref does not yet exist.
 4. Review the exact tree and host side effects. The intended commit has the adopter's current default head as its single parent and a clean replacement tree containing only the staged files; it does not import A.R.C.H's development history or modify the adopter's default ref. Recheck the default head and collision state before committing. A race, permission failure or ambiguity blocks publication.
 
@@ -22,4 +24,4 @@ After verified creation, perform a fresh complete read-only inventory including 
 
 ## Current verification
 
-The staged tree and collision/digest/isolation checks are ordinary synthetic tests. Provider publication, live consumer adoption, operational authorization, upgrades, full JSON Schemas, all 102 criteria and release remain unverified. The helper cannot authenticate an owner or enforce provider access. PolyForm Strict does not grant third-party modification or redistribution permissions; additional rights must be established where required.
+The staged tree and collision/digest/isolation checks are ordinary synthetic tests. Provider publication, live consumer adoption, operational authorization, upgrades, reserved record workflows, all 102 criteria and release remain unverified. The helper cannot authenticate an owner or enforce provider access. PolyForm Strict does not grant third-party modification or redistribution permissions; additional rights must be established where required.

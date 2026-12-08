@@ -425,7 +425,7 @@ def prepare_files(state, source_head, generated_at):
     return {**{p: json_text(v) for p, v in state.items()}, **views}
 
 # Exact consumer tree allowlist; development records and workflows never ship.
-PACKAGE_PATHS = frozenset(("README.md", "AGENTS.md", "LICENSE", "tools/README.md", "tools/arch_core.py")) | SCHEMA_PATHS
+PACKAGE_PATHS = frozenset(("README.md", "AGENTS.md", "LICENSE", "tools/README.md", "tools/arch_core.py", "tools/arch_storage.py")) | SCHEMA_PATHS
 LICENSE_BLOB = "90abd0e6c64a135f42451762337a397bf27f4862"
 
 def git_blob_sha(text):
