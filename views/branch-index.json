@@ -1,0 +1,33 @@
+{
+  "branches": [],
+  "canonical_digest": "bba85e994471f06a62a6051e4e57dbd579dd729ffacda03f40fefd6a5d9f53f8",
+  "counts": {
+    "absent": 0,
+    "present": 0,
+    "total": 0,
+    "unresolved": 0
+  },
+  "coverage": "unavailable",
+  "freshness": "unavailable",
+  "generated_at": "2026-12-08T22:49:41.466863+00:00",
+  "last_observed_at": null,
+  "last_successful_observation_at": null,
+  "last_successful_observation_id": null,
+  "limitations": [
+    "no observation recorded"
+  ],
+  "observation_configuration": {
+    "host_schedule_activation": "unverified",
+    "interval_seconds": null,
+    "mode": "manual"
+  },
+  "observation_id": null,
+  "observation_path": null,
+  "observation_provenance": null,
+  "observation_source": null,
+  "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "source_head": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+  "stale_after_seconds": 604800,
+  "view_version": 1
+}
