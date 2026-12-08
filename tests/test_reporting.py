@@ -156,6 +156,44 @@ class ReportingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.validate(bad)
 
+    def test_accepted_claim_can_be_explicitly_superseded_without_rewriting(self):
+        first = self.submit()
+        rid = latest_report(first, self.state)
+        decided = core.prepare_lifecycle_decision(first, **lifecycle(first, self.bid))
+        ep = next(p for p in decided if p.startswith("history/") and p not in first)
+        accepted = core.prepare_report_review(decided, **report_review(decided, self.bid, rid, review_status="accepted", decision_path=ep))
+        review_id = latest_report(accepted, decided)
+        newer = self.submit(accepted, recorded_at=T5, proposed_value="Blocked")
+        new_id = latest_report(newer, accepted)
+        self.assertEqual({c["effective_status"] for c in core.inspect_library_record(newer, A, T5, self.bid)["reports"]}, {"unresolved"})
+        superseded = core.prepare_report_review(newer, **report_review(newer, self.bid, rid,
+            expected_previous=review_id, review_status="superseded", superseded_by=new_id,
+            recorded_at="2026-12-08T00:06:00Z"))
+        self.assertEqual(superseded["reports/proposals/" + review_id + ".json"], accepted["reports/proposals/" + review_id + ".json"])
+        self.assertEqual({c["effective_status"] for c in core.inspect_library_record(superseded, A, "2026-12-08T00:06:00Z", self.bid)["reports"]}, {"superseded", "pending"})
+
+    def test_multiple_blockers_are_not_mutually_exclusive(self):
+        first = self.submit(proposed_field="blocker", proposed_value="missing dependency")
+        second = self.submit(first, proposed_field="blocker", proposed_value="awaiting review", recorded_at=T3)
+        self.assertEqual({c["effective_status"] for c in core.inspect_library_record(second, A, T3, self.bid)["reports"]}, {"pending"})
+
+    def test_report_age_can_require_regeneration_independent_of_observation_age(self):
+        first = self.submit()
+        refreshed = core.prepare_observation(first, snap({"A.R.C.H": A, "main": A, "work": B, "other": C}), 42, A, T3)
+        files = core.prepare_files(refreshed, A, T3)
+        result = core.check_library_views(refreshed, A, "2026-12-15T00:02:30Z",
+            json.loads(files["views/branch-index.json"]), files["views/REPOSITORY-OVERVIEW.md"])
+        self.assertEqual(result["integrity"], "valid")
+        self.assertEqual(result["freshness"], "fresh")
+        self.assertTrue(result["regeneration_required"])
+
+    def test_malformed_pr_page_is_partial_not_complete(self):
+        pr = core.collect_open_pr_pages(lambda n: ([{"number": 1}], False),
+            manifest=self.state["manifest.json"], source_head=A, tip=B, recorded_at=T2)
+        self.assertEqual(pr["coverage"], "partial")
+        self.assertEqual(pr["items"], [])
+        self.assertFalse(core.dependency_analysis(self.state, A, T2, self.bid, pull_requests=pr)["retirement_clearance"])
+
     def test_dependency_provider_identity_partial_and_no_clearance(self):
         m = self.state["manifest.json"]
         item = {"number": 1, "base": "work", "head": "work", "base_repository_id": 42, "head_repository_id": 99,

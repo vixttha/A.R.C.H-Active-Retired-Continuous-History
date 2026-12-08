@@ -595,7 +595,7 @@ def check_library_views(state, source_head, as_of, stored_index, stored_markdown
     # the evaluation timestamp differs. Regeneration never refreshes evidence.
     by_id = {row["id"]: row for row in expected["branches"]}
     result["regeneration_required"] = (expected["freshness"] != current["freshness"] or
-        any(row["freshness"] != by_id[row["id"]]["freshness"] for row in current["branches"]))
+        any(row["freshness"] != by_id[row["id"]]["freshness"] or row["reports"] != by_id[row["id"]]["reports"] for row in current["branches"]))
     return result
 
 def render_repository_library(index):
@@ -814,7 +814,8 @@ def validate_reports(state, branches):
             require(instant(review["reviewed_at"]) >= instant(p["submitted_at"]) and
                     (previous is None or instant(review["reviewed_at"]) > instant(previous["reviewed_at"])), "review chronology conflict")
             require(review["previous_review_id"] == (previous["id"] if previous else None), "review ancestry mismatch")
-            require(previous is None or previous["review_status"] == "unresolved", "terminal review cannot be overwritten")
+            require(previous is None or previous["review_status"] == "unresolved" or
+                    (previous["review_status"] == "accepted" and review["review_status"] == "superseded"), "terminal review cannot be overwritten")
             require(all(_nonblank(review[k]) for k in ("reviewer", "reason", "authorization", "authority_reference")), "blank review provenance")
             if review["review_status"] == "accepted":
                 require(bool(p["evidence"]) and not p["limitations"] and any(e["revision"] == p["expected_tip"] for e in p["evidence"]), "accepted report evidence incomplete")
@@ -917,7 +918,7 @@ def report_projection(state, generated_at):
             gaps.append("evidence_incomplete")
         if (instant(generated_at) - instant(p["submitted_at"])).total_seconds() >= 604800:
             gaps.append("report_stale")
-        if status in ("pending", "unresolved", "accepted"):
+        if status in ("pending", "unresolved", "accepted") and p["proposed_field"] in ("purpose", "activity", "completion", "membership"):
             others = [q for q in proposals.values() if q["id"] != p["id"] and
                       (q["branch_id"], q["expected_tip"], q["proposed_field"]) ==
                       (p["branch_id"], p["expected_tip"], p["proposed_field"]) and q["proposed_value"] != p["proposed_value"]
@@ -1196,8 +1197,11 @@ def collect_open_pr_pages(fetch_page, *, manifest, source_head, tip, recorded_at
             require(type(batch) is list and type(more) is bool and (not more or bool(batch)), "invalid page")
             local = set()
             for pr in batch:
-                require(type(pr) is dict and type(pr.get("number")) is int and pr["number"] > 0
-                        and pr["number"] not in seen and pr["number"] not in local, "duplicate or invalid PR")
+                require(type(pr) is dict and set(pr) == {"number", "base", "head", "base_repository_id", "head_repository_id", "state", "reference"}
+                        and type(pr["number"]) is int and pr["number"] > 0 and pr["number"] not in seen and pr["number"] not in local
+                        and pr["state"] == "open" and _nonblank(pr["reference"])
+                        and all(type(pr[k]) is int and pr[k] > 0 for k in ("base_repository_id", "head_repository_id")), "duplicate or invalid PR")
+                branch_name(pr["base"]); branch_name(pr["head"])
                 local.add(pr["number"])
             items.extend(deepcopy(batch)); seen.update(local)
             if not more:
