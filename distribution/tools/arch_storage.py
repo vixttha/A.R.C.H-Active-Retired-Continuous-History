@@ -1442,3 +1442,186 @@ def execute_isolated_rename(store, *, expected_head, request_id, verifier):
              readback=[{"reference":"isolated native Git post-dispatch inventory","revision":q["expected_tip"]}],
              expected_previous_receipt=prior)
     return {**final,"provider_execution_performed":True,"native_dispatch_outcome":outcome}
+
+
+class GitHubNativeRenameClient(GitHubReadClient):
+    """Explicitly authorized native rename dispatch, not an automatic writer.
+
+    A host integration must separately publish the request and durable attempt
+    marker to A.R.C.H, authenticate the owner/delegation, provide an atomic
+    one-use dispatch claim and establish exclusive host write scope. GitHub
+    has no expected-tip CAS for native rename. Nothing here creates that lease.
+    No retries, create/delete substitute, protection changes or release actions.
+    """
+    def __init__(self,*args,native_transport=None,**kwargs):
+        super().__init__(*args,**kwargs)
+        core.require(native_transport is None or callable(native_transport),"invalid native transport")
+        self._native_transport=native_transport
+
+    def read_canonical_state(self,expected_head):
+        """Verify remote canonical bytes at the exact immutable head."""
+        import base64
+        core.require(core.sha(expected_head),"canonical revision required")
+        repo=self.identity()
+        before,_,limits=self._heads()
+        core.require(not limits and before.get("A.R.C.H")==expected_head,"canonical head unavailable or changed")
+        commit,_=self._get("/git/commits/"+expected_head)
+        tree=commit["tree"]["sha"]
+        core.require(commit["sha"]==expected_head and core.sha(tree),"canonical commit mismatch")
+        data,_=self._get("/git/trees/"+tree,{"recursive":"1"})
+        core.require(data["sha"]==tree and data.get("truncated") is False and type(data.get("tree")) is list
+                     and len(data["tree"])<=2500,"canonical tree coverage unavailable")
+        files={}
+        size=0
+        for entry in data["tree"]:
+            if entry["type"]=="tree" and entry["mode"]=="040000":
+                continue
+            path,blob=entry["path"],entry["sha"]
+            core.require(type(path) is str and path not in files and entry["type"]=="blob" and
+                         entry["mode"]=="100644" and core.sha(blob),"unsupported canonical tree entry")
+            if path not in core.PACKAGE_PATHS and path not in VIEW_PATHS:
+                core.schema_name(path)
+            obj,_=self._get("/git/blobs/"+blob)
+            core.require(obj["sha"]==blob and obj["encoding"]=="base64" and type(obj["content"]) is str,
+                         "canonical blob unavailable")
+            raw=base64.b64decode("".join(obj["content"].splitlines()),validate=True)
+            size+=len(raw)
+            core.require(size<=16*1024*1024,"canonical byte bound reached")
+            value=raw.decode("utf-8")
+            core.require(core.git_blob_sha(value)==blob,"canonical blob digest mismatch")
+            files[path]=value
+        state=load_tree(files)
+        _bind_installed(state,{"default_branch":repo["default_branch"],"refs":before},self.provider_id,self.repository)
+        after,_,limits=self._heads()
+        core.require(not limits and before==after and self.identity()["default_branch"]==repo["default_branch"],
+                     "canonical inventory changed during verification")
+        return state
+
+    def _pending_target(self,state,request_id):
+        q=state.get("operations/requests/"+str(request_id)+".json")
+        core.require(core.ident(request_id,"op") and q is not None,"unknown operation request")
+        record=state["branches/records/"+q["branch_id"]+".json"]
+        core.require(record["name"]==q["name"] and record["tip"]==q["expected_tip"] and
+                     record["identity_state"]=="observed" and record["presence"]=="present" and
+                     record["restrictions"] not in ("Frozen","Read-only","Protected"),"target no longer eligible")
+        return q
+
+    def _risk_for_request(self,state,q,expected_head):
+        risk=self.inspect_rename_risk(expected_head=expected_head,name=q["name"],tip=q["expected_tip"],
+                                      tree=q["expected_tree"],destination=q["destination"])
+        obs=state["observations/runs/"+q["preflight_observation_id"]+".json"]
+        expected={**obs["refs"],"A.R.C.H":expected_head}
+        core.require(risk["inventory_digest"]==core.library_digest(expected),"request inventory changed")
+        core.require(not risk["blockers"] and risk["source_protection"]=={"protected":False,"tip":q["expected_tip"]}
+                     and risk["active_rules"]=={q["name"]:[],q["destination"]:[]}
+                     and risk["pr_coverage"]=="complete" and risk["deployment_coverage"]=="complete"
+                     and risk["default_comparison"] is not None and
+                     risk["default_comparison"]["relation"]=="base_ancestor_or_equal",
+                     "provider preflight blocked or unavailable")
+        return risk
+
+    def prepare_attempt(self, *, expected_head, request_id, approve):
+        """Stage an attempt marker; the host must publish and verify it first."""
+        state=self.read_canonical_state(expected_head)
+        q=self._pending_target(state,request_id)
+        core.require(request_id not in core.latest_operation_receipts(state),"operation already attempted")
+        risk=self._risk_for_request(state,q,expected_head)
+        snapshot=self.collect_observation(expected_head=expected_head)
+        core.require(snapshot["coverage"]=="complete" and
+                     core.library_digest(snapshot["refs"])==risk["inventory_digest"],"attempt inventory changed")
+        updated=core.prepare_rename_result(state,provider_id=self.provider_id,repository=self.repository,
+                 expected_head=expected_head,request_id=request_id,recorded_at=core.now(),snapshot=snapshot,
+                 native_method="github:branch-rename",native_reference=None,provider_outcome="unknown",
+                 new_tree=q["expected_tree"],side_effects_verified=False,
+                 readback=[{"reference":"durable pre-dispatch GitHub attempt; risk digest "+core.library_digest(risk),
+                            "revision":q["expected_tip"]}],verifier=self.authority_verifier(approve))
+        receipt=core.latest_operation_receipts(updated)[request_id]
+        return {"state":updated,"attempt_receipt_id":receipt["id"],"risk":risk,
+                "publication_required":True,"provider_execution_performed":False}
+
+    def dispatch_prepared(self, *, expected_head, request_id, attempt_receipt_id, approve, consume_exclusive_claim):
+        """One provider-native POST after independently consumed exclusive claim.
+
+        No fallback writes. This is a host-bound interface, not a scheduler or
+        built-in lock/credential store. An ambiguous dispatch remains unresolved.
+        The caller must persist the actual readback through prepare_rename_result.
+        """
+        core.require(self._token is not None and callable(consume_exclusive_claim),"authenticated exclusive claim required")
+        state=self.read_canonical_state(expected_head)
+        q=self._pending_target(state,request_id)
+        marker=core.latest_operation_receipts(state).get(request_id)
+        core.require(marker is not None and marker["id"]==attempt_receipt_id and marker["previous_receipt_id"] is None
+                     and marker["native_method"]=="github:branch-rename" and marker["outcome"]=="unresolved"
+                     and marker["provider_outcome"]=="unknown" and marker["native_reference"] is None
+                     and marker["side_effects_verified"] is False and marker["observed_coverage"]=="complete"
+                     and len(marker["readback"])==1 and marker["readback"][0]["reference"].startswith("durable pre-dispatch GitHub attempt; risk digest "),
+                     "durable fresh attempt marker required")
+        obs=state["observations/runs/"+q["preflight_observation_id"]+".json"]
+        core.require(marker["observed_refs"]=={**obs["refs"],"A.R.C.H":marker["expected_head"]},
+                     "attempt marker does not bind pre-dispatch inventory")
+        risk=self._risk_for_request(state,q,expected_head)
+        payload={"request":q,"attempt_receipt_id":attempt_receipt_id,"provider_risk":risk,
+                 "exclusive_host_window_required":True,"one_use_dispatch_required":True,
+                 "unverified_effects_require_independent_review":True}
+        m=state["manifest.json"]
+        authority=core.require_authority(self.authority_verifier(approve),operation="rename_execute",manifest=m,
+                   actor=q["actor"],authorization=q["authorization"],expected_head=expected_head,
+                   branch_id=q["branch_id"],expected_tip=q["expected_tip"],recorded_at=core.now(),payload=payload)
+        claim_request={"repository":self.repository,"provider_id":self.provider_id,"expected_head":expected_head,
+                       "request_id":request_id,"attempt_receipt_id":attempt_receipt_id,
+                       "payload_digest":core.library_digest(payload),"authority_reference":authority}
+        claim=consume_exclusive_claim(core.deepcopy(claim_request))
+        core.require(type(claim) is dict and set(claim)=={"request","allowed","reference"}
+                     and claim["allowed"] is True and core.json_text(claim["request"])==core.json_text(claim_request)
+                     and core._nonblank(claim["reference"]),"exclusive dispatch claim denied or unbound")
+        again=self._risk_for_request(state,q,expected_head)
+        core.require({k:v for k,v in again.items() if k!="recorded_at"}=={k:v for k,v in risk.items() if k!="recorded_at"},
+                     "provider preflight changed after claim; reconcile without dispatch")
+        # Grant and host access may be revoked while obtaining the exclusive claim.
+        core.require_authority(self.authority_verifier(approve),operation="rename_execute",manifest=m,
+                   actor=q["actor"],authorization=q["authorization"],expected_head=expected_head,
+                   branch_id=q["branch_id"],expected_tip=q["expected_tip"],recorded_at=core.now(),payload=payload)
+        refs,_,limits=self._heads()
+        core.require(not limits and core.library_digest(refs)==risk["inventory_digest"] and
+                     self.identity()["default_branch"]==m["default_branch"],"last ref check changed")
+        # The exclusive claim is externally enforced. The native API itself has
+        # no revision lease. Even HTTP success requires post-operation readback.
+        outcome,reference=self._native_post(q["name"],q["destination"],q["expected_tip"])
+        return {"request_id":request_id,"attempt_receipt_id":attempt_receipt_id,
+                "provider_outcome":outcome,"native_reference":reference,"native_method":"github:branch-rename",
+                "provider_execution_attempted":True,"readback_required":True,"publication_performed":False,
+                "status":"unresolved","exclusive_claim_reference":claim["reference"]}
+
+    def _native_post(self,name,destination,tip):
+        """Only invoked by dispatch_prepared; do not retry ambiguous responses."""
+        import json
+        import re
+        from urllib.parse import quote
+        from urllib.request import Request,build_opener,HTTPRedirectHandler
+        core.branch_name(name);core.branch_name(destination)
+        path=self._prefix+"/branches/"+quote(name,safe="")+"/rename"
+        body={"new_name":destination}
+        class NoRedirect(HTTPRedirectHandler):
+            def redirect_request(self,req,fp,code,msg,headers,newurl):
+                return None
+        try:
+            if self._native_transport is not None:
+                data,reference=self._native_transport(path,body)
+            else:
+                headers={"Accept":"application/vnd.github+json","Content-Type":"application/json",
+                         "X-GitHub-Api-Version":"2022-11-28","User-Agent":"ARCH-explicit-native-rename",
+                         "Authorization":"Bearer "+self._token}
+                request=Request("https://api.github.com"+path,data=json.dumps(body).encode("utf-8"),
+                                headers=headers,method="POST")
+                with build_opener(NoRedirect()).open(request,timeout=20) as response:
+                    raw=response.read(1024*1024+1)
+                    core.require(response.status==201 and len(raw)<=1024*1024,"native response unavailable")
+                    data=json.loads(raw)
+                    reference=response.headers.get("X-GitHub-Request-Id")
+            core.require(data["name"]==destination and data["commit"]["sha"]==tip and
+                         type(reference) is str and re.fullmatch(r"[A-Za-z0-9:_-]{1,200}",reference),"native response unverified")
+            return "succeeded","github:request/"+reference
+        except Exception:
+            # A network/provider error does not prove the operation failed.
+            # Never print the body, token, exception or remote response.
+            return "unknown",None
