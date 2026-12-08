@@ -58,6 +58,25 @@ def main():
           "pr_coverage":pr["coverage"],"open_prs":len(pr["items"]),"published_release_references":len(scope["releases"]),
           "scope_limitations":scope["limitations"],"comparison":scope["integration"][0]["relation"],
           "authenticated_user_authority_verified":False,"release_decision_inferred":False})
+    # Inspect a prospective rename of one existing project ref. This is a
+    # read-only risk probe, not authorization or a planned rename of that ref.
+    name="checkpoint/v0.0.0.1"
+    if name in observation["refs"]:
+        tip=observation["refs"][name]
+        commit,_=client._get("/git/commits/"+tip)
+        core.require(commit["sha"]==tip,"preflight source commit mismatch")
+        risk=client.inspect_rename_risk(expected_head=PILOT_HEAD,name=name,tip=tip,
+                 tree=commit["tree"]["sha"],destination="arch-preflight-only/no-write-v0.0.0.9")
+        core.require(risk["execution_authorized"] is False and risk["retirement_clearance"] is False,
+                     "advisory preflight incorrectly grants authority")
+        emit("ARCH_PROVIDER_RENAME_RISK",{"repository":TARGET,"source_ref":name,"coverage":risk["coverage"],
+             "status":risk["status"],"blockers":risk["blockers"],"limitations":risk["limitations"],
+             "protected":risk["source_protection"],"active_rules":risk["active_rules"],
+             "pr_coverage":risk["pr_coverage"],"deployment_coverage":risk["deployment_coverage"],
+             "remote_mutations_performed":False})
+    else:
+        emit("ARCH_PROVIDER_RENAME_RISK",{"status":"not_run","reason":"selected source ref unavailable",
+             "remote_mutations_performed":False})
     with tempfile.TemporaryDirectory() as directory:
         dest=str(Path(directory)/"consumer.git")
         git("clone","--bare","--no-tags","--quiet",URL,dest)
