@@ -83,7 +83,13 @@ The next work is to reconcile architecture approval, define a bounded implementa
 
 ## License and reuse
 
-A.R.C.H has no verified operative product distribution license at the reviewed homepage revision. Public visibility alone is not a grant of reuse rights. Distribution terms and the approved installable file set must be established before adoption.
+A.R.C.H's owner-selected license is [PolyForm Strict 1.0.0](LICENSE), SPDX identifier `PolyForm-Strict-1.0.0`, for original A.R.C.H material made available under these terms. Third-party material retains its own applicable terms; this selection does not relicense material on other branches or in prior releases.
+
+The license permits noncommercial use but does not grant permission to modify or redistribute the software. Commercial use, modifications or redistribution require separate permission from the rights holder unless another legal right applies. A.R.C.H is source-available, not open-source software.
+
+The intended consumer installation procedure must respect these terms. No general permission to copy, adapt or redistribute A.R.C.H into another repository is implied by this README. The installable file set and any additional permissions needed for adoption remain release prerequisites.
+
+The license text is reproduced unchanged from the [official PolyForm 1.0.0 source](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Strict-1.0.0.md), under the project's [license-text reproduction terms](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/LICENSE.md).
 
 <!--
 Documentation provenance: original A.R.C.H prose authored using README HQ's guide at b1bbc9a72a5193afcaeaf823f097753070bfa43f.
