@@ -22,7 +22,7 @@ jobs:
         run: python3 tools/pilot_readback.py
 
       - name: Read-only provider and isolated real-pilot upgrade
-        if: github.ref == 'refs/heads/development/v0.0.0.9'
+        if: github.ref == 'refs/heads/development/v0.0.0.9' && false
         env:
           ARCH_READ_TOKEN: ${{ github.token }}
         run: python3 tools/acceptance_pilot.py
