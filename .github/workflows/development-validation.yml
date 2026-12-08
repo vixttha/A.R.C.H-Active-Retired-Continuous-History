@@ -21,12 +21,29 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.0.8'
         run: python3 tools/pilot_readback.py
 
-      - name: Read-only provider and isolated real-pilot upgrade
-        if: github.ref == 'refs/heads/development/v0.0.0.9' && false
-        env:
-          ARCH_READ_TOKEN: ${{ github.token }}
-        run: python3 tools/acceptance_pilot.py
-
-      - name: Stage exact owner-approved pilot upgrade for connector publication
+      - name: Read-only upgraded live pilot verification
         if: github.ref == 'refs/heads/development/v0.0.0.9'
-        run: python3 tools/stage_live_upgrade.py
+        run: python3 tools/verify_live_pilot.py
+  native-rename-validation:
+    needs: validate
+    if: github.ref == 'refs/heads/development/v0.0.0.9' && github.event.before == '323c6536a0cd3666a186869ac7ae2baba55e7fc7' && github.run_attempt == 1
+    permissions:
+      contents: write
+      pull-requests: read
+      deployments: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: arch-dedicated-native-rename-validation
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: One-time native GitHub rename and effect readback
+        env:
+          ARCH_TOKEN: ${{ github.token }}
+        run: python3 tools/validate_live_rename.py
