@@ -26,3 +26,7 @@ jobs:
         env:
           ARCH_READ_TOKEN: ${{ github.token }}
         run: python3 tools/acceptance_pilot.py
+
+      - name: Stage exact owner-approved pilot upgrade for connector publication
+        if: github.ref == 'refs/heads/development/v0.0.0.9'
+        run: python3 tools/stage_live_upgrade.py
