@@ -175,8 +175,7 @@ def validate(state):
     require(state.get("repository/repository.json") == m, "repository identity mismatch")
     require(branch_name(m.get("default_branch")).casefold() != "a.r.c.h", "canonical default conflict")
     instant(m.get("installed_at"))
-    require(state.get("config/policy.json") == {"schema_version": 1, "observation_mode": "manual",
-            "branch_deletion": False, "provider_writes": False, "automatic_membership": False}, "unsupported policy")
+    validate_observation_policy(state.get("config/policy.json"),m)
     known_prefixes = {"branches/records/": "br", "observations/runs/": "obs",
                       "history/events/": "evt", "workspace/memberships/": "mem", "workspace/scopes/": "scope", "reports/proposals/": "report", "operations/requests/": "op", "operations/receipts/": "op"}
     seen = set()
@@ -421,6 +420,48 @@ def observation_provenance(*, source, refs, pages, coverage, limitations, starte
             "metadata": {"activity": activity_coverage, "integration": "not_requested", "release": "not_requested"},
             "activity": deepcopy(activity or {})}}
 
+def validate_observation_policy(policy,manifest):
+    require(type(policy) is dict and policy.get("schema_version")==1 and
+            policy.get("branch_deletion") is False and policy.get("provider_writes") is False and
+            policy.get("automatic_membership") is False,"unsupported policy")
+    config=policy.get("configuration")
+    if config is None:
+        require(policy["observation_mode"]=="manual","automatic mode requires authorized configuration")
+        return
+    require(all(_nonblank(config[k]) for k in ("actor","authorization","authority_reference")) and
+            instant(config["configured_at"])>=instant(manifest["installed_at"]), "invalid observation configuration")
+    require((policy["observation_mode"]=="manual" and config["interval_seconds"] is None) or
+            (policy["observation_mode"]=="interval" and type(config["interval_seconds"]) is int and config["interval_seconds"]>=60),
+            "invalid configured observation interval")
+
+def prepare_observation_policy(state, *, provider_id, repository, expected_head, mode,
+                               interval_seconds, expected_policy_digest, actor, authorization,
+                               recorded_at, verifier):
+    """Configure an opt-in interval, not a GitHub schedule or provider grant."""
+    validate(state)
+    m=state["manifest.json"]
+    require(type(provider_id) is int and provider_id==m["provider_id"] and repository==m["repository"],"repository identity mismatch")
+    require(mode in ("manual","interval") and ((mode=="manual" and interval_seconds is None) or
+            (mode=="interval" and type(interval_seconds) is int and interval_seconds>=60)),"invalid interval mode")
+    old=state["config/policy.json"]
+    require(library_digest(old)==expected_policy_digest,"stale policy")
+    sysrows=[r for _,r in entries(state,"branches/records/") if r["system_branch"] and r["presence"]=="present"]
+    require(len(sysrows)==1,"canonical identity not observed")
+    row=sysrows[0]
+    _report_target(state,provider_id,repository,expected_head,row["id"],row["tip"],recorded_at)
+    prior=old.get("configuration")
+    require(prior is None or instant(recorded_at)>instant(prior["configured_at"]),"policy time must advance")
+    payload={"mode":mode,"interval_seconds":interval_seconds,"previous_policy_digest":expected_policy_digest}
+    reference=require_authority(verifier,operation="configure_observation",manifest=m,actor=actor,authorization=authorization,
+              expected_head=expected_head,branch_id=row["id"],expected_tip=row["tip"],recorded_at=recorded_at,payload=payload)
+    result=deepcopy(state)
+    result["config/policy.json"]={**old,"observation_mode":mode,"configuration":{
+        "interval_seconds":interval_seconds,"configured_at":recorded_at,"actor":actor,
+        "authorization":authorization,"authority_reference":reference,"expected_head":expected_head,
+        "previous_policy_digest":expected_policy_digest}}
+    validate(result)
+    return result
+
 def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False):
     """Evaluate a caller-configured trigger; does not schedule or authorize writes."""
     validate(state)
@@ -533,6 +574,8 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     successful = max((o for o in observations.values() if o["coverage"] == "complete"), key=lambda r: instant(r["recorded_at"]), default=None)
     require(latest is None or at >= instant(latest["recorded_at"]), "view predates observation")
     require(at >= instant(manifest["installed_at"]), "view predates installation")
+    config=state["config/policy.json"].get("configuration")
+    require(config is None or at>=instant(config["configured_at"]), "view predates observation configuration")
     require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
     require(all(at >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "view predates workspace history")
@@ -637,6 +680,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             "last_observed_at": latest["recorded_at"] if latest else None,
             "observation_source": latest["source"] if latest else None,
             "observation_provenance": deepcopy(latest.get("provenance")) if latest else None,
+            "observation_configuration": {"mode":state["config/policy.json"]["observation_mode"],"interval_seconds":config["interval_seconds"] if config else None,"host_schedule_activation":"unverified"},
             "last_successful_observation_id": successful["id"] if successful else None,
             "last_successful_observation_at": successful["recorded_at"] if successful else None,
             "observation_path": "observations/runs/" + latest["id"] + ".json" if latest else None,
@@ -768,6 +812,7 @@ def render_repository_library(index):
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
     if index["observation_path"]:
         lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
+    lines += ["", "Observation configuration: " + index["observation_configuration"]["mode"] + " | Host schedule activation: unverified"]
     if index["observation_provenance"]:
         p = index["observation_provenance"]
         lines += ["", "Scope: " + markdown_literal(p["scope"]) + " | Access: " + markdown_literal(p["permission_scope"]),
@@ -894,7 +939,7 @@ def validate_workspace_records(state, records, scopes):
 # Authority is externally established, never derived from a report or role label.
 AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
-                        "lifecycle_decision": "Approver", "context_decision": "Approver", "rename_request": "Operator", "rename_result": "Operator"}
+                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator"}
 
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
@@ -1768,7 +1813,7 @@ def _workspace_projection(state, library):
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
                      "last_observed_at", "observation_source", "observation_path", "limitations", "observation_provenance",
-                     "last_successful_observation_id", "last_successful_observation_at")},
+                     "last_successful_observation_id", "last_successful_observation_at", "observation_configuration")},
             "view_version": 1, "workspace_id": state["manifest.json"]["workspace_id"],
             **groups, "counts": {k: len(v) for k, v in groups.items()},
             "dependency_coverage": "recorded_scope_relationships_only"}

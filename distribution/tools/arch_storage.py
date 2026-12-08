@@ -105,6 +105,10 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
     manifest = state["manifest.json"]
     core.require(store.default_ref() == "refs/heads/" + manifest["default_branch"], "default ref binding mismatch")
     core.require(type(provider_id) is int and provider_id == manifest["provider_id"] and repository == manifest["repository"], "repository identity mismatch")
+    actual = None
+    if snapshot.get("source") == "git:bare" and snapshot.get("coverage") == "complete":
+        actual = inventory_heads(store)
+        core.require(snapshot.get("refs")==actual["refs"],"actual bare inventory mismatch")
     updated = core.prepare_observation(state, snapshot, provider_id, expected_head, recorded_at)
     for path, record in state.items():
         if not path.startswith("branches/records/"):
@@ -119,10 +123,15 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
     candidate = store.create(files, expected_head)
     core.require(store.tree(candidate) == files, "candidate tree mismatch")
     try:
-        store.compare_and_swap(expected_head, candidate)
+        if actual is None:
+            store.compare_and_swap(expected_head, candidate)
+        else:
+            _adoption_transaction(store,actual,candidate,expected_head)
     except subprocess.CalledProcessError as error:
         raise ValueError("publication rejected; read back and reconcile") from error
     core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
+    if actual is not None:
+        _adoption_readback(store,actual,candidate,files)
     return {"status": "verified", "repository": repository, "provider_id": provider_id,
             "previous_head": expected_head, "candidate": candidate, "authorization": authorization}
 
@@ -577,7 +586,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
     # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
-    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json")), "schema migration unsupported")
+    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json", "schemas/v1/policy.schema.json")), "schema migration unsupported")
     package, blobs = core.deepcopy(package), core.deepcopy(blobs)
     digest = verify_distribution(package, blobs, source_revision)
     reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,
@@ -1179,3 +1188,57 @@ class GitHubReadClient:
             except Exception:
                 return {"request":core.deepcopy(request),"allowed":False,"reference":"host or owner authority unavailable"}
         return verify
+
+
+def publish_observation_policy(store, *, verifier, **decision):
+    """Persist explicit configuration in the isolated canonical branch only."""
+    core.require(isinstance(store,BareGitStore),"unsupported store")
+    expected=decision["expected_head"]
+    core.require(store.head()==expected,"stale canonical head")
+    original=store.tree(expected)
+    state=load_tree(original)
+    before=inventory_heads(store)
+    _bind_installed(state,before,decision["provider_id"],decision["repository"])
+    updated=core.prepare_observation_policy(state,verifier=verifier,**decision)
+    core.require(set(updated)==set(state) and all(updated[p]==v for p,v in state.items() if p!="config/policy.json"),
+                 "unexpected policy change")
+    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,decision["recorded_at"])}
+    for p in state:
+        if updated[p]==state[p]:
+            files[p]=original[p]
+    load_tree(files)
+    candidate=store.create(files,expected)
+    core.require(store.tree(candidate)==files,"candidate tree mismatch")
+    _adoption_transaction(store,before,candidate,expected)
+    _adoption_readback(store,before,candidate,files)
+    return {"candidate":candidate,"status":"verified","schedule_activated":False}
+
+def refresh_configured_observation(store, *, provider_id, repository, expected_head, actor,
+                                  authorization, verifier, include_activity=False):
+    """One due-check invocation, not a background scheduler.
+
+    The host independently triggers this function. Manual mode never writes.
+    Current authority and exact configuration are checked for each invocation.
+    """
+    core.require(isinstance(store,BareGitStore),"unsupported store")
+    core.require(store.head()==expected_head,"stale canonical head")
+    state=load_tree(store.tree(expected_head))
+    before=inventory_heads(store)
+    m=_bind_installed(state,before,provider_id,repository)
+    policy=state["config/policy.json"]
+    if policy["observation_mode"]!="interval":
+        return {"status":"manual_mode","candidate":None}
+    config=policy["configuration"]
+    at=core.now()
+    due=core.observation_due(state,at,interval_seconds=config["interval_seconds"],automatic_enabled=True)
+    if not due["due"]:
+        return {"status":"not_due","candidate":None,**due}
+    row=next(r for _,r in core.entries(state,"branches/records/") if r["system_branch"] and r["presence"]=="present")
+    reference=core.require_authority(verifier,operation="automatic_observation",manifest=m,actor=actor,
+             authorization=authorization,expected_head=expected_head,branch_id=row["id"],expected_tip=expected_head,
+             recorded_at=at,payload={"policy":policy,"include_activity":include_activity,"inventory":before})
+    snapshot=collect_bare_observation(store,provider_id=provider_id,repository=repository,
+                                     expected_head=expected_head,include_activity=include_activity)
+    core.require(snapshot["refs"]==before["refs"] and inventory_heads(store)==before,"inventory drift; reconcile")
+    return refresh_observation(store,expected_head=expected_head,provider_id=provider_id,repository=repository,
+                  snapshot=snapshot,recorded_at=core.now(),authorization=reference)
