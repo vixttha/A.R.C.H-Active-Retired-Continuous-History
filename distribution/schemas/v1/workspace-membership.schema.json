@@ -113,6 +113,15 @@
     "expected_tip": {
       "type": "string",
       "pattern": "^[0-9a-f]{40}$"
+    },
+    "basis": {
+      "enum": [
+        "current_work",
+        "released",
+        "withdrawn",
+        "excluded",
+        "uncertainty"
+      ]
     }
   },
   "required": [

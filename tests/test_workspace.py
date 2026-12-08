@@ -99,7 +99,7 @@ class WorkspaceTests(unittest.TestCase):
     def test_reconcile_release_withdrawal_and_reentry_preserves_history(self):
         first = self.decide()
         m1 = core.latest_memberships(first)[self.bid]
-        second = self.decide(first, membership="Not Participating", scopes=[scope(release="Released")],
+        second = self.decide(first, membership="Not Participating", basis="released", scopes=[scope(release="Released")],
                              expected_previous=m1["id"], recorded_at=T3, reason="release recorded")
         m2 = core.latest_memberships(second)[self.bid]
         self.assertEqual(core.workspace_view(second, A, T3)["counts"]["not_participating"], 1)
@@ -142,6 +142,38 @@ class WorkspaceTests(unittest.TestCase):
             core.validate(bad)
         with self.assertRaises(ValueError):
             core.prepare_workspace_decision(first, **args(first, self.oid, scopes=m1["scope_ids"]))
+
+    def test_release_closure_requires_all_prior_scopes_and_explicit_basis(self):
+        first = self.decide(scopes=[scope(), scope(head=C, base=B)])
+        old = core.latest_memberships(first)[self.bid]["id"]
+        common = dict(membership="Not Participating", expected_previous=old, recorded_at=T3)
+        with self.assertRaises(ValueError):
+            self.decide(first, **common)
+        with self.assertRaises(ValueError):
+            self.decide(first, **common, basis="released", scopes=[scope(release="Released")])
+        with self.assertRaises(ValueError):
+            self.decide(first, **common, basis="excluded", scopes=[])
+        released = self.decide(first, **common, basis="released",
+                               scopes=[scope(release="Released"), scope(head=C, base=B, release="Released")])
+        self.assertEqual(core.workspace_view(released, A, T3)["counts"]["not_participating"], 1)
+        withdrawn = self.decide(first, **common, basis="withdrawn", scopes=[], reason="explicit fixture withdrawal")
+        self.assertEqual(core.workspace_view(withdrawn, A, T3)["counts"]["not_participating"], 1)
+        for p,v in first.items():
+            self.assertEqual(withdrawn[p], v)
+
+    def test_workspace_saved_view_verification(self):
+        state = self.decide()
+        files = core.prepare_files(state, A, T2)
+        index, markdown = json.loads(files["views/workspace-index.json"]), files["views/WORKSPACE.md"]
+        fresh = core.check_workspace_views(state, A, T3, index, markdown)
+        self.assertEqual(fresh["integrity"], "valid")
+        self.assertFalse(fresh["regeneration_required"])
+        stale = core.check_workspace_views(state, A, "2026-12-16T00:00:00Z", index, markdown)
+        self.assertEqual(stale["integrity"], "valid")
+        self.assertTrue(stale["regeneration_required"])
+        self.assertEqual(core.check_workspace_views(state, A, T3, index, markdown + "bad")["integrity"], "invalid")
+        self.assertEqual(core.check_workspace_views(state, A, T3, None, markdown)["integrity"], "missing")
+        self.assertEqual(core.check_workspace_views(state, B, T3, index, markdown)["integrity"], "outdated")
 
     def test_views_reproducible_safe_and_linked(self):
         state = self.decide(scopes=[scope(description="parser <tag>|bad")])
