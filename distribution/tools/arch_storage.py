@@ -577,7 +577,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
     # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
-    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json")), "schema migration unsupported")
+    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json")), "schema migration unsupported")
     package, blobs = core.deepcopy(package), core.deepcopy(blobs)
     digest = verify_distribution(package, blobs, source_revision)
     reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,
@@ -854,3 +854,29 @@ def publish_rename_record(store, *, result=False, verifier, **request):
     path=next(p for p in updated if p not in state and p.startswith(prefix))
     return {"candidate":candidate,"path":path,"record":updated[path],"publication":"verified",
             "provider_execution_performed":False}
+
+
+def publish_context_decision(store, *, verifier, **decision):
+    """Persist an attributable branch context event without touching project refs."""
+    core.require(isinstance(store,BareGitStore),"unsupported store")
+    expected=decision["expected_head"]
+    core.require(store.head()==expected,"stale canonical head")
+    original=store.tree(expected)
+    state=load_tree(original)
+    before=inventory_heads(store)
+    _bind_installed(state,before,decision["provider_id"],decision["repository"])
+    updated=core.prepare_context_decision(state,verifier=verifier,**decision)
+    path="branches/records/"+decision["branch_id"]+".json"
+    additions=set(updated)-set(state)
+    core.require(len(additions)==1 and all(p.startswith("history/events/") for p in additions)
+                 and all(updated[p]==v for p,v in state.items() if p!=path),"unexpected context changes")
+    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,decision["recorded_at"])}
+    for p in state:
+        if updated[p]==state[p]:
+            files[p]=original[p]
+    load_tree(files)
+    candidate=store.create(files,expected)
+    core.require(store.tree(candidate)==files,"candidate tree mismatch")
+    _adoption_transaction(store,before,candidate,expected)
+    _adoption_readback(store,before,candidate,files)
+    return {"candidate":candidate,"context_path":next(iter(additions)),"status":"verified"}

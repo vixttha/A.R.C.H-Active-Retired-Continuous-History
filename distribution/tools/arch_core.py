@@ -221,7 +221,7 @@ def validate(state):
             instant(record.get("recorded_at"))
         elif prefix == "history/events/":
             require(ident(record.get("branch_id"), "br") and ident(record.get("observation_id"), "obs")
-                    and record.get("kind") in ("discovered", "tip_changed", "absent", "renamed", "classification", "retirement", "reinstatement", "correction"), "invalid event")
+                    and record.get("kind") in ("discovered", "tip_changed", "absent", "renamed", "classification", "retirement", "reinstatement", "correction", "context"), "invalid event")
             instant(record.get("recorded_at"))
         elif prefix == "workspace/memberships/":
             require(record.get("workspace_id") == m["workspace_id"] and ident(record.get("branch_id"), "br")
@@ -257,6 +257,7 @@ def validate(state):
     validate_lifecycle(state, records, obs)
     validate_reports(state, records)
     validate_operations(state, records, obs)
+    validate_context_history(state, records, obs)
     return True
 
 
@@ -535,16 +536,28 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
         if record["completion"] == "Incomplete":
             attention.append("recorded_incomplete")
         activity = None
+        facts = [e for _,e in history if e["kind"] in ("discovered","tip_changed","absent","renamed")]
         for o in sorted(observations.values(), key=lambda x: instant(x["recorded_at"]), reverse=True):
             if instant(o["recorded_at"]) < instant(record["first_seen"]):
                 break
-            fact = o.get("provenance", {}).get("activity", {}).get(record["name"])
+            lineage = max((e for e in facts if instant(e["recorded_at"]) <= instant(o["recorded_at"])), key=lambda e:instant(e["recorded_at"]), default=None)
+            if lineage is None or lineage["after"]["presence"] != "present":
+                continue
+            fact = o.get("provenance", {}).get("activity", {}).get(lineage["after"]["name"])
             if fact and fact["tip"] == record["tip"]:
                 age = (at - instant(fact["committed_at"])).total_seconds()
                 activity = {**fact, "observation_id": o["id"], "source": o["source"], "age_seconds": int(age) if age >= 0 else None, "status": "commit_timestamp_claim" if age >= 0 else "future_timestamp_unresolved"}
                 if age >= 30 * 86400:
                     attention.append("old_commit_timestamp")
                 break
+        context = record.get("context")
+        if record["possible_predecessors"]:
+            attention.append("possible_predecessor_or_duplicate")
+        if record["historical_role"]=="Superseded Work" or (context and any(r["kind"]=="superseded_by" for r in context["data"]["relationships"])):
+            attention.append("recorded_supersession")
+        last_change = max((e["recorded_at"] for e in facts if e["kind"] in ("discovered","tip_changed")), key=instant, default=None)
+        if last_change and current=="present" and latest and latest["coverage"]=="complete" and (observed_at-instant(last_change)).total_seconds()>=30*86400:
+            attention.append("possible_inactivity_from_observed_tips")
         claims = reports.get(record["id"], [])
         if any(c["effective_status"] == "unresolved" for c in claims):
             attention.append("report_reconciliation_required")
@@ -553,6 +566,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
         row.update({
             "reports": claims,
             "observed_activity": activity,
+            "last_observed_tip_change_at": last_change,
             "record_path": path,
             "current_presence": current,
             "freshness": fresh,
@@ -566,14 +580,19 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             "observation_limitations": deepcopy(receipt["limitations"]),
             "history": [{"path": p, "id": e["id"], "kind": e["kind"], "recorded_at": e["recorded_at"],
                          "before": deepcopy(e["before"]), "after": deepcopy(e["after"]),
+                         "occurred_at": e.get("occurred_at"),
+                         "chronology": "occurrence_unavailable" if e.get("occurred_at") is None else "occurrence_recorded_separately",
+                         "source": observations[e["observation_id"]]["source"],
                          "observation_path": "observations/runs/" + e["observation_id"] + ".json",
-                         **({"decision": deepcopy(e)} if e["kind"] in LIFECYCLE_KINDS else {})}
+                         **({"decision": deepcopy(e)} if e["kind"] in LIFECYCLE_KINDS else {}),
+                         **({"context_decision":deepcopy(e)} if e["kind"]=="context" else {}),
+                         **({"operation_receipt_path":"operations/receipts/"+e["operation_receipt_id"]+".json"} if e["kind"]=="renamed" else {})}
                         for p, e in history],
             "source_reference": {"repository": manifest["repository"], "commit": record["tip"],
                                  "reachability": "unverified"},
             "classification_provenance": "decision_recorded_not_authenticated" if any(e["kind"] in LIFECYCLE_KINDS for _, e in history) else "recorded_not_authenticated",
-            "relationship_status": "not_evaluated",
-            "context_status": "not_recorded"
+            "relationship_status": "recorded_claims" if context and context["data"]["relationships"] else "not_evaluated",
+            "context_status": "recorded_current_revision" if context and context["revision"]==record["tip"] else "recorded_prior_revision" if context else "not_recorded"
         })
         rows.append(row)
     rows.sort(key=lambda row: (row["name"].casefold(), row["name"], row["id"]))
@@ -632,6 +651,14 @@ def search_library(state, source_head, generated_at, *, query="", filters=None,
                 values.extend([decision["reason"], decision["lessons"] or "", decision["tree"]])
                 values.extend(decision["before_classification"].values())
                 values.extend(decision["after_classification"].values())
+        if row.get("context"):
+            context = row["context"]["data"]
+            values.extend(context[k] or "" for k in ("description","what_happened","remaining","next_context"))
+            for rel in context["relationships"]:
+                values.extend((rel["kind"],rel["branch_id"]))
+        for event in row["history"]:
+            if "context_decision" in event:
+                values.extend(event["context_decision"]["after_context"][k] or "" for k in ("description","what_happened","remaining","next_context"))
         for claim in row["reports"]:
             values.extend(claim["proposal"][k] for k in ("id", "proposed_field", "proposed_value", "reason"))
         haystack = "\n".join(values).casefold()
@@ -740,6 +767,8 @@ def render_repository_library(index):
             evidence += " · [" + row["history"][-1]["kind"] + "](../" + row["history"][-1]["path"] + ") · " + str(len(row["history"])) + " event(s)"
         if row["previous_names"]:
             evidence += " · prior names: " + ", ".join(markdown_literal(n) for n in row["previous_names"])
+        if row.get("context"):
+            evidence += " · [Context](../history/events/" + row["context"]["event_id"] + ".json): " + markdown_literal(row["context"]["data"]["description"])
         if row["reports"]:
             evidence += " · " + " · ".join("[report " + c["effective_status"] + "](../" + c["proposal_path"] + ")" for c in row["reports"])
         lines.append("| " + " | ".join((label, status, lifecycle, condition, evidence)) + " |")
@@ -834,7 +863,7 @@ def validate_workspace_records(state, records, scopes):
 # Authority is externally established, never derived from a report or role label.
 AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
-                        "lifecycle_decision": "Approver", "rename_request": "Operator", "rename_result": "Operator"}
+                        "lifecycle_decision": "Approver", "context_decision": "Approver", "rename_request": "Operator", "rename_result": "Operator"}
 
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
@@ -951,6 +980,7 @@ def _report_target(state, provider_id, repository, expected_head, branch_id, exp
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "observations/runs/")), "report predates observation")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "report predates lifecycle history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "workspace/memberships/")), "report predates workspace history")
+    require(all(at >= instant(e["recorded_at"]) for prefix in ("operations/requests/","operations/receipts/") for _,e in entries(state,prefix)), "decision predates operation history")
     branch = state.get("branches/records/" + branch_id + ".json")
     require(branch is not None, "unknown stable branch ID")
     return m, branch
@@ -1289,6 +1319,12 @@ def dependency_analysis(state, source_head, generated_at, branch_id, *, pull_req
                         signal("branch_relationships", "declared_relationship", "workspace:scope", scope["path"],
                                relation["kind"] + ": " + entry["branch_id"] + " -> " + relation["branch_id"],
                                "reported", relation["evidence"]["recorded_at"])
+    for _, record in entries(state,"branches/records/"):
+        context=record.get("context")
+        if context:
+            for rel in context["data"]["relationships"]:
+                if branch_id in (record["id"],rel["branch_id"]):
+                    signal("branch_relationships","declared_relationship","branch:context","history/events/"+context["event_id"]+".json",rel["kind"]+": "+record["id"]+" -> "+rel["branch_id"],"reported",rel["evidence"]["recorded_at"])
     for _, event in entries(state, "history/events/"):
         if event["kind"] == "retirement" and event.get("replacement_branch_id") and branch_id in (event["branch_id"], event["replacement_branch_id"]):
             signal("branch_relationships", "recorded_replacement", "lifecycle:event",
@@ -1336,6 +1372,75 @@ def collect_open_pr_pages(fetch_page, *, manifest, source_head, tip, recorded_at
             "source_head": source_head, "tip": tip, "recorded_at": recorded_at,
             "coverage": "partial" if limitations else "complete", "limitations": limitations, "items": items}
 
+
+
+def _context_data(data, records, bid, tip, when):
+    require(_nonblank(data["description"]) and all(data[k] is None or _nonblank(data[k]) for k in ("what_happened","remaining","next_context")), "blank context")
+    for ref in data["source_references"]:
+        require(_nonblank(ref["reference"]) and (ref["path"] is None or _nonblank(ref["path"])), "blank source reference")
+    for rel in data["relationships"]:
+        require(rel["branch_id"] in records and rel["branch_id"] != bid, "invalid context relationship")
+        _check_evidence([rel["evidence"]],when,tip)
+    for pr in data["pull_requests"]:
+        _check_evidence([pr["evidence"]],when,tip)
+
+def validate_context_history(state, records, observations):
+    for bid,row in records.items():
+        history = sorted((e for _,e in entries(state,"history/events/") if e["branch_id"]==bid and e["kind"]=="context"),
+                         key=lambda e:(instant(e["recorded_at"]),e["id"]))
+        prev = None
+        for e in history:
+            when = instant(e["recorded_at"])
+            require(not row["system_branch"] and when >= instant(row["first_seen"]), "invalid context target")
+            require(prev is None or when > instant(prev["recorded_at"]), "ambiguous context history")
+            require(e["previous_context_id"]==(prev["id"] if prev else None) and
+                    e["before_context"]==(prev["after_context"] if prev else None), "context ancestry mismatch")
+            require(e["before"]==e["after"], "context cannot change observed facts")
+            facts=[f for _,f in entries(state,"history/events/") if f["branch_id"]==bid and
+                   f["kind"] in ("discovered","tip_changed","absent","renamed") and instant(f["recorded_at"])<=when]
+            latest=max(facts,key=lambda f:instant(f["recorded_at"]),default=None)
+            require(latest is not None and latest["after"]==e["before"], "context target revision mismatch")
+            obs=observations[e["observation_id"]]
+            require(instant(obs["recorded_at"])<=when, "context receipt postdates decision")
+            if e["before"]["presence"]=="present":
+                require(obs["refs"].get(e["before"]["name"])==e["before"]["tip"], "context receipt mismatch")
+            else:
+                require(obs["coverage"]=="complete" and e["before"]["name"] not in obs["refs"], "context absence receipt mismatch")
+            require(all(_nonblank(e[k]) for k in ("actor","authorization","authority_reference","reason")) and bool(e["evidence"]), "context provenance required")
+            require(e["occurred_at"] is None or instant(e["occurred_at"])<=when, "context occurrence postdates record")
+            _check_evidence(e["evidence"],when,e["before"]["tip"])
+            _context_data(e["after_context"],records,bid,e["before"]["tip"],when)
+            prev=e
+        if prev:
+            require(row.get("context")=={"event_id":prev["id"],"revision":prev["before"]["tip"],"data":prev["after_context"]},
+                    "current context contradicts history")
+        else:
+            require("context" not in row,"context requires historical decision")
+
+def prepare_context_decision(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
+                             expected_previous, data, actor, authorization, reason, evidence,
+                             recorded_at, verifier, occurred_at=None):
+    """Append attributable context to a stable branch identity, not a provider fact."""
+    m,row=_report_target(state,provider_id,repository,expected_head,branch_id,expected_tip,recorded_at)
+    require(row["tip"]==expected_tip and not row["system_branch"], "context target mismatch")
+    old=row.get("context")
+    require(expected_previous==(old["event_id"] if old else None), "stale prior context")
+    result=deepcopy(state)
+    eid=allocate("evt",result)
+    fact={k:row[k] for k in ("name","tip","presence")}
+    event={"schema_version":1,"id":eid,"repository_id":m["id"],"branch_id":branch_id,
+           "observation_id":row["last_observation"],"kind":"context","recorded_at":recorded_at,
+           "before":fact,"after":deepcopy(fact),"actor":actor,"authorization":authorization,"reason":reason,
+           "expected_head":expected_head,"occurred_at":occurred_at,
+           "before_context":deepcopy(old["data"]) if old else None,"after_context":deepcopy(data),
+           "previous_context_id":expected_previous,"evidence":deepcopy(evidence)}
+    event["authority_reference"]=require_authority(verifier,operation="context_decision",manifest=m,
+           actor=actor,authorization=authorization,expected_head=expected_head,branch_id=branch_id,
+           expected_tip=expected_tip,recorded_at=recorded_at,payload={k:v for k,v in event.items() if k!="id"})
+    result["history/events/"+eid+".json"]=event
+    result["branches/records/"+branch_id+".json"]["context"]={"event_id":eid,"revision":expected_tip,"data":deepcopy(data)}
+    validate(result)
+    return result
 
 OP_FIELDS = frozenset(("actor","authority_reference","expected_head","preflight_observation_id","reason","review"))
 
@@ -1615,7 +1720,8 @@ def _workspace_projection(state, library):
                 "membership_history": ["workspace/memberships/" + d["id"] + ".json" for _, d in
                     sorted(entries(state, "workspace/memberships/"), key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"]))
                     if d["branch_id"] == bid],
-                "authority_status": "external_verification_required", "reports": deepcopy(row["reports"])}
+                "authority_status": "external_verification_required", "reports": deepcopy(row["reports"]),
+                "branch_context": deepcopy(row.get("context")), "context_status": row["context_status"]}
         groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
@@ -1642,6 +1748,8 @@ def route_workspace(state, source_head, generated_at, *, query="", include_unres
             values.extend([scope["description"], scope["head"], scope["base"]])
             values.extend(scope.get("blockers", []))
             values.append(scope.get("next_context") or "")
+        if row["branch_context"]:
+            values.extend(row["branch_context"]["data"][k] or "" for k in ("description","what_happened","remaining","next_context"))
         for claim in row["reports"]:
             values.extend(claim["proposal"][k] for k in ("proposed_field", "proposed_value", "reason"))
         if all(t in "\n".join(values).casefold() for t in terms):
@@ -1707,6 +1815,8 @@ def render_workspace(view):
         for row in view[group]:
             lines += ["- [" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ") — " + row["effective_membership"] +
                       "; recorded membership " + row["recorded_membership"] + "; " + markdown_literal(row["activity"]) + "; " + row["current_presence"]]
+            if row["branch_context"]:
+                lines.append("  - [Branch context](../history/events/" + row["branch_context"]["event_id"] + ".json): " + markdown_literal(row["branch_context"]["data"]["description"]) + " (" + row["context_status"] + ")")
             if row["decision_path"]:
                 lines.append("  - [Latest decision](../" + row["decision_path"] + ") · basis " + markdown_literal(row["decision"].get("basis", "legacy/unverified")))
             if row["uncertainty"]:
