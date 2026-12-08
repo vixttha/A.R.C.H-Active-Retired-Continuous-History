@@ -137,7 +137,7 @@ class ReceiptTests(unittest.TestCase):
         proposal=storage.publish_receipted_metadata(self.store,operation="submit_report",verifier=grant("Reporter"),
              provider_id=42,repository="fixture/consumer",expected_head=h,branch_id=self.bid,expected_tip=self.tip,
              reporter="fixture reporter",source="fixture",authorization="fixture",proposed_field="activity",proposed_value="Paused",
-             reason="fixture report",evidence=[],confidence="reported",limitations=["fixture only"],recorded_at=core.now())
+             reason="fixture report",evidence=[],confidence="Unknown",limitations=["fixture only"],recorded_at=core.now())
         self.assertEqual(proposal["status"],"verified")
         final=storage.load_tree(self.store.tree(proposal["candidate"]))
         self.assertEqual(final["branches/records/"+self.bid+".json"]["activity"],"Unknown")
