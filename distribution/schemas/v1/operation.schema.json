@@ -922,6 +922,39 @@
         },
         "side_effects_verified": {
           "type": "boolean"
+        },
+        "previous_receipt_id": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^op_[0-9a-f]{32}$"
+            }
+          ]
+        },
+        "observed_refs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        },
+        "observed_coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "failed",
+            "unavailable"
+          ]
+        },
+        "observed_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [

@@ -82,6 +82,16 @@ class RenameProtocolTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 core.prepare_rename_request(updated,**request(updated,self.bid,recorded_at=T4))
 
+    def test_unresolved_receipt_can_be_reconciled_without_reexecution(self):
+        first=core.prepare_rename_result(self.requested,**result(self.rid,self.after,side_effects_verified=False))
+        previous=core.latest_operation_receipts(first)[self.rid]
+        self.assertEqual(previous["outcome"],"unresolved")
+        second=core.prepare_rename_result(first,**result(self.rid,self.after,
+              recorded_at=T4,snapshot=observed(self.after,T4),expected_previous_receipt=previous["id"]))
+        self.assertEqual(core.latest_operation_receipts(second)[self.rid]["outcome"],"verified")
+        self.assertEqual(second["operations/receipts/"+previous["id"]+".json"],previous)
+        self.assertEqual(second[self.path]["previous_names"],["work"])
+
     def test_failed_receipt_preserves_identity_and_no_replay(self):
         updated=core.prepare_rename_result(self.requested,**result(self.rid,self.refs,provider_outcome="failed"))
         receipt=next(v for _,v in core.entries(updated,"operations/receipts/"))

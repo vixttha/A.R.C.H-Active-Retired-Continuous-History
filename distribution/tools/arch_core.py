@@ -939,7 +939,7 @@ def validate_workspace_records(state, records, scopes):
 # Authority is externally established, never derived from a report or role label.
 AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
-                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator"}
+                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator", "rename_execute": "Operator"}
 
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
@@ -1567,22 +1567,28 @@ def validate_operations(state, records, observations):
         latest = max(facts,key=lambda e:instant(e["recorded_at"]),default=None)
         require(latest is not None and latest["after"]=={"name":q["name"],"tip":q["expected_tip"],"presence":"present"},
                 "request does not bind stable historical identity")
-    for p in (v for _,v in entries(state,"operations/receipts/")):
+    for p in sorted((v for _,v in entries(state,"operations/receipts/")),key=lambda x:(instant(x["recorded_at"]),x["id"])):
         _operation_common(p)
-        require(p["record_type"]=="receipt" and p["request_id"] in requests and p["request_id"] not in results,
-                "receipt requires one unique request")
+        require(p["record_type"]=="receipt" and p["request_id"] in requests and {"previous_receipt_id","observed_refs","observed_coverage","observed_limitations"} <= set(p), "receipt requires active readback contract")
+        previous=results.get(p["request_id"])
+        require(p["previous_receipt_id"]==(previous["id"] if previous else None), "receipt ancestry mismatch")
+        require(previous is None or (previous["outcome"]=="unresolved" and instant(p["recorded_at"])>instant(previous["recorded_at"]) and p["native_method"]==previous["native_method"] and (previous["native_reference"] is None or p["native_reference"]==previous["native_reference"])), "terminal receipt or conflicting native evidence")
         q = requests[p["request_id"]]
         shared = ("repository_id","branch_id","name","destination","expected_tip","expected_tree","kind","dependency_review",
                   "coverage","preservation_plan","expected_side_effects","authorization","actor","reason","review","preflight_observation_id")
         require(all(p[k]==q[k] for k in shared) and instant(p["recorded_at"])>instant(q["recorded_at"]), "receipt contradicts request")
         require(p["old_ref"]==q["name"] and p["old_tip"]==q["expected_tip"],"receipt old target mismatch")
+        require(all(branch_name(n)==n and sha(t) for n,t in p["observed_refs"].items()),"invalid receipt observed refs")
+        require((p["observed_coverage"]=="complete")== (not p["observed_limitations"]), "receipt coverage mismatch")
+        require(p["observed_coverage"] not in ("failed","unavailable") or not p["observed_refs"], "unavailable receipt claims refs")
+        require(p["new_ref"]==(q["destination"] if q["destination"] in p["observed_refs"] else None) and p["new_tip"]==p["observed_refs"].get(q["destination"]), "receipt observed destination mismatch")
         if p["outcome"]=="verified":
             require(p["provider_outcome"]=="succeeded" and p["side_effects_verified"] is True and _nonblank(p["native_reference"])
                     and p["new_ref"]==q["destination"] and p["new_tip"]==q["expected_tip"] and p["new_tree"]==q["expected_tree"]
                     and bool(p["readback"]), "unverified native outcome")
             obs = observations.get(p["result_observation_id"])
             require(obs is not None and obs["coverage"]=="complete" and obs["expected_head"]==p["expected_head"]
-                    and obs["recorded_at"]==p["recorded_at"] and obs["refs"]==_rename_expected_refs(q,observations[q["preflight_observation_id"]],p["expected_head"]),
+                    and obs["recorded_at"]==p["recorded_at"] and p["observed_coverage"]=="complete" and obs["refs"]==p["observed_refs"]==_rename_expected_refs(q,observations[q["preflight_observation_id"]],p["expected_head"]),
                     "rename post-operation inventory mismatch")
             require((p["native_method"]=="git:branch-m" and obs["source"]=="git:bare") or
                     (p["native_method"]=="github:branch-rename" and obs["source"]=="github:rest"), "native evidence transport mismatch")
@@ -1592,9 +1598,21 @@ def validate_operations(state, records, observations):
                     and e["after"]=={"name":q["destination"],"tip":q["expected_tip"],"presence":"present"},"rename history missing")
         else:
             require(p["result_observation_id"] is None and p["id"] not in rename_events, "failed/unresolved rename changes identity")
-            require(p["outcome"]!="failed" or p["provider_outcome"]=="failed", "failed outcome lacks provider failure")
+            require(p["outcome"]!="failed" or (p["provider_outcome"]=="failed" and p["observed_coverage"]=="complete"
+                    and p["observed_refs"]=={**observations[q["preflight_observation_id"]]["refs"],"A.R.C.H":p["expected_head"]}
+                    and p["new_tree"]==q["expected_tree"] and p["side_effects_verified"] and bool(p["readback"])), "failed outcome lacks unchanged readback")
         results[p["request_id"]]=p
     require(not rename_events,"rename event has no verified operation receipt")
+    ordered=sorted(requests.values(),key=lambda q:instant(q["recorded_at"]))
+    for old,new in zip(ordered,ordered[1:]):
+        prior=results.get(old["id"])
+        require(prior is not None and prior["outcome"]!="unresolved" and instant(prior["recorded_at"])<instant(new["recorded_at"]),"overlapping or unresolved operations")
+
+def latest_operation_receipts(state):
+    result={}
+    for _,p in sorted(entries(state,"operations/receipts/"),key=lambda pair:(instant(pair[1]["recorded_at"]),pair[1]["id"])):
+        result[p["request_id"]]=p
+    return result
 
 def prepare_rename_request(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
                            expected_tree, destination, actor, authorization, reason, review,
@@ -1606,7 +1624,7 @@ def prepare_rename_request(state, *, provider_id, repository, expected_head, bra
     require(lib["coverage"]=="complete" and projected["current_presence"]=="present" and projected["freshness"]=="fresh"
             and row["identity_state"]=="observed" and row["restrictions"] not in ("Frozen","Read-only","Protected"), "rename target unresolved or restricted")
     requests = [v for _,v in entries(state,"operations/requests/")]
-    receipts = {v["request_id"]:v for _,v in entries(state,"operations/receipts/")}
+    receipts = latest_operation_receipts(state)
     require(all(q["id"] in receipts and receipts[q["id"]]["outcome"]!="unresolved" for q in requests),
             "prior operation requires reconciliation")
     before = state[lib["observation_path"]]
@@ -1630,7 +1648,7 @@ def prepare_rename_request(state, *, provider_id, repository, expected_head, bra
 
 def prepare_rename_result(state, *, provider_id, repository, expected_head, request_id, recorded_at,
                           snapshot, native_method, native_reference, provider_outcome, new_tree,
-                          side_effects_verified, readback, verifier):
+                          side_effects_verified, readback, verifier, expected_previous_receipt=None):
     """Reconcile an externally executed native operation; never call a provider.
 
     The trusted verifier must independently check current authority, actual native
@@ -1640,14 +1658,19 @@ def prepare_rename_result(state, *, provider_id, repository, expected_head, requ
     q=state.get("operations/requests/"+str(request_id)+".json")
     require(q is not None and ident(request_id,"op"),"unknown rename request")
     m,row=_report_target(state,provider_id,repository,expected_head,q["branch_id"],q["expected_tip"],recorded_at)
-    require(not any(p["request_id"]==request_id for _,p in entries(state,"operations/receipts/")),"request already reconciled")
+    previous=latest_operation_receipts(state).get(request_id)
+    require(expected_previous_receipt==(previous["id"] if previous else None),"stale prior receipt")
+    require(previous is None or (previous["outcome"]=="unresolved" and native_method==previous["native_method"] and (previous["native_reference"] is None or native_reference==previous["native_reference"])), "request already reconciled or different native evidence")
     require(type(side_effects_verified) is bool and type(snapshot) is dict and type(readback) is list, "invalid result evidence")
     before=state["observations/runs/"+q["preflight_observation_id"]+".json"]
     latest=max((v for _,v in entries(state,"observations/runs/")),key=lambda v:instant(v["recorded_at"]))
     refs=snapshot.get("refs",{})
     require(type(refs) is dict and all(branch_name(n)==n and sha(t) for n,t in refs.items()),"invalid readback refs")
     require(native_method in ("github:branch-rename","git:branch-m") and provider_outcome in ("succeeded","failed","unknown"), "invalid native outcome claim")
-    complete=snapshot.get("coverage")=="complete" and not snapshot.get("limitations") and type(snapshot.get("pages")) is int and snapshot["pages"]>0
+    coverage=snapshot.get("coverage")
+    limits=snapshot.get("limitations")
+    require(coverage in ("complete","partial","failed","unavailable") and type(limits) is list and (coverage=="complete")== (not limits) and (coverage not in ("failed","unavailable") or not refs),"invalid readback coverage")
+    complete=coverage=="complete" and type(snapshot.get("pages")) is int and snapshot["pages"]>0
     verified=(provider_outcome=="succeeded" and complete and latest["id"]==before["id"]
               and row["name"]==q["name"] and row["tip"]==q["expected_tip"] and row["presence"]=="present"
               and refs==_rename_expected_refs(q,before,expected_head) and new_tree==q["expected_tree"]
@@ -1661,7 +1684,8 @@ def prepare_rename_result(state, *, provider_id, repository, expected_head, requ
        "new_ref":q["destination"] if q["destination"] in refs else None,
        "new_tip":refs.get(q["destination"]),"new_tree":new_tree,"readback":deepcopy(readback),
        "native_method":native_method,"native_reference":native_reference,"provider_outcome":provider_outcome,
-       "result_observation_id":None,"side_effects_verified":side_effects_verified}
+       "result_observation_id":None,"side_effects_verified":side_effects_verified,
+       "previous_receipt_id":expected_previous_receipt,"observed_refs":deepcopy(refs),"observed_coverage":coverage,"observed_limitations":deepcopy(limits)}
     p["authority_reference"]=require_authority(verifier,operation="rename_result",manifest=m,actor=q["actor"],
        authorization=q["authorization"],expected_head=expected_head,branch_id=q["branch_id"],expected_tip=q["expected_tip"],
        recorded_at=recorded_at,payload={"receipt":{k:v for k,v in p.items() if k not in ("id","authority_reference")},"snapshot":snapshot})
