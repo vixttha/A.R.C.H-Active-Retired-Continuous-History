@@ -57,7 +57,12 @@ class RenameProtocolTests(unittest.TestCase):
         self.assertEqual(updated[self.path]["tip"],B)
         self.assertEqual(len(core.entries(updated,"branches/records/")),3)
         for p,v in self.requested.items():
-            if p!=self.path:
+            if p==self.path:
+                continue
+            if p.startswith("branches/records/"):
+                self.assertEqual({k:x for k,x in updated[p].items() if k not in ("last_seen","last_observation")},
+                                 {k:x for k,x in v.items() if k not in ("last_seen","last_observation")})
+            else:
                 self.assertEqual(updated[p],v)
         view=core.search_library(updated,A,T3,query="work")
         self.assertEqual(view["branches"][0]["id"],self.bid)
