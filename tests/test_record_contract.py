@@ -71,7 +71,7 @@ class RecordContractTests(unittest.TestCase):
             core.validate(data)
 
     def test_invalid_json_and_foreign_tree_rejected(self):
-        for value in ('{"x":1,"x":2}', '{"x":NaN}'):
+        for value in ('{"x":1,"x":2}', '{"x":NaN}', '{"x":1e999}'):
             with self.assertRaises(ValueError):
                 core.strict_json(value)
         files = {**package(), **core.prepare_files(self.first, SHA, T1)}
@@ -100,7 +100,7 @@ class RecordContractTests(unittest.TestCase):
 class PersistenceTests(unittest.TestCase):
     def test_atomic_publish_and_race(self):
         with tempfile.TemporaryDirectory() as directory:
-            subprocess.run(["git", "init", "--bare", directory], check=True, capture_output=True)
+            subprocess.run(["git", "init", "--bare", "--initial-branch=main", directory], check=True, capture_output=True)
             store = storage.BareGitStore(directory)
             tree = store.git("mktree", data=b"").decode().strip()
             main = store.git("commit-tree", tree, "-m", "fixture").decode().strip()
@@ -121,10 +121,21 @@ class PersistenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     refresh(first, T1, **override)
                 self.assertEqual(store.head(), first)
+            store.git("symbolic-ref", "HEAD", "refs/heads/work")
+            with self.assertRaises(ValueError):
+                refresh(first, T1)
+            store.git("symbolic-ref", "HEAD", "refs/heads/main")
             result = refresh(first, T1)
             second = result["candidate"]
             self.assertEqual(store.head(), second)
             before = storage.load_tree(store.tree(second))
+            # Noncanonical whitespace in an immutable receipt must not be rewritten.
+            original_files = store.tree(second)
+            receipt = next(p for p in original_files if p.startswith("observations/"))
+            original_files[receipt] = json.dumps(json.loads(original_files[receipt]), separators=(",", ":"))
+            formatted = store.create(original_files, second)
+            store.compare_and_swap(second, formatted)
+            second = formatted
             self.assertEqual(len(core.entries(before, "history/events/")), 3)
             with self.assertRaises(ValueError):
                 refresh(first, T2)
@@ -142,6 +153,7 @@ class PersistenceTests(unittest.TestCase):
             self.assertEqual(store.tree(third), store.tree(second))
             store.compare_and_swap = orig
             final = refresh(third, T3)["candidate"]
+            self.assertEqual(store.tree(final)[receipt], original_files[receipt])
             after = storage.load_tree(store.tree(final))
             for path, record in before.items():
                 if not path.startswith("branches/records/"):
@@ -149,6 +161,10 @@ class PersistenceTests(unittest.TestCase):
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), main)
             self.assertEqual(store.head(), final)
+            store.git("symbolic-ref", storage.REF, "refs/heads/main")
+            with self.assertRaises(ValueError):
+                refresh(main, T3)
+            self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
 
 if __name__ == "__main__":
     unittest.main()

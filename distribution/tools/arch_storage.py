@@ -48,8 +48,20 @@ class BareGitStore:
                                 input=data, capture_output=True, env=env, check=True)
         return result.stdout
 
+    def reject_symbolic_canonical(self):
+        try:
+            self.git("symbolic-ref", "--quiet", REF)
+        except subprocess.CalledProcessError as error:
+            core.require(error.returncode == 1, "canonical ref identity unavailable")
+            return
+        raise ValueError("canonical ref must not be symbolic")
+
     def head(self):
+        self.reject_symbolic_canonical()
         return self.git("show-ref", "--verify", "--hash", REF).decode("ascii").strip()
+
+    def default_ref(self):
+        return self.git("symbolic-ref", "HEAD").decode("utf-8").strip()
 
     def tree(self, commit):
         core.require(core.sha(commit), "invalid commit")
@@ -80,7 +92,8 @@ class BareGitStore:
         core.require(core.sha(expected_head) and core.sha(candidate), "invalid revision")
         core.require(self.git("rev-list", "--parents", "-n", "1", candidate).decode("ascii").split() == [candidate, expected_head], "nonlinear candidate rejected")
         # Atomic old-value comparison in Git, not a precheck followed by unconditional write.
-        self.git("update-ref", REF, candidate, expected_head)
+        self.reject_symbolic_canonical()
+        self.git("update-ref", "--no-deref", REF, candidate, expected_head)
 
 def refresh_observation(store, *, expected_head, provider_id, repository, snapshot,
                         recorded_at, authorization):
@@ -90,6 +103,7 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
     original = store.tree(expected_head)
     state = load_tree(original)
     manifest = state["manifest.json"]
+    core.require(store.default_ref() == "refs/heads/" + manifest["default_branch"], "default ref binding mismatch")
     core.require(type(provider_id) is int and provider_id == manifest["provider_id"] and repository == manifest["repository"], "repository identity mismatch")
     updated = core.prepare_observation(state, snapshot, provider_id, expected_head, recorded_at)
     for path, record in state.items():
@@ -97,6 +111,10 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
             core.require(updated.get(path) == record, "immutable state changed")
     files = {**{p: original[p] for p in core.PACKAGE_PATHS},
              **core.prepare_files(updated, expected_head, recorded_at)}
+    # Retain exact bytes for all unchanged canonical records, including history.
+    for path, record in state.items():
+        if updated.get(path) == record:
+            files[path] = original[path]
     load_tree(files)
     candidate = store.create(files, expected_head)
     core.require(store.tree(candidate) == files, "candidate tree mismatch")

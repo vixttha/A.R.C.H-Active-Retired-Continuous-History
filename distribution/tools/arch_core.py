@@ -64,7 +64,7 @@ def strict_json(text):
         return result
     def bad_constant(value):
         raise ValueError("nonfinite JSON number")
-    return json.loads(text, object_pairs_hook=pairs, parse_constant=bad_constant)
+    return json.loads(text, object_pairs_hook=pairs, parse_constant=bad_constant, parse_float=bad_constant)
 
 def check_schema(value, rule, label="$"):
     supported = {"$schema", "title", "description", "type", "properties", "required",
