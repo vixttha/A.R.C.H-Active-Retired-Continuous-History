@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A.R.C.H work-scope v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^scope_[0-9a-f]{32}$"
+    },
+    "repository_id": {
+      "type": "string",
+      "pattern": "^repo_[0-9a-f]{32}$"
+    },
+    "branch_id": {
+      "type": "string",
+      "pattern": "^br_[0-9a-f]{32}$"
+    },
+    "base": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "head": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "release_condition": {
+      "enum": [
+        "Unreleased",
+        "Released",
+        "Mixed",
+        "Unknown"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "repository_id",
+    "branch_id",
+    "base",
+    "head",
+    "release_condition",
+    "description"
+  ],
+  "additionalProperties": false
+}

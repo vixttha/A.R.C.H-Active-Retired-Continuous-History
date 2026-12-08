@@ -35,3 +35,7 @@ Implementation choices must conform to Architecture R1 §§4–16; use only its 
 
 ## Evidence accounting
 The frozen catalog has not been modified. At checkpoint creation all 12 features were marked not_planned and untested. Passing foundation CI cannot establish any product acceptance criterion. Record subsequent candidate and CI links in the final report; never claim unexecuted checks.
+
+## v0.0.0.2 — canonical record foundation
+
+Authorized checkpoint from `d6c2aa830ff46ab937b9555468aaaa2426950132`. Requirements and architecture remain pinned above; no records edited. Scope: active v1 schema documents, strict shape and semantic validation, replay of observation events, fresh package allowlist and exact expected-head observation publication for an isolated bare Git store. No live adopter, provider API writer, report/lifecycle authority, workspace acceptance, upgrade or release. Reserved report and operation schemas reject all instances until their workflows are implemented. Python standard library only; no mandatory CLI or extra BNAI layer. Verify using existing regression tests plus schema/history/persistence adversarial fixtures on a public runner. Full criterion acceptance is not implied.

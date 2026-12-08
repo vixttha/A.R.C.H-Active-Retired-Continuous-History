@@ -139,6 +139,7 @@ class CoreTests(unittest.TestCase):
     def package(self):
         files = {p: ("fixture " + p) for p in core.PACKAGE_PATHS}
         files["LICENSE"] = (ROOT / "LICENSE").read_text()
+        files.update(core.schema_documents())
         return files, {p: core.git_blob_sha(v) for p, v in files.items()}
 
     def test_staged_installation_isolated_and_fresh(self):

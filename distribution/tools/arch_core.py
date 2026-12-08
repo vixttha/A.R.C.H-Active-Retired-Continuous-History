@@ -9,6 +9,7 @@ import json
 import hashlib
 import re
 from uuid import uuid4
+from pathlib import Path
 
 SHA = re.compile(r"[0-9a-f]{40}")
 ID = re.compile(r"(br|obs|evt|repo|ws|mem|scope)_[0-9a-f]{32}")
@@ -47,6 +48,99 @@ def branch_name(name):
 def json_text(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=True, indent=2) + "\n"
 
+
+# Bounded Draft 2020-12 keyword subset used by these shipped contracts only.
+SCHEMA_NAMES = ("repository", "policy", "branch-record", "observation", "event",
+                "workspace-membership", "work-scope", "report", "operation")
+SCHEMA_PATHS = frozenset("schemas/v1/" + name + ".schema.json" for name in SCHEMA_NAMES)
+SCHEMA_ROOT = Path(__file__).resolve().parents[1]
+
+def strict_json(text):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            require(key not in result, "duplicate JSON key")
+            result[key] = value
+        return result
+    def bad_constant(value):
+        raise ValueError("nonfinite JSON number")
+    return json.loads(text, object_pairs_hook=pairs, parse_constant=bad_constant)
+
+def check_schema(value, rule, label="$"):
+    supported = {"$schema", "title", "description", "type", "properties", "required",
+                 "additionalProperties", "pattern", "enum", "const", "minLength",
+                 "minimum", "items", "uniqueItems", "anyOf", "format", "not"}
+    require(isinstance(rule, dict) and set(rule) <= supported, "unsupported schema keyword")
+    def matches(candidate, subrule):
+        try:
+            check_schema(candidate, subrule, label)
+            return True
+        except ValueError:
+            return False
+    if "not" in rule:
+        require(not matches(value, rule["not"]), label + ": prohibited")
+    if "anyOf" in rule:
+        require(any(matches(value, r) for r in rule["anyOf"]), label + ": no matching schema")
+    if "const" in rule:
+        require(type(value) is type(rule["const"]) and value == rule["const"], label + ": wrong constant")
+    if "enum" in rule:
+        require(any(type(value) is type(v) and value == v for v in rule["enum"]), label + ": invalid enum")
+    types = {"object": dict, "array": list, "string": str, "integer": int,
+             "boolean": bool, "null": type(None)}
+    if "type" in rule:
+        require(rule["type"] in types and type(value) is types[rule["type"]], label + ": invalid type")
+    if isinstance(value, dict):
+        props = rule.get("properties", {})
+        require(set(rule.get("required", ())) <= set(value), label + ": missing field")
+        for key, item in value.items():
+            require(isinstance(key, str), label + ": nonstring key")
+            if key in props:
+                check_schema(item, props[key], label + "." + key)
+            else:
+                extra = rule.get("additionalProperties", True)
+                require(extra is not False, label + ": unknown field")
+                if isinstance(extra, dict):
+                    check_schema(item, extra, label + "." + key)
+    if isinstance(value, list):
+        if "items" in rule:
+            for item in value:
+                check_schema(item, rule["items"], label)
+        if rule.get("uniqueItems"):
+            require(len({json_text(item) for item in value}) == len(value), label + ": duplicate item")
+    if isinstance(value, str):
+        require(len(value) >= rule.get("minLength", 0), label + ": empty string")
+        if "pattern" in rule:
+            require(re.fullmatch(rule["pattern"], value) is not None, label + ": pattern mismatch")
+        if "format" in rule:
+            require(rule["format"] == "date-time", "unsupported format")
+            require(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", value) is not None, label + ": invalid date-time")
+            instant(value)
+    if type(value) is int and "minimum" in rule:
+        require(value >= rule["minimum"], label + ": below minimum")
+
+def schema_name(path):
+    if path in ("manifest.json", "repository/repository.json"):
+        return "repository"
+    if path == "config/policy.json":
+        return "policy"
+    for prefix, name in (("branches/records/", "branch-record"), ("observations/runs/", "observation"),
+                         ("history/events/", "event"), ("workspace/memberships/", "workspace-membership"),
+                         ("workspace/scopes/", "work-scope"), ("reports/proposals/", "report"),
+                         ("operations/requests/", "operation"), ("operations/receipts/", "operation")):
+        if path.startswith(prefix) and path.endswith(".json"):
+            return name
+    raise ValueError("unsupported canonical path")
+
+def schema_documents():
+    return {path: (SCHEMA_ROOT / path).read_text(encoding="utf-8") for path in sorted(SCHEMA_PATHS)}
+
+def validate_shapes(state):
+    schemas = {name: strict_json((SCHEMA_ROOT / ("schemas/v1/" + name + ".schema.json")).read_text(encoding="utf-8"))
+               for name in SCHEMA_NAMES}
+    for path, value in state.items():
+        require(isinstance(path, str), "invalid canonical path")
+        check_schema(value, schemas[schema_name(path)], path)
+
 def initial_state(provider_id, repository, default_branch, source_revision, recorded_at):
     require(isinstance(provider_id, int) and not isinstance(provider_id, bool) and provider_id > 0, "positive provider repository ID required")
     require(isinstance(repository, str) and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository), "owner/repository required")
@@ -69,6 +163,7 @@ def entries(state, prefix):
 
 def validate(state):
     require(isinstance(state, dict), "state must be a record mapping")
+    validate_shapes(state)
     m = state.get("manifest.json", {})
     require(isinstance(m, dict) and m.get("schema_version") == 1 and ident(m.get("id"), "repo")
             and ident(m.get("workspace_id"), "ws") and m.get("provider") == "github"
@@ -153,14 +248,70 @@ def validate(state):
         require(r["branch_id"] in records and all(i in scopes and scopes[i]["branch_id"] == r["branch_id"] for i in r["scope_ids"]), "dangling membership")
         if r["state"] == "Participating":
             require(bool(r["scope_ids"]), "participation requires work scope")
+    validate_history(state, records, obs)
     return True
+
+
+def validate_history(state, records, observations):
+    """Replay observation-only history, not accepted lifecycle or rename events."""
+    installed = instant(state["manifest.json"]["installed_at"])
+    ordered = sorted(observations.values(), key=lambda o: instant(o["recorded_at"]))
+    seen_times = set()
+    by_obs = {}
+    for _, event in entries(state, "history/events/"):
+        by_obs.setdefault(event["observation_id"], []).append(event)
+    replay = {}
+    for observation in ordered:
+        when = instant(observation["recorded_at"])
+        require(when >= installed and when not in seen_times, "invalid observation chronology")
+        seen_times.add(when)
+        pending = {}
+        for event in by_obs.get(observation["id"], []):
+            bid = event["branch_id"]
+            require(bid not in pending and event["recorded_at"] == observation["recorded_at"], "ambiguous event receipt")
+            pending[bid] = event
+        live = {r["name"]: bid for bid, r in replay.items() if r["presence"] == "present"}
+        refs = observation["refs"]
+        stamp = observation["recorded_at"]
+        for name, tip in refs.items():
+            bid = live.get(name)
+            after = {"name": name, "tip": tip, "presence": "present"}
+            if bid is None:
+                matches = [(i, e) for i, e in pending.items() if e["kind"] == "discovered" and e["after"] == after]
+                require(len(matches) == 1, "missing or duplicate discovery event")
+                bid, event = matches[0]
+                require(bid not in replay and event["before"] is None, "discovery reuses identity")
+                del pending[bid]
+                replay[bid] = {**after, "first_seen": stamp, "last_seen": stamp, "last_observation": observation["id"]}
+            else:
+                previous = replay[bid]
+                before = {k: previous[k] for k in ("name", "tip", "presence")}
+                if previous["tip"] != tip:
+                    event = pending.pop(bid, None)
+                    require(event is not None and event["kind"] == "tip_changed" and event["before"] == before and event["after"] == after, "invalid tip transition")
+                previous.update(after, last_seen=stamp, last_observation=observation["id"])
+        if observation["coverage"] == "complete":
+            for name, bid in live.items():
+                if name in refs:
+                    continue
+                previous = replay[bid]
+                before = {k: previous[k] for k in ("name", "tip", "presence")}
+                after = {**before, "presence": "absent"}
+                event = pending.pop(bid, None)
+                require(event is not None and event["kind"] == "absent" and event["before"] == before and event["after"] == after, "invalid absence transition")
+                previous.update(after, last_observation=observation["id"])
+        require(not pending, "unexpected observation events")
+    require(set(replay) == set(records), "missing branch history or record")
+    for bid, expected in replay.items():
+        require(all(records[bid][k] == v for k, v in expected.items()), "canonical branch contradicts replay")
+        require(not records[bid]["previous_names"], "rename history unsupported in this checkpoint")
 
 def collect_pages(fetch_page, max_pages=100):
     """Read-only adapter boundary. Callback returns (list of GitHub branch objects, has_next).
     Caller must verify repository ID and supply authenticated GET requests for that repository.
     Failures are partial; no host writes are exposed.
     """
-    require(isinstance(max_pages, int) and 0 < max_pages <= 10000, "invalid page limit")
+    require(type(max_pages) is int and 0 < max_pages <= 10000, "invalid page limit")
     refs, pages, limitations = {}, 0, []
     for n in range(1, max_pages + 1):
         try:
@@ -187,8 +338,8 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
     """Return a complete candidate mapping; input and host are unchanged."""
     validate(state)
     require(sha(expected_head), "expected canonical head required")
-    require(provider_id == state["manifest.json"]["provider_id"] and not isinstance(provider_id, bool), "wrong repository")
-    instant(recorded_at)
+    require(type(provider_id) is int and provider_id == state["manifest.json"]["provider_id"], "wrong repository")
+    require(instant(recorded_at) >= instant(state["manifest.json"]["installed_at"]), "observation predates installation")
     for _, previous in entries(state, "observations/runs/"):
         require(instant(recorded_at) > instant(previous["recorded_at"]), "observation must advance time")
     result = deepcopy(state)
@@ -274,7 +425,7 @@ def prepare_files(state, source_head, generated_at):
     return {**{p: json_text(v) for p, v in state.items()}, **views}
 
 # Exact consumer tree allowlist; development records and workflows never ship.
-PACKAGE_PATHS = frozenset(("README.md", "AGENTS.md", "LICENSE", "tools/README.md", "tools/arch_core.py"))
+PACKAGE_PATHS = frozenset(("README.md", "AGENTS.md", "LICENSE", "tools/README.md", "tools/arch_core.py")) | SCHEMA_PATHS
 LICENSE_BLOB = "90abd0e6c64a135f42451762337a397bf27f4862"
 
 def git_blob_sha(text):
@@ -307,6 +458,7 @@ def prepare_installation(provider_id, repository, default_branch, default_head,
         require(isinstance(content, str) and sha(source_blobs[path])
                 and git_blob_sha(content) == source_blobs[path], "distribution digest mismatch")
     require(source_blobs["LICENSE"] == LICENSE_BLOB, "unexpected license")
+    require(all(package_files[p] == content for p, content in schema_documents().items()), "schema package mismatch")
     state = initial_state(provider_id, repository, default_branch, source_revision, recorded_at)
     # Bootstrap does not invent the not-yet-created system ref or an observation
     # receipt tied to a nonexistent A.R.C.H head. Observe after verified readback.

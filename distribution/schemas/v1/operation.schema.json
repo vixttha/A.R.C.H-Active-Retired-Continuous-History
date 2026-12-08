@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A.R.C.H operation v1",
+  "description": "Reserved R1 record type; operation workflow not implemented. Reject all instances.",
+  "not": {}
+}

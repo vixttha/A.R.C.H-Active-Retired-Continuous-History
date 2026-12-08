@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A.R.C.H workspace-membership v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^mem_[0-9a-f]{32}$"
+    },
+    "repository_id": {
+      "type": "string",
+      "pattern": "^repo_[0-9a-f]{32}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[0-9a-f]{32}$"
+    },
+    "branch_id": {
+      "type": "string",
+      "pattern": "^br_[0-9a-f]{32}$"
+    },
+    "state": {
+      "enum": [
+        "Participating",
+        "Not Participating",
+        "Unresolved"
+      ]
+    },
+    "decision_status": {
+      "const": "accepted"
+    },
+    "authorization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^scope_[0-9a-f]{32}$"
+      },
+      "uniqueItems": true
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "repository_id",
+    "workspace_id",
+    "branch_id",
+    "state",
+    "decision_status",
+    "authorization",
+    "scope_ids",
+    "recorded_at"
+  ],
+  "additionalProperties": false
+}
