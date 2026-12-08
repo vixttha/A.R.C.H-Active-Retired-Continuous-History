@@ -12,7 +12,7 @@ from uuid import uuid4
 from pathlib import Path
 
 SHA = re.compile(r"[0-9a-f]{40}")
-ID = re.compile(r"(br|obs|evt|repo|ws|mem|scope)_[0-9a-f]{32}")
+ID = re.compile(r"(br|obs|evt|repo|ws|mem|scope|report)_[0-9a-f]{32}")
 
 def require(ok, message):
     if not ok:
@@ -140,7 +140,7 @@ def validate_shapes(state):
     for path, value in state.items():
         require(isinstance(path, str), "invalid canonical path")
         name = schema_name(path)
-        require(name not in ("report", "operation"), "record workflow is not enabled")
+        require(name != "operation", "record workflow is not enabled")
         check_schema(value, schemas[name], path)
 
 def initial_state(provider_id, repository, default_branch, source_revision, recorded_at):
@@ -179,7 +179,7 @@ def validate(state):
     require(state.get("config/policy.json") == {"schema_version": 1, "observation_mode": "manual",
             "branch_deletion": False, "provider_writes": False, "automatic_membership": False}, "unsupported policy")
     known_prefixes = {"branches/records/": "br", "observations/runs/": "obs",
-                      "history/events/": "evt", "workspace/memberships/": "mem", "workspace/scopes/": "scope"}
+                      "history/events/": "evt", "workspace/memberships/": "mem", "workspace/scopes/": "scope", "reports/proposals/": "report"}
     seen = set()
     live_names = set()
     for path, record in state.items():
@@ -255,6 +255,7 @@ def validate(state):
     validate_history(state, records, obs)
     validate_workspace_records(state, records, scopes)
     validate_lifecycle(state, records, obs)
+    validate_reports(state, records)
     return True
 
 
@@ -421,11 +422,13 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     latest = max(observations.values(), key=lambda r: instant(r["recorded_at"]), default=None)
     require(latest is None or at >= instant(latest["recorded_at"]), "view predates observation")
     require(at >= instant(manifest["installed_at"]), "view predates installation")
+    require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
     by_branch = {}
     for path, event in entries(state, "history/events/"):
         by_branch.setdefault(event["branch_id"], []).append((path, event))
     rows = []
+    reports = report_projection(state, generated_at)
     for path, record in entries(state, "branches/records/"):
         row = deepcopy(record)
         receipt = observations[record["last_observation"]]
@@ -450,7 +453,13 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             attention.append("recorded_blocked")
         if record["completion"] == "Incomplete":
             attention.append("recorded_incomplete")
+        claims = reports.get(record["id"], [])
+        if any(c["effective_status"] == "unresolved" for c in claims):
+            attention.append("report_reconciliation_required")
+        if any(c["effective_status"] == "pending" and c["proposal"]["proposed_field"] == "blocker" for c in claims):
+            attention.append("reported_blocker")
         row.update({
+            "reports": claims,
             "record_path": path,
             "current_presence": current,
             "freshness": fresh,
@@ -527,6 +536,8 @@ def search_library(state, source_head, generated_at, *, query="", filters=None,
                 values.extend([decision["reason"], decision["lessons"] or "", decision["tree"]])
                 values.extend(decision["before_classification"].values())
                 values.extend(decision["after_classification"].values())
+        for claim in row["reports"]:
+            values.extend(claim["proposal"][k] for k in ("id", "proposed_field", "proposed_value", "reason"))
         haystack = "\n".join(values).casefold()
         if all(term in haystack for term in terms):
             matches.append(row)
@@ -707,6 +718,214 @@ def validate_workspace_records(state, records, scopes):
             last_current.pop(branch["id"], None)
         previous[branch["id"]] = member
 
+
+
+# Authority is externally established, never derived from a report or role label.
+AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
+                        "review_report": "Approver", "workspace_decision": "Approver",
+                        "lifecycle_decision": "Approver"}
+
+def require_authority(verifier, *, operation, manifest, actor, authorization,
+                      expected_head, branch_id, expected_tip, recorded_at, payload):
+    """Trusted host callback must explicitly attest the exact request.
+
+    No default verifier, role inheritance, cached approval or credential storage.
+    A caller-controlled callback is not an authentication/security boundary.
+    """
+    require(operation in AUTHORITY_OPERATIONS and callable(verifier), "unsupported or unavailable authority verifier")
+    require(all(_nonblank(x) for x in (actor, authorization)), "authority reference required")
+    require(sha(expected_head) and sha(expected_tip) and ident(branch_id, "br"), "invalid authority target")
+    instant(recorded_at)
+    request = {"operation": operation, "required_role": AUTHORITY_OPERATIONS[operation],
+               "repository": manifest["repository"], "provider_id": manifest["provider_id"],
+               "repository_id": manifest["id"], "actor": actor, "authorization": authorization,
+               "expected_head": expected_head, "branch_id": branch_id, "expected_tip": expected_tip,
+               "recorded_at": recorded_at, "payload_digest": library_digest(payload)}
+    try:
+        receipt = verifier(deepcopy(request))
+    except Exception as error:
+        raise ValueError("authority verification unavailable") from error
+    require(type(receipt) is dict and set(receipt) == {"request", "allowed", "reference"}
+            and receipt["allowed"] is True and json_text(receipt["request"]) == json_text(request)
+            and _nonblank(receipt["reference"]), "authority denied or unbound")
+    return receipt["reference"]
+
+def report_time(record):
+    return record["submitted_at"] if record.get("record_type") == "proposal" else record["reviewed_at"]
+
+def _report_records(state):
+    proposals, reviews = {}, {}
+    for _, record in entries(state, "reports/proposals/"):
+        if record.get("record_type") == "proposal":
+            proposals[record["id"]] = record
+        elif record.get("record_type") == "review":
+            reviews.setdefault(record["report_id"], []).append(record)
+        else:
+            raise ValueError("design-only report is not canonical")
+    for chain in reviews.values():
+        chain.sort(key=lambda e: (instant(e["reviewed_at"]), e["id"]))
+    return proposals, reviews
+
+def _accepted_report_matches(state, proposal, review):
+    path = review["decision_path"]
+    decision = state.get(path) if isinstance(path, str) else None
+    require(decision is not None and decision.get("branch_id") == proposal["branch_id"], "accepted report requires matching authoritative record")
+    field, value = proposal["proposed_field"], proposal["proposed_value"]
+    if field in ("purpose", "activity", "completion"):
+        require(path.startswith("history/events/") and decision.get("kind") in LIFECYCLE_KINDS
+                and decision["after_classification"][field] == value
+                and decision["before"]["tip"] == proposal["expected_tip"], "accepted classification evidence mismatch")
+        stamp = decision["recorded_at"]
+    elif field == "membership":
+        require(path.startswith("workspace/memberships/") and decision["state"] == value
+                and decision.get("expected_tip") == proposal["expected_tip"]
+                and _extended(decision, WORKSPACE_DECISION_FIELDS), "accepted membership evidence mismatch")
+        stamp = decision["recorded_at"]
+    else:
+        require(path.startswith("workspace/scopes/") and _extended(decision, WORK_SCOPE_FIELDS)
+                and decision["head"] == proposal["expected_tip"], "accepted scope evidence mismatch")
+        matches = {"blocker": value in decision["blockers"], "continuation": value == decision["next_context"],
+                   "dependency": any(r["branch_id"] == value for r in decision["relationships"]),
+                   "release_condition": value == decision["release_condition"]}
+        require(matches[field], "accepted scope value mismatch")
+        # A scope alone is not an accepted decision.
+        members = [d for _, d in entries(state, "workspace/memberships/") if decision["id"] in d["scope_ids"]
+                   and _extended(d, WORKSPACE_DECISION_FIELDS)
+                   and instant(proposal["submitted_at"]) <= instant(d["recorded_at"]) <= instant(review["reviewed_at"])]
+        require(bool(members), "scope not linked to accepted membership")
+        stamp = min(m["recorded_at"] for m in members)
+    require(instant(proposal["submitted_at"]) <= instant(stamp) <= instant(review["reviewed_at"]), "decision time outside report review")
+
+def validate_reports(state, branches):
+    proposals, reviews = _report_records(state)
+    for p in proposals.values():
+        branch = branches.get(p["branch_id"])
+        require(branch is not None and instant(p["submitted_at"]) >= instant(branch["first_seen"]), "report target invalid")
+        require(all(_nonblank(p[k]) for k in ("reporter", "source", "reason", "proposed_value", "authorization", "authority_reference")), "blank report provenance")
+        require(all(_nonblank(x["reference"]) for x in p["evidence"]) and all(_nonblank(x) for x in p["limitations"]), "blank report evidence")
+    for rid, chain in reviews.items():
+        require(rid in proposals, "review without proposal")
+        p = proposals[rid]
+        previous = None
+        for review in chain:
+            require(review["branch_id"] == p["branch_id"] and review["expected_tip"] == p["expected_tip"], "review target mismatch")
+            require(instant(review["reviewed_at"]) >= instant(p["submitted_at"]) and
+                    (previous is None or instant(review["reviewed_at"]) > instant(previous["reviewed_at"])), "review chronology conflict")
+            require(review["previous_review_id"] == (previous["id"] if previous else None), "review ancestry mismatch")
+            require(previous is None or previous["review_status"] == "unresolved", "terminal review cannot be overwritten")
+            require(all(_nonblank(review[k]) for k in ("reviewer", "reason", "authorization", "authority_reference")), "blank review provenance")
+            if review["review_status"] == "accepted":
+                _accepted_report_matches(state, p, review)
+            else:
+                require(review["decision_path"] is None, "nonaccepted review claims authority")
+            if review["review_status"] == "superseded":
+                replacement = proposals.get(review["superseded_by"])
+                require(replacement is not None and replacement["id"] != rid
+                        and replacement["branch_id"] == p["branch_id"]
+                        and replacement["proposed_field"] == p["proposed_field"]
+                        and instant(p["submitted_at"]) < instant(replacement["submitted_at"]) <= instant(review["reviewed_at"]), "invalid supersession")
+            else:
+                require(review["superseded_by"] is None, "unexpected supersession")
+            previous = review
+
+def _report_target(state, provider_id, repository, expected_head, branch_id, expected_tip, recorded_at):
+    validate(state)
+    m = state["manifest.json"]
+    require(type(provider_id) is int and provider_id == m["provider_id"] and repository == m["repository"], "repository identity mismatch")
+    require(sha(expected_head) and sha(expected_tip) and ident(branch_id, "br"), "invalid report target")
+    at = instant(recorded_at)
+    require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "report predates recorded history")
+    require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "observations/runs/")), "report predates observation")
+    require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "report predates lifecycle history")
+    require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "workspace/memberships/")), "report predates workspace history")
+    branch = state.get("branches/records/" + branch_id + ".json")
+    require(branch is not None, "unknown stable branch ID")
+    return m, branch
+
+def prepare_report(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
+                   reporter, source, authorization, proposed_field, proposed_value, reason,
+                   evidence, confidence, limitations, recorded_at, verifier):
+    m, branch = _report_target(state, provider_id, repository, expected_head, branch_id, expected_tip, recorded_at)
+    require(expected_tip == branch["tip"], "report revision drift; preserve old report or re-evaluate")
+    result = deepcopy(state)
+    rid = allocate("report", result)
+    payload = {"schema_version": 1, "id": rid, "repository_id": m["id"], "branch_id": branch_id,
+               "expected_head": expected_head, "expected_tip": expected_tip, "record_type": "proposal",
+               "reporter": reporter, "source": source, "submitted_at": recorded_at, "authority": "Reporter",
+               "authorization": authorization, "proposed_field": proposed_field, "proposed_value": proposed_value,
+               "reason": reason, "evidence": deepcopy(evidence), "confidence": confidence,
+               "limitations": deepcopy(limitations), "review_status": "pending"}
+    reference = require_authority(verifier, operation="submit_report", manifest=m, actor=reporter,
+                                  authorization=authorization, expected_head=expected_head,
+                                  branch_id=branch_id, expected_tip=expected_tip, recorded_at=recorded_at,
+                                  payload={k: v for k,v in payload.items() if k != "id"})
+    payload["authority_reference"] = reference
+    result["reports/proposals/" + rid + ".json"] = payload
+    validate(result)
+    return result
+
+def prepare_report_review(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
+                          report_id, expected_previous, reviewer, authorization, reason,
+                          review_status, recorded_at, verifier, decision_path=None, superseded_by=None):
+    m, branch = _report_target(state, provider_id, repository, expected_head, branch_id, expected_tip, recorded_at)
+    proposals, reviews = _report_records(state)
+    p = proposals.get(report_id)
+    require(p is not None and p["branch_id"] == branch_id and p["expected_tip"] == expected_tip, "review target mismatch")
+    chain = reviews.get(report_id, [])
+    require(expected_previous == (chain[-1]["id"] if chain else None), "stale review")
+    if review_status == "accepted":
+        require(branch["tip"] == expected_tip, "stale report cannot be accepted")
+        row = inspect_library_record(state, expected_head, recorded_at, branch_id)
+        require(row["current_presence"] == "present" and row["freshness"] == "fresh" and
+                row["identity_state"] == "observed", "report target unresolved")
+        require(bool(p["evidence"]) and not p["limitations"] and any(e["revision"] == expected_tip for e in p["evidence"]),
+                "report evidence incomplete")
+    result = deepcopy(state)
+    rid = allocate("report", result)
+    payload = {"schema_version": 1, "id": rid, "repository_id": m["id"], "branch_id": branch_id,
+               "record_type": "review", "expected_head": expected_head, "expected_tip": expected_tip,
+               "report_id": report_id, "previous_review_id": expected_previous, "reviewer": reviewer,
+               "authorization": authorization, "authority": "Approver", "reason": reason,
+               "review_status": review_status, "reviewed_at": recorded_at,
+               "decision_path": decision_path, "superseded_by": superseded_by}
+    payload["authority_reference"] = require_authority(verifier, operation="review_report", manifest=m,
+               actor=reviewer, authorization=authorization, expected_head=expected_head,
+               branch_id=branch_id, expected_tip=expected_tip, recorded_at=recorded_at,
+               payload={k: v for k,v in payload.items() if k != "id"})
+    result["reports/proposals/" + rid + ".json"] = payload
+    validate(result)
+    return result
+
+def report_projection(state, generated_at):
+    proposals, reviews = _report_records(state)
+    grouped = {}
+    for p in proposals.values():
+        chain = reviews.get(p["id"], [])
+        last = chain[-1] if chain else None
+        status = last["review_status"] if last else "pending"
+        row = state["branches/records/" + p["branch_id"] + ".json"]
+        gaps = []
+        if p["expected_tip"] != row["tip"] or row["presence"] != "present" or row["identity_state"] != "observed":
+            gaps.append("target_changed_or_unresolved")
+        if p["limitations"] or not p["evidence"] or not any(e["revision"] == p["expected_tip"] for e in p["evidence"]):
+            gaps.append("evidence_incomplete")
+        if (instant(generated_at) - instant(p["submitted_at"])).total_seconds() >= 604800:
+            gaps.append("report_stale")
+        if status in ("pending", "unresolved"):
+            others = [q for q in proposals.values() if q["id"] != p["id"] and
+                      (q["branch_id"], q["expected_tip"], q["proposed_field"]) ==
+                      (p["branch_id"], p["expected_tip"], p["proposed_field"]) and q["proposed_value"] != p["proposed_value"]
+                      and (not reviews.get(q["id"]) or reviews[q["id"]][-1]["review_status"] in ("unresolved", "accepted"))]
+            if others:
+                gaps.append("conflicting_claims")
+        grouped.setdefault(p["branch_id"], []).append({"proposal": deepcopy(p),
+              "proposal_path": "reports/proposals/" + p["id"] + ".json",
+              "review_paths": ["reports/proposals/" + e["id"] + ".json" for e in chain],
+              "recorded_status": status, "effective_status": "unresolved" if gaps and status in ("pending", "unresolved") else status,
+              "uncertainty": gaps, "authority_status": "externally_attested_not_authenticated_here"})
+    for claims in grouped.values():
+        claims.sort(key=lambda c: (instant(c["proposal"]["submitted_at"]), c["proposal"]["id"]))
+    return grouped
 
 CLASSIFICATION_FIELDS = ("purpose", "disposition", "historical_role", "activity",
                          "completion", "integration", "restrictions")
@@ -994,7 +1213,7 @@ def _workspace_projection(state, library):
                 "membership_history": ["workspace/memberships/" + d["id"] + ".json" for _, d in
                     sorted(entries(state, "workspace/memberships/"), key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"]))
                     if d["branch_id"] == bid],
-                "authority_status": "external_verification_required"}
+                "authority_status": "external_verification_required", "reports": deepcopy(row["reports"])}
         groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
@@ -1020,6 +1239,8 @@ def route_workspace(state, source_head, generated_at, *, query="", include_unres
             values.extend([scope["description"], scope["head"], scope["base"]])
             values.extend(scope.get("blockers", []))
             values.append(scope.get("next_context") or "")
+        for claim in row["reports"]:
+            values.extend(claim["proposal"][k] for k in ("proposed_field", "proposed_value", "reason"))
         if all(t in "\n".join(values).casefold() for t in terms):
             matched.append(row)
     historical = search_library(state, source_head, generated_at, query=query, limit=limit,
