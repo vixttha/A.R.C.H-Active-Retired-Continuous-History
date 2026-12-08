@@ -257,6 +257,7 @@ def validate(state):
     validate_lifecycle(state, records, obs)
     validate_reports(state, records)
     validate_operations(state, records, obs)
+    validate_metadata_operations(state, records)
     validate_context_history(state, records, obs)
     return True
 
@@ -484,6 +485,7 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
     """Return a complete candidate mapping; input and host are unchanged."""
     validate(state)
     pending = pending_rename_requests(state)
+    require(not pending_metadata_requests(state), "pending metadata operation requires reconciliation before observation publication")
     require(not pending or (_rename_receipt is not None and len(pending)==1 and _rename_receipt.get("request_id")==pending[0]["id"]),
             "pending native rename requires result reconciliation before observation publication")
     require(sha(expected_head), "expected canonical head required")
@@ -956,7 +958,7 @@ def validate_workspace_records(state, records, scopes):
 # Authority is externally established, never derived from a report or role label.
 AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
-                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator", "rename_execute": "Operator"}
+                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator", "rename_execute": "Operator", "canonical_migration": "Owner"}
 
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
@@ -1565,7 +1567,7 @@ def _rename_expected_refs(request, before, canonical_head):
 
 def validate_operations(state, records, observations):
     m = state["manifest.json"]
-    requests = {v["id"]:v for _,v in entries(state,"operations/requests/")}
+    requests = {v["id"]:v for _,v in entries(state,"operations/requests/") if v["kind"]=="rename"}
     results = {}
     events = [e for _,e in entries(state,"history/events/") if e["kind"]=="renamed"]
     rename_events = {e["operation_receipt_id"]:e for e in events}
@@ -1584,7 +1586,7 @@ def validate_operations(state, records, observations):
         latest = max(facts,key=lambda e:instant(e["recorded_at"]),default=None)
         require(latest is not None and latest["after"]=={"name":q["name"],"tip":q["expected_tip"],"presence":"present"},
                 "request does not bind stable historical identity")
-    for p in sorted((v for _,v in entries(state,"operations/receipts/")),key=lambda x:(instant(x["recorded_at"]),x["id"])):
+    for p in sorted((v for _,v in entries(state,"operations/receipts/") if v["kind"]=="rename"),key=lambda x:(instant(x["recorded_at"]),x["id"])):
         _operation_common(p)
         require(p["record_type"]=="receipt" and p["request_id"] in requests and {"previous_receipt_id","observed_refs","observed_coverage","observed_limitations"} <= set(p), "receipt requires active readback contract")
         previous=results.get(p["request_id"])
@@ -1635,7 +1637,85 @@ def pending_rename_requests(state):
     """Outstanding requests, including nonterminal readbacks; never infer success."""
     latest=latest_operation_receipts(state)
     return [q for _,q in entries(state,"operations/requests/")
-            if q["id"] not in latest or latest[q["id"]]["outcome"]=="unresolved"]
+            if q["kind"]=="rename" and (q["id"] not in latest or latest[q["id"]]["outcome"]=="unresolved")]
+
+METADATA_OPERATIONS = frozenset(("lifecycle_decision","workspace_decision","context_decision",
+                                  "submit_report","review_report","configure_observation","canonical_migration"))
+
+def pending_metadata_requests(state):
+    latest=latest_operation_receipts(state)
+    return [q for _,q in entries(state,"operations/requests/") if q["kind"] in ("metadata","canonical_migration")
+            and (q["id"] not in latest or latest[q["id"]]["outcome"]=="unresolved")]
+
+def _validate_record_changes(changes):
+    require(len({x["path"] for x in changes})==len(changes),"duplicate changed record")
+    for change in changes:
+        path=change["path"]
+        schema_name(path)
+        require(not path.startswith(("operations/requests/","operations/receipts/")) and change["before"]!=change["after"],
+                "invalid operation record change")
+
+def validate_metadata_operations(state, records):
+    m=state["manifest.json"]
+    requests={q["id"]:q for _,q in entries(state,"operations/requests/") if q["kind"] in ("metadata","canonical_migration")}
+    latest={}
+    for q in requests.values():
+        require(q["operation"] in METADATA_OPERATIONS and q["branch_id"] in records and
+                all(_nonblank(q[k]) for k in ("actor","authorization","authority_reference","reason","preservation_plan")),
+                "invalid metadata operation request")
+        require(q["expected_refs"].get("A.R.C.H")==q["expected_head"] and m["default_branch"] in q["expected_refs"] and
+                all(branch_name(n)==n and sha(t) for n,t in q["expected_refs"].items()),"invalid metadata preflight refs")
+        require((q["target_presence"]=="present" and q["expected_refs"].get(q["name"])==q["expected_tip"]) or
+                (q["target_presence"]=="absent" and q["name"] not in q["expected_refs"]),"target presence mismatch")
+        _validate_record_changes(q["planned_changes"])
+        require(bool(q["planned_changes"]),"empty operation plan")
+        if q["kind"]=="canonical_migration":
+            ref=q["preservation_ref"]
+            require(q["operation"]=="canonical_migration" and q["name"]=="A.R.C.H" and q["expected_tip"]==q["expected_head"]
+                    and _nonblank(ref) and branch_name(ref)==ref and ref.startswith("arch-preserved/") and
+                    ref not in q["expected_refs"] and {x["path"] for x in q["planned_changes"]}=={"manifest.json","repository/repository.json"},
+                    "invalid canonical migration plan")
+        else:
+            require(q["operation"]!="canonical_migration" and q["preservation_ref"] is None and
+                    not any(x["path"] in ("manifest.json","repository/repository.json") for x in q["planned_changes"]),
+                    "ordinary metadata cannot migrate canonical identity")
+    for p in sorted((p for _,p in entries(state,"operations/receipts/") if p["kind"] in ("metadata","canonical_migration")),
+                    key=lambda p:(instant(p["recorded_at"]),p["id"])):
+        q=requests.get(p["request_id"])
+        require(q is not None and all(p[k]==q[k] for k in ("kind","operation","branch_id")) and
+                instant(p["recorded_at"])>instant(q["recorded_at"]) and _nonblank(p["readback_reference"]),
+                "metadata receipt request mismatch")
+        prior=latest.get(q["id"])
+        require(p["previous_receipt_id"]==(prior["id"] if prior else None) and
+                (prior is None or (prior["outcome"]=="unresolved" and p["intent_head"]==prior["intent_head"] and
+                                   instant(p["recorded_at"])>instant(prior["recorded_at"])),"metadata receipt ancestry mismatch")
+        require(p["observed_refs"].get("A.R.C.H")==p["observed_head"] and
+                all(branch_name(n)==n and sha(t) for n,t in p["observed_refs"].items()),"invalid metadata readback refs")
+        _validate_record_changes(p["changed_records"])
+        expected={**q["expected_refs"],"A.R.C.H":p["observed_head"]}
+        if p["outcome"]=="verified":
+            if q["kind"]=="canonical_migration":
+                expected[q["preservation_ref"]]=q["expected_head"]
+            require(p["observed_head"]!=p["intent_head"] and p["changed_records"]==q["planned_changes"] and
+                    p["observed_refs"]==expected and not p["limitations"],"verified metadata receipt lacks exact readback")
+        elif p["outcome"]=="failed":
+            require(p["observed_head"]==p["intent_head"] and not p["changed_records"] and
+                    p["observed_refs"]==expected and not p["limitations"],"failed receipt lacks unchanged readback")
+        else:
+            require(bool(p["limitations"]),"unresolved metadata receipt requires limits")
+        latest[q["id"]]=p
+    generation=m.get("canonical_generation")
+    if generation:
+        q=requests.get(generation["migration_request_id"])
+        require(q is not None and q["kind"]=="canonical_migration" and q["preservation_ref"]==generation["preserved_ref"]
+                and q["expected_head"]==generation["preserved_head"],"canonical generation lacks migration request")
+        receipt=latest.get(q["id"])
+        require(receipt is None or receipt["outcome"]!="failed","failed migration cannot designate replacement")
+    ordered=sorted(requests.values(),key=lambda q:instant(q["recorded_at"]))
+    for old,new in zip(ordered,ordered[1:]):
+        p=latest.get(old["id"])
+        require(p is not None and p["outcome"]!="unresolved" and instant(p["recorded_at"])<=instant(new["recorded_at"]),
+                "overlapping metadata operations")
 
 def prepare_rename_request(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
                            expected_tree, destination, actor, authorization, reason, review,
@@ -1646,7 +1726,7 @@ def prepare_rename_request(state, *, provider_id, repository, expected_head, bra
     projected = next(x for x in lib["branches"] if x["id"]==branch_id)
     require(lib["coverage"]=="complete" and projected["current_presence"]=="present" and projected["freshness"]=="fresh"
             and row["identity_state"]=="observed" and row["restrictions"] not in ("Frozen","Read-only","Protected"), "rename target unresolved or restricted")
-    require(not pending_rename_requests(state),"prior operation requires reconciliation")
+    require(not pending_rename_requests(state) and not pending_metadata_requests(state),"prior operation requires reconciliation")
     before = state[lib["observation_path"]]
     _rename_names(m,row["name"],destination,before["refs"])
     _check_review(review,expected_tip,expected_tree,instant(recorded_at))

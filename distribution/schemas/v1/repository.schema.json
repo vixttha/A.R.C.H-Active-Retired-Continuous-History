@@ -39,6 +39,34 @@
     "workspace_id": {
       "type": "string",
       "pattern": "^ws_[0-9a-f]{32}$"
+    },
+    "canonical_generation": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "preserved_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preserved_head": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "migration_request_id": {
+          "type": "string",
+          "pattern": "^op_[0-9a-f]{32}$"
+        }
+      },
+      "required": [
+        "number",
+        "preserved_ref",
+        "preserved_head",
+        "migration_request_id"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

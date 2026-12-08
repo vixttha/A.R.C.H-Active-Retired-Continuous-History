@@ -608,7 +608,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
     # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
-    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json", "schemas/v1/policy.schema.json")), "schema migration unsupported")
+    core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json", "schemas/v1/policy.schema.json", "schemas/v1/repository.schema.json")), "schema migration unsupported")
     package, blobs = core.deepcopy(package), core.deepcopy(blobs)
     digest = verify_distribution(package, blobs, source_revision)
     reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,
@@ -1292,8 +1292,10 @@ class GitHubReadClient:
                              "authenticated actor mismatch")
                 core.require(core.AUTHORITY_OPERATIONS.get(request["operation"])==request["required_role"],"role or operation mismatch")
                 permissions=repo.get("permissions",{})
-                required="pull" if request["required_role"]=="Reader" else "push"
+                required="pull" if request["required_role"]=="Reader" else "admin" if request["required_role"]=="Owner" else "push"
                 core.require(permissions.get(required) is True,"host access denied")
+                if request["required_role"]=="Owner":
+                    core.require(user["id"]==repo["owner"]["id"],"canonical migration requires repository owner")
                 attested=approve(core.deepcopy(request))
                 core.require(type(attested) is dict and attested.get("allowed") is True and
                     core.json_text(attested.get("request"))==core.json_text(request) and core._nonblank(attested.get("reference")),
@@ -1625,3 +1627,201 @@ class GitHubNativeRenameClient(GitHubReadClient):
             # A network/provider error does not prove the operation failed.
             # Never print the body, token, exception or remote response.
             return "unknown",None
+
+
+def _record_delta(original, state, updated, *, exclude=()):
+    """Exact canonical byte changes, excluding operation envelope and views."""
+    core.require(set(state)<=set(updated),"canonical record removal prohibited")
+    return [{"path":p,"before":core.git_blob_sha(original[p]) if p in state else None,
+             "after":core.git_blob_sha(core.json_text(updated[p]))}
+            for p in sorted(updated) if p not in exclude and (p not in state or updated[p]!=state[p])]
+
+def _publish_operation_state(store, expected, before, state, updated, at, *, preserve_ref=None,preserve_head=None):
+    original=store.tree(expected)
+    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,at)}
+    for p,v in state.items():
+        if updated.get(p)==v:
+            files[p]=original[p]
+    load_tree(files)
+    candidate=store.create(files,expected)
+    core.require(store.tree(candidate)==files,"operation tree mismatch")
+    if preserve_ref is None:
+        _adoption_transaction(store,before,candidate,expected)
+        _adoption_readback(store,before,candidate,files)
+    else:
+        core.require(inventory_heads(store)==before and store.head()==expected,"migration input drift")
+        core.require(preserve_ref.startswith("arch-preserved/") and preserve_ref not in before["refs"] and core.sha(preserve_head),"invalid preservation ref")
+        for n in before["refs"]:
+            a,b=n.casefold(),preserve_ref.casefold()
+            core.require(a!=b and not a.startswith(b+"/") and not b.startswith(a+"/"),"preservation ref collision")
+        lines=["start"]
+        for name,tip in sorted(before["refs"].items()):
+            if name!="A.R.C.H":
+                lines+=["option no-deref","verify refs/heads/"+name+" "+tip]
+        lines+=["option no-deref","create refs/heads/"+preserve_ref+" "+preserve_head,
+                "option no-deref","update "+REF+" "+candidate+" "+expected,"prepare","commit",""]
+        store.reject_symbolic_canonical()
+        store.git("update-ref","--stdin",data="\n".join(lines).encode())
+        wanted={"default_branch":before["default_branch"],"refs":{**before["refs"],"A.R.C.H":candidate,preserve_ref:preserve_head}}
+        core.require(inventory_heads(store)==wanted and store.head()==candidate and store.tree(candidate)==files,
+                     "migration outcome unresolved; no retry")
+        load_tree(files)
+    return candidate
+
+def _metadata_intent(store, *, operation, verifier, decision, updated, state, before, original, request_id=None, preserve_ref=None):
+    m=state["manifest.json"]
+    head=decision["expected_head"]
+    if operation in ("canonical_migration","configure_observation"):
+        row=next(r for _,r in core.entries(state,"branches/records/") if r["system_branch"] and r["presence"]=="present")
+    else:
+        row=state["branches/records/"+decision["branch_id"]+".json"]
+    name=row["name"]
+    presence="present" if name in before["refs"] else "absent"
+    tip=before["refs"].get(name,row["tip"])
+    core.require(row["presence"]==presence and (row["system_branch"] or tip==row["tip"]==decision["expected_tip"]),
+                 "metadata target ref changed")
+    tree=store.git("rev-parse",tip+"^{tree}").decode().strip()
+    if "expected_tree" in decision:
+        core.require(tree==decision["expected_tree"],"metadata target tree changed")
+    actor=decision.get("actor",decision.get("reporter",decision.get("reviewer")))
+    at=decision["recorded_at"]
+    reference=core.require_authority(verifier,operation=operation,manifest=m,actor=actor,
+                 authorization=decision["authorization"],expected_head=head,branch_id=row["id"],expected_tip=tip,
+                 recorded_at=at,payload=decision)
+    rid=request_id or core.allocate("op",state)
+    q={"schema_version":1,"repository_id":m["id"],"branch_id":row["id"],"id":rid,
+       "kind":"canonical_migration" if operation=="canonical_migration" else "metadata","operation":operation,
+       "record_type":"request","name":name,"expected_head":head,"expected_tip":tip,"expected_tree":tree,
+       "target_presence":presence,"expected_refs":core.deepcopy(before["refs"]),"payload_digest":core.library_digest(decision),
+       "planned_changes":_record_delta(original,state,updated),"preservation_ref":preserve_ref,
+       "preservation_plan":"preserve former canonical generation at exact original head; atomic replacement at reserved name" if preserve_ref else "canonical metadata only; preserve every project ref and all prior records",
+       "actor":actor,"authorization":decision["authorization"],"authority_reference":reference,
+       "reason":decision.get("reason","explicit observation configuration"),"recorded_at":at}
+    path="operations/requests/"+rid+".json"
+    intent={**core.deepcopy(state),path:q}
+    staged={**updated,path:q}
+    core.validate(intent);core.validate(staged)
+    ih=_publish_operation_state(store,head,before,state,intent,at)
+    return q,ih,intent,staged
+
+def reconcile_metadata_operation(store, *, request_id, intent_head, expected_head):
+    """Read actual Git state and append a result; never dispatch/retry an operation.
+
+    Only the exact request commit or its exact planned one-parent result is
+    eligible. Unknown ancestry remains unresolved with the durable request intact.
+    """
+    core.require(isinstance(store,BareGitStore) and store.head()==expected_head,"reconciliation head changed")
+    current=load_tree(store.tree(expected_head))
+    q=current.get("operations/requests/"+str(request_id)+".json")
+    core.require(q is not None and q["kind"] in ("metadata","canonical_migration"),"unknown metadata request")
+    core.require(request_id not in core.latest_operation_receipts(current),"metadata result already recorded; no replay")
+    intent_files=store.tree(intent_head)
+    intent=load_tree(intent_files)
+    old=load_tree(store.tree(q["expected_head"]))
+    path="operations/requests/"+request_id+".json"
+    core.require(store.git("rev-list","--parents","-n","1",intent_head).decode().split()==[intent_head,q["expected_head"]]
+                 and intent.get(path)==q and {p:v for p,v in intent.items() if p!=path}==old,"intent ancestry or bytes mismatch")
+    actual=inventory_heads(store)
+    wanted={**q["expected_refs"],"A.R.C.H":expected_head}
+    current_files=store.tree(expected_head)
+    core.require(all(current_files[p]==intent_files[p] for p in core.PACKAGE_PATHS),"package changed during operation")
+    if expected_head==intent_head:
+        changes=[]
+        outcome="failed" if actual["refs"]==wanted else "unresolved"
+    else:
+        core.require(store.git("rev-list","--parents","-n","1",expected_head).decode().split()==[expected_head,intent_head],
+                     "unexpected operation ancestry; no result fabricated")
+        changes=_record_delta(intent_files,intent,current,exclude=(path,))
+        # Require actual blob hashes, not simply equality of parsed records.
+        core.require(all(core.git_blob_sha(current_files[x["path"]])==x["after"] for x in changes),"actual result bytes mismatch")
+        if q["kind"]=="canonical_migration":
+            wanted[q["preservation_ref"]]=q["expected_head"]
+        outcome="verified" if changes==q["planned_changes"] and actual["refs"]==wanted else "unresolved"
+    at=core.now()
+    core.require(core.instant(at)>core.instant(q["recorded_at"]),"receipt time must advance")
+    rid=core.allocate("op",current)
+    receipt={"schema_version":1,"repository_id":q["repository_id"],"branch_id":q["branch_id"],"id":rid,
+             "kind":q["kind"],"operation":q["operation"],"record_type":"receipt","request_id":request_id,
+             "previous_receipt_id":None,"intent_head":intent_head,"expected_head":expected_head,"observed_head":expected_head,
+             "observed_tree":store.git("rev-parse",expected_head+"^{tree}").decode().strip(),
+             "observed_refs":actual["refs"],"changed_records":changes,"outcome":outcome,
+             "readback_reference":"actual isolated Git commit/tree and full visible head readback",
+             "limitations":[] if outcome!="unresolved" else ["planned changes or unrelated refs differ; reconcile without retry"],
+             "recorded_at":at}
+    path="operations/receipts/"+rid+".json"
+    result={**current,path:receipt}
+    core.validate(result)
+    head=_publish_operation_state(store,expected_head,actual,current,result,at)
+    return {"status":outcome,"candidate":head,"operation_head":expected_head,"intent_head":intent_head,
+            "request_id":request_id,"receipt_path":path,"record":receipt}
+
+def _execute_metadata_plan(store,q,ih,intent,staged,verifier,decision):
+    before=inventory_heads(store)
+    m=intent["manifest.json"]
+    expected={**q["expected_refs"],"A.R.C.H":ih}
+    current=ih
+    try:
+        core.require(before["refs"]==expected and store.head()==ih,"intent inventory drift")
+        core.require_authority(verifier,operation=q["operation"],manifest=m,actor=q["actor"],
+                 authorization=q["authorization"],expected_head=ih,branch_id=q["branch_id"],expected_tip=q["expected_tip"],
+                 recorded_at=core.now(),payload={"request":q,"original_payload":decision})
+        core.require(inventory_heads(store)==before,"authority recheck inventory drift")
+        current=_publish_operation_state(store,ih,before,intent,staged,core.now(),
+               preserve_ref=q["preservation_ref"],preserve_head=q["expected_head"] if q["preservation_ref"] else None)
+    except (ValueError,subprocess.CalledProcessError):
+        # A failure can occur after a write. Inspect actual state and only then
+        # classify; do not repeat the intended operation.
+        current=store.head()
+    return reconcile_metadata_operation(store,request_id=q["id"],intent_head=ih,expected_head=current)
+
+def publish_receipted_metadata(store, *, operation, verifier, **decision):
+    """Uniform authorized metadata entry point with durable intent and actual result.
+
+    The existing low-level staging/publishing primitives remain compatibility
+    internals. A denied initial request writes nothing. After intent publication
+    a denied recheck or failed transaction is reconciled against actual Git.
+    """
+    core.require(isinstance(store,BareGitStore) and operation in core.METADATA_OPERATIONS-{"canonical_migration"},"unsupported metadata operation")
+    head=decision["expected_head"]
+    core.require(store.head()==head,"stale canonical head")
+    original=store.tree(head);state=load_tree(original);before=inventory_heads(store)
+    _bind_installed(state,before,decision["provider_id"],decision["repository"])
+    core.require(not core.pending_rename_requests(state) and not core.pending_metadata_requests(state),"prior operation unresolved")
+    prepare={"lifecycle_decision":core.prepare_lifecycle_decision,"workspace_decision":core.prepare_workspace_decision,
+             "context_decision":core.prepare_context_decision,"submit_report":core.prepare_report,
+             "review_report":core.prepare_report_review,"configure_observation":core.prepare_observation_policy}[operation]
+    updated=prepare(state,**decision,**({"verifier":verifier} if operation not in ("lifecycle_decision","workspace_decision") else {}))
+    q,ih,intent,staged=_metadata_intent(store,operation=operation,verifier=verifier,decision=decision,
+               updated=updated,state=state,before=before,original=original)
+    return _execute_metadata_plan(store,q,ih,intent,staged,verifier,decision)
+
+def migrate_canonical_generation(store, *, provider_id, repository, expected_head, expected_inventory,
+                                 preservation_ref, actor, authorization, reason, recorded_at, verifier):
+    """Owner-only replacement at the R1 reserved name, preserving the former generation.
+
+    The archive ref retains the exact former canonical commit; the new canonical
+    commit is a direct descendant of the durable migration intent. Creation of
+    the preservation ref and advancement of the reserved ref are atomic in the
+    isolated store. No native rename of the reserved name, deletion, force,
+    source changes or arbitrary alternate discovery name.
+    """
+    core.require(isinstance(store,BareGitStore),"unsupported migration store")
+    before=inventory_heads(store)
+    core.require(before==expected_inventory and before["refs"].get("A.R.C.H")==expected_head and store.head()==expected_head,"migration inventory drift")
+    original=store.tree(expected_head);state=load_tree(original);m=_bind_installed(state,before,provider_id,repository)
+    core.require(not core.pending_rename_requests(state) and not core.pending_metadata_requests(state),"prior operation unresolved")
+    core.require(core.branch_name(preservation_ref)==preservation_ref and preservation_ref.startswith("arch-preserved/"),"preservation ref required")
+    for n in before["refs"]:
+        a,b=n.casefold(),preservation_ref.casefold()
+        core.require(a!=b and not a.startswith(b+"/") and not b.startswith(a+"/"),"preservation ref collision")
+    rid=core.allocate("op",state)
+    updated=core.deepcopy(state)
+    generation={"number":m.get("canonical_generation",{}).get("number",1)+1,"preserved_ref":preservation_ref,
+                "preserved_head":expected_head,"migration_request_id":rid}
+    for p in ("manifest.json","repository/repository.json"):
+        updated[p]["canonical_generation"]=core.deepcopy(generation)
+    decision={"provider_id":provider_id,"repository":repository,"expected_head":expected_head,"expected_inventory":expected_inventory,
+              "preservation_ref":preservation_ref,"actor":actor,"authorization":authorization,"reason":reason,"recorded_at":recorded_at}
+    q,ih,intent,staged=_metadata_intent(store,operation="canonical_migration",verifier=verifier,decision=decision,
+            updated=updated,state=state,before=before,original=original,request_id=rid,preserve_ref=preservation_ref)
+    return _execute_metadata_plan(store,q,ih,intent,staged,verifier,decision)
