@@ -1697,7 +1697,7 @@ def validate_metadata_operations(state, records):
         prior=latest.get(q["id"])
         require(p["previous_receipt_id"]==(prior["id"] if prior else None) and
                 (prior is None or (prior["outcome"]=="unresolved" and p["intent_head"]==prior["intent_head"] and
-                                   instant(p["recorded_at"])>instant(prior["recorded_at"])),"metadata receipt ancestry mismatch")
+                                   instant(p["recorded_at"])>instant(prior["recorded_at"]))),"metadata receipt ancestry mismatch")
         require(p["observed_refs"].get("A.R.C.H")==p["observed_head"] and
                 all(branch_name(n)==n and sha(t) for n,t in p["observed_refs"].items()),"invalid metadata readback refs")
         _validate_record_changes(p["changed_records"])
