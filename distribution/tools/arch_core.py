@@ -399,6 +399,169 @@ def markdown_literal(s):
     # Encode untrusted text as HTML entities, not markup or a link.
     return "".join(c if c.isalnum() or c == " " else "&#" + str(ord(c)) + ";" for c in str(s))
 
+
+# Repository Branch Library: derived, read-only projections over validated records.
+LIBRARY_DIMENSIONS = ("purpose", "disposition", "historical_role", "activity",
+                      "completion", "integration", "restrictions", "identity_state",
+                      "presence", "current_presence", "freshness", "system_branch",
+                      "default_branch", "attention")
+
+def library_digest(state):
+    return hashlib.sha256(json_text(state).encode("utf-8")).hexdigest()
+
+def _library_projection(state, source_head, generated_at, stale_after_seconds):
+    require(sha(source_head), "source head required")
+    at = instant(generated_at)
+    require(type(stale_after_seconds) is int and stale_after_seconds > 0, "positive freshness threshold required")
+    manifest = state["manifest.json"]
+    observations = {r["id"]: r for _, r in entries(state, "observations/runs/")}
+    latest = max(observations.values(), key=lambda r: instant(r["recorded_at"]), default=None)
+    require(latest is None or at >= instant(latest["recorded_at"]), "view predates observation")
+    require(at >= instant(manifest["installed_at"]), "view predates installation")
+    by_branch = {}
+    for path, event in entries(state, "history/events/"):
+        by_branch.setdefault(event["branch_id"], []).append((path, event))
+    rows = []
+    for path, record in entries(state, "branches/records/"):
+        row = deepcopy(record)
+        receipt = observations[record["last_observation"]]
+        observed_at = instant(receipt["recorded_at"])
+        history = sorted(by_branch.get(record["id"], []),
+                         key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"]))
+        # A partial scan never confirms an omitted ref is still present or absent.
+        current = record["presence"] if latest and receipt["id"] == latest["id"] else "unresolved"
+        # A complete later inventory confirms an already absent lineage remains
+        # absent unless its name has been reused; do not conflate that new lineage.
+        if latest and latest["coverage"] == "complete" and record["presence"] == "absent":
+            current = "absent"
+        fresh = "stale" if (at - observed_at).total_seconds() >= stale_after_seconds else "fresh"
+        attention = []
+        if fresh == "stale":
+            attention.append("stale_observation")
+        if current == "unresolved":
+            attention.append("presence_unresolved")
+        if record["identity_state"] == "unresolved":
+            attention.append("identity_unresolved")
+        if record["activity"] == "Blocked":
+            attention.append("recorded_blocked")
+        if record["completion"] == "Incomplete":
+            attention.append("recorded_incomplete")
+        row.update({
+            "record_path": path,
+            "current_presence": current,
+            "freshness": fresh,
+            "default_branch": record["name"] == manifest["default_branch"] and record["presence"] == "present",
+            "attention": attention,
+            "observation_path": "observations/runs/" + receipt["id"] + ".json",
+            "observation_source": receipt["source"],
+            "observation_recorded_at": receipt["recorded_at"],
+            "observation_coverage": receipt["coverage"],
+            "observation_limitations": deepcopy(receipt["limitations"]),
+            "history": [{"path": p, "id": e["id"], "kind": e["kind"], "recorded_at": e["recorded_at"],
+                         "before": deepcopy(e["before"]), "after": deepcopy(e["after"]),
+                         "observation_path": "observations/runs/" + e["observation_id"] + ".json"}
+                        for p, e in history],
+            "source_reference": {"repository": manifest["repository"], "commit": record["tip"],
+                                 "reachability": "unverified"},
+            "classification_provenance": "recorded_not_authenticated",
+            "relationship_status": "not_evaluated",
+            "context_status": "not_recorded"
+        })
+        rows.append(row)
+    rows.sort(key=lambda row: (row["name"].casefold(), row["name"], row["id"]))
+    coverage = latest["coverage"] if latest else "unavailable"
+    freshness = ("unavailable" if latest is None else
+                 "stale" if (at - instant(latest["recorded_at"])).total_seconds() >= stale_after_seconds else "fresh")
+    return {"view_version": 1, "repository": manifest["repository"], "repository_id": manifest["id"],
+            "source_head": source_head, "generated_at": generated_at, "canonical_digest": library_digest(state),
+            "coverage": coverage, "freshness": freshness, "stale_after_seconds": stale_after_seconds,
+            "observation_id": latest["id"] if latest else None,
+            "last_observed_at": latest["recorded_at"] if latest else None,
+            "observation_source": latest["source"] if latest else None,
+            "observation_path": "observations/runs/" + latest["id"] + ".json" if latest else None,
+            "limitations": deepcopy(latest["limitations"]) if latest else ["no observation recorded"],
+            "counts": {"total": len(rows),
+                       **{key: sum(r["current_presence"] == key for r in rows)
+                          for key in ("present", "absent", "unresolved")}},
+            "branches": rows}
+
+def repository_library(state, source_head, generated_at, stale_after_seconds=604800):
+    """Read-only inventory at explicit evaluation time; seven-day default is advisory."""
+    validate(state)
+    return _library_projection(state, source_head, generated_at, stale_after_seconds)
+
+def search_library(state, source_head, generated_at, *, query="", filters=None,
+                   offset=0, limit=100, stale_after_seconds=604800):
+    """Search canonical records, not a user-edited or stale index. AND filters."""
+    require(isinstance(query, str), "query must be text")
+    require(type(offset) is int and offset >= 0 and type(limit) is int and 1 <= limit <= 1000,
+            "invalid result window")
+    filters = {} if filters is None else filters
+    require(type(filters) is dict and set(filters) <= set(LIBRARY_DIMENSIONS), "unsupported filter")
+    for key, value in filters.items():
+        require(type(value) is (bool if key in ("system_branch", "default_branch") else str), "invalid filter value")
+    index = repository_library(state, source_head, generated_at, stale_after_seconds)
+    terms = query.casefold().split()
+    matches = []
+    for row in index["branches"]:
+        if any((value not in row[key] if key == "attention" else row[key] != value) for key, value in filters.items()):
+            continue
+        # Only recorded fields; never open historical source or infer relationships.
+        haystack = json_text(row).casefold()
+        if all(term in haystack for term in terms):
+            matches.append(row)
+    return {**{k: v for k, v in index.items() if k != "branches"},
+            "match_count": len(matches), "offset": offset, "limit": limit,
+            "next_offset": offset + limit if offset + limit < len(matches) else None,
+            "branches": matches[offset:offset + limit]}
+
+def inspect_library_record(state, source_head, generated_at, branch_id, stale_after_seconds=604800):
+    require(ident(branch_id, "br"), "stable branch ID required")
+    index = repository_library(state, source_head, generated_at, stale_after_seconds)
+    for row in index["branches"]:
+        if row["id"] == branch_id:
+            return row
+    raise ValueError("branch identity not found")
+
+def verify_library_view(state, source_head, generated_at, stored, stale_after_seconds=604800):
+    """Compare full derived content; never trust digest or metadata alone."""
+    expected = repository_library(state, source_head, generated_at, stale_after_seconds)
+    return type(stored) is dict and stored == expected
+
+def render_repository_library(index):
+    lines = ["# Repository Branch Library", "",
+             "Derived navigation only. Canonical records remain authoritative.", "",
+             "Repository: " + markdown_literal(index["repository"]),
+             "", "Source head: " + index["source_head"],
+             "", "Generated: " + markdown_literal(index["generated_at"]),
+             "", "Coverage: " + index["coverage"] + " | Freshness: " + index["freshness"],
+             "", "Observation source: " + markdown_literal(index["observation_source"] or "unavailable"),
+             "", "Last observed: " + markdown_literal(index["last_observed_at"] or "unavailable"),
+             "", "[Workspace Branch Coordination](WORKSPACE.md) · [Machine-readable index](branch-index.json)", "",
+             "Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.",
+             "", "Known identities: " + str(index["counts"]["total"]) + " | Present: " + str(index["counts"]["present"]) +
+             " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
+    if index["observation_path"]:
+        lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
+    for limitation in index["limitations"]:
+        lines.append("- Coverage limitation: " + markdown_literal(limitation))
+    lines += ["", "## Inventory", "",
+              "Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.", ""]
+    for row in index["branches"]:
+        lines += ["### " + markdown_literal(row["name"]) + " · " + row["id"], "",
+                  "[Canonical record](../" + row["record_path"] + ") · [Observation](../" + row["observation_path"] + ")",
+                  "", "Presence: " + row["current_presence"] + " (last recorded: " + row["presence"] + ") · " +
+                  row["freshness"] + " · " + row["identity_state"] + (" · canonical system branch" if row["system_branch"] else "") +
+                  (" · default branch" if row["default_branch"] else ""),
+                  "", "Last known tip: " + row["tip"],
+                  "", "Previous names: " + (", ".join(markdown_literal(n) for n in row["previous_names"]) or "none recorded"),
+                  "", "Recorded classifications (authority not authenticated): " +
+                  "; ".join(key.replace("_", " ") + ": " + markdown_literal(row[key]) for key in
+                            ("purpose", "disposition", "historical_role", "activity", "completion", "integration", "restrictions")),
+                  "", "Attention: " + (", ".join(row["attention"]) or "none derived; not a dependency clearance"), "",
+                  "History: " + (" · ".join("[" + event["kind"] + "](../" + event["path"] + ")" for event in row["history"]) or "none recorded"), ""]
+    return "\n".join(lines).rstrip() + "\n"
+
 def generate_views(state, source_head, generated_at):
     validate(state); require(sha(source_head), "source head required"); instant(generated_at)
     branches = [deepcopy(r) for _, r in entries(state, "branches/records/")]
@@ -417,15 +580,13 @@ def generate_views(state, source_head, generated_at):
     meta = {"source_head": source_head, "generated_at": generated_at, "coverage": latest["coverage"] if latest else "unavailable",
             "observation_id": latest["id"] if latest else None, "last_observed_at": latest["recorded_at"] if latest else None}
     header = "Derived view. Source head: " + source_head + "\n\nCoverage: " + meta["coverage"] + ".\n\n"
-    lib = ["# Repository Branch Library\n\n" + header]
-    for r in branches:
-        lib.append("- [" + markdown_literal(r["name"]) + "](../branches/records/" + r["id"] + ".json) — " + r["presence"] + "; " + markdown_literal(r["disposition"]) + "; " + r["identity_state"] + ("; canonical system branch" if r["system_branch"] else ""))
+    library = _library_projection(state, source_head, generated_at, 604800)
     ws = ["# Workspace Branch Coordination\n\n" + header, "Confirmed participating memberships: " + str(len(participants)) + ".", "Unresolved branch identities: " + str(len(unresolved)) + "."]
     for r in participants:
         ws.append("- [" + r["branch_id"] + "](../branches/records/" + r["branch_id"] + ".json)")
-    return {"views/branch-index.json": json_text({**meta, "branches": branches}),
+    return {"views/branch-index.json": json_text(library),
             "views/workspace-index.json": json_text({**meta, "participating": participants, "unresolved": unresolved}),
-            "views/REPOSITORY-OVERVIEW.md": "\n".join(lib) + "\n",
+            "views/REPOSITORY-OVERVIEW.md": render_repository_library(library),
             "views/WORKSPACE.md": "\n".join(ws) + "\n"}
 
 def prepare_files(state, source_head, generated_at):
