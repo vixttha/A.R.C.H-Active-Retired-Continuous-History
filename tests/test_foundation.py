@@ -15,7 +15,7 @@ class FoundationTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertIn("[PolyForm Strict 1.0.0](LICENSE)", readme)
         self.assertIn("no product release is claimed", readme)
-        self.assertIn("Live installation is not available yet", readme)
+        self.assertIn("General-purpose live installation and supported distribution remain gated", readme)
 
     def test_pinned_baselines(self):
         plan = (ROOT / "DEVELOPMENT.md").read_text()

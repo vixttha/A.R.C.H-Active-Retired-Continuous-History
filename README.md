@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.7 development candidate adds isolated consumer installation, exact predecessor upgrade and view recovery. Live GitHub adoption is not yet verified. The intended first functional version is v0.0.1; no product release is claimed.
+**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.8 development candidate adds a bounded live GitHub pilot and fixes fractional-second timestamp validation. The first pilot is installed in RepoTracelith; final runner readback is part of this checkpoint. The intended first functional version is v0.0.1; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -40,7 +40,7 @@ The architecture proposes this sequence:
 4. Observe visible branch references, retain evidence and initialize repository-local records.
 5. Validate the branch library and workspace views against those records.
 
-**Live installation is not available yet.** The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores; live provider publication and supported distribution remain gated. Do not copy this development repository or its project records into an adopter as an installation.
+The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores. An owner-authorized pilot uses a read-only public runner and a separately authorized GitHub connector for canonical-ref publication. General-purpose live installation and supported distribution remain gated. Do not copy this development repository or its project records into an adopter as an installation.
 
 ## Start here
 
@@ -75,12 +75,12 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Repository record still pending reconciliation |
-| Product implementation | v0.0.0.7 installation and upgrade candidate; native rename and live adoption unfinished |
+| Product implementation | v0.0.0.8 live adoption pilot; full acceptance and native rename unfinished |
 | Full product acceptance tests | Not run |
-| Clean consumer adoption | Not run |
+| Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/8ba608d230be85cf0e61ae4c8738899898e5fa19); final runner readback gate |
 | Product release | Not published |
 
-The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The next planned checkpoint is Real-Project Adoption & Bug Fixes (v0.0.0.8). Live installation, full acceptance and release remain separate gates.
+The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The next planned checkpoint is Final Acceptance & Regression Testing (v0.0.0.9). Live installation, full acceptance and release remain separate gates.
 
 ## License and reuse
 
