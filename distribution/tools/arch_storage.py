@@ -880,3 +880,254 @@ def publish_context_decision(store, *, verifier, **decision):
     _adoption_transaction(store,before,candidate,expected)
     _adoption_readback(store,before,candidate,files)
     return {"candidate":candidate,"context_path":next(iter(additions)),"status":"verified"}
+
+
+class GitHubReadClient:
+    """Bounded read-only GitHub.com REST adapter. No token or raw body logging.
+
+    The optional transport is a trusted integration/test seam, not evidence of
+    authentication. Production uses HTTPS with redirects disabled. No remote
+    writes, implicit fetches of supplied URLs, or automatic retries.
+    """
+    def __init__(self, repository, provider_id, *, token=None, transport=None, max_pages=20):
+        import re
+        core.require(isinstance(repository,str) and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repository)
+                     and all(x not in (".","..") for x in repository.split("/"))
+                     and type(provider_id) is int and provider_id>0,"invalid provider binding")
+        core.require(token is None or (type(token) is str and token.strip() and not any(c in token for c in "\r\n")), "invalid token")
+        core.require(type(max_pages) is int and 1<=max_pages<=100,"invalid page bound")
+        core.require(transport is None or callable(transport),"invalid transport")
+        self.repository,self.provider_id=repository,provider_id
+        self._token,self._transport,self.max_pages=token,transport,max_pages
+        self._prefix="/repos/"+repository
+
+    def _get(self, suffix="", params=None, *, user=False):
+        import json
+        from urllib.parse import urlencode
+        from urllib.request import Request, build_opener, HTTPRedirectHandler
+        from urllib.error import HTTPError, URLError
+        core.require(type(suffix) is str and (not suffix or suffix.startswith("/")) and
+                     not any(x in suffix for x in ("?","#","\\","//")) and
+                     all(x not in (".","..") for x in suffix.split("/")),"invalid API suffix")
+        path="/user" if user else self._prefix+suffix
+        if params:
+            path+="?"+urlencode(params)
+        if self._transport is not None:
+            data,link=self._transport(path)
+            core.require(type(link) is str,"invalid response pagination")
+            return data,link
+        class NoRedirect(HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+        headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",
+                 "User-Agent":"ARCH-read-only"}
+        if self._token:
+            headers["Authorization"]="Bearer "+self._token
+        try:
+            with build_opener(NoRedirect()).open(Request("https://api.github.com"+path,headers=headers,method="GET"),timeout=20) as response:
+                raw=response.read(8*1024*1024+1)
+                core.require(len(raw)<=8*1024*1024,"provider response bound reached")
+                return json.loads(raw),response.headers.get("Link","")
+        except HTTPError as error:
+            raise ValueError("GitHub read unavailable (HTTP "+str(error.code)+")") from None
+        except (URLError,TimeoutError,OSError,UnicodeError,ValueError):
+            raise ValueError("GitHub read unavailable or invalid response") from None
+
+    def identity(self):
+        repo,_=self._get()
+        core.require(type(repo) is dict and type(repo.get("id")) is int and repo["id"]==self.provider_id
+                     and repo.get("full_name")==self.repository and type(repo.get("private")) is bool,
+                     "provider identity mismatch")
+        core.branch_name(repo.get("default_branch"))
+        return repo
+
+    def _page_items(self,suffix,params,normalize,key):
+        items,seen,limitations,pages=[],set(),[],0
+        for page in range(1,self.max_pages+1):
+            try:
+                raw,link=self._get(suffix,{**params,"per_page":100,"page":page})
+                core.require(type(raw) is list and len(raw)<=100,"invalid provider page")
+                batch=[normalize(x) for x in raw]
+                keys=[key(x) for x in batch]
+                core.require(len(set(keys))==len(keys) and not any(k in seen for k in keys),"duplicate provider item")
+                items.extend(batch);seen.update(keys);pages+=1
+                more='rel="next"' in link
+                core.require(not more or bool(batch),"empty nonterminal provider page")
+                if not more:
+                    return items,pages,limitations
+            except (ValueError,TypeError,KeyError,AttributeError):
+                limitations.append("provider page unavailable or invalid: "+str(page))
+                return items,pages,limitations
+        limitations.append("provider page bound reached")
+        return items,pages,limitations
+
+    def _heads(self):
+        def norm(x):
+            name=core.branch_name(x["name"])
+            tip=x["commit"]["sha"]
+            core.require(core.sha(tip),"invalid branch revision")
+            return name,tip
+        items,pages,limits=self._page_items("/branches",{},norm,lambda x:x[0])
+        return dict(items),pages,limits
+
+    def collect_observation(self, *, expected_head, include_activity=False):
+        """Collect visible heads twice; drift is partial, not complete coverage."""
+        core.require(core.sha(expected_head) and type(include_activity) is bool,"invalid observation input")
+        start=core.now()
+        repo=self.identity()
+        refs,pages,limits=self._heads()
+        if not limits:
+            second,_,second_limits=self._heads()
+            if second_limits or second!=refs:
+                limits.append("inventory changed or second read unavailable")
+        core.require(self.identity()["default_branch"]==repo["default_branch"],"default branch drift")
+        if refs.get("A.R.C.H") not in (None,expected_head):
+            raise ValueError("canonical revision drift")
+        if not limits and (refs.get("A.R.C.H")!=expected_head or repo["default_branch"] not in refs):
+            limits.append("canonical or default ref unavailable")
+        activity={}
+        cache={}
+        if include_activity:
+            for name,tip in refs.items():
+                if tip not in cache:
+                    try:
+                        data,_=self._get("/git/commits/"+tip)
+                        core.require(data["sha"]==tip,"commit identity mismatch")
+                        stamp=data["committer"]["date"];core.instant(stamp)
+                        cache[tip]=stamp
+                    except (ValueError,TypeError,KeyError):
+                        cache[tip]=None
+                if cache[tip] is not None:
+                    activity[name]={"tip":tip,"committed_at":cache[tip]}
+        final_refs,_,final_limits=self._heads()
+        if not limits and (final_limits or final_refs!=refs):
+            limits.append("inventory changed during metadata collection")
+        if final_refs.get("A.R.C.H") not in (None,expected_head):
+            raise ValueError("canonical revision drift")
+        core.require(self.identity()["default_branch"]==repo["default_branch"],"default branch drift")
+        coverage="complete" if not limits else "partial" if pages else "failed"
+        if coverage=="failed":
+            refs,activity={},{}
+        return core.observation_provenance(source="github:rest",refs=refs,pages=pages,coverage=coverage,
+             limitations=limits,started_at=start,completed_at=core.now(),
+             permission_scope="authorized_visible" if self._token else "public" if not repo["private"] else "unknown",
+             reference="GitHub REST visible repository branches",
+             activity=activity,activity_coverage=("not_requested" if not include_activity else
+                 "complete" if coverage=="complete" and len(activity)==len(refs) else
+                 "partial" if activity else "unavailable"))
+
+    def collect_open_prs(self, *, source_head, tip):
+        core.require(core.sha(source_head) and core.sha(tip),"invalid PR target")
+        self.identity()
+        def norm(x):
+            core.require(x["state"]=="open" and type(x["number"]) is int and x["number"]>0,"invalid open PR")
+            base,head=x["base"],x["head"]
+            ids=[base["repo"]["id"],head["repo"]["id"]]
+            core.require(all(type(i) is int and i>0 for i in ids),"unavailable PR repository identity")
+            return {"number":x["number"],"base":core.branch_name(base["ref"]),"head":core.branch_name(head["ref"]),
+                    "base_repository_id":ids[0],"head_repository_id":ids[1],"state":"open",
+                    "reference":"github:pulls/"+str(x["number"])}
+        items,_,limits=self._page_items("/pulls",{"state":"open"},norm,lambda x:x["number"])
+        self.identity()
+        return {"provider_id":self.provider_id,"repository":self.repository,"source_head":source_head,"tip":tip,
+                "recorded_at":core.now(),"coverage":"partial" if limits else "complete","limitations":limits,"items":items}
+
+    def compare_exact(self, base, head):
+        core.require(core.sha(base) and core.sha(head),"comparison requires exact revisions")
+        data,_=self._get("/compare/"+base+"..."+head,{"per_page":1,"page":1})
+        core.require(data["base_commit"]["sha"]==base and core.sha(data["merge_base_commit"]["sha"])
+                     and data["status"] in ("identical","ahead","behind","diverged")
+                     and type(data["ahead_by"]) is int and data["ahead_by"]>=0 and
+                     type(data["behind_by"]) is int and data["behind_by"]>=0,"comparison identity or shape mismatch")
+        contained=data["merge_base_commit"]["sha"]==base and data["behind_by"]==0 and data["status"] in ("identical","ahead")
+        return {"base":base,"head":head,"relation":"base_ancestor_or_equal" if contained else "ancestry_not_established",
+                "reference":"github:compare/"+base+"..."+head}
+
+    def _tag_commit(self,tag):
+        from urllib.parse import quote
+        core.require(type(tag) is str and bool(tag) and not any(ord(c)<32 for c in tag),"invalid tag")
+        ref,_=self._get("/git/ref/tags/"+quote(tag,safe=""))
+        core.require(ref["ref"]=="refs/tags/"+tag,"tag ref mismatch")
+        obj=ref["object"]
+        seen=set()
+        for _ in range(8):
+            core.require(core.sha(obj["sha"]) and obj["sha"] not in seen,"invalid tag object")
+            seen.add(obj["sha"])
+            if obj["type"]=="commit":
+                commit,_=self._get("/git/commits/"+obj["sha"])
+                core.require(commit["sha"]==obj["sha"],"tag commit mismatch")
+                return obj["sha"]
+            core.require(obj["type"]=="tag","tag does not resolve to a commit")
+            data,_=self._get("/git/tags/"+obj["sha"])
+            core.require(data["sha"]==obj["sha"],"tag object mismatch")
+            obj=data["object"]
+        raise ValueError("tag dereference bound reached")
+
+    def collect_scope_evidence(self, scope, *, integration_targets):
+        """Observe exact ancestry and current release tag targets, never decide release."""
+        core.require(core.ident(scope.get("id"),"scope") and core.sha(scope.get("base")) and core.sha(scope.get("head"))
+                     and type(integration_targets) is dict and len(integration_targets)<=20,"invalid scope evidence input")
+        self.identity()
+        integration,releases,limits=[],[],[]
+        for name,tip in sorted(integration_targets.items()):
+            core.branch_name(name);core.require(core.sha(tip),"invalid comparison target")
+            try:
+                integration.append({"name":name,**self.compare_exact(scope["head"],tip)})
+            except (ValueError,TypeError,KeyError):
+                limits.append("integration comparison unavailable: "+name)
+        def norm(x):
+            core.require(type(x["id"]) is int and x["id"]>0 and type(x["draft"]) is bool and type(x["prerelease"]) is bool
+                         and type(x["tag_name"]) is str and bool(x["tag_name"]),"invalid release record")
+            return {"id":x["id"],"tag":x["tag_name"],"draft":x["draft"],"prerelease":x["prerelease"],
+                    "published_at":x["published_at"]}
+        items,_,page_limits=self._page_items("/releases",{},norm,lambda x:x["id"])
+        limits+=page_limits
+        # Bound per-release lookups, never infer absence from a capped list.
+        if len(items)>30:
+            limits.append("release evidence bound reached")
+        for release in items[:30]:
+            if release["draft"]:
+                continue
+            try:
+                core.instant(release["published_at"])
+                tip=self._tag_commit(release["tag"])
+                cmp=self.compare_exact(scope["head"],tip)
+                # Detect mutable tag drift during this observation.
+                core.require(self._tag_commit(release["tag"])==tip,"release tag drift")
+                releases.append({"id":release["id"],"tag":release["tag"],"commit":tip,
+                    "published_at":release["published_at"],"prerelease":release["prerelease"],
+                    "relation":cmp["relation"],"reference":"github:releases/"+str(release["id"])})
+            except (ValueError,TypeError,KeyError):
+                limits.append("published release target unavailable: "+str(release["id"]))
+        self.identity()
+        return {"scope_id":scope["id"],"base":scope["base"],"head":scope["head"],
+                "integration":integration,"releases":releases,"limitations":sorted(set(limits)),
+                "interpretation":"current_provider_evidence_not_release_decision"}
+
+    def authority_verifier(self, approve):
+        """Bind an exact approval to actual authenticated user/repository access.
+
+        The supplied trusted approval function still must establish owner grant,
+        scope, expiry and revocation. Repository write access alone grants no role.
+        """
+        core.require(self._token is not None and callable(approve),"authenticated user and approval verifier required")
+        def verify(request):
+            try:
+                repo=self.identity()
+                user,_=self._get(user=True)
+                core.require(type(user.get("login")) is str and user["login"]==request["actor"]
+                             and type(user.get("id")) is int and user["id"]>0
+                             and request["repository"]==self.repository and request["provider_id"]==self.provider_id,
+                             "authenticated actor mismatch")
+                permissions=repo.get("permissions",{})
+                required="pull" if request["required_role"]=="Reader" else "push"
+                core.require(permissions.get(required) is True,"host access denied")
+                attested=approve(core.deepcopy(request))
+                core.require(type(attested) is dict and attested.get("allowed") is True and
+                    core.json_text(attested.get("request"))==core.json_text(request) and core._nonblank(attested.get("reference")),
+                    "owner grant not established")
+                return {"request":core.deepcopy(request),"allowed":True,
+                        "reference":attested["reference"]+"; authenticated GitHub repository access"}
+            except Exception:
+                return {"request":core.deepcopy(request),"allowed":False,"reference":"host or owner authority unavailable"}
+        return verify
