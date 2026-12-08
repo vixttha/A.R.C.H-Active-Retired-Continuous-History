@@ -376,6 +376,24 @@ def observation_provenance(*, source, refs, pages, coverage, limitations, starte
             "metadata": {"activity": activity_coverage, "integration": "not_requested", "release": "not_requested"},
             "activity": deepcopy(activity or {})}}
 
+def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False):
+    """Evaluate a caller-configured trigger; does not schedule or authorize writes."""
+    validate(state)
+    require(type(automatic_enabled) is bool and type(interval_seconds) is int and interval_seconds >= 60,
+            "invalid observation schedule")
+    when = instant(as_of)
+    receipts = [o for _,o in entries(state, "observations/runs/")]
+    last = max(receipts, key=lambda o: instant(o["recorded_at"]), default=None)
+    complete = max((o for o in receipts if o["coverage"] == "complete"), key=lambda o: instant(o["recorded_at"]), default=None)
+    require(when >= instant(state["manifest.json"]["installed_at"]) and
+            (last is None or when >= instant(last["recorded_at"])), "schedule evaluation predates state")
+    due = automatic_enabled and (last is None or (when - instant(last["recorded_at"])).total_seconds() >= interval_seconds)
+    return {"due": due, "automatic_enabled": automatic_enabled, "manual_refresh_available": True,
+            "last_attempt": last["recorded_at"] if last else None,
+            "last_success": complete["recorded_at"] if complete else None,
+            "last_coverage": last["coverage"] if last else "unavailable",
+            "write_authorized": False}
+
 def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at):
     """Return a complete candidate mapping; input and host are unchanged."""
     validate(state)
@@ -644,7 +662,7 @@ def check_library_views(state, source_head, as_of, stored_index, stored_markdown
     # the evaluation timestamp differs. Regeneration never refreshes evidence.
     by_id = {row["id"]: row for row in expected["branches"]}
     result["regeneration_required"] = (expected["freshness"] != current["freshness"] or
-        any(row["freshness"] != by_id[row["id"]]["freshness"] or row["reports"] != by_id[row["id"]]["reports"] for row in current["branches"]))
+        any(row["freshness"] != by_id[row["id"]]["freshness"] or row["reports"] != by_id[row["id"]]["reports"] or row["attention"] != by_id[row["id"]]["attention"] for row in current["branches"]))
     return result
 
 def render_repository_library(index):
@@ -1495,6 +1513,9 @@ def render_workspace(view):
              "", "[Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)",
              "", "Source head: " + view["source_head"], "", "Generated: " + markdown_literal(view["generated_at"]),
              "", "Coverage: " + view["coverage"] + " | Freshness: " + view["freshness"],
+             "", "Last attempted observation: " + markdown_literal(view["last_observed_at"] or "unavailable"),
+             "", "Last complete observation: " + markdown_literal(view["last_successful_observation_at"] or "unavailable"),
+             "", "Observation source: " + markdown_literal(view["observation_source"] or "unavailable"),
              "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
     for group, title in (("participating", "Supported participating decisions"), ("not_participating", "Recorded exclusions"), ("unresolved", "Unresolved or requiring reconciliation")):
         lines += ["## " + title + " (" + str(view["counts"][group]) + ")", ""]

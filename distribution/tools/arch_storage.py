@@ -785,9 +785,9 @@ def compare_historical_sources(store, *, source_head, left_branch_id, left_revis
     return result
 
 
-def collect_bare_observation(store, *, provider_id, repository, expected_head, started_at,
-                             completed_at, include_activity=False):
+def collect_bare_observation(store, *, provider_id, repository, expected_head, include_activity=False):
     """Read actual refs and optional commit timestamp claims from a bound store."""
+    started_at = core.now()
     core.require(isinstance(store, BareGitStore) and type(include_activity) is bool, "invalid observation input")
     core.require(store.head() == expected_head, "canonical revision drift")
     state = load_tree(store.tree(expected_head))
@@ -804,7 +804,7 @@ def collect_bare_observation(store, *, provider_id, repository, expected_head, s
                 continue
     core.require(inventory_heads(store) == before and store.head() == expected_head, "inventory drift")
     return core.observation_provenance(source="git:bare", refs=before["refs"], pages=1,
-            coverage="complete", limitations=[], started_at=started_at, completed_at=completed_at,
+            coverage="complete", limitations=[], started_at=started_at, completed_at=core.now(),
             permission_scope="authorized_visible", reference="isolated bare Git heads",
             activity=activity, activity_coverage=("not_requested" if not include_activity else
                         "complete" if len(activity) == len(before["refs"]) else "partial"))

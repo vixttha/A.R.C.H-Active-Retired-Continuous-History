@@ -17,3 +17,5 @@ The existing event schema now includes lifecycle metadata decisions, using the s
 The report schema is active for append-only proposal/review records at the established reports/proposals path. The original design-only shape remains readable as a schema example but runtime rejects it. Operation request/receipt records remain disabled. No released schema migration is implied.
 
 The v0.0.0.7 isolated upgrade requires exact v0.0.0.6 source and identical schemas. It preserves all canonical records except the source-revision metadata in the duplicated identity records, with prior bytes retained in Git history. No schema migration or installed compatibility promise is introduced.
+
+The observation schema is extended additively within R1 to permit transport/access/time/metadata provenance and failed/unavailable attempts. Legacy receipt bytes remain valid; no historic provenance is retroactively invented. Exact pinned v0.0.0.6 upgrade accepts this backward-compatible observation contract and no other changed schema. Validate all prior canonical records before publication.
