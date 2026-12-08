@@ -26,15 +26,15 @@ class CoreTests(unittest.TestCase):
         self.initial = core.initial_state(42, "owner/example", "main", SHA, T0)
 
     def observe(self, state, refs, time=T1, coverage="complete"):
-        return core.prepare_observation(state, snapshot(refs, coverage), 42, SHA, time)
+        return core.prepare_observation(state, snapshot({"A.R.C.H": SHA, **refs}, coverage), 42, SHA, time)
 
     def test_initial_identity_and_no_mutation(self):
         before = copy.deepcopy(self.initial)
         updated = self.observe(self.initial, {"main": SHA, "feature/a": NEXT})
         self.assertEqual(self.initial, before)
-        self.assertEqual(len(records(updated)), 2)
+        self.assertEqual(len(records(updated)), 3)
         self.assertTrue(all(r["disposition"] == "Unknown" for r in records(updated)))
-        self.assertEqual(len(core.entries(updated, "history/events/")), 2)
+        self.assertEqual(len(core.entries(updated, "history/events/")), 3)
         self.assertEqual(len(core.entries(updated, "observations/runs/")), 1)
 
     def test_partial_never_marks_absent(self):
@@ -59,15 +59,15 @@ class CoreTests(unittest.TestCase):
     def test_matching_sha_does_not_merge_rename(self):
         old = self.observe(self.initial, {"old": SHA})
         new = self.observe(old, {"new": SHA}, T2)
-        self.assertEqual(len(records(new)), 2)
+        self.assertEqual(len(records(new)), 3)
         self.assertEqual(next(r for r in records(new) if r["name"] == "new")["identity_state"], "unresolved")
 
     def test_tip_change_and_classification_preserved(self):
         old = self.observe(self.initial, {"work": SHA})
-        record = records(old)[0]
+        record = next(r for r in records(old) if r["name"] == "work")
         record["purpose"] = "Feature"
         updated = self.observe(old, {"work": NEXT}, T2)
-        r = records(updated)[0]
+        r = next(r for r in records(updated) if r["name"] == "work")
         self.assertEqual(r["id"], record["id"])
         self.assertEqual(r["purpose"], "Feature")
         self.assertEqual(r["tip"], NEXT)
@@ -77,13 +77,13 @@ class CoreTests(unittest.TestCase):
         views = core.generate_views(state, SHA, T2)
         index = json.loads(views["views/workspace-index.json"])
         self.assertEqual(index["participating"], [])
-        self.assertEqual(len(index["unresolved"]), 2)
+        self.assertEqual(len(index["unresolved"]), 3)
         self.assertEqual(views, core.generate_views(state, SHA, T2))
 
     def test_explicit_membership_and_scopes(self):
         state = self.observe(self.initial, {"work": SHA})
         m = state["manifest.json"]
-        r = records(state)[0]
+        r = next(r for r in records(state) if r["name"] == "work")
         sid, mid = core.allocate("scope", state), core.allocate("mem", state)
         state["workspace/scopes/" + sid + ".json"] = {"schema_version": 1, "id": sid, "repository_id": m["id"], "branch_id": r["id"], "base": SHA, "head": NEXT, "release_condition": "Unreleased", "description": "fixture only"}
         state["workspace/memberships/" + mid + ".json"] = {"schema_version": 1, "id": mid, "repository_id": m["id"], "workspace_id": m["workspace_id"], "branch_id": r["id"], "state": "Participating", "decision_status": "accepted", "authorization": "synthetic owner fixture", "scope_ids": [sid], "recorded_at": T2}
@@ -166,6 +166,16 @@ class CoreTests(unittest.TestCase):
         altered = {**files, "README.md": "changed after source read"}
         with self.assertRaises(ValueError):
             core.prepare_installation(42, "owner/example", "main", SHA, NEXT, snapshot({"main": SHA}), altered, hashes, T0)
+
+    def test_complete_inventory_requires_expected_canonical_head(self):
+        for bad in (snapshot({"main": SHA}), snapshot({"main": SHA, "A.R.C.H": NEXT})):
+            with self.assertRaises(ValueError):
+                core.prepare_observation(self.initial, bad, 42, SHA, T1)
+        # Partial scans may omit the ref; they may not contradict its pinned head.
+        state = core.prepare_observation(self.initial, snapshot({"main": SHA}, "partial"), 42, SHA, T1)
+        self.assertTrue(core.validate(state))
+        with self.assertRaises(ValueError):
+            core.prepare_observation(self.initial, snapshot({"A.R.C.H": NEXT}, "partial"), 42, SHA, T1)
 
     def test_incomplete_data_does_not_claim_success(self):
         with self.assertRaises(ValueError):

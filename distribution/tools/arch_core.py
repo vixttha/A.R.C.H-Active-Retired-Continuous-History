@@ -115,6 +115,8 @@ def validate(state):
                     and all(isinstance(x, str) for x in record["limitations"])
                     and record.get("source") == "github:branches" and sha(record.get("expected_head")), "invalid observation")
             require(record["coverage"] != "complete" or (record["pages"] > 0 and not record["limitations"]), "false complete coverage")
+            require(record["coverage"] != "complete" or "A.R.C.H" in record["refs"], "complete inventory lacks canonical ref")
+            require("A.R.C.H" not in record["refs"] or record["refs"]["A.R.C.H"] == record["expected_head"], "canonical head disagrees with observation")
             for name, tip in record["refs"].items():
                 branch_name(name); require(sha(tip), "invalid observed tip")
             instant(record.get("recorded_at"))
