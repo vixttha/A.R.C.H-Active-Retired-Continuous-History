@@ -20,3 +20,9 @@ jobs:
       - name: Read-only public adopter pilot
         if: github.ref == 'refs/heads/development/v0.0.0.8'
         run: python3 tools/pilot_readback.py
+
+      - name: Read-only provider and isolated real-pilot upgrade
+        if: github.ref == 'refs/heads/development/v0.0.0.9'
+        env:
+          ARCH_READ_TOKEN: ${{ github.token }}
+        run: python3 tools/acceptance_pilot.py
