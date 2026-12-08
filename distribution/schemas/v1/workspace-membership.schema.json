@@ -109,6 +109,10 @@
         "additionalProperties": false
       },
       "uniqueItems": true
+    },
+    "expected_tip": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
     }
   },
   "required": [

@@ -1,4 +1,4 @@
-"""Internal observation-only publisher for an explicitly authorized bare Git store.
+"""Internal observation and workspace-decision publisher for an explicitly authorized bare Git store.
 
 No network, GitHub write, installation, force-push or lifecycle operation.
 An approval reference records a caller claim; it does not authenticate authority.
@@ -125,3 +125,39 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
     core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
     return {"status": "verified", "repository": repository, "provider_id": provider_id,
             "previous_head": expected_head, "candidate": candidate, "authorization": authorization}
+
+
+def publish_workspace_decision(store, **decision):
+    """Publish one independently authorized, append-only workspace decision.
+
+    The caller establishes actual authority and evidence authenticity. The Git
+    old-value comparison protects the pinned canonical revision, not remote
+    branch state or the authenticity of a supplied approval reference.
+    """
+    core.require(isinstance(store, BareGitStore), "unsupported store")
+    expected_head = decision.get("expected_head")
+    core.require(core.sha(expected_head) and store.head() == expected_head, "stale canonical head")
+    original = store.tree(expected_head)
+    state = load_tree(original)
+    manifest = state["manifest.json"]
+    core.require(store.default_ref() == "refs/heads/" + manifest["default_branch"], "default ref binding mismatch")
+    updated = core.prepare_workspace_decision(state, **decision)
+    additions = set(updated) - set(state)
+    core.require(all(updated.get(p) == record for p, record in state.items()), "workspace decision changed existing canonical records")
+    core.require(sum(p.startswith("workspace/memberships/") for p in additions) == 1 and
+                 all(p.startswith(("workspace/memberships/", "workspace/scopes/")) for p in additions), "unexpected decision changes")
+    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
+             **core.prepare_files(updated, expected_head, decision["recorded_at"])}
+    for path in state:
+        files[path] = original[path]
+    load_tree(files)
+    candidate = store.create(files, expected_head)
+    core.require(store.tree(candidate) == files, "candidate tree mismatch")
+    try:
+        store.compare_and_swap(expected_head, candidate)
+    except subprocess.CalledProcessError as error:
+        raise ValueError("publication rejected; read back and reconcile") from error
+    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
+    return {"status": "verified", "previous_head": expected_head, "candidate": candidate,
+            "membership_path": next(p for p in additions if p.startswith("workspace/memberships/")),
+            "authorization": decision["authorization"]}

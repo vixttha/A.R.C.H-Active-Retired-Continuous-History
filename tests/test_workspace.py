@@ -1,0 +1,194 @@
+"""Ordinary workspace coordination tests; no live adopter or external authority."""
+import copy
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "distribution/tools"))
+import arch_core as core
+import arch_storage as storage
+
+A, B, C, D = ("a" * 40, "b" * 40, "c" * 40, "d" * 40)
+T0, T1, T2, T3, T4, T5 = [f"2026-12-08T00:0{i}:00Z" for i in range(6)]
+
+def snap(refs, partial=False):
+    return {"refs": refs, "pages": 1, "coverage": "partial" if partial else "complete",
+            "limitations": ["incomplete"] if partial else []}
+
+def evidence(revision, time=T1):
+    return {"source": "synthetic fixture", "reference": "fixture decision", "revision": revision,
+            "kind": "owner_declaration", "recorded_at": time}
+
+def scope(head=B, release="Unreleased", base=A, **kw):
+    return {"base": base, "head": head, "description": "Implement parser",
+            "release_condition": release, "integration": "Integrated", "work_condition": "Blocked",
+            "release_evidence": [evidence(head)], "context_evidence": [evidence(head)],
+            "blockers": ["parser compatibility"], "next_context": "Inspect parser source",
+            "relationships": [], **kw}
+
+def args(state, branch_id, **kw):
+    row = state["branches/records/" + branch_id + ".json"]
+    return {"provider_id": 42, "repository": "fixture/consumer", "expected_head": A,
+            "branch_id": branch_id, "expected_tip": row["tip"], "expected_previous": None,
+            "membership": "Participating", "scopes": [scope(head=row["tip"])],
+            "actor": "fixture owner", "authorization": "synthetic authorization", "reason": "current work",
+            "evidence": [evidence(A)], "recorded_at": T2, **kw}
+
+class WorkspaceTests(unittest.TestCase):
+    def setUp(self):
+        init = core.initial_state(42, "fixture/consumer", "main", A, T0)
+        self.state = core.prepare_observation(init, snap({"A.R.C.H": A, "main": A, "work": B, "other": C}), 42, A, T1)
+        self.bid = next(v["id"] for p,v in self.state.items() if p.startswith("branches/") and v["name"] == "work")
+        self.oid = next(v["id"] for p,v in self.state.items() if p.startswith("branches/") and v["name"] == "other")
+
+    def decide(self, state=None, **kw):
+        state = self.state if state is None else state
+        return core.prepare_workspace_decision(state, **args(state, self.bid, **kw))
+
+    def test_no_inferred_membership(self):
+        view = core.workspace_view(self.state, A, T2)
+        self.assertEqual(view["counts"], {"participating": 0, "not_participating": 0, "unresolved": 4})
+
+    def test_integrated_blocked_unreleased_and_routing(self):
+        before = copy.deepcopy(self.state)
+        s = scope(relationships=[{"branch_id": self.oid, "kind": "depends_on", "evidence": evidence(B)}])
+        state = self.decide(scopes=[s])
+        view = core.workspace_view(state, A, T2)
+        row = view["participating"][0]
+        self.assertEqual(row["branch_id"], self.bid)
+        self.assertEqual(row["scopes"][0]["integration"], "Integrated")
+        self.assertEqual(row["scopes"][0]["release_condition"], "Unreleased")
+        self.assertEqual(row["scopes"][0]["work_condition"], "Blocked")
+        route = core.route_workspace(state, A, T2, query="parser compatibility")
+        self.assertTrue(route["advisory_only"])
+        self.assertEqual(route["branches"][0]["branch_id"], self.bid)
+        self.assertEqual(self.state, before)
+        self.assertEqual(view["dependency_coverage"], "recorded_scope_relationships_only")
+        self.assertEqual(row["authority_status"], "external_verification_required")
+
+    def test_mixed_scopes_and_release_not_inferred(self):
+        state = self.decide(scopes=[scope(head=C, release="Released"), scope(head=B, release="Unreleased")])
+        self.assertEqual(len(core.workspace_view(state, A, T2)["participating"][0]["scopes"]), 2)
+        for condition in ("Released", "Unknown", "Not Applicable"):
+            with self.assertRaises(ValueError):
+                self.decide(scopes=[scope(release=condition)])
+        with self.assertRaises(ValueError):
+            self.decide(scopes=[scope(release_evidence=[])])
+        with self.assertRaises(ValueError):
+            self.decide(scopes=[scope(release_evidence=[evidence(C)])])
+
+    def test_retired_system_and_stale_identity_rejected(self):
+        state = copy.deepcopy(self.state)
+        state["branches/records/" + self.bid + ".json"]["disposition"] = "Retired"
+        with self.assertRaises(ValueError):
+            self.decide(state)
+        system = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["system_branch"])
+        with self.assertRaises(ValueError):
+            core.prepare_workspace_decision(state, **args(state, system))
+        with self.assertRaises(ValueError):
+            self.decide(expected_tip=C)
+        with self.assertRaises(ValueError):
+            self.decide(stale_after_seconds=1)
+
+    def test_reconcile_release_withdrawal_and_reentry_preserves_history(self):
+        first = self.decide()
+        m1 = core.latest_memberships(first)[self.bid]
+        second = self.decide(first, membership="Not Participating", scopes=[scope(release="Released")],
+                             expected_previous=m1["id"], recorded_at=T3, reason="release recorded")
+        m2 = core.latest_memberships(second)[self.bid]
+        self.assertEqual(core.workspace_view(second, A, T3)["counts"]["not_participating"], 1)
+        third = self.decide(second, expected_previous=m2["id"], recorded_at=T4, reason="new current work")
+        self.assertEqual(len(core.workspace_view(third, A, T4)["participating"][0]["membership_history"]), 3)
+        for p,v in second.items():
+            self.assertEqual(third[p], v)
+        with self.assertRaises(ValueError):
+            self.decide(second, expected_previous=m1["id"], recorded_at=T4)
+
+    def test_partial_absent_tip_drift_and_stale_are_unresolved(self):
+        state = self.decide()
+        for refs, partial in [({"A.R.C.H": A, "main": A}, True),
+                              ({"A.R.C.H": A, "main": A, "other": C}, False),
+                              ({"A.R.C.H": A, "main": A, "work": D}, False)]:
+            changed = core.prepare_observation(state, snap(refs, partial), 42, A, T3)
+            view = core.workspace_view(changed, A, T3)
+            self.assertEqual(view["participating"], [])
+            row = next(r for r in view["unresolved"] if r["branch_id"] == self.bid)
+            self.assertEqual(row["recorded_membership"], "Participating")
+        self.assertEqual(core.workspace_view(state, A, T3, 1)["participating"], [])
+
+    def test_conflicting_scope_conditions_and_invalid_decisions(self):
+        with self.assertRaises(ValueError):
+            self.decide(scopes=[scope(), scope(release="Released")])
+        for kw in ({"authorization": ""}, {"actor": " "}, {"evidence": []}, {"provider_id": 43},
+                   {"repository": "foreign/repo"}, {"evidence": [evidence(B)]}, {"recorded_at": T0},
+                   {"scopes": [scope(relationships=[{"branch_id": self.bid, "kind": "depends_on", "evidence": evidence(B)}])]}):
+            with self.assertRaises(ValueError):
+                self.decide(**kw)
+
+    def test_history_ancestry_and_cross_branch_scope_validation(self):
+        first = self.decide()
+        m1 = core.latest_memberships(first)[self.bid]
+        second = self.decide(first, membership="Unresolved", scopes=m1["scope_ids"], expected_previous=m1["id"], recorded_at=T3)
+        bad = copy.deepcopy(second)
+        m2 = core.latest_memberships(bad)[self.bid]
+        m2["previous_membership_id"] = None
+        with self.assertRaises(ValueError):
+            core.validate(bad)
+        with self.assertRaises(ValueError):
+            core.prepare_workspace_decision(first, **args(first, self.oid, scopes=m1["scope_ids"]))
+
+    def test_views_reproducible_safe_and_linked(self):
+        state = self.decide(scopes=[scope(description="parser <tag>|bad")])
+        before = copy.deepcopy(state)
+        files = core.prepare_files(state, A, T2)
+        markdown = files["views/WORKSPACE.md"]
+        self.assertNotIn("<tag>", markdown)
+        for link in re.findall(r"\]\(([^)]+)\)", markdown):
+            self.assertIn(link[3:] if link.startswith("../") else "views/" + link, files)
+        self.assertEqual(core.prepare_files(state, A, T2), files)
+        self.assertEqual(state, before)
+        self.assertEqual(json.loads(files["views/workspace-index.json"]), core.workspace_view(state, A, T2))
+
+class WorkspacePersistenceTests(unittest.TestCase):
+    def test_publish_decision_and_reject_stale_head(self):
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(["git", "init", "--bare", "--initial-branch=main", directory], check=True, capture_output=True)
+            store = storage.BareGitStore(directory)
+            tree = store.git("mktree", data=b"").decode().strip()
+            main = store.git("commit-tree", tree, "-m", "fixture").decode().strip()
+            store.git("update-ref", "refs/heads/main", main)
+            store.git("update-ref", "refs/heads/work", main)
+            package = {p: (ROOT / ("LICENSE" if p == "LICENSE" else "distribution/" + p)).read_text(encoding="utf-8") for p in core.PACKAGE_PATHS}
+            staged = core.prepare_installation(42, "fixture/consumer", "main", main, os.environ.get("GITHUB_SHA", A),
+                        snap({"main": main, "work": main}), package, {p: core.git_blob_sha(v) for p,v in package.items()}, T0)
+            first = store.create(staged["files"], main)
+            store.git("update-ref", storage.REF, first, "0" * 40)
+            observed = storage.refresh_observation(store, expected_head=first, provider_id=42,
+                       repository="fixture/consumer", snapshot=snap({"main": main, "work": main, "A.R.C.H": first}),
+                       recorded_at=T1, authorization="fixture")["candidate"]
+            state = storage.load_tree(store.tree(observed))
+            bid = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["name"] == "work")
+            decision = args(state, bid, expected_head=observed, evidence=[evidence(observed)])
+            original = store.tree(observed)
+            result = storage.publish_workspace_decision(store, **decision)
+            final = result["candidate"]
+            self.assertEqual(store.head(), final)
+            after = store.tree(final)
+            for p,v in original.items():
+                if not p.startswith("views/"):
+                    self.assertEqual(after[p], v)
+            self.assertEqual(json.loads(after["views/workspace-index.json"])["counts"]["participating"], 1)
+            with self.assertRaises(ValueError):
+                storage.publish_workspace_decision(store, **decision)
+            self.assertEqual(store.head(), final)
+            self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
+            self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), main)
+
+if __name__ == "__main__":
+    unittest.main()

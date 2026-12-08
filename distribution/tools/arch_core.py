@@ -624,7 +624,7 @@ def render_repository_library(index):
 
 # One repository-local workspace. Accepted decisions and observation confidence
 # are separate; no provider or lifecycle operation is implied by a decision.
-WORKSPACE_DECISION_FIELDS = frozenset(("actor", "reason", "expected_head", "previous_membership_id", "evidence"))
+WORKSPACE_DECISION_FIELDS = frozenset(("actor", "reason", "expected_head", "expected_tip", "previous_membership_id", "evidence"))
 WORK_SCOPE_FIELDS = frozenset(("recorded_at", "integration", "work_condition", "release_evidence",
                               "context_evidence", "blockers", "next_context", "relationships"))
 
@@ -705,6 +705,7 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
     require(all(_nonblank(x) for x in (actor, authorization, reason)), "explicit decision provenance required")
     require(type(scopes) is list and type(evidence) is list, "invalid decision input")
     when = instant(recorded_at)
+    require(all(when >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "decision predates existing workspace history")
     library = repository_library(state, expected_head, recorded_at, stale_after_seconds)
     row = next((r for r in library["branches"] if r["id"] == branch_id), None)
     require(row is not None and row["tip"] == expected_tip, "branch identity or tip drift")
@@ -730,7 +731,7 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
     decision = {"schema_version": 1, "id": mid, "repository_id": m["id"], "workspace_id": m["workspace_id"],
                 "branch_id": branch_id, "state": membership, "decision_status": "accepted",
                 "authorization": authorization, "scope_ids": selected, "recorded_at": recorded_at,
-                "actor": actor, "reason": reason, "expected_head": expected_head,
+                "actor": actor, "reason": reason, "expected_head": expected_head, "expected_tip": expected_tip,
                 "previous_membership_id": expected_previous, "evidence": deepcopy(evidence)}
     result["workspace/memberships/" + mid + ".json"] = decision
     validate(result)
@@ -755,6 +756,16 @@ def _workspace_projection(state, library):
             gaps.append("membership_not_evidenced")
         elif instant(decision["recorded_at"]) > when:
             gaps.append("decision_postdates_view")
+        if decision and _extended(decision, WORKSPACE_DECISION_FIELDS):
+            if decision["expected_tip"] != row["tip"]:
+                gaps.append("decision_tip_changed")
+            if row["current_presence"] != "present" or row["freshness"] != "fresh":
+                gaps.append("current_ref_unverified")
+            conditions = {}
+            for s in selected:
+                conditions.setdefault((s["base"], s["head"]), set()).add(s["release_condition"])
+            if any(len(v) > 1 for v in conditions.values()):
+                gaps.append("conflicting_scope_release_conditions")
         if recorded == "Participating":
             if row["disposition"] == "Retired":
                 gaps.append("retired_requires_reinstatement")
@@ -762,17 +773,12 @@ def _workspace_projection(state, library):
                 gaps.append("system_branch_not_project_work")
             if row["identity_state"] == "unresolved":
                 gaps.append("identity_unresolved")
-            if row["current_presence"] != "present" or row["freshness"] != "fresh":
-                gaps.append("current_ref_unverified")
             current_scopes = [s for s in selected if _extended(s, WORK_SCOPE_FIELDS)
                               and instant(s["recorded_at"]) <= when and s["head"] == row["tip"]
                               and s["release_condition"] in ("Unreleased", "Mixed")]
             if not current_scopes:
                 gaps.append("no_current_evidenced_unreleased_scope")
-        elif recorded == "Not Participating" and decision and _extended(decision, WORKSPACE_DECISION_FIELDS):
-            # A later change at the observed tip does not prove renewed membership.
-            if selected and any(s["head"] != row["tip"] for s in selected):
-                gaps.append("scope_tip_changed")
+
         if gaps:
             effective = "Unresolved"
         decision_path = "workspace/memberships/" + decision["id"] + ".json" if decision else None
