@@ -710,7 +710,7 @@ def validate_workspace_records(state, records, scopes):
                     require(all(any((s["base"], s["head"]) == key for s in selected) for key in outstanding),
                             "release closure leaves prior scope unreconciled")
             if basis == "excluded":
-                require(outstanding is None, "participating work requires release or explicit withdrawal")
+                require(not outstanding, "participating work requires release or explicit withdrawal")
                 require(not any(s["release_condition"] in ("Unreleased", "Mixed") for s in selected), "exclusion conflicts with unreleased scope")
         else:
             require(old is None or not _extended(old, WORKSPACE_DECISION_FIELDS), "legacy decision cannot supersede evidenced decision")

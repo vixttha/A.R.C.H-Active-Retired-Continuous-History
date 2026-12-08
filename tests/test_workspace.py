@@ -188,6 +188,10 @@ class WorkspaceTests(unittest.TestCase):
                        expected_previous=latest, recorded_at=T4)
         self.assertEqual(core.workspace_view(closed, A, T4)["counts"]["not_participating"], 1)
 
+    def test_explicit_exclusion_without_prior_work(self):
+        state = self.decide(membership="Not Participating", basis="excluded", scopes=[])
+        self.assertEqual(core.workspace_view(state, A, T2)["counts"]["not_participating"], 1)
+
     def test_view_cannot_include_future_workspace_decision(self):
         state = self.decide()
         with self.assertRaises(ValueError):

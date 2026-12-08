@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.8 development candidate adds a bounded live GitHub pilot and fixes fractional-second timestamp validation. The first pilot is installed in RepoTracelith; final runner readback is part of this checkpoint. The intended first functional version is v0.0.1; no product release is claimed.
+**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.9 candidate reconciles the frozen requirements with implementation and pilot evidence. The first pilot was verified in RepoTracelith. Full product acceptance remains blocked. The intended first functional version is v0.0.1; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -52,7 +52,7 @@ The [candidate installation and upgrade procedure](distribution/INSTALLATION.md)
 | Understand the current project operating contract | [A.R.C.H project instructions](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cecf7b1751e044a498661575334f11a48f32d67b/projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md) |
 | Check distribution availability | [Releases](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/releases) |
 
-For now, inspect the architecture and requirements, or read the [Library helper guide](distribution/tools/README.md) for the current candidate's read-only interface. Adoption and product verification must wait for a qualified distribution.
+For now, inspect the architecture and requirements, or read the [Library helper guide](distribution/tools/README.md) for the current candidate's read-only interface. A bounded pilot is verified; general adoption remains gated.
 
 ## Preservation and authority
 
@@ -65,7 +65,7 @@ A.R.C.H is designed around Git-native persistence and owner control.
 - Generated indexes help navigate canonical records but do not replace them.
 - A recorded proposal or passing documentation check does not authorize a merge, release or lifecycle operation.
 
-The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. Optional automation and its permissions require separate review. Compatibility and operational behavior remain unverified.
+The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. Optional automation and its permissions require separate review. Ordinary regression and a bounded public pilot are verified; full operational compatibility remains unverified.
 
 ## Development and verification
 
@@ -74,13 +74,13 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | Evidence | Status |
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
-| Architecture approval | Repository record still pending reconciliation |
-| Product implementation | v0.0.0.8 live adoption pilot; full acceptance and native rename unfinished |
-| Full product acceptance tests | Not run |
-| Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/8ba608d230be85cf0e61ae4c8738899898e5fa19); final runner readback gate |
+| Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
+| Product implementation | v0.0.0.9 acceptance candidate; remaining gaps listed in ACCEPTANCE.md |
+| Full product acceptance | BLOCKED — 67 PASS, 34 BLOCKED, 1 NOT RUN; [criterion matrix](ACCEPTANCE.md) |
+| Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/8ba608d230be85cf0e61ae4c8738899898e5fa19); verified by [run 48158967543](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48158967543) |
 | Product release | Not published |
 
-The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The next planned checkpoint is Final Acceptance & Regression Testing (v0.0.0.9). Live installation, full acceptance and release remain separate gates.
+The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote to v0.0.1 until resolved and explicitly approved.
 
 ## License and reuse
 
