@@ -1016,9 +1016,12 @@ class GitHubReadClient:
                  "complete" if coverage=="complete" and len(activity)==len(refs) else
                  "partial" if activity else "unavailable"))
 
-    def collect_open_prs(self, *, source_head, tip):
+    def collect_open_prs(self, *, source_head, tip, branch_name):
         core.require(core.sha(source_head) and core.sha(tip),"invalid PR target")
+        core.branch_name(branch_name)
         self.identity()
+        before,_,before_limits=self._heads()
+        core.require(not before_limits and before.get("A.R.C.H")==source_head and before.get(branch_name)==tip,"PR target inventory unavailable or changed")
         def norm(x):
             core.require(x["state"]=="open" and type(x["number"]) is int and x["number"]>0,"invalid open PR")
             base,head=x["base"],x["head"]
@@ -1028,6 +1031,9 @@ class GitHubReadClient:
                     "base_repository_id":ids[0],"head_repository_id":ids[1],"state":"open",
                     "reference":"github:pulls/"+str(x["number"])}
         items,_,limits=self._page_items("/pulls",{"state":"open"},norm,lambda x:x["number"])
+        after,_,after_limits=self._heads()
+        if after_limits or before!=after:
+            limits.append("inventory changed during PR collection")
         self.identity()
         return {"provider_id":self.provider_id,"repository":self.repository,"source_head":source_head,"tip":tip,
                 "recorded_at":core.now(),"coverage":"partial" if limits else "complete","limitations":limits,"items":items}
@@ -1063,11 +1069,13 @@ class GitHubReadClient:
             obj=data["object"]
         raise ValueError("tag dereference bound reached")
 
-    def collect_scope_evidence(self, scope, *, integration_targets):
+    def collect_scope_evidence(self, scope, *, source_head, integration_targets):
         """Observe exact ancestry and current release tag targets, never decide release."""
         core.require(core.ident(scope.get("id"),"scope") and core.sha(scope.get("base")) and core.sha(scope.get("head"))
-                     and type(integration_targets) is dict and len(integration_targets)<=20,"invalid scope evidence input")
+                     and core.sha(source_head) and type(integration_targets) is dict and len(integration_targets)<=20,"invalid scope evidence input")
         self.identity()
+        before,_,before_limits=self._heads()
+        core.require(not before_limits and before.get("A.R.C.H")==source_head and all(before.get(n)==t for n,t in integration_targets.items()),"scope comparison inventory unavailable or changed")
         integration,releases,limits=[],[],[]
         for name,tip in sorted(integration_targets.items()):
             core.branch_name(name);core.require(core.sha(tip),"invalid comparison target")
@@ -1099,10 +1107,49 @@ class GitHubReadClient:
                     "relation":cmp["relation"],"reference":"github:releases/"+str(release["id"])})
             except (ValueError,TypeError,KeyError):
                 limits.append("published release target unavailable: "+str(release["id"]))
+        after,_,after_limits=self._heads()
+        if after_limits or before!=after:
+            limits.append("inventory changed during scope evidence collection")
         self.identity()
-        return {"scope_id":scope["id"],"base":scope["base"],"head":scope["head"],
+        return {"provider_id":self.provider_id,"repository":self.repository,"source_head":source_head,"recorded_at":core.now(),
+                "scope_id":scope["id"],"base":scope["base"],"head":scope["head"],
                 "integration":integration,"releases":releases,"limitations":sorted(set(limits)),
                 "interpretation":"current_provider_evidence_not_release_decision"}
+
+    def collect_observation_with_scopes(self,state,*,expected_head,scope_ids,integration_names,include_activity=False):
+        """Attach bounded provider evidence to an observation; no decisions are accepted."""
+        core.validate(state)
+        m=state["manifest.json"]
+        core.require(m["provider_id"]==self.provider_id and m["repository"]==self.repository,"repository identity mismatch")
+        core.require(type(scope_ids) is list and len(scope_ids)<=10 and len(set(scope_ids))==len(scope_ids)
+                     and all(core.ident(i,"scope") for i in scope_ids),"invalid requested scopes")
+        core.require(type(integration_names) is list and len(integration_names)<=20 and len(set(integration_names))==len(integration_names),"invalid integration targets")
+        snapshot=self.collect_observation(expected_head=expected_head,include_activity=include_activity)
+        p=snapshot["provenance"]
+        if not scope_ids:
+            return snapshot
+        if snapshot["coverage"]!="complete":
+            p["metadata"].update(integration="unavailable",release="unavailable")
+            return snapshot
+        targets={n:snapshot["refs"][n] for n in integration_names if n in snapshot["refs"]}
+        core.require(len(targets)==len(integration_names),"requested integration ref unavailable")
+        evidence=[]
+        for sid in scope_ids:
+            scope=state.get("workspace/scopes/"+sid+".json")
+            core.require(scope is not None,"unknown work scope")
+            evidence.append(self.collect_scope_evidence(scope,source_head=expected_head,integration_targets=targets))
+        after,_,limits=self._heads()
+        if limits or after!=snapshot["refs"]:
+            snapshot["coverage"]="partial"
+            snapshot["limitations"].append("inventory changed during scope observation")
+            if p["metadata"]["activity"]=="complete":
+                p["metadata"]["activity"]="partial"
+        if after.get("A.R.C.H") not in (None,expected_head):
+            raise ValueError("canonical revision drift")
+        p["metadata"].update(integration="partial",release="partial")
+        p["work_scopes"]=evidence
+        p["completed_at"]=core.now()
+        return snapshot
 
     def authority_verifier(self, approve):
         """Bind an exact approval to actual authenticated user/repository access.
@@ -1119,6 +1166,7 @@ class GitHubReadClient:
                              and type(user.get("id")) is int and user["id"]>0
                              and request["repository"]==self.repository and request["provider_id"]==self.provider_id,
                              "authenticated actor mismatch")
+                core.require(core.AUTHORITY_OPERATIONS.get(request["operation"])==request["required_role"],"role or operation mismatch")
                 permissions=repo.get("permissions",{})
                 required="pull" if request["required_role"]=="Reader" else "push"
                 core.require(permissions.get(required) is True,"host access denied")

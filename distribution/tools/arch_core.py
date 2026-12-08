@@ -248,6 +248,7 @@ def validate(state):
         require(r["branch_id"] in records and r["observation_id"] in obs, "dangling event")
     for r in scopes.values():
         require(r["branch_id"] in records, "dangling scope")
+    validate_scope_observations(m,obs,scopes)
     for _, r in entries(state, "workspace/memberships/"):
         require(r["branch_id"] in records and all(i in scopes and scopes[i]["branch_id"] == r["branch_id"] for i in r["scope_ids"]), "dangling membership")
         if r["state"] == "Participating":
@@ -378,6 +379,36 @@ def validate_observation_provenance(record):
     require(metadata != "complete" or (record["coverage"] == "complete" and set(p["activity"]) == set(record["refs"])), "activity coverage incomplete")
     for name, fact in p["activity"].items():
         require(record["refs"].get(name) == fact["tip"], "activity revision mismatch")
+
+def validate_scope_observations(manifest, observations, scopes):
+    for obs in observations.values():
+        p=obs.get("provenance")
+        if not p:
+            continue
+        evidence=p.get("work_scopes",[])
+        require((p["metadata"]["integration"]=="partial") == bool(evidence) and
+                (p["metadata"]["release"]=="partial") == bool(evidence),"scope evidence coverage mismatch")
+        if not evidence:
+            continue
+        require(obs["source"]=="github:rest" and obs["coverage"] in ("complete","partial"),"scope evidence source unavailable")
+        require(len({x["scope_id"] for x in evidence})==len(evidence),"duplicate observed scope")
+        for item in evidence:
+            scope=scopes.get(item["scope_id"])
+            require(scope is not None and item["base"]==scope["base"] and item["head"]==scope["head"]
+                    and item["provider_id"]==manifest["provider_id"] and item["repository"]==manifest["repository"]
+                    and item["source_head"]==obs["expected_head"],"scope observation identity mismatch")
+            when=instant(item["recorded_at"])
+            require(instant(p["started_at"])<=when<=instant(p["completed_at"]),"scope evidence time mismatch")
+            require(len({x["name"] for x in item["integration"]})==len(item["integration"]) and
+                    len({x["id"] for x in item["releases"]})==len(item["releases"]),"duplicate provider evidence")
+            for cmp in item["integration"]:
+                branch_name(cmp["name"])
+                require(cmp["base"]==scope["head"] and cmp["reference"]=="github:compare/"+cmp["base"]+"..."+cmp["head"],
+                        "integration comparison mismatch")
+                require(obs["refs"].get(cmp["name"])==cmp["head"],"integration ref not in observed inventory")
+            for release in item["releases"]:
+                require(instant(release["published_at"])<=when and release["reference"]=="github:releases/"+str(release["id"]),
+                        "release evidence mismatch")
 
 def observation_provenance(*, source, refs, pages, coverage, limitations, started_at,
                            completed_at, permission_scope, reference, activity=None,
@@ -1670,6 +1701,10 @@ def _workspace_projection(state, library):
     members = latest_memberships(state)
     scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
     when = instant(library["generated_at"])
+    scope_evidence = {}
+    for obs in sorted((o for _,o in entries(state,"observations/runs/")),key=lambda o:instant(o["recorded_at"])):
+        for item in obs.get("provenance",{}).get("work_scopes",[]):
+            scope_evidence[item["scope_id"]] = {"observation_id":obs["id"],"coverage":obs["coverage"],"data":deepcopy(item)}
     groups = {"participating": [], "not_participating": [], "unresolved": []}
     for row in library["branches"]:
         bid = row["id"]
@@ -1705,6 +1740,11 @@ def _workspace_projection(state, library):
             if not current_scopes:
                 gaps.append("no_current_evidenced_unreleased_scope")
 
+        for scope in selected:
+            evidence = scope_evidence.get(scope["id"])
+            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and instant(evidence["data"]["recorded_at"]) >= instant(decision["recorded_at"]) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
+                if "release_evidence_requires_reconciliation" not in gaps:
+                    gaps.append("release_evidence_requires_reconciliation")
         if gaps:
             effective = "Unresolved"
         decision_path = "workspace/memberships/" + decision["id"] + ".json" if decision else None
@@ -1715,7 +1755,9 @@ def _workspace_projection(state, library):
                 "freshness": row["freshness"], "recorded_membership": recorded,
                 "effective_membership": effective, "uncertainty": gaps,
                 "decision_path": decision_path, "decision": deepcopy(decision),
-                "scopes": [{**s, "path": "workspace/scopes/" + s["id"] + ".json"} for s in selected],
+                "scopes": [{**s, "path": "workspace/scopes/" + s["id"] + ".json",
+                            "provider_evidence": deepcopy(scope_evidence.get(s["id"])),
+                            "provider_evidence_status": "current_attempt" if s["id"] in scope_evidence and scope_evidence[s["id"]]["observation_id"] == library["observation_id"] else "prior_observation" if s["id"] in scope_evidence else "unavailable"} for s in selected],
                 "observation_path": row["observation_path"],
                 "membership_history": ["workspace/memberships/" + d["id"] + ".json" for _, d in
                     sorted(entries(state, "workspace/memberships/"), key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"]))
@@ -1828,6 +1870,9 @@ def render_workspace(view):
                              "; work " + markdown_literal(scope.get("work_condition", "Unknown")) +
                              "; integration " + markdown_literal(scope.get("integration", "Unknown")) +
                              "; release " + markdown_literal(scope["release_condition"]) + "; revision " + scope["head"])
+                if scope.get("provider_evidence"):
+                    ev=scope["provider_evidence"]
+                    lines.append("    - [Provider integration/release evidence](../observations/runs/" + ev["observation_id"] + ".json): " + scope["provider_evidence_status"] + " (ancestry and current tag targets, not a release decision)")
                 for blocker in scope.get("blockers", []):
                     lines.append("    - Recorded blocker: " + markdown_literal(blocker))
                 if scope.get("next_context"):
