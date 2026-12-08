@@ -1,4 +1,6 @@
 {
-  "phase": "bootstrap",
-  "expected_default_head": "3048879af05dcbbf56fe90d01fd5399abdd4bce4"
+  "phase": "observe",
+  "source_revision": "f9ba0bb52885a204b0271962914a80604d39b8d9",
+  "expected_default_head": "3048879af05dcbbf56fe90d01fd5399abdd4bce4",
+  "expected_head": "b90510dc30ba55db33d50c35b8a7d51013e7ba4e"
 }
