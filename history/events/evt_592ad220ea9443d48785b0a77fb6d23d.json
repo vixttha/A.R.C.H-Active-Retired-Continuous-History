@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "architecture/r1",
+    "presence": "present",
+    "tip": "c6f57e665445f9324ffa031ac5faef495fd64816"
+  },
+  "before": null,
+  "branch_id": "br_d32b1484dd494f689230955948fd3189",
+  "id": "evt_592ad220ea9443d48785b0a77fb6d23d",
+  "kind": "discovered",
+  "observation_id": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
+  "recorded_at": "2026-12-08T22:49:48.145770+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "Instructions-HQ",
+    "presence": "present",
+    "tip": "cecf7b1751e044a498661575334f11a48f32d67b"
+  },
+  "before": null,
+  "branch_id": "br_260d38aa4ae54d359fa0bd980a9dce61",
+  "id": "evt_ee833390c08b4f7eb12331028ff77063",
+  "kind": "discovered",
+  "observation_id": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
+  "recorded_at": "2026-12-08T22:49:48.145770+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-08T22:49:48.145770+00:00",
+  "historical_role": "Unknown",
+  "id": "br_9b46020b4ce44ca587adb5404b6f95c9",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
+  "last_seen": "2026-12-08T22:49:48.145770+00:00",
+  "name": "docs/readme-adoption",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+}

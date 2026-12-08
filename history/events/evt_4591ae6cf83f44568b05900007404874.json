@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "review/arch-provenistem-reconciliation",
+    "presence": "present",
+    "tip": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+  },
+  "before": null,
+  "branch_id": "br_ccb762bb9d1b43b29c52ec1d401f2e0f",
+  "id": "evt_4591ae6cf83f44568b05900007404874",
+  "kind": "discovered",
+  "observation_id": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
+  "recorded_at": "2026-12-08T22:49:48.145770+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

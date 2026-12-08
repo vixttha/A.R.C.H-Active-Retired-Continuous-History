@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-08T22:49:48.145770+00:00",
+  "historical_role": "Unknown",
+  "id": "br_ccb762bb9d1b43b29c52ec1d401f2e0f",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
+  "last_seen": "2026-12-08T22:49:48.145770+00:00",
+  "name": "review/arch-provenistem-reconciliation",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+}
