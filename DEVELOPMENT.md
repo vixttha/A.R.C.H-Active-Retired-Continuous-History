@@ -1,0 +1,37 @@
+# A.R.C.H development checkpoint — v0.0.0.1
+
+Status: development candidate; not a release or acceptance receipt.
+
+## Owner scope and pinned sources
+The owner selected A → B → D → C (foundation, usable branch, real-project adoption, complete v0.0.1). Prior conversational acceptance of Architecture R1 and the current development authorization are reconciled here for implementation planning only. The historical architecture document remains unchanged; this record is not a retroactive modification or a release approval.
+
+- Requirements: `eb954e2879a525a0e94e3cdb99bdded6b3832aba` (12 features, 102 criteria).
+- Architecture R1: `c6f57e665445f9324ffa031ac5faef495fd64816`.
+- BNAI v0.0.0.3.13: `6a8be841910a2b957907dd969f6ff5c6420dafd1`; Layers 1–3 only, single sequential lane.
+- README/license base: `74ecbd36b9cab8ed827de2168a3962c42643e21c`; PolyForm Strict 1.0.0 owner-selected.
+- Governing project instructions: `cecf7b1751e044a498661575334f11a48f32d67b`.
+
+No change to the frozen feature catalog, architecture source, main, existing branches or upstream tools. No release, external adopter mutation, advanced qualification or additional license grant. Existing tools are optional; no VIB assignment or third-party distribution asserted.
+
+## Bounded implementation plan
+
+| Phase | Deliverable | Exit evidence |
+| --- | --- | --- |
+| A | Versioned development foundation, README/license, pinned design and acceptance plan | Candidate diff, license identity, standard public-runner foundation checks |
+| B | Minimal branch-resident record and view foundation, agent-readable navigation, observation/reconciliation and validation helpers | Reproducible fixture tests, explicit unknown/partial coverage, stable identity, no provider mutations, reviewable installation layout |
+| D | Install an exact reviewed distribution into an explicitly identified owner-authorized existing repository | Ref and tree readback, consumer tests, main and unrelated refs unchanged; do not substitute a fixture for live adoption |
+| C | Complete all remaining frozen criteria including reporting, scope/release evidence, history, dependencies, guarded operations, upgrade and recovery | Criterion-by-criterion evidence, normal tests, owner approval for integration and release |
+
+Implementation choices must conform to Architecture R1 §§4–16; use only its established canonical paths. Exact schema and packaging choices are implementation candidates subject to review; never silently change an installed data contract. Use Git-native durable records, Python standard-library internal helper functions and public GitHub-hosted checks; no mandatory runtime CLI, paid dependencies or hosted service. Keep development and consumer data separate. An adopter receives only the reviewed product file set, not the requirements/architecture/history branches.
+
+## Gates
+
+- A foundation validation checks exact license text and pinned source references, not product behavior.
+- B must not claim full product completion; an inventory is not authorization or a workspace membership decision.
+- A clean synthetic fixture is ordinary testing, not real-project adoption or advanced qualification.
+- D requires an explicit target and authorized installation scope, no conflicting writer and applicable rights. Do not choose another active project silently.
+- C requires evidence for all 102 frozen criteria; optional scheduled automation remains separate owner scope; no rename/deletion/force operation without applicable authority (deletion is never supported).
+- Default branch integration and public distribution/release each require separate owner approval. No extra license permissions inferred.
+
+## Evidence accounting
+The frozen catalog has not been modified. At checkpoint creation all 12 features were marked not_planned and untested. Passing foundation CI cannot establish any product acceptance criterion. Record subsequent candidate and CI links in the final report; never claim unexecuted checks.
