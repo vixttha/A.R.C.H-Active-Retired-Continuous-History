@@ -136,18 +136,18 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 
 | Criterion | Status | Evidence or remaining gap |
 | --- | --- | --- |
-| FEAT-000011 / 1 | BLOCKED | Metadata lifecycle actions and isolated native Git rename reconciliation implemented; live provider-native GitHub execution not implemented or validated. |
+| FEAT-000011 / 1 | BLOCKED | Isolated native Git operator and guarded native GitHub dispatch interface implemented; synthetic provider dispatch and separate readback pass. Actual GitHub native execution remains NOT RUN. |
 | FEAT-000011 / 2 | PASS | Retirement retains exact tip/tree and ref in isolated publication; test_lifecycle. |
 | FEAT-000011 / 3 | PASS | Deletion unsupported and rejected by lifecycle API; test_lifecycle. |
 | FEAT-000011 / 4 | PASS | External absence preserves record and retirement context; test_lifecycle. |
-| FEAT-000011 / 5 | BLOCKED | Revision-bound nine-category review, real PR reader and bounded Git scans available; provider-managed rename effect preflight and actual material-dependency clearance not verified. |
-| FEAT-000011 / 6 | BLOCKED | Native rename request/receipt binds exact identity, revisions, destination, review, effects, preservation and grant; isolated preflight/readback works. Live execution preflight and uniform metadata-operation receipts remain incomplete. |
+| FEAT-000011 / 5 | BLOCKED | Revision-bound nine-category review, read-only GitHub protection/rules/PR/deployment/ancestry risk inspection, and blocked live probe (48175029041) verified. Independent material-dependency clearance and exclusive host write scope remain unavailable. |
+| FEAT-000011 / 6 | BLOCKED | Durable request, pre-dispatch attempt marker, exact canonical blob read, current authority and externally consumed one-use claim tested. Native GitHub dispatch remains unverified live; uniform metadata-operation receipts remain incomplete. |
 | FEAT-000011 / 7 | BLOCKED | Exact external grant and host permission intersection implemented; real owner/delegation identity verification and owner-only migration approval remain unverified. |
-| FEAT-000011 / 8 | BLOCKED | Isolated native Git rename preserves tip/tree and unrelated refs; live provider PR/protection/default effects not assessed or executed. |
+| FEAT-000011 / 8 | BLOCKED | Isolated native Git preserves refs/tip/tree; read-only real provider risk probe checks PR, rules, protection and ancestry, correctly blocks unresolved ancestry. Actual remote side effects after native rename remain unverified. |
 | FEAT-000011 / 9 | PASS | Restrictions are metadata, no permission changes; test_lifecycle. |
-| FEAT-000011 / 10 | BLOCKED | Durable rename verified/failed/unresolved receipts and later readback reconciliation tested; uniform durable failure receipts for all metadata operations and actual provider results remain incomplete. |
+| FEAT-000011 / 10 | BLOCKED | Durable pre-dispatch and terminal rename receipts, unresolved observation-publication guard, ambiguous dispatch with no retry, and separate result reconciliation tested. Uniform durable failure receipts for other metadata operations and actual remote results remain incomplete. |
 | FEAT-000011 / 11 | PASS | Retirement withdraws membership; reinstatement linked, no auto participation; test_lifecycle. |
-| FEAT-000011 / 12 | BLOCKED | Native isolated Git rename verified, stable identity and exact tip/tree retained; no create/delete substitute. Live GitHub native rename execution and provider effect readback remain unverified. |
+| FEAT-000011 / 12 | BLOCKED | Guarded native GitHub POST interface tested with synthetic transport and independent one-use claim fixture. Actual native provider execution and post-operation side-effect readback remain unverified; no create/delete substitute. |
 
 ## FEAT-000012 — Workspace Branch Coordination & Context Routing
 
@@ -169,3 +169,5 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 90 PASS, 11 BLOCKED, 1 NOT RUN. **Full product acceptance: BLOCKED.** Ordinary scoped acceptance is not a release authorization. Original 102 criteria and R1 architecture are unchanged.
 
 Continuation from 82a2ae53df470ba61356837ab11c9c41386b0928: 20 additional criteria supported by ordinary implementation evidence. Run [48173136041](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48173136041) verified exact implementation candidate `5c5771f8ea0754d7b71e4c872364d3e8f2b85126`: 120 ordinary tests, real read-only REST inventory (15 visible refs), complete open PR read (0), exact integration comparison, and release list (0). The actual pinned v0.0.0.8 pilot package was upgraded and refreshed in a temporary isolated Git clone; 26 canonical records and 14 unrelated refs preserved, both derived views valid and fresh. Live A.R.C.H ref remained `8ba608d230be85cf0e61ae4c8738899898e5fa19`; no remote mutation or authenticated user authority claim. The 12 remaining criteria require canonical migration, live publication/scheduling, real host authority, provider-native operations/effects, or uniform durable operation results. No general distribution grant or release authorization implied.
+
+Continuation from `fef82d5b84a49c9193ef78710415a57fb3965748`: [run 48175029041](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48175029041) verifies implementation candidate `2e085b4190e39442189a77a300f796e8f7f9ff49`, 129 passing tests, guarded isolated native dispatch, synthetic GitHub native dispatch and failure/denial/replay boundaries, and actual read-only provider risk inspection. RepoTracelith had 16 visible refs; its isolated upgrade preserved 26 canonical records and 15 unrelated refs. The selected prospective rename was blocked because source ancestry in main was not established. The live canonical ref remained `8ba608d230be85cf0e61ae4c8738899898e5fa19`. No actual provider-native dispatch, owner identity authentication, schedule, migration or live upgrade performed. The acceptance count is unchanged: implementation progress is not missing operational evidence.
