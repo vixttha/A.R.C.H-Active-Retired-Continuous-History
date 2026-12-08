@@ -136,6 +136,37 @@ class CoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.validate(state)
 
+    def package(self):
+        files = {p: ("fixture " + p) for p in core.PACKAGE_PATHS}
+        files["LICENSE"] = (ROOT / "LICENSE").read_text()
+        return files, {p: core.git_blob_sha(v) for p, v in files.items()}
+
+    def test_staged_installation_isolated_and_fresh(self):
+        files, hashes = self.package()
+        original = copy.deepcopy(files)
+        result = core.prepare_installation(42, "owner/example", "main", SHA, NEXT, snapshot({"main": SHA}), files, hashes, T0)
+        self.assertEqual(files, original)
+        self.assertEqual(result["target_branch"], "A.R.C.H")
+        self.assertEqual(result["expected_parent"], SHA)
+        payload = result["files"]
+        self.assertEqual(json.loads(payload["manifest.json"])["source_revision"], NEXT)
+        self.assertEqual(json.loads(payload["views/branch-index.json"])["coverage"], "unavailable")
+        self.assertFalse(any(p.startswith(("history/", "observations/", "branches/", ".github/")) for p in payload))
+        other = core.prepare_installation(43, "owner/other", "main", SHA, NEXT, snapshot({"main": SHA}), files, hashes, T0)
+        self.assertNotEqual(json.loads(payload["manifest.json"])["id"], json.loads(other["files"]["manifest.json"])["id"])
+
+    def test_installation_rejects_collisions_drift_and_copying_development_files(self):
+        files, hashes = self.package()
+        for bad in (snapshot({"main": SHA, "a.r.c.h": NEXT}), snapshot({"main": SHA, "A.R.C.H/old": NEXT}), snapshot({"main": NEXT}), snapshot({"main": SHA}, "partial")):
+            with self.assertRaises(ValueError):
+                core.prepare_installation(42, "owner/example", "main", SHA, NEXT, bad, files, hashes, T0)
+        altered = {**files, "DEVELOPMENT.md": "foreign history"}
+        with self.assertRaises(ValueError):
+            core.prepare_installation(42, "owner/example", "main", SHA, NEXT, snapshot({"main": SHA}), altered, hashes, T0)
+        altered = {**files, "README.md": "changed after source read"}
+        with self.assertRaises(ValueError):
+            core.prepare_installation(42, "owner/example", "main", SHA, NEXT, snapshot({"main": SHA}), altered, hashes, T0)
+
     def test_incomplete_data_does_not_claim_success(self):
         with self.assertRaises(ValueError):
             core.prepare_observation(self.initial, {"refs": {}, "pages": 0, "coverage": "complete", "limitations": []}, 42, SHA, T1)

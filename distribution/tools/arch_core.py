@@ -6,6 +6,7 @@ complete provider coverage and an atomic expected-head publication.
 from copy import deepcopy
 from datetime import datetime, timezone
 import json
+import hashlib
 import re
 from uuid import uuid4
 
@@ -269,3 +270,43 @@ def prepare_files(state, source_head, generated_at):
     """Serialize an atomic candidate; never write or delete any files or refs."""
     views = generate_views(state, source_head, generated_at)
     return {**{p: json_text(v) for p, v in state.items()}, **views}
+
+# Exact consumer tree allowlist; development records and workflows never ship.
+PACKAGE_PATHS = frozenset(("README.md", "AGENTS.md", "LICENSE", "tools/README.md", "tools/arch_core.py"))
+LICENSE_BLOB = "90abd0e6c64a135f42451762337a397bf27f4862"
+
+def git_blob_sha(text):
+    data = text.encode("utf-8")
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+
+def prepare_installation(provider_id, repository, default_branch, default_head,
+                         source_revision, snapshot, package_files, source_blobs, recorded_at):
+    """Stage a fresh consumer tree without creating a ref or claiming installation.
+
+    Source content and source_blobs must be obtained from the independently pinned
+    distribution commit by the authorized caller. A source digest alone is not
+    proof of authority or source provenance. The consumer default head is only
+    the bootstrap parent; no A.R.C.H head exists until publication.
+    """
+    require(sha(default_head), "expected consumer default head required")
+    require(isinstance(snapshot, dict) and snapshot.get("coverage") == "complete"
+            and isinstance(snapshot.get("pages"), int) and not isinstance(snapshot["pages"], bool)
+            and snapshot["pages"] > 0 and snapshot.get("limitations") == []
+            and isinstance(snapshot.get("refs"), dict), "complete inventory required")
+    for name, tip in snapshot["refs"].items():
+        branch_name(name); require(sha(tip), "malformed ref")
+        folded = name.casefold()
+        require(folded != "a.r.c.h" and not folded.startswith("a.r.c.h/"), "canonical branch collision")
+    require(snapshot["refs"].get(default_branch) == default_head, "default head drift")
+    require(isinstance(package_files, dict) and isinstance(source_blobs, dict)
+            and set(package_files) == PACKAGE_PATHS and set(source_blobs) == PACKAGE_PATHS,
+            "unexpected or missing distribution files")
+    for path, content in package_files.items():
+        require(isinstance(content, str) and sha(source_blobs[path])
+                and git_blob_sha(content) == source_blobs[path], "distribution digest mismatch")
+    require(source_blobs["LICENSE"] == LICENSE_BLOB, "unexpected license")
+    state = initial_state(provider_id, repository, default_branch, source_revision, recorded_at)
+    # Bootstrap does not invent the not-yet-created system ref or an observation
+    # receipt tied to a nonexistent A.R.C.H head. Observe after verified readback.
+    return {"expected_parent": default_head, "target_branch": "A.R.C.H",
+            "files": {**package_files, **prepare_files(state, default_head, recorded_at)}}

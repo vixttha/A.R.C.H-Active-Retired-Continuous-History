@@ -40,7 +40,7 @@ The architecture proposes this sequence:
 4. Observe visible branch references, retain evidence and initialize repository-local records.
 5. Validate the branch library and workspace views against those records.
 
-**Installation is not available yet.** There is no verified installer, command sequence, reusable package or supported consumer release. Do not copy this development repository or its project records into an adopter as an installation.
+**Installation is not available yet.** There is a [candidate staging procedure](distribution/INSTALLATION.md), but no verified live installer or supported consumer release. Do not copy this development repository or its project records into an adopter as an installation.
 
 ## Start here
 
