@@ -26,7 +26,7 @@ The two pillars are designed to use the same canonical records rather than maint
 - Generate distinct library and workspace views from canonical records.
 - Support owner-authorized, non-destructive lifecycle operations while preserving history.
 
-These are full-product design commitments. The initial helper implements a subset; see the [candidate template](distribution/README.md) for exact limits.
+These are full-product design commitments. The current acceptance candidate implements a subset; see the [candidate template](distribution/README.md) for exact limits.
 
 ## How adoption is intended to work
 
@@ -65,7 +65,7 @@ A.R.C.H is designed around Git-native persistence and owner control.
 - Generated indexes help navigate canonical records but do not replace them.
 - A recorded proposal or passing documentation check does not authorize a merge, release or lifecycle operation.
 
-The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. Optional automation and its permissions require separate review. Ordinary regression and a bounded public pilot are verified; full operational compatibility remains unverified.
+The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. Optional automation and its permissions require separate review. Ordinary regression, read-only provider observation and an isolated upgrade of the actual pilot package are verified; full operational compatibility remains unverified.
 
 ## Development and verification
 
@@ -76,7 +76,7 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
 | Product implementation | v0.0.0.9 acceptance candidate; remaining gaps listed in ACCEPTANCE.md |
-| Full product acceptance | BLOCKED — 70 PASS, 31 BLOCKED, 1 NOT RUN; [criterion matrix](ACCEPTANCE.md) |
+| Full product acceptance | BLOCKED — 90 PASS, 11 BLOCKED, 1 NOT RUN; [criterion matrix](ACCEPTANCE.md) |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/8ba608d230be85cf0e61ae4c8738899898e5fa19); verified by [run 48158967543](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48158967543) |
 | Product release | Not published |
 
