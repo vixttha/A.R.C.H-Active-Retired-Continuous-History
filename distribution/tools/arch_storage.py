@@ -418,6 +418,25 @@ PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "9cb2c7df67401fa3c10a117d20db1f61f3044cde"
 }
 
+PILOT_PREDECESSOR = "f9ba0bb52885a204b0271962914a80604d39b8d9"
+PILOT_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "cc72fd7534087b6e8749bd2ee9df9905fd2ead65",
+    "README.md": "7955062ccdb581fecd28e150cdf1ee22ac1b9cd3",
+    "schemas/v1/branch-record.schema.json": "84d602ec4b40298887ec05137a8d37133c370945",
+    "schemas/v1/event.schema.json": "ad85ef072a7de178386093a204938091f899a1c9",
+    "schemas/v1/observation.schema.json": "e618dd5c0bb90250a06c35c01c9e623c29d1ffaa",
+    "schemas/v1/operation.schema.json": "49f43caa25197bfa8548bb471b3943346f86f068",
+    "schemas/v1/policy.schema.json": "d8122fb6266689454e7976c3b64baf63e1c8187b",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "4ef3c228ad7dd6c085f4f7a75c659561b62306c4",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "711d66160b79a0e7452cae0aa459c13bbd4f0de9",
+    "tools/arch_core.py": "72cafe2e4bbb186c57843f698cc1c1de126f9052",
+    "tools/arch_storage.py": "f9a66b91bea05e447e5378590daac240b7ec1901"
+}
+
 def inventory_heads(store):
     core.require(isinstance(store, BareGitStore), "unsupported store")
     refs = {}
@@ -553,7 +572,7 @@ def install_consumer(store, *, provider_id, repository, expected_default_head, e
 
 def _read_predecessor(files, old_package):
     core.require(type(old_package) is dict and set(old_package) == core.PACKAGE_PATHS, "previous package incomplete")
-    core.require(all(core.git_blob_sha(v) == PREDECESSOR_BLOBS[p] and files.get(p) == v for p,v in old_package.items()), "previous source mismatch")
+    core.require(all(files.get(p) == v for p,v in old_package.items()), "installed previous bytes mismatch")
     canonical = {}
     for p,v in files.items():
         if p in core.PACKAGE_PATHS or p in VIEW_PATHS:
@@ -561,7 +580,10 @@ def _read_predecessor(files, old_package):
         core.schema_name(p)
         canonical[p] = core.strict_json(v)
     core.validate(canonical)
-    core.require(canonical["manifest.json"]["source_revision"] == PREDECESSOR, "unsupported predecessor")
+    prior=canonical["manifest.json"]["source_revision"]
+    supported={PREDECESSOR:PREDECESSOR_BLOBS,PILOT_PREDECESSOR:PILOT_PREDECESSOR_BLOBS}
+    core.require(prior in supported,"unsupported predecessor")
+    core.require(all(core.git_blob_sha(v)==supported[prior][p] for p,v in old_package.items()),"previous source mismatch")
     return canonical
 
 def _bind_installed(state, before, provider_id, repository):
@@ -574,14 +596,14 @@ def _bind_installed(state, before, provider_id, repository):
 def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_inventory,
                      source_revision, package, blobs, old_package, actor, authorization,
                      rights_reference, recorded_at, verifier):
-    """One supported pre-release path: exact v0.0.0.6 to this candidate.
+    """Supported pre-release paths: exact v0.0.0.6 and v0.0.0.8 pilot source.
 
     No schema transformation. All canonical records except source-revision
     metadata remain byte-identical. Prior package stays in Git ancestry.
     """
     before = inventory_heads(store)
     core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
-    core.require(source_revision != PREDECESSOR, "new source revision required")
+    core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR), "new source revision required")
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
@@ -607,7 +629,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     _adoption_transaction(store, before, candidate, expected_head)
     _adoption_readback(store, before, candidate, files)
     return {"status": "upgrade_verified", "candidate": candidate, "previous_head": expected_head,
-            "previous_source": PREDECESSOR, "source_revision": source_revision,
+            "previous_source": m["source_revision"], "source_revision": source_revision,
             "package_digest": digest, "authority_reference": reference}
 
 def recover_views(store, *, provider_id, repository, expected_head, expected_inventory,
@@ -1237,8 +1259,12 @@ def refresh_configured_observation(store, *, provider_id, repository, expected_h
     reference=core.require_authority(verifier,operation="automatic_observation",manifest=m,actor=actor,
              authorization=authorization,expected_head=expected_head,branch_id=row["id"],expected_tip=expected_head,
              recorded_at=at,payload={"policy":policy,"include_activity":include_activity,"inventory":before})
-    snapshot=collect_bare_observation(store,provider_id=provider_id,repository=repository,
-                                     expected_head=expected_head,include_activity=include_activity)
-    core.require(snapshot["refs"]==before["refs"] and inventory_heads(store)==before,"inventory drift; reconcile")
+    try:
+        snapshot=collect_bare_observation(store,provider_id=provider_id,repository=repository,
+                                         expected_head=expected_head,include_activity=include_activity)
+        core.require(snapshot["refs"]==before["refs"] and inventory_heads(store)==before,"inventory drift; reconcile")
+    except (ValueError,subprocess.CalledProcessError,UnicodeError):
+        core.require(store.head()==expected_head and store.default_ref()=="refs/heads/"+m["default_branch"],"observation target drift; no failure receipt published")
+        snapshot=core.observation_provenance(source="git:bare",refs={},pages=0,coverage="failed",limitations=["configured observation failed or inventory changed"],started_at=at,completed_at=core.now(),permission_scope="authorized_visible",reference="isolated configured attempt",activity_coverage="unavailable" if include_activity else "not_requested")
     return refresh_observation(store,expected_head=expected_head,provider_id=provider_id,repository=repository,
                   snapshot=snapshot,recorded_at=core.now(),authorization=reference)

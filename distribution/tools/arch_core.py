@@ -488,6 +488,11 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
     require(instant(recorded_at) >= instant(state["manifest.json"]["installed_at"]), "observation predates installation")
     for _, previous in entries(state, "observations/runs/"):
         require(instant(recorded_at) > instant(previous["recorded_at"]), "observation must advance time")
+    when=instant(recorded_at)
+    require(all(when>=instant(e["recorded_at"]) for prefix in ("history/events/","workspace/memberships/","operations/requests/","operations/receipts/") for _,e in entries(state,prefix)),"observation predates recorded history")
+    require(all(when>=instant(report_time(e)) for _,e in entries(state,"reports/proposals/")),"observation predates report history")
+    config=state["config/policy.json"].get("configuration")
+    require(config is None or when>=instant(config["configured_at"]),"observation predates configuration")
     require(type(snapshot) is dict and set(snapshot) in ({"refs", "pages", "coverage", "limitations"}, {"refs", "pages", "coverage", "limitations", "source", "provenance"}), "malformed observation snapshot")
     result = deepcopy(state)
     rid = result["manifest.json"]["id"]
