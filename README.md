@@ -40,7 +40,7 @@ The architecture proposes this sequence:
 4. Observe visible branch references, retain evidence and initialize repository-local records.
 5. Validate the branch library and workspace views against those records.
 
-The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores. Owner-authorized pilot upgrade, initial scheduled-workflow publication and dedicated native GitHub rename are verified. General adoption requires separate rights, authority and host-specific preflight. Do not copy this development repository or its project records into an adopter as an installation.
+The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores. Owner-authorized pilot upgrade, initial scheduled-workflow publication and dedicated native GitHub rename are verified. General-purpose live installation and supported distribution remain gated: general adoption requires separate rights, authority and host-specific preflight. Do not copy this development repository or its project records into an adopter as an installation.
 
 ## Start here
 
