@@ -131,8 +131,8 @@ def publish_workspace_decision(store, **decision):
     """Publish one independently authorized, append-only workspace decision.
 
     The caller establishes actual authority and evidence authenticity. The Git
-    old-value comparison protects the pinned canonical revision, not remote
-    branch state or the authenticity of a supplied approval reference.
+    transaction protects the pinned canonical revision and, for participating
+    decisions, the target project ref. This is not remote atomicity or authentication.
     """
     core.require(isinstance(store, BareGitStore), "unsupported store")
     expected_head = decision.get("expected_head")
@@ -142,6 +142,13 @@ def publish_workspace_decision(store, **decision):
     manifest = state["manifest.json"]
     core.require(store.default_ref() == "refs/heads/" + manifest["default_branch"], "default ref binding mismatch")
     updated = core.prepare_workspace_decision(state, **decision)
+    target = None
+    if decision['membership'] == 'Participating':
+        record = state['branches/records/' + decision['branch_id'] + '.json']
+        tip = decision['expected_tip']
+        tree = store.git('rev-parse', tip + '^{tree}').decode('ascii').strip()
+        _lifecycle_ref_readback(store, record['name'], tip, tree)
+        target = (record['name'], tip, tree)
     additions = set(updated) - set(state)
     core.require(all(updated.get(p) == record for p, record in state.items()), "workspace decision changed existing canonical records")
     core.require(sum(p.startswith("workspace/memberships/") for p in additions) == 1 and
@@ -154,10 +161,18 @@ def publish_workspace_decision(store, **decision):
     candidate = store.create(files, expected_head)
     core.require(store.tree(candidate) == files, "candidate tree mismatch")
     try:
-        store.compare_and_swap(expected_head, candidate)
+        if target is None:
+            store.compare_and_swap(expected_head, candidate)
+        else:
+            _publish_lifecycle_transaction(store, expected_head, candidate, target[0], target[1])
     except subprocess.CalledProcessError as error:
         raise ValueError("publication rejected; read back and reconcile") from error
     core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
+    if target is not None:
+        try:
+            _lifecycle_ref_readback(store, *target)
+        except (ValueError, subprocess.CalledProcessError) as error:
+            raise ValueError("publication outcome unresolved: target changed; reconcile without retry") from error
     return {"status": "verified", "previous_head": expected_head, "candidate": candidate,
             "membership_path": next(p for p in additions if p.startswith("workspace/memberships/")),
             "authorization": decision["authorization"]}

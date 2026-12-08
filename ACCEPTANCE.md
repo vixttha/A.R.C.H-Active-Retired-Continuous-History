@@ -65,7 +65,7 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 | FEAT-000005 / 5 | BLOCKED | Historical records navigable after external disappearance; rename and source reachability not verified. |
 | FEAT-000005 / 6 | PASS | Append-only correction with linked previous event; test_lifecycle. |
 | FEAT-000005 / 7 | PASS | Search recorded reasons/lessons/tips and evidence links; test_lifecycle/test_library. |
-| FEAT-000005 / 8 | BLOCKED | Historical search works, but actual historical source inspection/comparison and reachability tools missing. |
+| FEAT-000005 / 8 | PASS | Historical search plus exact recorded commit/file inspection and tree comparison in isolated store; test_history_sources. Provider reachability explicitly unverified. |
 | FEAT-000005 / 9 | PASS | Historical_context advisory flags and no mutation; test_lifecycle. |
 
 ## FEAT-000006 — Repository Branch Observation & Reconciliation
@@ -129,7 +129,7 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 | FEAT-000010 / 4 | PASS | Possible matches and claims separated; no clearance/deletion; test_reporting. |
 | FEAT-000010 / 5 | PASS | Advisory analysis does not write; test_reporting. |
 | FEAT-000010 / 6 | PASS | Focused branch intelligence, no issue tracker/scheduler/score. |
-| FEAT-000010 / 7 | BLOCKED | Recorded scope dependencies and blockers visible; full overlap and integration-order analysis not implemented. |
+| FEAT-000010 / 7 | PASS | Recorded dependencies, blockers and overlap are surfaced; advisory graph flags unresolved targets and possible cycles. No inferred execution order; test_workspace. |
 | FEAT-000010 / 8 | PASS | Historical search and advisory source pointers without root-cause inference; test_lifecycle. |
 
 ## FEAT-000011 — Owner-Controlled Non-Destructive Lifecycle Operations
@@ -161,9 +161,11 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 | FEAT-000012 / 6 | BLOCKED | Five release conditions and declared evidence supported; actual host release evidence collection not implemented. |
 | FEAT-000012 / 7 | PASS | Explicit closure/withdrawal/reentry and outstanding scope regression; test_workspace. |
 | FEAT-000012 / 8 | BLOCKED | Partial/stale refs and reports visible; actual host release refresh and concurrent/unobserved work integration incomplete. |
-| FEAT-000012 / 9 | BLOCKED | Recorded relationships supported; overlapping work and integration-order semantics incomplete. |
+| FEAT-000012 / 9 | PASS | Recorded relationships, possible overlap and integration context surfaced with advisory graph; no task scheduling or merge authority. test_workspace. |
 | FEAT-000012 / 10 | PASS | Shared canonical identity and views; no mandatory external integration; live pilot. |
 
 ## Gate result
 
-67 PASS, 34 BLOCKED, 1 NOT RUN. **Full product acceptance: BLOCKED.** Do not release v0.0.1. The v0.0.0.8 pilot verifies one actual fresh installation and observation, not full product acceptance. No new adopter writes or general license grant authorized here. Required work: native rename/continuity and durable operation receipts; owner-authorized canonical migration and configurable observation; authenticated provider authority and actual release/dependency evidence; historical reachability/context; live update and distribution rights. Ordinary regression and pinned pilot verification are separate from the missing acceptance evidence.
+70 PASS, 31 BLOCKED, 1 NOT RUN. **Full product acceptance: BLOCKED.** Do not release v0.0.1. The v0.0.0.8 pilot verifies one actual fresh installation and observation, not full product acceptance. No new adopter writes or general license grant authorized here. Required work: native rename/continuity and durable operation receipts; owner-authorized canonical migration and configurable observation; authenticated provider authority and actual release/dependency evidence; historical reachability/context; live update and distribution rights. Ordinary regression and pinned pilot verification are separate from the missing acceptance evidence.
+
+Continuation from ee2d6f69879de8ccc867d6c99755da57a537ffc6: exact historical file/tree reads and recorded dependency graph add ordinary evidence for three criteria. Prior candidate matrix remains in Git ancestry. Native rename continuity, richer canonical context, remote reachability, automatic observation, host authority, actual provider release/operation evidence and live upgrades/migration still blocked or not run. RepoTracelith read-only ref readback on 2026-12-08 confirms canonical pilot head unchanged at 8ba608d230be85cf0e61ae4c8738899898e5fa19; project refs advanced since the pinned observation. Do not present that snapshot as current. Candidate not installed there.

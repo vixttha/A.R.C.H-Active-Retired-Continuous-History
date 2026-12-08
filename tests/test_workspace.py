@@ -259,6 +259,20 @@ class WorkspacePersistenceTests(unittest.TestCase):
             bid = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["name"] == "work")
             decision = args(state, bid, expected_head=observed, evidence=[evidence(observed)])
             original = store.tree(observed)
+            original_transaction = storage._publish_lifecycle_transaction
+            competing = store.git("commit-tree", tree, "-p", main, "-m", "competing workspace fixture").decode().strip()
+            def advance_then_publish(target_store, expected, candidate, name, tip):
+                target_store.git("update-ref", "refs/heads/work", competing, main)
+                return original_transaction(target_store, expected, candidate, name, tip)
+            storage._publish_lifecycle_transaction = advance_then_publish
+            try:
+                with self.assertRaises(ValueError):
+                    storage.publish_workspace_decision(store, **decision)
+                self.assertEqual(store.head(), observed)
+                self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), competing)
+            finally:
+                storage._publish_lifecycle_transaction = original_transaction
+            store.git("update-ref", "refs/heads/work", main, competing)
             result = storage.publish_workspace_decision(store, **decision)
             final = result["candidate"]
             self.assertEqual(store.head(), final)
