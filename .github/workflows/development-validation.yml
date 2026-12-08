@@ -1,7 +1,7 @@
 name: A.R.C.H development validation
 on:
   push:
-    branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4', 'development/v0.0.0.5', 'development/v0.0.0.6', 'development/v0.0.0.7']
+    branches: ['development/v0.0.1', 'development/v0.0.0.2', 'development/v0.0.0.3', 'development/v0.0.0.4', 'development/v0.0.0.5', 'development/v0.0.0.6', 'development/v0.0.0.7', 'development/v0.0.0.8']
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,7 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Run ordinary regression tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Read-only public adopter pilot
+        if: github.ref == 'refs/heads/development/v0.0.0.8'
+        run: python3 tools/pilot_readback.py
