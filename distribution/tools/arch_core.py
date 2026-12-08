@@ -222,6 +222,9 @@ def validate(state):
             require(ident(record.get("branch_id"), "br") and ident(record.get("observation_id"), "obs")
                     and record.get("kind") in ("discovered", "tip_changed", "absent", "renamed", "classification", "retirement", "reinstatement", "correction", "context"), "invalid event")
             instant(record.get("recorded_at"))
+        elif prefix in ("operations/requests/","operations/receipts/"):
+            require(record.get("kind") in ("rename","metadata","canonical_migration") and record.get("record_type")==("request" if prefix=="operations/requests/" else "receipt"),"inactive or misplaced operation record")
+            instant(record.get("recorded_at"))
         elif prefix == "workspace/memberships/":
             require(record.get("workspace_id") == m["workspace_id"] and ident(record.get("branch_id"), "br")
                     and record.get("state") in ("Participating", "Not Participating", "Unresolved")
@@ -596,6 +599,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     rows = []
     reports = report_projection(state, generated_at)
     pending = {q["branch_id"]:q for q in pending_rename_requests(state)}
+    pending_metadata = {q["branch_id"]:q for q in pending_metadata_requests(state)}
     for path, record in entries(state, "branches/records/"):
         row = deepcopy(record)
         receipt = observations[record["last_observation"]]
@@ -613,6 +617,8 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
         if record["id"] in pending:
             current = "unresolved"
             attention.append("native_rename_reconciliation_required")
+        if record["id"] in pending_metadata:
+            attention.append("metadata_operation_reconciliation_required")
         if fresh == "stale":
             attention.append("stale_observation")
         if current == "unresolved":
@@ -654,6 +660,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
         row.update({
             "reports": claims,
             **({"pending_operation_path":"operations/requests/"+pending[record["id"]]["id"]+".json"} if record["id"] in pending else {}),
+            **({"pending_metadata_operation_path":"operations/requests/"+pending_metadata[record["id"]]["id"]+".json"} if record["id"] in pending_metadata else {}),
             "observed_activity": activity,
             "last_observed_tip_change_at": last_change,
             "record_path": path,
@@ -860,6 +867,8 @@ def render_repository_library(index):
             evidence += " · [" + row["history"][-1]["kind"] + "](../" + row["history"][-1]["path"] + ") · " + str(len(row["history"])) + " event(s)"
         if row.get("pending_operation_path"):
             evidence += " · [Unresolved rename](../" + row["pending_operation_path"] + ")"
+        if row.get("pending_metadata_operation_path"):
+            evidence += " · [Unresolved metadata operation](../" + row["pending_metadata_operation_path"] + ")"
         if row["previous_names"]:
             evidence += " · prior names: " + ", ".join(markdown_literal(n) for n in row["previous_names"])
         if row.get("context"):
@@ -1916,6 +1925,8 @@ def _workspace_projection(state, library):
                     gaps.append("release_evidence_requires_reconciliation")
         if row.get("pending_operation_path"):
             gaps.append("native_rename_reconciliation_required")
+        if row.get("pending_metadata_operation_path"):
+            gaps.append("metadata_operation_reconciliation_required")
         if gaps:
             effective = "Unresolved"
         decision_path = "workspace/memberships/" + decision["id"] + ".json" if decision else None

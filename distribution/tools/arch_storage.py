@@ -437,6 +437,25 @@ PILOT_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "f9a66b91bea05e447e5378590daac240b7ec1901"
 }
 
+LIVE_09_PREDECESSOR = "9f16a06ec4b844f97b8b95fde442df78db03c632"
+LIVE_09_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "cc72fd7534087b6e8749bd2ee9df9905fd2ead65",
+    "README.md": "162df9fb59ebb0609598d69f7a4eb9ff8e407ff6",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "2ea0db62d5d16743922b11c1a621f9d98ee52429",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "4ef3c228ad7dd6c085f4f7a75c659561b62306c4",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "d9994321df97d2ec6755ec281ca24758db01ca24",
+    "tools/arch_core.py": "7f3184670ab5136a9ecebd70ffc1051aec07d135",
+    "tools/arch_storage.py": "00f1a8514f0ea216b215fbec446eaab1920669f1"
+}
+
 def inventory_heads(store):
     core.require(isinstance(store, BareGitStore), "unsupported store")
     refs = {}
@@ -581,7 +600,7 @@ def _read_predecessor(files, old_package):
         canonical[p] = core.strict_json(v)
     core.validate(canonical)
     prior=canonical["manifest.json"]["source_revision"]
-    supported={PREDECESSOR:PREDECESSOR_BLOBS,PILOT_PREDECESSOR:PILOT_PREDECESSOR_BLOBS}
+    supported={PREDECESSOR:PREDECESSOR_BLOBS,PILOT_PREDECESSOR:PILOT_PREDECESSOR_BLOBS,LIVE_09_PREDECESSOR:LIVE_09_PREDECESSOR_BLOBS}
     core.require(prior in supported,"unsupported predecessor")
     core.require(all(core.git_blob_sha(v)==supported[prior][p] for p,v in old_package.items()),"previous source mismatch")
     return canonical
@@ -603,7 +622,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     """
     before = inventory_heads(store)
     core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
-    core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR), "new source revision required")
+    core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR,LIVE_09_PREDECESSOR), "new source revision required")
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
@@ -1825,3 +1844,33 @@ def migrate_canonical_generation(store, *, provider_id, repository, expected_hea
     q,ih,intent,staged=_metadata_intent(store,operation="canonical_migration",verifier=verifier,decision=decision,
             updated=updated,state=state,before=before,original=original,request_id=rid,preserve_ref=preservation_ref)
     return _execute_metadata_plan(store,q,ih,intent,staged,verifier,decision)
+
+
+def verify_metadata_receipt(store, *, expected_head, request_id):
+    """Read exact historical intent/result commits; does not assert current host refs."""
+    core.require(store.head()==expected_head,"verification head drift")
+    state=load_tree(store.tree(expected_head))
+    q=state.get("operations/requests/"+str(request_id)+".json")
+    p=core.latest_operation_receipts(state).get(request_id)
+    core.require(q is not None and p is not None and q["kind"] in ("metadata","canonical_migration"),"metadata receipt unavailable")
+    original=store.tree(q["expected_head"])
+    intent=store.tree(p["intent_head"])
+    observed=store.tree(p["observed_head"])
+    core.require(store.git("rev-list","--parents","-n","1",p["intent_head"]).decode().split()==[p["intent_head"],q["expected_head"]]
+                 and core.strict_json(intent["operations/requests/"+request_id+".json"])==q,
+                 "receipt intent ancestry mismatch")
+    core.require(store.git("rev-parse",p["observed_head"]+"^{tree}").decode().strip()==p["observed_tree"],"receipt tree mismatch")
+    core.require(store.git("merge-base","--is-ancestor",p["observed_head"],expected_head)==b"","observed result not in canonical ancestry")
+    for change in p["changed_records"]:
+        path=change["path"]
+        core.require((core.git_blob_sha(original[path]) if path in original else None)==change["before"] and
+                     path in observed and core.git_blob_sha(observed[path])==change["after"],"receipt record digest mismatch")
+    if p["outcome"]=="verified":
+        core.require(store.git("rev-list","--parents","-n","1",p["observed_head"]).decode().split()==[p["observed_head"],p["intent_head"]],
+                     "verified result ancestry mismatch")
+        if q["kind"]=="canonical_migration":
+            core.require(inventory_heads(store)["refs"].get(q["preservation_ref"])==q["expected_head"],
+                         "preserved canonical generation ref unavailable or changed")
+    core.require(store.head()==expected_head,"verification head drift")
+    return {"status":p["outcome"],"request_id":request_id,"receipt_id":p["id"],
+            "historical_commit_tree_verified":True,"current_provider_reachability":"not_established"}

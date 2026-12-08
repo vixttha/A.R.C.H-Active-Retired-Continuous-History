@@ -1,0 +1,148 @@
+"""Ordinary receipt/migration tests in isolated Git. No live canonical migration."""
+import copy,os,subprocess,sys,tempfile,unittest
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"distribution/tools"))
+import arch_core as core
+import arch_storage as storage
+A="a"*40
+T0,T1="2026-12-08T00:00:00Z","2026-12-08T00:01:00Z"
+def snap(refs):
+    return {"refs":refs,"pages":1,"coverage":"complete","limitations":[]}
+def grant(role):
+    return lambda q:{"request":q,"allowed":q["required_role"]==role,"reference":"synthetic "+role+" fixture"}
+class ReceiptTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        subprocess.run(["git","init","--bare","--initial-branch=main",self.tmp.name],check=True,capture_output=True)
+        self.store=storage.BareGitStore(self.tmp.name)
+        self.tree=self.store.git("mktree",data=b"").decode().strip()
+        self.tip=self.store.git("commit-tree",self.tree,"-m","fixture").decode().strip()
+        self.store.git("update-ref","refs/heads/main",self.tip)
+        self.store.git("update-ref","refs/heads/work",self.tip)
+        package={p:(ROOT/("LICENSE" if p=="LICENSE" else "distribution/"+p)).read_text() for p in core.PACKAGE_PATHS}
+        staged=core.prepare_installation(42,"fixture/consumer","main",self.tip,os.environ.get("GITHUB_SHA",A),
+                   snap({"main":self.tip,"work":self.tip}),package,{p:core.git_blob_sha(v) for p,v in package.items()},T0)
+        h=self.store.create(staged["files"],self.tip)
+        self.store.git("update-ref",storage.REF,h,"0"*40)
+        self.head=storage.refresh_observation(self.store,expected_head=h,provider_id=42,repository="fixture/consumer",
+                 snapshot=snap({"main":self.tip,"work":self.tip,"A.R.C.H":h}),recorded_at=T1,authorization="fixture")["candidate"]
+        self.state=storage.load_tree(self.store.tree(self.head))
+        self.bid=next(v["id"] for _,v in core.entries(self.state,"branches/records/") if v["name"]=="work")
+    def decision(self,head=None,**kw):
+        return {"provider_id":42,"repository":"fixture/consumer","expected_head":head or self.head,"branch_id":self.bid,
+                "expected_tip":self.tip,"expected_tree":self.tree,"expected_previous":None,"kind":"classification",
+                "changes":{"activity":"Paused"},"actor":"fixture owner","authorization":"fixture",
+                "reason":"fixture metadata","evidence":[{"source":"fixture","reference":"fixture","revision":self.tip,
+                   "kind":"owner_declaration","recorded_at":T1}],"recorded_at":core.now()} | kw
+    def publish(self,**kw):
+        return storage.publish_receipted_metadata(self.store,operation="lifecycle_decision",verifier=grant("Approver"),**self.decision(**kw))
+    def migrate(self,head=None,**kw):
+        h=head or self.head
+        return storage.migrate_canonical_generation(self.store,**({"provider_id":42,"repository":"fixture/consumer",
+           "expected_head":h,"expected_inventory":storage.inventory_heads(self.store),"preservation_ref":"arch-preserved/generation-1",
+           "actor":"fixture owner","authorization":"fixture owner migration","reason":"fixture replacement",
+           "recorded_at":core.now(),"verifier":grant("Owner")} | kw))
+    def assert_project_refs(self):
+        refs=storage.inventory_heads(self.store)["refs"]
+        self.assertEqual(refs["main"],self.tip)
+        self.assertEqual(refs["work"],self.tip)
+    def test_lifecycle_request_result_and_actual_commit_readback(self):
+        result=self.publish()
+        self.assertEqual(result["status"],"verified")
+        state=storage.load_tree(self.store.tree(result["candidate"]))
+        self.assertEqual(state["branches/records/"+self.bid+".json"]["activity"],"Paused")
+        self.assertEqual(core.pending_metadata_requests(state),[])
+        self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=result["candidate"],request_id=result["request_id"])["historical_commit_tree_verified"])
+        self.assert_project_refs()
+        bad=copy.deepcopy(state);bad[result["receipt_path"]]["changed_records"]=[]
+        with self.assertRaises(ValueError):
+            core.validate(bad)
+    def test_denied_after_durable_intent_records_failed_without_effect(self):
+        def verifier(q):
+            return {"request":q,"allowed":q["expected_head"]==self.head,"reference":"fixture initial grant"}
+        result=storage.publish_receipted_metadata(self.store,operation="lifecycle_decision",verifier=verifier,**self.decision())
+        self.assertEqual(result["status"],"failed")
+        self.assertEqual(result["operation_head"],result["intent_head"])
+        state=storage.load_tree(self.store.tree(result["candidate"]))
+        self.assertEqual(state["branches/records/"+self.bid+".json"],self.state["branches/records/"+self.bid+".json"])
+        self.assertEqual(core.pending_metadata_requests(state),[])
+        self.assert_project_refs()
+    def test_initial_denial_and_ref_mismatch_write_nothing(self):
+        with self.assertRaises(ValueError):
+            storage.publish_receipted_metadata(self.store,operation="lifecycle_decision",verifier=grant("Reader"),**self.decision())
+        with self.assertRaises(ValueError):
+            self.publish(expected_tree=A)
+        self.assertEqual(self.store.head(),self.head)
+    def test_pending_intent_can_be_reconciled_without_dispatch(self):
+        original=storage._execute_metadata_plan
+        def stop(*args,**kw):
+            raise RuntimeError("fixture interrupted after intent")
+        storage._execute_metadata_plan=stop
+        try:
+            with self.assertRaises(RuntimeError):
+                self.publish()
+        finally:
+            storage._execute_metadata_plan=original
+        ih=self.store.head()
+        state=storage.load_tree(self.store.tree(ih))
+        q=core.pending_metadata_requests(state)[0]
+        with self.assertRaises(ValueError):
+            core.prepare_observation(state,snap(storage.inventory_heads(self.store)["refs"]),42,ih,core.now())
+        result=storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=ih)
+        self.assertEqual(result["status"],"failed")
+        self.assert_project_refs()
+    def test_owner_only_canonical_generation_migration(self):
+        with self.assertRaises(ValueError):
+            self.migrate(verifier=grant("Approver"))
+        self.assertEqual(self.store.head(),self.head)
+        prior=self.store.tree(self.head)
+        result=self.migrate()
+        self.assertEqual(result["status"],"verified")
+        refs=storage.inventory_heads(self.store)["refs"]
+        self.assertEqual(refs["arch-preserved/generation-1"],self.head)
+        self.assertEqual(self.store.tree(refs["arch-preserved/generation-1"]),prior)
+        state=storage.load_tree(self.store.tree(result["candidate"]))
+        m=state["manifest.json"]
+        self.assertEqual(m["canonical_branch"],"A.R.C.H")
+        self.assertEqual(m["id"],self.state["manifest.json"]["id"])
+        self.assertEqual(m["canonical_generation"]["number"],2)
+        self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=result["candidate"],request_id=result["request_id"])["historical_commit_tree_verified"])
+        for p,v in self.state.items():
+            if p not in ("manifest.json","repository/repository.json"):
+                self.assertEqual(self.store.tree(result["candidate"])[p],prior[p])
+        self.assert_project_refs()
+        with self.assertRaises(ValueError):
+            self.migrate(head=result["candidate"])
+        second=self.migrate(head=result["candidate"],preservation_ref="arch-preserved/generation-2")
+        self.assertEqual(second["status"],"verified")
+        final=storage.load_tree(self.store.tree(second["candidate"]))
+        self.assertEqual(final["manifest.json"]["canonical_generation"]["number"],3)
+        self.assertEqual(storage.inventory_heads(self.store)["refs"]["arch-preserved/generation-1"],self.head)
+    def test_migration_failed_recheck_preserves_existing_ref_and_no_archive(self):
+        def verifier(q):
+            return {"request":q,"allowed":q["expected_head"]==self.head and q["required_role"]=="Owner","reference":"fixture grant"}
+        result=self.migrate(verifier=verifier)
+        self.assertEqual(result["status"],"failed")
+        self.assertNotIn("arch-preserved/generation-1",storage.inventory_heads(self.store)["refs"])
+        self.assertNotIn("canonical_generation",storage.load_tree(self.store.tree(result["candidate"]))["manifest.json"])
+        self.assert_project_refs()
+    def test_configured_metadata_and_report_have_uniform_receipts(self):
+        result=storage.publish_receipted_metadata(self.store,operation="configure_observation",verifier=grant("Approver"),
+             provider_id=42,repository="fixture/consumer",expected_head=self.head,mode="interval",interval_seconds=3600,
+             expected_policy_digest=core.library_digest(self.state["config/policy.json"]),actor="fixture owner",
+             authorization="fixture",recorded_at=core.now())
+        self.assertEqual(result["status"],"verified")
+        h=result["candidate"]
+        proposal=storage.publish_receipted_metadata(self.store,operation="submit_report",verifier=grant("Reporter"),
+             provider_id=42,repository="fixture/consumer",expected_head=h,branch_id=self.bid,expected_tip=self.tip,
+             reporter="fixture reporter",source="fixture",authorization="fixture",proposed_field="activity",proposed_value="Paused",
+             reason="fixture report",evidence=[],confidence="reported",limitations=["fixture only"],recorded_at=core.now())
+        self.assertEqual(proposal["status"],"verified")
+        final=storage.load_tree(self.store.tree(proposal["candidate"]))
+        self.assertEqual(final["branches/records/"+self.bid+".json"]["activity"],"Unknown")
+        self.assertEqual(len(core.entries(final,"operations/requests/")),2)
+        self.assertEqual(len(core.entries(final,"operations/receipts/")),2)
+        self.assert_project_refs()
+if __name__=="__main__":
+    unittest.main()
