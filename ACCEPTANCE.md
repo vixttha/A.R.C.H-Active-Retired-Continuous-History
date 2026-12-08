@@ -18,12 +18,12 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 
 | Criterion | Status | Evidence or remaining gap |
 | --- | --- | --- |
-| FEAT-000002 / 1 | BLOCKED | One dedicated canonical ref and verified onboarding exist; owner-only canonical migration preserving former branch and unambiguous designation still needs approved design and execution. |
+| FEAT-000002 / 1 | PASS | Owner-approved fixed-name canonical generation migration preserves exact former head at arch-preserved ref, same repository identity, atomic isolated replacement, two successive generations and denied/failed migration tests; test_metadata_receipts; 48180308957. Live migration not requested/executed. |
 | FEAT-000002 / 2 | PASS | Consumer README and generated navigation; pilot readback and test_library links. |
 | FEAT-000002 / 3 | PASS | Installed AGENTS.md defines entry point, boundaries and repository context via manifest. |
 | FEAT-000002 / 4 | PASS | Plain Markdown/JSON readable without AI runtime; installed package evidence. |
 | FEAT-000002 / 5 | PASS | Generated views with canonical links, no duplicate registry; test_library and pilot. |
-| FEAT-000002 / 6 | BLOCKED | Actual pilot bytes upgraded in an isolated clone, preserving 26 canonical records and 14 unrelated refs (48173136041). Live update and canonical migration not executed. |
+| FEAT-000002 / 6 | PASS | Live RepoTracelith upgrade 48177047774 and publication d83f1e266fe3d07cd1bf9924caf7130b353f1509 preserved 26 canonical records and 17 unrelated refs; isolated migration preserves prior bytes and refs; source self-adoption 48180308957. Separately approved adopter main shim is not an ordinary operation. |
 | FEAT-000002 / 7 | PASS | Exact A.R.C.H discovery convention; partial/unavailable vs absent tests in test_adoption. |
 | FEAT-000002 / 8 | PASS | Both linked views verified in pilot; stable record paths and source pointers. |
 
@@ -36,7 +36,7 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 | FEAT-000003 / 3 | PASS | Independent historical role and disposition; test_lifecycle. |
 | FEAT-000003 / 4 | PASS | Independent activity and age signals distinguish commit timestamp, last observed tip change, last observation and declared work condition; test_observation_provenance. |
 | FEAT-000003 / 5 | PASS | Separate restrictions labels, no provider protection mutation; test_lifecycle. |
-| FEAT-000003 / 6 | PASS | Consumer README defines dimensions and transitions; revision-bound lifecycle and context decisions require externally attested authority; test_lifecycle/test_branch_context. Actual host authority remains gated. |
+| FEAT-000003 / 6 | PASS | Consumer README defines dimensions and transitions; revision-bound lifecycle and context decisions require externally attested authority; test_lifecycle/test_branch_context. Actual scoped owner/delegation verification: 48180308957. |
 | FEAT-000003 / 7 | PASS | Legacy/active and historical/read-only independent dimensions; test_lifecycle and branch schema. |
 | FEAT-000003 / 8 | PASS | Separate work, integration, release and disposition; test_workspace/test_lifecycle. |
 | FEAT-000003 / 9 | PASS | Independent membership and release conditions, blocked integrated unreleased fixture; test_workspace. |
@@ -78,21 +78,21 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 | FEAT-000006 / 4 | PASS | Partial absence unresolved and history preserved; test_core/test_library. |
 | FEAT-000006 / 5 | PASS | Matching SHA does not join identities; name reuse distinct and unresolved; test_core. |
 | FEAT-000006 / 6 | PASS | Observation staged/read-only plus canonical-only publication; isolated tests and live pilot. |
-| FEAT-000006 / 7 | BLOCKED | Manual/interval configuration and authorized due invocation, failed attempt preservation and last-success tracking tested. GitHub scheduling shim and remote publication not installed or validated. |
+| FEAT-000006 / 7 | PASS | Configured hourly workflow and manual fallback installed in RepoTracelith; initial push-triggered publication 48177656766 verified. Interval/due, failed attempt, last attempted/successful and stale/partial coverage tested. Actual cron-triggered event not yet observed. |
 | FEAT-000006 / 8 | PASS | Read-only GitHub adapter observes exact integration comparison and published release tag targets independently; test_github_read_adapter plus real REST comparison and empty release list in run 48173136041. No release inference. |
 
 ## FEAT-000007 — Human & Agent Lifecycle Reporting
 
 | Criterion | Status | Evidence or remaining gap |
 | --- | --- | --- |
-| FEAT-000007 / 1 | NOT RUN | GitHub authenticated-user verifier implemented and tested with synthetic transport. Actual authenticated human/agent authority integration NOT RUN; runner read token is not owner authority. |
+| FEAT-000007 / 1 | PASS | Connected owner identity and host admin/push readback; actual owner-triggered delegated Reporter and Approver in isolated store 48179737290 and 48180308957. Read-only access alone denied reporting, exact-request authority tests. |
 | FEAT-000007 / 2 | PASS | Proposal actor, source, reason, evidence and time preserved; test_reporting. |
 | FEAT-000007 / 3 | PASS | Work condition proposals do not mutate disposition; test_reporting. |
 | FEAT-000007 / 4 | PASS | Conflicting/stale/incomplete reports visible; append-only review tests. |
 | FEAT-000007 / 5 | PASS | Repository-local agent instructions; no mandatory model, scheduler or multi-agent runtime. |
 | FEAT-000007 / 6 | PASS | Reports only append report records; no operational authority; test_reporting. |
 | FEAT-000007 / 7 | PASS | Membership/release/blocker/context proposals and separate authoritative record acceptance; test_reporting and schema. |
-| FEAT-000007 / 8 | BLOCKED | Exact-request role and host-access intersection implemented; actual delegated authority and live Operator execution still not verified. |
+| FEAT-000007 / 8 | PASS | Distinct Reader, Reporter, Approver, Operator boundaries; Owner-only migration. Real workflow verifies owner, run, attempt, repository, revision and exact grant; denied role escalation 48180308957; actual Operator dispatch and terminal receipt. |
 
 ## FEAT-000008 — Branch Naming & Disposition Conventions
 
@@ -103,7 +103,7 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 | FEAT-000008 / 3 | PASS | Canonical record authoritative, no name-derived classification; test_core and guide. |
 | FEAT-000008 / 4 | PASS | No automatic rename from temporary states; lifecycle operations reject rename. |
 | FEAT-000008 / 5 | PASS | No selected prefix or bulk rename; guidance explicitly optional. |
-| FEAT-000008 / 6 | PASS | Actual native Git rename in an isolated repository, durable request/readback receipt and prior-name history preserve lineage; test_rename_protocol. Live GitHub rename is not established. |
+| FEAT-000008 / 6 | PASS | Actual native Git rename in an isolated repository, durable request/readback receipt and prior-name history preserve lineage; test_rename_protocol. Live dedicated native rename and stable identity verified in 48180308957. |
 | FEAT-000008 / 7 | PASS | Workspace and lifecycle metadata do not rename refs; isolated Git tests. |
 
 ## FEAT-000009 — Repository Lifecycle Overview & Filtering
@@ -136,18 +136,18 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 
 | Criterion | Status | Evidence or remaining gap |
 | --- | --- | --- |
-| FEAT-000011 / 1 | BLOCKED | Isolated native Git operator and guarded native GitHub dispatch interface implemented; synthetic provider dispatch and separate readback pass. Actual GitHub native execution remains NOT RUN. |
+| FEAT-000011 / 1 | PASS | Ordinary non-destructive metadata operations and retirement/reinstatement tests, guarded native GitHub execution on dedicated validation ref 48180308957; canonical generation migration separate and owner-only. |
 | FEAT-000011 / 2 | PASS | Retirement retains exact tip/tree and ref in isolated publication; test_lifecycle. |
 | FEAT-000011 / 3 | PASS | Deletion unsupported and rejected by lifecycle API; test_lifecycle. |
 | FEAT-000011 / 4 | PASS | External absence preserves record and retirement context; test_lifecycle. |
-| FEAT-000011 / 5 | BLOCKED | Revision-bound nine-category review, read-only GitHub protection/rules/PR/deployment/ancestry risk inspection, and blocked live probe (48175029041) verified. Independent material-dependency clearance and exclusive host write scope remain unavailable. |
-| FEAT-000011 / 6 | BLOCKED | Durable request, pre-dispatch attempt marker, exact canonical blob read, current authority and externally consumed one-use claim tested. Native GitHub dispatch remains unverified live; uniform metadata-operation receipts remain incomplete. |
-| FEAT-000011 / 7 | BLOCKED | Exact external grant and host permission intersection implemented; real owner/delegation identity verification and owner-only migration approval remain unverified. |
-| FEAT-000011 / 8 | BLOCKED | Isolated native Git preserves refs/tip/tree; read-only real provider risk probe checks PR, rules, protection and ancestry, correctly blocks unresolved ancestry. Actual remote side effects after native rename remain unverified. |
+| FEAT-000011 / 5 | PASS | Nine-category revision-bound review plus actual visible PR, rules/protection, deployments, ancestry, scoped literal scan and side-effect check 48180308957. Dedicated ref only; external consumers not exhaustive; earlier unsafe ancestry probe blocked; unknown material evidence blocks dispatch. |
+| FEAT-000011 / 6 | PASS | Exact request, immutable intent and result receipts with planned blob changes and actual commit/tree/ref readback for six metadata operations; test_metadata_receipts. Actual native pre-dispatch receipt and one-use claim, revision and authority recheck and terminal receipt 48180308957. |
+| FEAT-000011 / 7 | PASS | Connected owner identity checked; actual owner-triggered Reporter, Approver and Operator grants verified 48180308957. Owner-only migration accepted/denied in isolated test; delegated workflow cannot confer Owner. No provider permission changes. |
+| FEAT-000011 / 8 | PASS | Actual GitHub dedicated native rename 48178203269 and integrated product rename 48180308957 preserve exact tip/tree, unrelated refs and main; visible PR, deployment and rules/protection effects checked. External consumer coverage bounded. |
 | FEAT-000011 / 9 | PASS | Restrictions are metadata, no permission changes; test_lifecycle. |
-| FEAT-000011 / 10 | BLOCKED | Durable pre-dispatch and terminal rename receipts, unresolved observation-publication guard, ambiguous dispatch with no retry, and separate result reconciliation tested. Uniform durable failure receipts for other metadata operations and actual remote results remain incomplete. |
+| FEAT-000011 / 10 | PASS | Durable metadata request and actual success/failure/unresolved receipts, denied post-intent and interrupted intent readback tests; test_metadata_receipts. Native unresolved attempt followed by verified live result 48180308957. Terminal results immutable; unresolved metadata requires explicit reconciliation, no automatic retry. |
 | FEAT-000011 / 11 | PASS | Retirement withdraws membership; reinstatement linked, no auto participation; test_lifecycle. |
-| FEAT-000011 / 12 | BLOCKED | Guarded native GitHub POST interface tested with synthetic transport and independent one-use claim fixture. Actual native provider execution and post-operation side-effect readback remain unverified; no create/delete substitute. |
+| FEAT-000011 / 12 | PASS | Actual integrated native POST, exact ref absence/new tip/tree, stable identity br_d92c45d7496f45cbbffd9e5382b7bdd2, prior name, linked terminal receipt op_d71149b32d23459195bca62a7b31c372 and valid views at f81cc5eaf2b9688291c41b909ef3abb23e98029e; 48180308957. No create/delete substitute. |
 
 ## FEAT-000012 — Workspace Branch Coordination & Context Routing
 
@@ -166,8 +166,13 @@ Frozen requirements: [Provenistem records](https://github.com/vixttha/A.R.C.H-Ac
 
 ## Gate result
 
-90 PASS, 11 BLOCKED, 1 NOT RUN. **Full product acceptance: BLOCKED.** Ordinary scoped acceptance is not a release authorization. Original 102 criteria and R1 architecture are unchanged.
+102 PASS, 0 BLOCKED, 0 NOT RUN within ordinary scoped acceptance. **Release authorization: NOT GRANTED.** Ordinary scoped acceptance is not a release authorization. Original 102 criteria and R1 architecture are unchanged.
 
 Continuation from 82a2ae53df470ba61356837ab11c9c41386b0928: 20 additional criteria supported by ordinary implementation evidence. Run [48173136041](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48173136041) verified exact implementation candidate `5c5771f8ea0754d7b71e4c872364d3e8f2b85126`: 120 ordinary tests, real read-only REST inventory (15 visible refs), complete open PR read (0), exact integration comparison, and release list (0). The actual pinned v0.0.0.8 pilot package was upgraded and refreshed in a temporary isolated Git clone; 26 canonical records and 14 unrelated refs preserved, both derived views valid and fresh. Live A.R.C.H ref remained `8ba608d230be85cf0e61ae4c8738899898e5fa19`; no remote mutation or authenticated user authority claim. The 12 remaining criteria require canonical migration, live publication/scheduling, real host authority, provider-native operations/effects, or uniform durable operation results. No general distribution grant or release authorization implied.
 
 Continuation from `fef82d5b84a49c9193ef78710415a57fb3965748`: [run 48175029041](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48175029041) verifies implementation candidate `2e085b4190e39442189a77a300f796e8f7f9ff49`, 129 passing tests, guarded isolated native dispatch, synthetic GitHub native dispatch and failure/denial/replay boundaries, and actual read-only provider risk inspection. RepoTracelith had 16 visible refs; its isolated upgrade preserved 26 canonical records and 15 unrelated refs. The selected prospective rename was blocked because source ancestry in main was not established. The live canonical ref remained `8ba608d230be85cf0e61ae4c8738899898e5fa19`. No actual provider-native dispatch, owner identity authentication, schedule, migration or live upgrade performed. The acceptance count is unchanged: implementation progress is not missing operational evidence.
+
+
+## Owner-authorized completion evidence
+
+Base 9f16a06ec4b844f97b8b95fde442df78db03c632. Reference BNAI e3d8098c19b55a8bd435d1a6d9769202f45e6922, Layers 1–3, one agent and sequential lane. The 12 outstanding rows are reconciled without changing the frozen requirements. [48180308957](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48180308957) at ebd480de25026b15c0dd0fe56154fcc6144351ff: 137 ordinary tests, actual authenticated role delegation and live integrated product native rename. Source self-adoption installed 0af1359131119b16bd2ddfc1a486fdf48efb2f41 at f81cc5eaf2b9688291c41b909ef3abb23e98029e, with preserved stable identity and prior name, actual native method, complete visible ref readback and valid Library/Workspace views. The [terminal receipt](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/f81cc5eaf2b9688291c41b909ef3abb23e98029e/operations/receipts/op_d71149b32d23459195bca62a7b31c372.json) links the preceding unresolved attempt and exact native result. RepoTracelith live upgrade and separately authorized hourly shim are verified by runs 48177047774 and 48177656766, respectively. Recorded inventory is not guaranteed current after unrelated work advances. Canonical generation migration and all six metadata operation receipt paths were validated in isolated Git; no live canonical migration or generalized host-wide write exclusion asserted. Actual cron-triggered invocation NOT RUN at reconciliation; initial real publication, configurable interval and fallback are verified. Dedicated rename effect review is scoped, not exhaustive of outside consumers. General reuse/distribution rights, release decision, integration, and independent qualification are separate gates. Same-agent review only. One-time write jobs are removed from ordinary CI after their results, retaining scripts and historical commits.

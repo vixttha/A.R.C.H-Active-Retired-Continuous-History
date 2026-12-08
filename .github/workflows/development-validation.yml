@@ -30,50 +30,6 @@ jobs:
         env:
           ARCH_TOKEN: ${{ github.token }}
         run: python3 tools/validate_workflow_authority.py
-  native-rename-validation:
-    needs: validate
-    if: github.ref == 'refs/heads/development/v0.0.0.9' && github.event.before == '323c6536a0cd3666a186869ac7ae2baba55e7fc7' && github.run_attempt == 1
-    permissions:
-      contents: write
-      pull-requests: read
-      deployments: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    concurrency:
-      group: arch-dedicated-native-rename-validation
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Verify exact candidate
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: One-time native GitHub rename and effect readback
-        env:
-          ARCH_TOKEN: ${{ github.token }}
-        run: python3 tools/validate_live_rename.py
-  integrated-native-validation:
-    needs: validate
-    if: github.ref == 'refs/heads/development/v0.0.0.9' && github.event.before == '0af1359131119b16bd2ddfc1a486fdf48efb2f41' && github.run_attempt == 1
-    permissions:
-      contents: write
-      actions: read
-      pull-requests: read
-      deployments: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: arch-dedicated-native-rename-validation
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Verify exact candidate
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: One-time actual product self-adoption and integrated native validation
-        env:
-          ARCH_TOKEN: ${{ github.token }}
-        run: python3 tools/validate_integrated_native.py
+      - name: Read-only source installation and terminal native receipt readback
+        if: github.ref == 'refs/heads/development/v0.0.0.9'
+        run: python3 tools/verify_source_install.py
