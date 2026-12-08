@@ -64,12 +64,15 @@
     },
     {
       "activity": "Unknown",
-      "attention": [],
+      "attention": [
+        "native_rename_reconciliation_required",
+        "presence_unresolved"
+      ],
       "bound_default_name": false,
       "classification_provenance": "recorded_not_authenticated",
       "completion": "Unknown",
       "context_status": "not_recorded",
-      "current_presence": "present",
+      "current_presence": "unresolved",
       "default_branch": false,
       "disposition": "Unknown",
       "first_seen": "2026-12-08T22:49:48.145770+00:00",
@@ -106,6 +109,7 @@
       "observation_recorded_at": "2026-12-08T22:49:48.145770+00:00",
       "observation_source": "github:rest",
       "observed_activity": null,
+      "pending_operation_path": "operations/requests/op_892a3f96953d492cb5433abca71b6bc4.json",
       "possible_predecessors": [],
       "presence": "present",
       "previous_names": [],
@@ -1055,16 +1059,16 @@
       "tip": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
     }
   ],
-  "canonical_digest": "9ab94bcbbe794237094793f49f8d46a340469e1b2fc3f6c0112d3153c0af257b",
+  "canonical_digest": "c2ffaab2d1b9235d29e1ddf98e1da209b6c9726124246f72a378a41e89ee84dc",
   "counts": {
     "absent": 0,
-    "present": 17,
+    "present": 16,
     "total": 17,
-    "unresolved": 0
+    "unresolved": 1
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-08T22:49:48.438404+00:00",
+  "generated_at": "2026-12-08T22:50:00.591715+00:00",
   "last_observed_at": "2026-12-08T22:49:48.145770+00:00",
   "last_successful_observation_at": "2026-12-08T22:49:48.145770+00:00",
   "last_successful_observation_id": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
@@ -1092,7 +1096,7 @@
   "observation_source": "github:rest",
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "ad0ab016d952fc55cb8187028174392c5dc23830",
+  "source_head": "379fdc26d71def8283a8562dc41310185a648ca8",
   "stale_after_seconds": 604800,
   "view_version": 1
 }

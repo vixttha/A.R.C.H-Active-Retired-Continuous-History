@@ -1,0 +1,112 @@
+{
+  "actor": "github-actions:arch-integrated-native-validation",
+  "authority_reference": "owner-approved exact dedicated validation operation; verified owner-triggered GitHub Actions run 48180308957/1",
+  "authorization": "Owner-approved canonical self-installation and dedicated live native rename validation; one attempt; preserve all other refs",
+  "branch_id": "br_d92c45d7496f45cbbffd9e5382b7bdd2",
+  "coverage": "complete",
+  "dependency_review": [
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; branch_relationships",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; configuration",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; deployment",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; documentation",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; open_pull_requests",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; provider_side_effects",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; scripts",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; unmerged_work",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    },
+    {
+      "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; workflow_automation",
+      "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+    }
+  ],
+  "destination": "arch-validation/native-integrated-v0.0.0.9",
+  "expected_head": "379fdc26d71def8283a8562dc41310185a648ca8",
+  "expected_side_effects": [
+    "old web URLs may redirect",
+    "old Git fetch and raw URLs may stop working",
+    "open PR head may close or base may update",
+    "branch protection and rules require review",
+    "Actions references and external consumers may break"
+  ],
+  "expected_tip": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+  "expected_tree": "c842e9c3d6771d0da01e99e8e3f650fcaef5272a",
+  "id": "op_892a3f96953d492cb5433abca71b6bc4",
+  "kind": "rename",
+  "name": "arch-validation/native-after-v0.0.0.9",
+  "preflight": "passed",
+  "preflight_observation_id": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
+  "preservation_plan": "one native provider rename; preserve exact tip/tree and all other refs; no retry",
+  "reason": "dedicated owner-approved integration test; external consumer coverage not exhaustive",
+  "record_type": "request",
+  "recorded_at": "2026-12-08T22:49:59.506997+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "review": {
+    "checks": {
+      "branch_relationships": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; branch_relationships"
+      },
+      "configuration": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; configuration"
+      },
+      "deployment": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; deployment"
+      },
+      "documentation": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; documentation"
+      },
+      "open_pull_requests": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; open_pull_requests"
+      },
+      "provider_side_effects": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; provider_side_effects"
+      },
+      "scripts": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; scripts"
+      },
+      "unmerged_work": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; unmerged_work"
+      },
+      "workflow_automation": {
+        "outcome": "clear",
+        "reference": "dedicated test ref; actual provider preflight and scoped literal scan; run 48180308957; workflow_automation"
+      }
+    },
+    "coverage": "complete",
+    "limitations": [],
+    "recorded_at": "2026-12-08T22:49:59.506993+00:00",
+    "tip": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+    "tree": "c842e9c3d6771d0da01e99e8e3f650fcaef5272a"
+  },
+  "schema_version": 1
+}

@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: ad0ab016d952fc55cb8187028174392c5dc23830
+Source head: 379fdc26d71def8283a8562dc41310185a648ca8
 
-Generated: 2026&#45;12&#45;08T22&#58;49&#58;48&#46;438404&#43;00&#58;00
+Generated: 2026&#45;12&#45;08T22&#58;50&#58;00&#46;591715&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -30,8 +30,8 @@ None recorded.
 
 - [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present
   - Uncertainty: membership_not_evidenced
-- [arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) — Unresolved; recorded membership Unresolved; Unknown; present
-  - Uncertainty: membership_not_evidenced
+- [arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) — Unresolved; recorded membership Unresolved; Unknown; unresolved
+  - Uncertainty: membership_not_evidenced, native_rename_reconciliation_required
 - [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) — Unresolved; recorded membership Unresolved; Unknown; present
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;2](../branches/records/br_80efc0c96bb444f29ff02a5519f7949a.json) — Unresolved; recorded membership Unresolved; Unknown; present

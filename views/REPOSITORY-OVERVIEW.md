@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: ad0ab016d952fc55cb8187028174392c5dc23830
+Source head: 379fdc26d71def8283a8562dc41310185a648ca8
 
-Generated: 2026&#45;12&#45;08T22&#58;49&#58;48&#46;438404&#43;00&#58;00
+Generated: 2026&#45;12&#45;08T22&#58;50&#58;00&#46;591715&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -20,7 +20,7 @@ Last complete observation: 2026&#45;12&#45;08T22&#58;49&#58;48&#46;145770&#43;00
 
 Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.
 
-Known identities: 17 | Present: 17 | Absent: 0 | Unresolved: 0
+Known identities: 17 | Present: 16 | Absent: 0 | Unresolved: 1
 
 [Latest observation receipt](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json)
 
@@ -31,6 +31,8 @@ Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
 Metadata: activity&#58; not&#95;requested&#44; integration&#58; not&#95;requested&#44; release&#58; not&#95;requested
 
+Native rename reconciliation pending. Ordinary observation publication is suspended to preserve identity; last recorded facts are not current confirmation.
+
 ## Inventory
 
 Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.
@@ -38,7 +40,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 | Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |
 | --- | --- | --- | --- | --- |
 | [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) (canonical system branch) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json) · tip ad0ab016d952fc55cb8187028174392c5dc23830 · [discovered](../history/events/evt_fffe64a994e544528aa6174214a12e1b.json) · 1 event(s) |
-| [arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json) · tip c963f7633caa55d5dad068ba03fa05c1bb36e867 · [discovered](../history/events/evt_d9e20f6804e24adf907197946f318807.json) · 1 event(s) |
+| [arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) | unresolved / fresh / identity observed / native_rename_reconciliation_required, presence_unresolved | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json) · tip c963f7633caa55d5dad068ba03fa05c1bb36e867 · [discovered](../history/events/evt_d9e20f6804e24adf907197946f318807.json) · 1 event(s) · [Unresolved rename](../operations/requests/op_892a3f96953d492cb5433abca71b6bc4.json) |
 | [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json) · tip c6f57e665445f9324ffa031ac5faef495fd64816 · [discovered](../history/events/evt_592ad220ea9443d48785b0a77fb6d23d.json) · 1 event(s) |
 | [development&#47;v0&#46;0&#46;0&#46;2](../branches/records/br_80efc0c96bb444f29ff02a5519f7949a.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json) · tip 947e9329887fcd5b89d624236673fadc7badb849 · [discovered](../history/events/evt_3a9ee5e17f46481382038f348dd28ab8.json) · 1 event(s) |
 | [development&#47;v0&#46;0&#46;0&#46;3](../branches/records/br_ff90ebc9a9a94ca4bbb143e1bf2e993f.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_e3eb3994e91a404ba6872f06ac8a4a1d.json) · tip 08f104b5fe0f428e3fb04e2dc9643bf05fd22083 · [discovered](../history/events/evt_19145206f6e04c71bcc0dbcf781cd156.json) · 1 event(s) |
