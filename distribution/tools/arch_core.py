@@ -541,6 +541,42 @@ def verify_library_view(state, source_head, generated_at, stored, stale_after_se
     except (TypeError, ValueError):
         return False
 
+
+def check_library_views(state, source_head, as_of, stored_index, stored_markdown,
+                        stale_after_seconds=604800):
+    """Verify both projections and separately assess observation age at as_of.
+
+    source_head identifies the independently pinned generation input, not the
+    containing output commit. The caller verifies that relationship separately.
+    """
+    current = repository_library(state, source_head, as_of, stale_after_seconds)
+    result = {"integrity": "invalid", "coverage": current["coverage"],
+              "freshness": current["freshness"], "regeneration_required": True}
+    if stored_index is None or stored_markdown is None:
+        result["integrity"] = "missing"
+        return result
+    if type(stored_index) is not dict or type(stored_markdown) is not str:
+        return result
+    try:
+        stored_time = stored_index.get("generated_at")
+        if instant(stored_time) > instant(as_of):
+            return result
+        if stored_index.get("source_head") != source_head or stored_index.get("canonical_digest") != current["canonical_digest"]:
+            result["integrity"] = "outdated"
+            return result
+        expected = repository_library(state, source_head, stored_time, stale_after_seconds)
+        if json_text(stored_index) != json_text(expected) or stored_markdown != render_repository_library(expected):
+            return result
+    except (TypeError, ValueError, OverflowError):
+        return result
+    result["integrity"] = "valid"
+    # Refresh only if the time-sensitive labels have changed, not just because
+    # the evaluation timestamp differs. Regeneration never refreshes evidence.
+    by_id = {row["id"]: row for row in expected["branches"]}
+    result["regeneration_required"] = (expected["freshness"] != current["freshness"] or
+        any(row["freshness"] != by_id[row["id"]]["freshness"] for row in current["branches"]))
+    return result
+
 def render_repository_library(index):
     lines = ["# Repository Branch Library", "",
              "Derived navigation only. Canonical records remain authoritative.", "",

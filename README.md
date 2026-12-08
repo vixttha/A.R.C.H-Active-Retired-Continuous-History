@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: pre-release development.** The requirements and first architecture revision are documented, and an initial record/observation/view core is in development. An installable consumer product and live adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
+**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.3 development candidate includes strict canonical record validation, isolated Git persistence and a searchable, evidence-linked Repository Branch Library. An installable consumer product and live adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -52,7 +52,7 @@ The architecture proposes this sequence:
 | Understand the current project operating contract | [A.R.C.H project instructions](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cecf7b1751e044a498661575334f11a48f32d67b/projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md) |
 | Check distribution availability | [Releases](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/releases) |
 
-For now, the first useful action is to inspect the architecture and requirements at the linked revisions. Adoption and product verification must wait for a qualified distribution.
+For now, inspect the architecture and requirements, or read the [Library helper guide](distribution/tools/README.md) for the current candidate's read-only interface. Adoption and product verification must wait for a qualified distribution.
 
 ## Preservation and authority
 
@@ -75,12 +75,12 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Repository record still pending reconciliation |
-| Product implementation | Initial record/observation/view helper candidate; full product unfinished |
+| Product implementation | v0.0.0.3 Library candidate; workspace decision workflows and full product unfinished |
 | Full product acceptance tests | Not run |
 | Clean consumer adoption | Not run |
 | Product release | Not published |
 
-The next work is to reconcile architecture approval, define a bounded implementation plan, build the product, and validate its installation and preservation behavior in a clean consumer repository before release.
+The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The next planned checkpoint is Workspace Branch Coordination (v0.0.0.4). Live installation, full acceptance and release remain separate gates.
 
 ## License and reuse
 

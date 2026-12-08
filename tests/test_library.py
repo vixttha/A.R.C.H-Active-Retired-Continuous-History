@@ -118,6 +118,22 @@ class LibraryTests(unittest.TestCase):
         self.assertFalse(core.verify_library_view(self.third, A, "2026-12-16T00:00:00Z", index))
         self.assertEqual(core.repository_library(self.third, A, T4), index)
 
+    def test_saved_views_integrity_separate_from_observation_freshness(self):
+        files = core.prepare_files(self.first, A, T1)
+        index = json.loads(files["views/branch-index.json"])
+        markdown = files["views/REPOSITORY-OVERVIEW.md"]
+        result = core.check_library_views(self.first, A, T2, index, markdown)
+        self.assertEqual(result, {"integrity": "valid", "coverage": "complete", "freshness": "fresh", "regeneration_required": False})
+        stale = core.check_library_views(self.first, A, "2026-12-16T00:00:00Z", index, markdown)
+        self.assertEqual(stale["integrity"], "valid")
+        self.assertEqual(stale["freshness"], "stale")
+        self.assertTrue(stale["regeneration_required"])
+        self.assertEqual(core.check_library_views(self.second, A, T2, index, markdown)["integrity"], "outdated")
+        self.assertEqual(core.check_library_views(self.first, A, T2, index, markdown + "tampered")["integrity"], "invalid")
+        self.assertEqual(core.check_library_views(self.first, A, T2, None, markdown)["integrity"], "missing")
+        self.assertEqual(core.check_library_views(self.first, A, T2, {**index, "generated_at": "bad"}, markdown)["integrity"], "invalid")
+        self.assertEqual(core.check_library_views(self.first, A, T2, {**index, "counts": {"total": True}}, markdown)["integrity"], "invalid")
+
     def test_render_links_and_untrusted_names(self):
         state = observe(self.initial, {"main": A, "A.R.C.H": A, "x/<tag>|bad": B}, T1)
         before = copy.deepcopy(state)
