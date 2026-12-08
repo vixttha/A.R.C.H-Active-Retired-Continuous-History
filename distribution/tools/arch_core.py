@@ -424,6 +424,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     require(at >= instant(manifest["installed_at"]), "view predates installation")
     require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
+    require(all(at >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "view predates workspace history")
     by_branch = {}
     for path, event in entries(state, "history/events/"):
         by_branch.setdefault(event["branch_id"], []).append((path, event))
@@ -681,7 +682,7 @@ def validate_workspace_records(state, records, scopes):
             require(relation["branch_id"] in records and relation["branch_id"] != scope["branch_id"], "invalid workspace relationship")
             _check_evidence([relation["evidence"]], when, scope["head"])
     previous = {}
-    last_current = {}
+    outstanding_scopes = {}
     memberships = sorted((r for _, r in entries(state, "workspace/memberships/")),
                          key=lambda r: (instant(r["recorded_at"]), r["id"]))
     for member in memberships:
@@ -702,12 +703,11 @@ def validate_workspace_records(state, records, scopes):
                               "Not Participating": ("released", "withdrawn", "excluded")}[member["state"]], "decision basis conflicts with membership")
             if member["state"] == "Participating":
                 require(any(s["release_condition"] in ("Unreleased", "Mixed") for s in selected), "participation requires evidenced unreleased scope")
-            outstanding = last_current.get(branch["id"])
+            outstanding = outstanding_scopes.get(branch["id"], {})
             if basis == "released":
                 require(bool(selected) and all(s["release_condition"] == "Released" for s in selected), "release closure requires released scopes")
                 if outstanding:
-                    former = [scopes[sid] for sid in outstanding["scope_ids"] if scopes[sid]["release_condition"] != "Released"]
-                    require(all(any((s["base"], s["head"]) == (p["base"], p["head"]) for s in selected) for p in former),
+                    require(all(any((s["base"], s["head"]) == key for s in selected) for key in outstanding),
                             "release closure leaves prior scope unreconciled")
             if basis == "excluded":
                 require(outstanding is None, "participating work requires release or explicit withdrawal")
@@ -715,9 +715,16 @@ def validate_workspace_records(state, records, scopes):
         else:
             require(old is None or not _extended(old, WORKSPACE_DECISION_FIELDS), "legacy decision cannot supersede evidenced decision")
         if member["state"] == "Participating":
-            last_current[branch["id"]] = member
+            outstanding = outstanding_scopes.setdefault(branch["id"], {})
+            for sid in member["scope_ids"]:
+                scope = scopes[sid]
+                key = (scope["base"], scope["head"])
+                if scope["release_condition"] == "Released" and _extended(scope, WORK_SCOPE_FIELDS):
+                    outstanding.pop(key, None)
+                elif scope["release_condition"] != "Released":
+                    outstanding[key] = sid
         elif member["state"] == "Not Participating":
-            last_current.pop(branch["id"], None)
+            outstanding_scopes.pop(branch["id"], None)
         previous[branch["id"]] = member
 
 
@@ -918,6 +925,8 @@ def report_projection(state, generated_at):
             gaps.append("evidence_incomplete")
         if (instant(generated_at) - instant(p["submitted_at"])).total_seconds() >= 604800:
             gaps.append("report_stale")
+        if status == "accepted" and p["proposed_field"] in ("purpose", "activity", "completion") and row[p["proposed_field"]] != p["proposed_value"]:
+            gaps.append("accepted_classification_changed")
         if status in ("pending", "unresolved", "accepted") and p["proposed_field"] in ("purpose", "activity", "completion", "membership"):
             others = [q for q in proposals.values() if q["id"] != p["id"] and
                       (q["branch_id"], q["expected_tip"], q["proposed_field"]) ==

@@ -172,6 +172,20 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(superseded["reports/proposals/" + review_id + ".json"], accepted["reports/proposals/" + review_id + ".json"])
         self.assertEqual({c["effective_status"] for c in core.inspect_library_record(superseded, A, "2026-12-08T00:06:00Z", self.bid)["reports"]}, {"superseded", "pending"})
 
+    def test_accepted_report_not_current_after_authoritative_change(self):
+        first = self.submit()
+        rid = latest_report(first, self.state)
+        decided = core.prepare_lifecycle_decision(first, **lifecycle(first, self.bid))
+        ep = next(p for p in decided if p.startswith("history/") and p not in first)
+        accepted = core.prepare_report_review(decided, **report_review(decided, self.bid, rid, review_status="accepted", decision_path=ep))
+        changed = core.prepare_lifecycle_decision(accepted, **lifecycle(accepted, self.bid,
+                    expected_previous=decided[ep]["id"], changes={"activity":"Blocked"}, recorded_at=T5))
+        claim = core.inspect_library_record(changed, A, T5, self.bid)["reports"][0]
+        self.assertEqual(claim["recorded_status"], "accepted")
+        self.assertEqual(claim["effective_status"], "unresolved")
+        self.assertIn("accepted_classification_changed", claim["uncertainty"])
+        self.assertEqual(changed[self.path]["activity"], "Blocked")
+
     def test_multiple_blockers_are_not_mutually_exclusive(self):
         first = self.submit(proposed_field="blocker", proposed_value="missing dependency")
         second = self.submit(first, proposed_field="blocker", proposed_value="awaiting review", recorded_at=T3)

@@ -175,6 +175,24 @@ class WorkspaceTests(unittest.TestCase):
                                scopes=[scope(release="Released"), scope(head=C, base=B, release="Released")])
         self.assertEqual(core.workspace_view(released, A, T4)["counts"]["not_participating"], 1)
 
+    def test_participating_update_cannot_drop_outstanding_scopes(self):
+        first = self.decide(scopes=[scope(), scope(head=C, base=B)])
+        prior = core.latest_memberships(first)[self.bid]["id"]
+        updated = self.decide(first, scopes=[scope()], expected_previous=prior, recorded_at=T3)
+        latest = core.latest_memberships(updated)[self.bid]["id"]
+        with self.assertRaises(ValueError):
+            self.decide(updated, membership="Not Participating", basis="released", scopes=[scope(release="Released")],
+                        expected_previous=latest, recorded_at=T4)
+        closed = self.decide(updated, membership="Not Participating", basis="released",
+                       scopes=[scope(release="Released"), scope(head=C, base=B, release="Released")],
+                       expected_previous=latest, recorded_at=T4)
+        self.assertEqual(core.workspace_view(closed, A, T4)["counts"]["not_participating"], 1)
+
+    def test_view_cannot_include_future_workspace_decision(self):
+        state = self.decide()
+        with self.assertRaises(ValueError):
+            core.repository_library(state, A, T1)
+
     def test_workspace_saved_view_verification(self):
         state = self.decide()
         files = core.prepare_files(state, A, T2)
