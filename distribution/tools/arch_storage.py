@@ -808,3 +808,49 @@ def collect_bare_observation(store, *, provider_id, repository, expected_head, i
             permission_scope="authorized_visible", reference="isolated bare Git heads",
             activity=activity, activity_coverage=("not_requested" if not include_activity else
                         "complete" if len(activity) == len(before["refs"]) else "partial"))
+
+
+def publish_rename_record(store, *, result=False, verifier, **request):
+    """Persist a rename request or reconcile an externally executed native rename.
+
+    This helper performs no rename itself. In isolated Git only, independently
+    check the actual inventory/tree and preserve all unrelated canonical bytes.
+    """
+    core.require(isinstance(store,BareGitStore) and type(result) is bool,"invalid rename publisher")
+    expected=request["expected_head"]
+    core.require(store.head()==expected,"stale canonical head")
+    original=store.tree(expected)
+    state=load_tree(original)
+    before=inventory_heads(store)
+    m=_bind_installed(state,before,request["provider_id"],request["repository"])
+    if result:
+        core.require(request["native_method"]=="git:branch-m","isolated store cannot attest GitHub native rename")
+        q=state.get("operations/requests/"+str(request["request_id"])+".json")
+        core.require(q is not None,"unknown operation request")
+        snapshot=request["snapshot"]
+        if snapshot.get("coverage")=="complete":
+            core.require(snapshot.get("refs")==before["refs"],"readback differs from actual refs")
+            name=q["destination"] if q["destination"] in before["refs"] else q["name"]
+            tip=before["refs"].get(name)
+            tree=store.git("rev-parse",tip+"^{tree}").decode().strip() if tip else None
+            core.require(request["new_tree"]==tree,"actual readback tree mismatch")
+        updated=core.prepare_rename_result(state,verifier=verifier,**request)
+    else:
+        updated=core.prepare_rename_request(state,verifier=verifier,**request)
+        q=next(v for p,v in updated.items() if p not in state and p.startswith("operations/requests/"))
+        obs=state["observations/runs/"+q["preflight_observation_id"]+".json"]
+        core.require(before["refs"]=={**obs["refs"],"A.R.C.H":expected},"preflight inventory drift")
+        _lifecycle_ref_readback(store,q["name"],q["expected_tip"],q["expected_tree"])
+    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,request["recorded_at"])}
+    for p in state:
+        if updated.get(p)==state[p]:
+            files[p]=original[p]
+    load_tree(files)
+    candidate=store.create(files,expected)
+    core.require(store.tree(candidate)==files,"candidate tree mismatch")
+    _adoption_transaction(store,before,candidate,expected)
+    _adoption_readback(store,before,candidate,files)
+    prefix="operations/receipts/" if result else "operations/requests/"
+    path=next(p for p in updated if p not in state and p.startswith(prefix))
+    return {"candidate":candidate,"path":path,"record":updated[path],"publication":"verified",
+            "provider_execution_performed":False}

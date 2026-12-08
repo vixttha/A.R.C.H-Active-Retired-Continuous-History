@@ -1369,7 +1369,9 @@ def validate_operations(state, records, observations):
     m = state["manifest.json"]
     requests = {v["id"]:v for _,v in entries(state,"operations/requests/")}
     results = {}
-    rename_events = {e["operation_receipt_id"]:e for _,e in entries(state,"history/events/") if e["kind"]=="renamed"}
+    events = [e for _,e in entries(state,"history/events/") if e["kind"]=="renamed"]
+    rename_events = {e["operation_receipt_id"]:e for e in events}
+    require(len(rename_events)==len(events), "duplicate rename receipt event")
     for q in requests.values():
         _operation_common(q)
         require(q["record_type"]=="request" and q["branch_id"] in records, "invalid operation request")
@@ -1401,6 +1403,8 @@ def validate_operations(state, records, observations):
             require(obs is not None and obs["coverage"]=="complete" and obs["expected_head"]==p["expected_head"]
                     and obs["recorded_at"]==p["recorded_at"] and obs["refs"]==_rename_expected_refs(q,observations[q["preflight_observation_id"]],p["expected_head"]),
                     "rename post-operation inventory mismatch")
+            require((p["native_method"]=="git:branch-m" and obs["source"]=="git:bare") or
+                    (p["native_method"]=="github:branch-rename" and obs["source"]=="github:rest"), "native evidence transport mismatch")
             e = rename_events.pop(p["id"],None)
             require(e is not None and e["branch_id"]==q["branch_id"] and e["observation_id"]==obs["id"]
                     and e["before"]=={"name":q["name"],"tip":q["expected_tip"],"presence":"present"}
@@ -1460,10 +1464,11 @@ def prepare_rename_result(state, *, provider_id, repository, expected_head, requ
     before=state["observations/runs/"+q["preflight_observation_id"]+".json"]
     latest=max((v for _,v in entries(state,"observations/runs/")),key=lambda v:instant(v["recorded_at"]))
     refs=snapshot.get("refs",{})
-    require(type(refs) is dict,"invalid readback refs")
+    require(type(refs) is dict and all(branch_name(n)==n and sha(t) for n,t in refs.items()),"invalid readback refs")
+    require(native_method in ("github:branch-rename","git:branch-m") and provider_outcome in ("succeeded","failed","unknown"), "invalid native outcome claim")
     complete=snapshot.get("coverage")=="complete" and not snapshot.get("limitations") and type(snapshot.get("pages")) is int and snapshot["pages"]>0
     verified=(provider_outcome=="succeeded" and complete and latest["id"]==before["id"]
-              and row["name"]==q["name"] and row["tip"]==q["expected_tip"]
+              and row["name"]==q["name"] and row["tip"]==q["expected_tip"] and row["presence"]=="present"
               and refs==_rename_expected_refs(q,before,expected_head) and new_tree==q["expected_tree"]
               and side_effects_verified and _nonblank(native_reference) and bool(readback))
     # A failed provider response alone is not proof that no change happened.
@@ -1480,6 +1485,8 @@ def prepare_rename_result(state, *, provider_id, repository, expected_head, requ
        authorization=q["authorization"],expected_head=expected_head,branch_id=q["branch_id"],expected_tip=q["expected_tip"],
        recorded_at=recorded_at,payload={"receipt":{k:v for k,v in p.items() if k not in ("id","authority_reference")},"snapshot":snapshot})
     if verified:
+        require((native_method=="git:branch-m" and snapshot.get("source")=="git:bare") or
+                (native_method=="github:branch-rename" and snapshot.get("source")=="github:rest"), "native evidence transport mismatch")
         return prepare_observation(state,snapshot,provider_id,expected_head,recorded_at,_rename_receipt=p)
     result["operations/receipts/"+p["id"]+".json"]=p
     validate(result)
