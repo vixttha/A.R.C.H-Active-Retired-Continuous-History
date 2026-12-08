@@ -4,4 +4,4 @@ Resolve the repository and exact A.R.C.H head before reading records. Read manif
 
 Reader access does not authorize a report, accepted decision or provider operation. Preserve unknown states, append observation history, distinguish observed and accepted state, and do not infer workspace membership. Do not delete, force-update, rename, merge, or release branches through this candidate. Host instructions, actual permissions and owner authorization govern every action. Never store credentials or private information in public records.
 
-This is a development template, not an installed instance. The available helper prepares candidate content only. No publication or installation is implied.
+An uninitialized source template is not an installed instance. The available helper prepares candidate content only; installation requires independently verified manifest, repository identity and ref readback. No publication or installation is implied by the presence of this file.
