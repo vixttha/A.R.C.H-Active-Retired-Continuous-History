@@ -1,4 +1,4 @@
-"""Internal observation and workspace-decision publisher for an explicitly authorized bare Git store.
+"""Internal observation, workspace and lifecycle metadata publisher for an explicitly authorized bare Git store.
 
 No network, GitHub write, installation, force-push or lifecycle operation.
 An approval reference records a caller claim; it does not authenticate authority.
@@ -161,3 +161,73 @@ def publish_workspace_decision(store, **decision):
     return {"status": "verified", "previous_head": expected_head, "candidate": candidate,
             "membership_path": next(p for p in additions if p.startswith("workspace/memberships/")),
             "authorization": decision["authorization"]}
+
+
+def _lifecycle_ref_readback(store, name, tip, tree):
+    core.branch_name(name)
+    ref = "refs/heads/" + name
+    try:
+        store.git("symbolic-ref", "--quiet", ref)
+    except subprocess.CalledProcessError as error:
+        core.require(error.returncode == 1, "target ref identity unavailable")
+    else:
+        raise ValueError("target ref must not be symbolic")
+    core.require(store.git("show-ref", "--verify", "--hash", ref).decode("ascii").strip() == tip,
+                 "target tip changed")
+    core.require(store.git("rev-parse", tip + "^{tree}").decode("ascii").strip() == tree,
+                 "target tree mismatch")
+
+def publish_lifecycle_decision(store, **decision):
+    """Record one independently authorized lifecycle decision in an isolated bare Git store.
+
+    No project ref is changed. Readback is required, and a concurrent project
+    ref change makes the outcome unresolved rather than authorizing a retry.
+    """
+    core.require(isinstance(store, BareGitStore), "unsupported store")
+    expected = decision.get("expected_head")
+    core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
+    original = store.tree(expected)
+    state = load_tree(original)
+    manifest = state["manifest.json"]
+    core.require(store.default_ref() == "refs/heads/" + manifest["default_branch"], "default ref binding mismatch")
+    bid = decision.get("branch_id")
+    core.require(core.ident(bid, "br"), "invalid branch ID")
+    path = "branches/records/" + bid + ".json"
+    core.require(path in state, "unknown branch")
+    record = state[path]
+    tip, tree = decision.get("expected_tip"), decision.get("expected_tree")
+    core.require(core.sha(tip) and core.sha(tree), "invalid target revisions")
+    # System branch metadata changes would move its own tip during publication.
+    core.require(not record["system_branch"], "canonical system branch excluded from lifecycle publisher")
+    _lifecycle_ref_readback(store, record["name"], tip, tree)
+    updated = core.prepare_lifecycle_decision(state, **decision)
+    additions = set(updated) - set(state)
+    core.require(all(updated.get(p) == v for p,v in state.items() if p != path),
+                 "unexpected canonical changes")
+    core.require(all(updated[path][k] == v for k,v in record.items() if k not in core.CLASSIFICATION_FIELDS),
+                 "observed branch facts changed")
+    core.require(sum(p.startswith("history/events/") for p in additions) == 1
+                 and sum(p.startswith("workspace/memberships/") for p in additions) == (1 if decision["kind"] == "retirement" else 0)
+                 and all(p.startswith(("history/events/", "workspace/memberships/")) for p in additions),
+                 "unexpected lifecycle additions")
+    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
+             **core.prepare_files(updated, expected, decision["recorded_at"])}
+    for p, v in state.items():
+        if updated[p] == v:
+            files[p] = original[p]
+    load_tree(files)
+    candidate = store.create(files, expected)
+    core.require(store.tree(candidate) == files, "candidate tree mismatch")
+    _lifecycle_ref_readback(store, record["name"], tip, tree)
+    try:
+        store.compare_and_swap(expected, candidate)
+    except subprocess.CalledProcessError as error:
+        raise ValueError("publication rejected; read back and reconcile") from error
+    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
+    try:
+        _lifecycle_ref_readback(store, record["name"], tip, tree)
+    except (ValueError, subprocess.CalledProcessError) as error:
+        raise ValueError("publication outcome unresolved: target changed; reconcile without retry") from error
+    return {"status": "verified", "previous_head": expected, "candidate": candidate,
+            "event_path": next(p for p in additions if p.startswith("history/events/")),
+            "preserved_tip": tip, "preserved_tree": tree, "authorization": decision["authorization"]}

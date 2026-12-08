@@ -15,3 +15,7 @@ Open [Repository Branch Library](views/REPOSITORY-OVERVIEW.md) or [branch index]
 ## Workspace Branch Coordination — v0.0.0.4 candidate
 
 Open [Workspace](views/WORKSPACE.md) or [workspace index](views/workspace-index.json) in an initialized instance. Membership records are append-only, and exact work scopes distinguish integration from release. Effective membership becomes unresolved when current evidence is insufficient. Recorded blockers and relationships are advisory claims, not authenticated dependency scans. No task assignment, agent orchestration, lifecycle or release operation is implied. See tools/README.md for the internal interface.
+
+## Lifecycle and historical intelligence — v0.0.0.5
+
+Independent purpose, disposition, historical role, work activity, completion, integration and restriction decisions are recorded in append-only history. Retirement retains the original branch and exact reviewed tip/tree, records dependency-review claims and explicitly withdraws workspace membership. Reinstatement links to the retirement and does not grant participation. Frozen and read-only are labels, not provider enforcement. Historical search includes recorded decision reasons and lessons. Native rename is not implemented; no deletion, automatic prefixing, merge or release is supported. Prefixes such as retired/, legacy/ and historical/ are optional examples, not selected conventions; temporary conditions never trigger renaming. No recorded SHA guarantees a recoverable source object.

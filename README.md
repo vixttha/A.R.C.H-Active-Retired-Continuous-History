@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.4 development candidate adds Workspace Branch Coordination to the validated record and Library foundation. An installable consumer product and live adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
+**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.5 development candidate adds append-only lifecycle decisions and historical context to the Library and Workspace foundation. An installable consumer product and live adopter tests are not yet available. The intended first functional version is v0.0.1; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -75,12 +75,12 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Repository record still pending reconciliation |
-| Product implementation | v0.0.0.4 Library and Workspace candidate; full lifecycle and reporting workflows unfinished |
+| Product implementation | v0.0.0.5 lifecycle metadata candidate; native rename and reporting workflows unfinished |
 | Full product acceptance tests | Not run |
 | Clean consumer adoption | Not run |
 | Product release | Not published |
 
-The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The next planned checkpoint is Lifecycle Management & Historical Intelligence (v0.0.0.5). Live installation, full acceptance and release remain separate gates.
+The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The next planned checkpoint is Reporting, Authority & Dependency Analysis (v0.0.0.6). Live installation, full acceptance and release remain separate gates.
 
 ## License and reuse
 
