@@ -26,6 +26,9 @@ class Fixture:
         self.calls=[]
         self.release=True
         self.fail_branches=False
+        self.protected=False
+        self.rules=[]
+        self.deployments=[]
         self.partial=False
     def __call__(self,path):
         self.calls.append(path)
@@ -44,8 +47,15 @@ class Fixture:
                     return items[:2],'<https://api.github.com/fixture?page=2>; rel="next"'
                 raise ValueError("fixture page failed")
             return items,""
+        if suffix.startswith("/branches/"):
+            name=suffix.removeprefix("/branches/")
+            return {"name":name,"commit":{"sha":self.refs[name]},"protected":self.protected},""
+        if suffix.startswith("/rules/branches/"):
+            return self.rules,""
+        if suffix=="/deployments":
+            return self.deployments,""
         if suffix.startswith("/git/commits/"):
-            return {"sha":suffix.rsplit("/",1)[1],"committer":{"date":T0}},""
+            return {"sha":suffix.rsplit("/",1)[1],"committer":{"date":T0},"tree":{"sha":D}},""
         if suffix=="/pulls":
             return [{"number":7,"state":"open","base":{"ref":"work","repo":{"id":42}},
                      "head":{"ref":"work","repo":{"id":99}}}],""
@@ -125,6 +135,30 @@ class ProviderTests(unittest.TestCase):
         empty=self.client.collect_observation_with_scopes(state,expected_head=A,scope_ids=[sid],integration_names=["main"])
         self.assertEqual(empty["provenance"]["work_scopes"][0]["releases"],[])
         self.assertEqual(empty["provenance"]["work_scopes"][0]["interpretation"],"current_provider_evidence_not_release_decision")
+
+    def test_provider_rename_preflight_discloses_pr_and_rules_effects(self):
+        risk=self.client.inspect_rename_risk(expected_head=A,name="work",tip=B,tree=D,destination="retired/work")
+        self.assertFalse(risk["execution_authorized"])
+        self.assertEqual(risk["coverage"],"partial")
+        self.assertEqual(risk["affected_open_prs"],[{"number":7,"role":"base","expected_effect":"base ref may update"}])
+        self.assertIn("open pull request references source",risk["blockers"])
+        self.fx.protected=True
+        self.fx.rules=[{"type":"update"}]
+        self.fx.deployments=[{"id":8,"ref":"work","sha":B}]
+        risk=self.client.inspect_rename_risk(expected_head=A,name="work",tip=B,tree=D,destination="retired/work")
+        self.assertIn("source branch protected",risk["blockers"])
+        self.assertIn("active rules apply to destination",risk["blockers"])
+        self.assertIn("deployment references source",risk["blockers"])
+        self.assertFalse(risk["retirement_clearance"])
+
+    def test_provider_rename_preflight_rejects_protected_names_collision_and_drift(self):
+        for destination in ("main","A.R.C.H","other","work"):
+            with self.assertRaises(ValueError):
+                self.client.inspect_rename_risk(expected_head=A,name="work",tip=B,tree=D,destination=destination)
+        risk=self.client.inspect_rename_risk(expected_head=A,name="work",tip=B,tree=C,destination="retired/work")
+        self.assertIn("exact source tree not established",risk["blockers"])
+        with self.assertRaises(ValueError):
+            self.client.inspect_rename_risk(expected_head=A,name="work",tip=C,tree=D,destination="retired/work")
 
     def test_authenticated_verifier_intersects_host_and_owner_grant(self):
         with self.assertRaises(ValueError):

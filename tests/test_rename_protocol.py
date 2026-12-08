@@ -92,6 +92,18 @@ class RenameProtocolTests(unittest.TestCase):
         self.assertEqual(second["operations/receipts/"+previous["id"]+".json"],previous)
         self.assertEqual(second[self.path]["previous_names"],["work"])
 
+    def test_pending_rename_blocks_observation_and_exposes_unresolved_presence(self):
+        for refs in (self.refs,self.after):
+            with self.assertRaisesRegex(ValueError,"pending native rename"):
+                core.prepare_observation(self.requested,snap(refs),42,A,T3)
+        row=core.inspect_library_record(self.requested,A,T2,self.bid)
+        self.assertEqual(row["current_presence"],"unresolved")
+        self.assertIn("native_rename_reconciliation_required",row["attention"])
+        self.assertEqual(row["pending_operation_path"],"operations/requests/"+self.rid+".json")
+        failed=core.prepare_rename_result(self.requested,**result(self.rid,self.refs,provider_outcome="failed"))
+        self.assertEqual(core.pending_rename_requests(failed),[])
+        core.validate(core.prepare_observation(failed,snap(self.refs),42,A,T4))
+
     def test_failed_receipt_preserves_identity_and_no_replay(self):
         updated=core.prepare_rename_result(self.requested,**result(self.rid,self.refs,provider_outcome="failed"))
         receipt=next(v for _,v in core.entries(updated,"operations/receipts/"))
@@ -157,13 +169,22 @@ class NativeGitPersistenceTests(unittest.TestCase):
             q=storage.publish_rename_record(store,**request(state,bid,expected_head=head,expected_tip=main,expected_tree=tree,review=review(main,tree)))
             self.assertEqual(store.git("show-ref","--hash","refs/heads/work").decode().strip(),main)
             self.assertFalse(q["provider_execution_performed"])
-            # Native local Git rename; no create/delete substitute.
-            store.git("branch","-m","work","retired/work")
-            refs=storage.inventory_heads(store)["refs"]
-            p=storage.publish_rename_record(store,result=True,**result(q["record"]["id"],refs,expected_head=q["candidate"],new_tree=tree))
+            # Execute through the product's guarded operator. First simulate an
+            # unauthorized invocation; then validate the actual native dispatch.
+            with self.assertRaises(ValueError):
+                storage.execute_isolated_rename(store,expected_head=q["candidate"],request_id=q["record"]["id"],verifier=lambda _:False)
+            self.assertEqual(store.head(),q["candidate"])
+            p=storage.execute_isolated_rename(store,expected_head=q["candidate"],request_id=q["record"]["id"],verifier=grant)
+            self.assertTrue(p["provider_execution_performed"])
+            self.assertEqual(p["native_dispatch_outcome"],"succeeded")
+            with self.assertRaises(ValueError):
+                storage.execute_isolated_rename(store,expected_head=p["candidate"],request_id=q["record"]["id"],verifier=grant)
             self.assertEqual(p["record"]["outcome"],"verified")
             final=storage.load_tree(store.tree(p["candidate"]))
             self.assertEqual(final["branches/records/"+bid+".json"]["previous_names"],["work"])
+            receipts=sorted((v for _,v in core.entries(final,"operations/receipts/")),key=lambda v:core.instant(v["recorded_at"]))
+            self.assertEqual([v["outcome"] for v in receipts],["unresolved","verified"])
+            self.assertEqual(receipts[1]["previous_receipt_id"],receipts[0]["id"])
             self.assertEqual(storage.inventory_heads(store)["refs"],{"main":main,"retired/work":main,"A.R.C.H":p["candidate"]})
             self.assertEqual(store.default_ref(),"refs/heads/main")
 

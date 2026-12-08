@@ -1182,6 +1182,99 @@ class GitHubReadClient:
         p["completed_at"]=core.now()
         return snapshot
 
+    def inspect_rename_risk(self, *, expected_head, name, tip, tree, destination):
+        """Read-only provider preflight. Never returns an execution grant.
+
+        Inspect bounded visible evidence, including potential provider-managed
+        effects. Unseen cross-repository references, classic destination rules,
+        Actions consumers and a host-wide exclusion lease cannot be established
+        by these reads. An empty result is not exhaustive dependency clearance.
+        """
+        from urllib.parse import quote
+        core.require(core.sha(expected_head) and core.sha(tip) and core.sha(tree),"exact revisions required")
+        core.branch_name(name);core.branch_name(destination)
+        repo=self.identity()
+        snapshot=self.collect_observation(expected_head=expected_head)
+        core.require(snapshot["coverage"]=="complete" and snapshot["refs"].get(name)==tip,
+                     "rename inventory unavailable or changed")
+        refs=snapshot["refs"]
+        core._rename_names({"default_branch":repo["default_branch"]},name,destination,refs)
+        blockers=[]
+        limitations=["cross-repository references and external consumers not exhaustively visible",
+                     "classic destination protection and host-wide writer exclusion require independent verification",
+                     "GitHub native rename has no expected-tip compare-and-swap parameter"]
+        branch=None
+        try:
+            data,_=self._get("/branches/"+quote(name,safe=""))
+            core.require(data["name"]==name and data["commit"]["sha"]==tip and type(data["protected"]) is bool,
+                         "branch identity unavailable")
+            branch={"protected":data["protected"],"tip":tip}
+            if branch["protected"]:
+                blockers.append("source branch protected")
+        except (ValueError,TypeError,KeyError):
+            limitations.append("source protection unavailable")
+        try:
+            commit,_=self._get("/git/commits/"+tip)
+            core.require(commit["sha"]==tip and commit["tree"]["sha"]==tree,"source tree mismatch")
+        except (ValueError,TypeError,KeyError):
+            blockers.append("exact source tree not established")
+        rules={}
+        for n in (name,destination):
+            try:
+                items,link=self._get("/rules/branches/"+quote(n,safe=""))
+                core.require(type(items) is list and not link and all(type(x) is dict and core._nonblank(x.get("type")) for x in items),
+                             "active rule coverage unavailable")
+                rules[n]=sorted(x["type"] for x in items)
+                if rules[n]:
+                    blockers.append("active rules apply to "+("source" if n==name else "destination"))
+            except (ValueError,TypeError,KeyError):
+                rules[n]=None
+                limitations.append("active branch rules unavailable for "+("source" if n==name else "destination"))
+        prs=self.collect_open_prs(source_head=expected_head,tip=tip,branch_name=name)
+        affected=[]
+        for pr in prs["items"]:
+            for side in ("head","base"):
+                if pr[side+"_repository_id"]==self.provider_id and pr[side]==name:
+                    affected.append({"number":pr["number"],"role":side,
+                           "expected_effect":"open PR may close" if side=="head" else "base ref may update"})
+        if affected:
+            blockers.append("open pull request references source")
+        if prs["coverage"]!="complete":
+            limitations.append("open PR coverage incomplete")
+        try:
+            cmp=self.compare_exact(tip,refs[repo["default_branch"]])
+        except (ValueError,TypeError,KeyError):
+            cmp=None
+            limitations.append("default branch ancestry comparison unavailable")
+        if cmp is not None and cmp["relation"]!="base_ancestor_or_equal":
+            blockers.append("source ancestry in default branch not established")
+        def deployment(x):
+            core.require(type(x["id"]) is int and x["id"]>0 and type(x["ref"]) is str and core.sha(x["sha"]),"invalid deployment")
+            return {"id":x["id"],"ref":x["ref"],"sha":x["sha"]}
+        deployments,_,limits=self._page_items("/deployments",{"ref":name},deployment,lambda x:x["id"])
+        if deployments:
+            blockers.append("deployment references source")
+        if limits:
+            limitations.append("deployment coverage incomplete")
+        after=self.collect_observation(expected_head=expected_head)
+        core.require(after["coverage"]=="complete" and after["refs"]==refs and
+                     self.identity()["default_branch"]==repo["default_branch"],"provider inventory changed during preflight")
+        # Repeat PR evidence: a stable Git ref does not imply stable PR metadata.
+        again=self.collect_open_prs(source_head=expected_head,tip=tip,branch_name=name)
+        if again["coverage"]!=prs["coverage"] or sorted(again["items"],key=lambda x:x["number"])!=sorted(prs["items"],key=lambda x:x["number"]):
+            blockers.append("open PR metadata changed during preflight")
+        return {"repository":self.repository,"provider_id":self.provider_id,"expected_head":expected_head,
+                "name":name,"tip":tip,"tree":tree,"destination":destination,"recorded_at":core.now(),
+                "inventory_digest":core.library_digest(refs),"source_protection":branch,"active_rules":rules,
+                "affected_open_prs":affected,"pr_coverage":prs["coverage"],"default_comparison":cmp,
+                "deployment_references":deployments,"deployment_coverage":"partial" if limits else "complete",
+                "possible_effects":["old web URLs may redirect","old Git fetch and raw URLs may stop working",
+                                    "open PR head may close or base may update","branch protection and rules require review",
+                                    "Actions references and external consumers may break"],
+                "blockers":sorted(set(blockers)),"limitations":sorted(set(limitations)),
+                "coverage":"partial","execution_authorized":False,"retirement_clearance":False,
+                "status":"blocked" if blockers else "requires_independent_review"}
+
     def authority_verifier(self, approve):
         """Bind an exact approval to actual authenticated user/repository access.
 
