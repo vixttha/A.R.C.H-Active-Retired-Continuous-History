@@ -344,3 +344,29 @@ def collect_git_dependencies(store, state, *, source_head, branch_id, comparison
     return {"provider_id": m["provider_id"], "repository": m["repository"], "source_head": source_head,
             "tip": row["tip"], "comparison_head": comparison_head, "recorded_at": recorded_at,
             "unmerged_count": count, "matches": matches, "limitations": sorted(set(limitations))}
+
+
+def publish_authorized_decision(store, *, operation, verifier, **decision):
+    """Externally attested entry point for existing lifecycle/workspace publishers.
+
+    Internal legacy staging/publishing primitives are not an access-control
+    boundary. Integrations must route authorized operations through this entry
+    point and establish real host permissions outside this Python process.
+    """
+    core.require(isinstance(store, BareGitStore) and operation in ("workspace_decision", "lifecycle_decision"), "unsupported operation")
+    expected = decision.get("expected_head")
+    core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
+    state = load_tree(store.tree(expected))
+    m = state["manifest.json"]
+    core.require(decision.get("repository") == m["repository"] and type(decision.get("provider_id")) is int
+                 and decision["provider_id"] == m["provider_id"], "repository identity mismatch")
+    request = {k: v for k,v in decision.items()}
+    reference = core.require_authority(verifier, operation=operation, manifest=m, actor=decision.get("actor"),
+               authorization=decision.get("authorization"), expected_head=expected,
+               branch_id=decision.get("branch_id"), expected_tip=decision.get("expected_tip"),
+               recorded_at=decision.get("recorded_at"), payload=request)
+    publisher = publish_workspace_decision if operation == "workspace_decision" else publish_lifecycle_decision
+    # Preserve the caller's approval reference and attach the verifier's
+    # separate attestation in the returned receipt, not as a fabricated credential.
+    result = publisher(store, **decision)
+    return {**result, "authority_reference": reference}

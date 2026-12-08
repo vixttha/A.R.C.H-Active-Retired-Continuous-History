@@ -13,3 +13,5 @@ The current validator supports only the shipped schema keyword subset and active
 The v0.0.0.4 candidate extends the existing workspace schema documents with provenance, revision-specific evidence, membership ancestry, work condition, release and integration dimensions, blockers and recorded relationships. This is a pre-release implementation refinement of R1, not a migration of an installed schema. No new canonical locations are introduced.
 
 The existing event schema now includes lifecycle metadata decisions, using the same canonical history path and preserving all prior observation-event shapes. Observation facts and lifecycle classification chains validate separately. Actual authority, dependency evidence and provider operations remain external or unimplemented. No released schema migration is claimed.
+
+The report schema is active for append-only proposal/review records at the established reports/proposals path. The original design-only shape remains readable as a schema example but runtime rejects it. Operation request/receipt records remain disabled. No released schema migration is implied.
