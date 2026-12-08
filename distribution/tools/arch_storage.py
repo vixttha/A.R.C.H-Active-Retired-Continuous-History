@@ -177,6 +177,19 @@ def _lifecycle_ref_readback(store, name, tip, tree):
     core.require(store.git("rev-parse", tip + "^{tree}").decode("ascii").strip() == tree,
                  "target tree mismatch")
 
+def _publish_lifecycle_transaction(store, expected, candidate, name, tip):
+    """Lock/verify the project ref and compare-and-swap only the canonical ref."""
+    core.branch_name(name)
+    ref = "refs/heads/" + name
+    core.require(ref != REF and core.sha(expected) and core.sha(candidate) and core.sha(tip), "invalid transaction target")
+    core.require(store.git("rev-list", "--parents", "-n", "1", candidate).decode("ascii").split() == [candidate, expected], "nonlinear candidate rejected")
+    store.reject_symbolic_canonical()
+    # Ref names cannot contain whitespace or control characters after branch_name.
+    commands = ("start\noption no-deref\nverify " + ref + " " + tip +
+                "\noption no-deref\nupdate " + REF + " " + candidate + " " + expected +
+                "\nprepare\ncommit\n")
+    store.git("update-ref", "--stdin", data=commands.encode("utf-8"))
+
 def publish_lifecycle_decision(store, **decision):
     """Record one independently authorized lifecycle decision in an isolated bare Git store.
 
@@ -220,7 +233,7 @@ def publish_lifecycle_decision(store, **decision):
     core.require(store.tree(candidate) == files, "candidate tree mismatch")
     _lifecycle_ref_readback(store, record["name"], tip, tree)
     try:
-        store.compare_and_swap(expected, candidate)
+        _publish_lifecycle_transaction(store, expected, candidate, record["name"], tip)
     except subprocess.CalledProcessError as error:
         raise ValueError("publication rejected; read back and reconcile") from error
     core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")

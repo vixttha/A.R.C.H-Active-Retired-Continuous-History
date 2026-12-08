@@ -749,6 +749,13 @@ def validate_lifecycle(state, records, observations):
                     and receipt["refs"].get(e["before"]["name"]) == e["before"]["tip"],
                     "lifecycle decision changes or contradicts observed ref")
             require(e["before"]["name"] == row["name"] and when >= instant(row["first_seen"]), "lifecycle identity mismatch")
+            observed_events = [o for _, o in entries(state, "history/events/")
+                               if o["branch_id"] == bid and o["kind"] in ("discovered", "tip_changed", "absent")
+                               and instant(o["recorded_at"]) <= when]
+            latest_fact = max(observed_events, key=lambda o: instant(o["recorded_at"]), default=None)
+            require(latest_fact is not None and latest_fact["after"] == e["before"]
+                    and row["identity_state"] == "observed", "lifecycle event targets unresolved or absent lineage")
+            require(not row["system_branch"], "canonical system branch excluded from lifecycle decisions")
             require(previous is None or when > instant(previous["recorded_at"]), "lifecycle time must advance")
             require(e["previous_lifecycle_id"] == (previous["id"] if previous else None), "lifecycle ancestry mismatch")
             require(previous is None or e["before_classification"] == previous["after_classification"], "lifecycle chain mismatch")
@@ -827,6 +834,7 @@ def prepare_lifecycle_decision(state, *, provider_id, repository, expected_head,
     row = inspect_library_record(state, expected_head, recorded_at, branch_id, stale_after_seconds)
     require(row["tip"] == expected_tip and row["current_presence"] == "present" and row["freshness"] == "fresh"
             and row["identity_state"] == "observed", "lifecycle target unresolved or stale")
+    require(not row["system_branch"], "canonical system branch excluded from lifecycle decisions")
     history = lifecycle_events(state, branch_id)
     require(expected_previous == (history[-1]["id"] if history else None), "stale lifecycle decision")
     result = deepcopy(state)

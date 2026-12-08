@@ -154,6 +154,18 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.validate(bad)
 
+    def test_reused_name_cannot_supply_evidence_to_absent_lineage(self):
+        first = self.decide()
+        original = core.lifecycle_events(first, self.bid)[0]
+        absent = core.prepare_observation(first, snap({"main": A, "A.R.C.H": A}), 42, A, T3)
+        reused = core.prepare_observation(absent, snap({"main": A, "A.R.C.H": A, "work": B}), 42, A, T4)
+        bad = copy.deepcopy(reused)
+        record = bad["history/events/" + original["id"] + ".json"]
+        record["recorded_at"] = T5
+        record["observation_id"] = max((o for _, o in core.entries(bad, "observations/runs/")), key=lambda o: core.instant(o["recorded_at"]))["id"]
+        with self.assertRaises(ValueError):
+            core.validate(bad)
+
     def test_stale_decisions_and_history_time(self):
         first = self.decide()
         with self.assertRaises(ValueError):
@@ -185,6 +197,23 @@ class LifecyclePersistenceTests(unittest.TestCase):
             before = store.tree(observed)
             with self.assertRaises(ValueError):
                 storage.publish_lifecycle_decision(store, **{**decision, "expected_tree": C})
+            # Simulate a competing project-ref advance after preflight, before
+            # the atomic canonical metadata update. No stale decision may publish.
+            original_transaction = storage._publish_lifecycle_transaction
+            competing = store.git("commit-tree", tree, "-p", main, "-m", "competing fixture").decode().strip()
+            def advance_then_publish(target_store, expected, candidate, name, tip):
+                target_store.git("update-ref", "refs/heads/work", competing, main)
+                return original_transaction(target_store, expected, candidate, name, tip)
+            storage._publish_lifecycle_transaction = advance_then_publish
+            try:
+                with self.assertRaises(ValueError):
+                    storage.publish_lifecycle_decision(store, **decision)
+                self.assertEqual(store.head(), observed)
+                self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), competing)
+            finally:
+                storage._publish_lifecycle_transaction = original_transaction
+            # A fresh, independent fixture observation is needed after the race.
+            store.git("update-ref", "refs/heads/work", main, competing)
             result = storage.publish_lifecycle_decision(store, **decision)
             self.assertEqual(result["preserved_tip"], main)
             self.assertEqual(result["preserved_tree"], tree)
