@@ -562,6 +562,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
     core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS), "schema migration unsupported")
+    package, blobs = core.deepcopy(package), core.deepcopy(blobs)
     digest = verify_distribution(package, blobs, source_revision)
     reference = adoption_authority(verifier, operation="upgrade", repository=repository, provider_id=provider_id,
                  actor=actor, authorization=authorization, rights_reference=rights_reference,
@@ -607,3 +608,45 @@ def recover_views(store, *, provider_id, repository, expected_head, expected_inv
     _adoption_readback(store, before, candidate, files)
     return {"status": "views_recovered", "candidate": candidate, "previous_head": expected_head,
             "authority_reference": reference, "observation_refreshed": False}
+
+
+def verify_consumer(store, *, provider_id, repository, expected_head, expected_inventory,
+                    source_revision, package, blobs, as_of):
+    """Verify pinned installed state and both views, separately from freshness.
+
+    Caller supplies independently verified package provenance. This read-only
+    helper cannot authenticate host permissions or prove live GitHub adoption.
+    """
+    before = inventory_heads(store)
+    core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head
+                 and store.head() == expected_head, "host or canonical drift")
+    original = store.tree(expected_head)
+    state = load_tree(original)
+    m = _bind_installed(state, before, provider_id, repository)
+    core.require(m["source_revision"] == source_revision, "installed source revision mismatch")
+    digest = verify_distribution(package, blobs, source_revision)
+    core.require(all(original[p] == package[p] for p in core.PACKAGE_PATHS), "installed package mismatch")
+    ancestry = store.git("rev-list", "--parents", "-n", "1", expected_head).decode("ascii").split()
+    core.require(len(ancestry) == 2 and ancestry[0] == expected_head, "unexpected installed ancestry")
+    parent = ancestry[1]
+    def check(index_path, markdown_path, checker):
+        raw = original.get(index_path)
+        if raw is None:
+            index = None
+        else:
+            try:
+                index = core.strict_json(raw)
+            except (ValueError, TypeError):
+                index = False
+        return checker(state, parent, as_of, index, original.get(markdown_path))
+    library = check("views/branch-index.json", "views/REPOSITORY-OVERVIEW.md", core.check_library_views)
+    workspace = check("views/workspace-index.json", "views/WORKSPACE.md", core.check_workspace_views)
+    # Generated input head must be the installed commit's actual parent.
+    # Freshness describes recorded evidence, not a live provider scan.
+    status = "verified" if library["integrity"] == workspace["integrity"] == "valid" else "views_require_reconciliation"
+    core.require(inventory_heads(store) == before and store.head() == expected_head, "verification input drift")
+    return {"status": status, "head": expected_head, "repository_id": m["id"],
+            "source_revision": source_revision, "package_digest": digest,
+            "library": library, "workspace": workspace,
+            "observation_required": library["coverage"] != "complete" or library["freshness"] != "fresh",
+            "live_provider_verified": False}

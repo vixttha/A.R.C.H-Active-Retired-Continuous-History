@@ -63,6 +63,12 @@ class AdoptionTests(unittest.TestCase):
                     snapshot=snapshot(storage.inventory_heads(self.store)["refs"]), recorded_at=when,
                     authorization="synthetic observation approval")["candidate"]
 
+    def verify(self, head, when=T2, **kw):
+        req = {"provider_id":42, "repository":"fixture/consumer", "expected_head":head,
+               "expected_inventory":storage.inventory_heads(self.store), "source_revision":self.source,
+               "package":self.package, "blobs":self.blobs, "as_of":when}
+        return storage.verify_consumer(self.store, **(req | kw))
+
     def preserved(self):
         self.assertEqual({n:v for n,v in storage.inventory_heads(self.store)["refs"].items() if n != "A.R.C.H"}, self.before["refs"])
         self.assertEqual(self.store.tree(self.main)["app.py"], "print('fixture')\n")
@@ -78,8 +84,14 @@ class AdoptionTests(unittest.TestCase):
         manifest = json.loads(files["manifest.json"])
         self.assertEqual(manifest["source_revision"], self.source)
         self.assertEqual(json.loads(files["views/branch-index.json"])["coverage"], "unavailable")
+        self.assertEqual(self.verify(result["candidate"], T0)["status"], "verified")
+        self.assertTrue(self.verify(result["candidate"], T0)["observation_required"])
         head = self.refresh(result["candidate"])
         self.assertEqual(json.loads(self.store.tree(head)["views/branch-index.json"])["coverage"], "complete")
+        verified = self.verify(head)
+        self.assertEqual(verified["status"], "verified")
+        self.assertFalse(verified["observation_required"])
+        self.assertFalse(verified["live_provider_verified"])
         self.preserved()
         with self.assertRaises(ValueError):
             self.install()
@@ -146,6 +158,25 @@ class AdoptionTests(unittest.TestCase):
                     authorization="fixture approval", proposed_field="activity", proposed_value="Paused", reason="fixture",
                     evidence=[{"reference":"fixture", "revision":self.main}], confidence="Medium", limitations=[],
                     recorded_at=T2, verifier=attest)
+        # Use the unchanged predecessor core to record real workspace and
+        # lifecycle history alongside the report before the package upgrade.
+        evidence = {"source":"fixture", "reference":"fixture approval", "revision":self.main,
+                    "kind":"owner_declaration", "recorded_at":T2}
+        scope = {"base":self.main, "head":self.main, "description":"fixture work",
+                 "release_condition":"Unreleased", "integration":"Unknown", "work_condition":"In Progress",
+                 "release_evidence":[evidence], "context_evidence":[evidence],
+                 "blockers":[], "next_context":None, "relationships":[]}
+        state = core.prepare_workspace_decision(state, provider_id=42, repository="fixture/consumer",
+                    expected_head=initial, branch_id=bid, expected_tip=self.main, expected_previous=None,
+                    membership="Participating", scopes=[scope], actor="fixture owner",
+                    authorization="fixture approval", reason="fixture",
+                    evidence=[{**evidence,"revision":initial}], recorded_at=T2)
+        state = core.prepare_lifecycle_decision(state, provider_id=42, repository="fixture/consumer",
+                    expected_head=initial, branch_id=bid, expected_tip=self.main,
+                    expected_tree=self.store.git("rev-parse", self.main + "^{tree}").decode().strip(),
+                    expected_previous=None, kind="classification", changes={"activity":"Paused"},
+                    actor="fixture owner", authorization="fixture approval", reason="fixture",
+                    evidence=[evidence], recorded_at=T2)
         files = {**old, **core.prepare_files(state, initial, T2)}
         # Preserve intentionally noncanonical formatting of a historical record.
         receipt = next(p for p in state if p.startswith("observations/"))
@@ -169,6 +200,10 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(self.store.tree(prior), before)
         self.assertEqual(self.store.git("rev-list", "--parents", "-n", "1", result["candidate"]).decode().split()[1:], [prior])
         self.assertEqual(storage.load_tree(after)["manifest.json"]["id"], state["manifest.json"]["id"])
+        self.assertTrue(any(p.startswith("workspace/memberships/") for p in state))
+        self.assertTrue(any(p.startswith("workspace/scopes/") for p in state))
+        self.assertTrue(any(p.startswith("history/") and v.get("kind") == "classification" for p,v in state.items()))
+        self.assertEqual(self.verify(result["candidate"], T3)["status"], "verified")
         self.preserved()
 
     def test_upgrade_rejects_unsupported_or_modified_source_and_drift(self):
@@ -195,6 +230,34 @@ class AdoptionTests(unittest.TestCase):
         self.assertTrue(all(after[p] == v for p,v in damaged.items() if p not in storage.VIEW_PATHS))
         self.assertEqual(json.loads(after["views/branch-index.json"])["last_observed_at"], T1)
         self.assertEqual(self.store.tree(corrupt), damaged)
+        self.preserved()
+
+    def test_readback_detects_view_corruption_and_stale_observation(self):
+        head = self.refresh(self.install()["candidate"])
+        stale = self.verify(head, "2026-12-16T00:00:00Z")
+        self.assertEqual(stale["status"], "verified")
+        self.assertTrue(stale["observation_required"])
+        files = self.store.tree(head)
+        # A view copied from a valid parent is not valid at a new generation input.
+        child = self.store.create(files, head)
+        self.store.compare_and_swap(head, child)
+        self.assertEqual(self.verify(child)["status"], "views_require_reconciliation")
+        repaired = storage.recover_views(self.store, **self.common(expected_head=child, recorded_at=T3))
+        self.assertEqual(self.verify(repaired["candidate"], T3)["status"], "verified")
+        self.assertEqual(self.store.head(), repaired["candidate"])
+
+    def test_readback_rejects_modified_package_and_wrong_identity(self):
+        head = self.install()["candidate"]
+        for kw in ({"source_revision":"b" * 40}, {"provider_id":43}, {"repository":"foreign/repo"}):
+            with self.assertRaises(ValueError):
+                self.verify(head, **kw)
+        files = self.store.tree(head)
+        files["README.md"] = "tampered"
+        changed = self.store.create(files, head)
+        self.store.compare_and_swap(head, changed)
+        with self.assertRaises(ValueError):
+            self.verify(changed)
+        self.assertEqual(self.store.head(), changed)
         self.preserved()
 
     def test_recovery_blocks_corrupt_canonical_records(self):
