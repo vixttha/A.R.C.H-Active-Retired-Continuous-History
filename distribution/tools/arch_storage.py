@@ -1268,3 +1268,84 @@ def refresh_configured_observation(store, *, provider_id, repository, expected_h
         snapshot=core.observation_provenance(source="git:bare",refs={},pages=0,coverage="failed",limitations=["configured observation failed or inventory changed"],started_at=at,completed_at=core.now(),permission_scope="authorized_visible",reference="isolated configured attempt",activity_coverage="unavailable" if include_activity else "not_requested")
     return refresh_observation(store,expected_head=expected_head,provider_id=provider_id,repository=repository,
                   snapshot=snapshot,recorded_at=core.now(),authorization=reference)
+
+
+def _isolated_rename_preflight(store, state, expected_head, request_id):
+    """Verify a durable request and all visible refs immediately before dispatch."""
+    core.require(isinstance(store,BareGitStore) and not store.git("remote").strip(),
+                 "native execution requires disconnected isolated bare store")
+    core.require(store.head()==expected_head,"canonical revision drift")
+    q=state.get("operations/requests/"+str(request_id)+".json")
+    core.require(q is not None and core.ident(request_id,"op"),"unknown operation request")
+    core.require(request_id not in core.latest_operation_receipts(state),"operation already attempted; reconcile, never retry")
+    m=state["manifest.json"]
+    before=inventory_heads(store)
+    _bind_installed(state,before,m["provider_id"],m["repository"])
+    obs=state["observations/runs/"+q["preflight_observation_id"]+".json"]
+    core.require(before["refs"]=={**obs["refs"],"A.R.C.H":expected_head},"preflight inventory drift")
+    core._rename_names(m,q["name"],q["destination"],before["refs"])
+    record=state["branches/records/"+q["branch_id"]+".json"]
+    core.require(record["name"]==q["name"] and record["tip"]==q["expected_tip"] and
+                 record["identity_state"]=="observed" and record["presence"]=="present" and
+                 record["restrictions"] not in ("Frozen","Read-only","Protected"),"target no longer eligible")
+    _lifecycle_ref_readback(store,q["name"],q["expected_tip"],q["expected_tree"])
+    return q,before
+
+def execute_isolated_rename(store, *, expected_head, request_id, verifier):
+    """Execute native Git rename once in a disconnected, exclusively held fixture.
+
+    A durable unresolved receipt is published before dispatch. If the process
+    stops after that point, only readback reconciliation is permitted. No
+    remote execution, retry, rollback, or ref create/delete substitute.
+    Caller must establish exclusive ownership of the isolated store.
+    """
+    state=load_tree(store.tree(expected_head))
+    q,before=_isolated_rename_preflight(store,state,expected_head,request_id)
+    m=state["manifest.json"]
+    now=core.now()
+    core.require_authority(verifier,operation="rename_execute",manifest=m,actor=q["actor"],
+          authorization=q["authorization"],expected_head=expected_head,branch_id=q["branch_id"],
+          expected_tip=q["expected_tip"],recorded_at=now,payload={"request":q,"inventory":before,
+              "method":"git:branch-m","exclusive_isolated_store_required":True})
+    snapshot=collect_bare_observation(store,provider_id=m["provider_id"],repository=m["repository"],
+                                      expected_head=expected_head)
+    marked=publish_rename_record(store,result=True,verifier=verifier,provider_id=m["provider_id"],
+             repository=m["repository"],expected_head=expected_head,request_id=request_id,recorded_at=core.now(),
+             snapshot=snapshot,native_method="git:branch-m",native_reference=None,provider_outcome="unknown",
+             new_tree=q["expected_tree"],side_effects_verified=False,
+             readback=[{"reference":"durable pre-dispatch attempt; outcome unknown","revision":q["expected_tip"]}])
+    head=marked["candidate"]
+    prior=marked["record"]["id"]
+    core.require(marked["record"]["outcome"]=="unresolved","attempt marker missing")
+    # Revalidate current state and current authority after publishing the marker.
+    expected={**before["refs"],"A.R.C.H":head}
+    core.require(store.head()==head and inventory_heads(store)=={"default_branch":before["default_branch"],"refs":expected}
+                 and not store.git("remote").strip(),"pre-dispatch drift; reconcile attempt without execution")
+    _lifecycle_ref_readback(store,q["name"],q["expected_tip"],q["expected_tree"])
+    core.require_authority(verifier,operation="rename_execute",manifest=m,actor=q["actor"],
+          authorization=q["authorization"],expected_head=head,branch_id=q["branch_id"],
+          expected_tip=q["expected_tip"],recorded_at=core.now(),
+          payload={"request":q,"attempt_receipt_id":prior,"inventory":expected,"method":"git:branch-m"})
+    core.require(store.head()==head and inventory_heads(store)=={"default_branch":before["default_branch"],"refs":expected}
+                 and not store.git("remote").strip(),"pre-dispatch drift; reconcile attempt without execution")
+    outcome="succeeded"
+    try:
+        store.git("branch","-m","--",q["name"],q["destination"])
+    except subprocess.CalledProcessError:
+        outcome="failed"
+    # A crash or error in this phase leaves the durable marker in Git.
+    snapshot=collect_bare_observation(store,provider_id=m["provider_id"],repository=m["repository"],expected_head=head)
+    actual=inventory_heads(store)
+    expected_renamed={**expected}
+    expected_renamed[q["destination"]]=expected_renamed.pop(q["name"])
+    verified_refs=actual["refs"]==(expected_renamed if outcome=="succeeded" else expected)
+    target=q["destination"] if q["destination"] in actual["refs"] else q["name"]
+    tip=actual["refs"].get(target)
+    tree=store.git("rev-parse",tip+"^{tree}").decode().strip() if tip else None
+    final=publish_rename_record(store,result=True,verifier=verifier,provider_id=m["provider_id"],
+             repository=m["repository"],expected_head=head,request_id=request_id,recorded_at=core.now(),
+             snapshot=snapshot,native_method="git:branch-m",native_reference="isolated native Git dispatch",
+             provider_outcome=outcome,new_tree=tree,side_effects_verified=verified_refs and actual["default_branch"]==before["default_branch"],
+             readback=[{"reference":"isolated native Git post-dispatch inventory","revision":q["expected_tip"]}],
+             expected_previous_receipt=prior)
+    return {**final,"provider_execution_performed":True,"native_dispatch_outcome":outcome}

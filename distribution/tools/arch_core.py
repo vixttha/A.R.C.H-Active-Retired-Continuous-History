@@ -483,6 +483,9 @@ def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False):
 def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at, *, _rename_receipt=None):
     """Return a complete candidate mapping; input and host are unchanged."""
     validate(state)
+    pending = pending_rename_requests(state)
+    require(not pending or (_rename_receipt is not None and len(pending)==1 and _rename_receipt.get("request_id")==pending[0]["id"]),
+            "pending native rename requires result reconciliation before observation publication")
     require(sha(expected_head), "expected canonical head required")
     require(type(provider_id) is int and provider_id == state["manifest.json"]["provider_id"], "wrong repository")
     require(instant(recorded_at) >= instant(state["manifest.json"]["installed_at"]), "observation predates installation")
@@ -590,6 +593,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
         by_branch.setdefault(event["branch_id"], []).append((path, event))
     rows = []
     reports = report_projection(state, generated_at)
+    pending = {q["branch_id"]:q for q in pending_rename_requests(state)}
     for path, record in entries(state, "branches/records/"):
         row = deepcopy(record)
         receipt = observations[record["last_observation"]]
@@ -604,6 +608,9 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             current = "absent"
         fresh = "stale" if (at - observed_at).total_seconds() >= stale_after_seconds else "fresh"
         attention = []
+        if record["id"] in pending:
+            current = "unresolved"
+            attention.append("native_rename_reconciliation_required")
         if fresh == "stale":
             attention.append("stale_observation")
         if current == "unresolved":
@@ -644,6 +651,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             attention.append("reported_blocker")
         row.update({
             "reports": claims,
+            **({"pending_operation_path":"operations/requests/"+pending[record["id"]]["id"]+".json"} if record["id"] in pending else {}),
             "observed_activity": activity,
             "last_observed_tip_change_at": last_change,
             "record_path": path,
@@ -826,6 +834,8 @@ def render_repository_library(index):
         lines += ["", "Detailed source/access provenance unavailable (legacy receipt or no observation)."]
     for limitation in index["limitations"]:
         lines.append("- Coverage limitation: " + markdown_literal(limitation))
+    if any(row.get("pending_operation_path") for row in index["branches"]):
+        lines += ["", "Native rename reconciliation pending. Ordinary observation publication is suspended to preserve identity; last recorded facts are not current confirmation."]
     lines += ["", "## Inventory", "",
               "Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.", "",
               "| Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |",
@@ -846,6 +856,8 @@ def render_repository_library(index):
         evidence = "[Observation](../" + row["observation_path"] + ") · tip " + row["tip"]
         if row["history"]:
             evidence += " · [" + row["history"][-1]["kind"] + "](../" + row["history"][-1]["path"] + ") · " + str(len(row["history"])) + " event(s)"
+        if row.get("pending_operation_path"):
+            evidence += " · [Unresolved rename](../" + row["pending_operation_path"] + ")"
         if row["previous_names"]:
             evidence += " · prior names: " + ", ".join(markdown_literal(n) for n in row["previous_names"])
         if row.get("context"):
@@ -1619,6 +1631,12 @@ def latest_operation_receipts(state):
         result[p["request_id"]]=p
     return result
 
+def pending_rename_requests(state):
+    """Outstanding requests, including nonterminal readbacks; never infer success."""
+    latest=latest_operation_receipts(state)
+    return [q for _,q in entries(state,"operations/requests/")
+            if q["id"] not in latest or latest[q["id"]]["outcome"]=="unresolved"]
+
 def prepare_rename_request(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
                            expected_tree, destination, actor, authorization, reason, review,
                            preservation_plan, expected_side_effects, recorded_at, verifier):
@@ -1628,10 +1646,7 @@ def prepare_rename_request(state, *, provider_id, repository, expected_head, bra
     projected = next(x for x in lib["branches"] if x["id"]==branch_id)
     require(lib["coverage"]=="complete" and projected["current_presence"]=="present" and projected["freshness"]=="fresh"
             and row["identity_state"]=="observed" and row["restrictions"] not in ("Frozen","Read-only","Protected"), "rename target unresolved or restricted")
-    requests = [v for _,v in entries(state,"operations/requests/")]
-    receipts = latest_operation_receipts(state)
-    require(all(q["id"] in receipts and receipts[q["id"]]["outcome"]!="unresolved" for q in requests),
-            "prior operation requires reconciliation")
+    require(not pending_rename_requests(state),"prior operation requires reconciliation")
     before = state[lib["observation_path"]]
     _rename_names(m,row["name"],destination,before["refs"])
     _check_review(review,expected_tip,expected_tree,instant(recorded_at))
@@ -1819,6 +1834,8 @@ def _workspace_projection(state, library):
             if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and instant(evidence["data"]["recorded_at"]) >= instant(decision["recorded_at"]) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
                 if "release_evidence_requires_reconciliation" not in gaps:
                     gaps.append("release_evidence_requires_reconciliation")
+        if row.get("pending_operation_path"):
+            gaps.append("native_rename_reconciliation_required")
         if gaps:
             effective = "Unresolved"
         decision_path = "workspace/memberships/" + decision["id"] + ".json" if decision else None
