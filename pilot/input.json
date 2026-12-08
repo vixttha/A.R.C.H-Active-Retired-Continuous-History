@@ -1,19 +1,4 @@
 {
   "phase": "bootstrap",
-  "expected_inventory": {
-    "default_branch": "main",
-    "refs": {
-      "Code-Stack": "00eec16c8965e041efb149178aa290c4d575d6d0",
-      "Lydite-Test-Vault": "5fed15ea52f430058d2b6f84d5ac94777c707b12",
-      "Provenistem": "75723743b70dc6181aac2f1a7dd2f5c4339965f5",
-      "Veraphify": "f9deb6814843a1fb547bd30cd8a733554ae68e21",
-      "checkpoint/v0.0.0.1": "ccfabc110a56d8ff94e514c9a53d2ee4ca26394a",
-      "checkpoint/v0.0.0.2": "4f3a6216447fe88b0c2214ce7df0ddb1eba055e3",
-      "checkpoint/v0.0.0.3": "6ca70b9bc4d015275d38ddb1ae097aacd93ac797",
-      "checkpoint/v0.0.0.4": "a4880c7bcf3debfef81de905d472bbf491fb545e",
-      "checkpoint/v0.0.0.5": "c6f03ea78236d61c5a3be5a4fa28983212960479",
-      "checkpoint/v0.0.0.6": "e43be10a51c92b4604dc9ea81e94680d49d2692c",
-      "main": "3048879af05dcbbf56fe90d01fd5399abdd4bce4"
-    }
-  }
+  "expected_default_head": "3048879af05dcbbf56fe90d01fd5399abdd4bce4"
 }

@@ -67,6 +67,17 @@ class RecordContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.check_schema(operation, rule)
 
+    def test_fractional_second_real_timestamps(self):
+        timestamp = "2026-12-08T20:49:40.123456+00:00"
+        initial = core.initial_state(42, "fixture/consumer", "main", SHA, timestamp)
+        core.validate(initial)
+        current = core.now()
+        state = core.initial_state(42, "fixture/consumer", "main", SHA, current)
+        core.validate(state)
+        for invalid in ("2026-12-08T20:49:40x123Z", "2026-12-08T20:49:40.123"):
+            with self.assertRaises(ValueError):
+                core.initial_state(42, "fixture/consumer", "main", SHA, invalid)
+
     def test_strict_types_and_unknown_fields(self):
         for field, value in (("provider_id", True), ("schema_version", True), ("installed_at", "2026-12-08")):
             data = copy.deepcopy(self.initial)

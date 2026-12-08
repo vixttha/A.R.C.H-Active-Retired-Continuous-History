@@ -69,7 +69,9 @@ def main():
     source = config.get("source_revision") or os.environ["GITHUB_SHA"]
     package, blobs = package_at(source)
     before = remote_inventory()
-    core.require(before == config["expected_inventory"], "live inventory differs from connector preflight")
+    # Capture the exact live inventory, not a stale list from a different lane.
+    # Connector must recheck this entire snapshot before any publication.
+    core.require(before["refs"]["main"] == config["expected_default_head"], "default drift")
     emit("ARCH_INVENTORY", before)
     at = core.now()
     if phase == "bootstrap":

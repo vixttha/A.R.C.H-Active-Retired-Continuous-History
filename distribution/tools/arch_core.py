@@ -113,7 +113,7 @@ def check_schema(value, rule, label="$"):
             require(re.fullmatch(rule["pattern"], value) is not None, label + ": pattern mismatch")
         if "format" in rule:
             require(rule["format"] == "date-time", "unsupported format")
-            require(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", value) is not None, label + ": invalid date-time")
+            require(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})", value) is not None, label + ": invalid date-time")
             instant(value)
     if type(value) is int and "minimum" in rule:
         require(value >= rule["minimum"], label + ": below minimum")
