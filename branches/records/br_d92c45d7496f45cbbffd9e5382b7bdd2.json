@@ -7,12 +7,14 @@
   "id": "br_d92c45d7496f45cbbffd9e5382b7bdd2",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_e3eb3994e91a404ba6872f06ac8a4a1d",
-  "last_seen": "2026-12-08T22:49:48.145770+00:00",
-  "name": "arch-validation/native-after-v0.0.0.9",
+  "last_observation": "obs_79e309f825a045c7a12949587ad0bcd9",
+  "last_seen": "2026-12-08T22:51:11.665094+00:00",
+  "name": "arch-validation/native-integrated-v0.0.0.9",
   "possible_predecessors": [],
   "presence": "present",
-  "previous_names": [],
+  "previous_names": [
+    "arch-validation/native-after-v0.0.0.9"
+  ],
   "purpose": "Unknown",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
   "restrictions": "Unknown",

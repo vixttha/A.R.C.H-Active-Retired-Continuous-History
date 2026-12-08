@@ -1,0 +1,20 @@
+{
+  "after": {
+    "name": "arch-validation/native-integrated-v0.0.0.9",
+    "presence": "present",
+    "tip": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+  },
+  "before": {
+    "name": "arch-validation/native-after-v0.0.0.9",
+    "presence": "present",
+    "tip": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+  },
+  "branch_id": "br_d92c45d7496f45cbbffd9e5382b7bdd2",
+  "id": "evt_98e789546a3a45c9b94341c61d2dd9b8",
+  "kind": "renamed",
+  "observation_id": "obs_79e309f825a045c7a12949587ad0bcd9",
+  "operation_receipt_id": "op_d71149b32d23459195bca62a7b31c372",
+  "recorded_at": "2026-12-08T22:51:11.665094+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
