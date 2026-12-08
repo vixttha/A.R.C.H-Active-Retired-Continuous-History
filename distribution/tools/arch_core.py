@@ -450,7 +450,8 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             "record_path": path,
             "current_presence": current,
             "freshness": fresh,
-            "default_branch": record["name"] == manifest["default_branch"] and record["presence"] == "present",
+            "default_branch": record["name"] == manifest["default_branch"] and current == "present",
+            "bound_default_name": record["name"] == manifest["default_branch"],
             "attention": attention,
             "observation_path": "observations/runs/" + receipt["id"] + ".json",
             "observation_source": receipt["source"],
@@ -507,7 +508,16 @@ def search_library(state, source_head, generated_at, *, query="", filters=None,
         if any((value not in row[key] if key == "attention" else row[key] != value) for key, value in filters.items()):
             continue
         # Only recorded fields; never open historical source or infer relationships.
-        haystack = json_text(row).casefold()
+        values = [row[key] for key in ("id", "name", "tip", "purpose", "disposition", "historical_role",
+                                      "activity", "completion", "integration", "restrictions", "identity_state",
+                                      "presence", "current_presence", "freshness")]
+        values += row["previous_names"] + row["possible_predecessors"] + row["attention"]
+        for event in row["history"]:
+            values.extend((event["id"], event["kind"], event["recorded_at"]))
+            for transition in (event["before"], event["after"]):
+                if transition:
+                    values.extend(transition.values())
+        haystack = "\n".join(values).casefold()
         if all(term in haystack for term in terms):
             matches.append(row)
     return {**{k: v for k, v in index.items() if k != "branches"},
@@ -526,7 +536,10 @@ def inspect_library_record(state, source_head, generated_at, branch_id, stale_af
 def verify_library_view(state, source_head, generated_at, stored, stale_after_seconds=604800):
     """Compare full derived content; never trust digest or metadata alone."""
     expected = repository_library(state, source_head, generated_at, stale_after_seconds)
-    return type(stored) is dict and stored == expected
+    try:
+        return type(stored) is dict and json_text(stored) == json_text(expected)
+    except (TypeError, ValueError):
+        return False
 
 def render_repository_library(index):
     lines = ["# Repository Branch Library", "",
@@ -546,20 +559,29 @@ def render_repository_library(index):
     for limitation in index["limitations"]:
         lines.append("- Coverage limitation: " + markdown_literal(limitation))
     lines += ["", "## Inventory", "",
-              "Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.", ""]
+              "Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.", "",
+              "| Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |",
+              "| --- | --- | --- | --- | --- |"]
     for row in index["branches"]:
-        lines += ["### " + markdown_literal(row["name"]) + " · " + row["id"], "",
-                  "[Canonical record](../" + row["record_path"] + ") · [Observation](../" + row["observation_path"] + ")",
-                  "", "Presence: " + row["current_presence"] + " (last recorded: " + row["presence"] + ") · " +
-                  row["freshness"] + " · " + row["identity_state"] + (" · canonical system branch" if row["system_branch"] else "") +
-                  (" · default branch" if row["default_branch"] else ""),
-                  "", "Last known tip: " + row["tip"],
-                  "", "Previous names: " + (", ".join(markdown_literal(n) for n in row["previous_names"]) or "none recorded"),
-                  "", "Recorded classifications (authority not authenticated): " +
-                  "; ".join(key.replace("_", " ") + ": " + markdown_literal(row[key]) for key in
-                            ("purpose", "disposition", "historical_role", "activity", "completion", "integration", "restrictions")),
-                  "", "Attention: " + (", ".join(row["attention"]) or "none derived; not a dependency clearance"), "",
-                  "History: " + (" · ".join("[" + event["kind"] + "](../" + event["path"] + ")" for event in row["history"]) or "none recorded"), ""]
+        label = "[" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ")"
+        if row["system_branch"]:
+            label += " (canonical system branch)"
+        if row["default_branch"]:
+            label += " (default branch)"
+        elif row["bound_default_name"]:
+            label += " (bound default name; presence not confirmed)"
+        status = row["current_presence"] + " / " + row["freshness"] + " / identity " + row["identity_state"]
+        if row["attention"]:
+            status += " / " + ", ".join(row["attention"])
+        lifecycle = " / ".join(markdown_literal(row[key]) for key in ("purpose", "disposition", "historical_role"))
+        condition = " / ".join(markdown_literal(row[key]) for key in ("activity", "completion", "integration", "restrictions"))
+        evidence = "[Observation](../" + row["observation_path"] + ") · tip " + row["tip"]
+        if row["history"]:
+            evidence += " · [" + row["history"][-1]["kind"] + "](../" + row["history"][-1]["path"] + ") · " + str(len(row["history"])) + " event(s)"
+        if row["previous_names"]:
+            evidence += " · prior names: " + ", ".join(markdown_literal(n) for n in row["previous_names"])
+        lines.append("| " + " | ".join((label, status, lifecycle, condition, evidence)) + " |")
+    lines += ["", "Each row links to the latest branch receipt and most recent event; the machine-readable index lists every recorded event and its evidence. Recorded classifications are not authenticated decisions.", ""]
     return "\n".join(lines).rstrip() + "\n"
 
 def generate_views(state, source_head, generated_at):
