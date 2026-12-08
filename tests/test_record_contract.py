@@ -40,6 +40,33 @@ class RecordContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 core.validate({**self.first, path: {}})
 
+    def test_draft_contracts_do_not_enable_runtime(self):
+        m = self.initial["manifest.json"]
+        bid = next(v["id"] for p,v in self.first.items() if p.startswith("branches/"))
+        record = {"schema_version": 1, "repository_id": m["id"], "branch_id": bid,
+                  "id": "report_" + "a" * 32, "reporter": "fixture", "source": "fixture",
+                  "submitted_at": T1, "authority": "Reporter", "proposed_field": "activity",
+                  "proposed_value": "Paused", "evidence": [], "confidence": "Unknown",
+                  "limitations": [], "review_status": "pending", "acceptance_actor": None,
+                  "accepted_at": None, "authorization": None}
+        rule = json.loads(core.schema_documents()["schemas/v1/report.schema.json"])
+        core.check_schema(record, rule)
+        with self.assertRaises(ValueError):
+            core.validate({**self.first, "reports/proposals/" + record["id"] + ".json": record})
+        operation = {"schema_version": 1, "repository_id": m["id"], "branch_id": bid,
+                     "id": "op_" + "b" * 32, "name": "work", "expected_tip": SHA,
+                     "expected_tree": NEXT, "kind": "rename", "destination": "old/work",
+                     "dependency_review": [], "coverage": "partial", "preservation_plan": "fixture",
+                     "expected_side_effects": [], "authorization": None, "recorded_at": T1,
+                     "record_type": "request", "preflight": "blocked"}
+        rule = json.loads(core.schema_documents()["schemas/v1/operation.schema.json"])
+        core.check_schema(operation, rule)
+        with self.assertRaises(ValueError):
+            core.validate({**self.first, "operations/requests/" + operation["id"] + ".json": operation})
+        operation["kind"] = "delete"
+        with self.assertRaises(ValueError):
+            core.check_schema(operation, rule)
+
     def test_strict_types_and_unknown_fields(self):
         for field, value in (("provider_id", True), ("schema_version", True), ("installed_at", "2026-12-08")):
             data = copy.deepcopy(self.initial)

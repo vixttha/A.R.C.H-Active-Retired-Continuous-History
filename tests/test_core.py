@@ -26,7 +26,7 @@ class CoreTests(unittest.TestCase):
         self.initial = core.initial_state(42, "owner/example", "main", SHA, T0)
 
     def observe(self, state, refs, time=T1, coverage="complete"):
-        return core.prepare_observation(state, snapshot({"A.R.C.H": SHA, **refs}, coverage), 42, SHA, time)
+        return core.prepare_observation(state, snapshot({"A.R.C.H": SHA, "main": SHA, **refs}, coverage), 42, SHA, time)
 
     def test_initial_identity_and_no_mutation(self):
         before = copy.deepcopy(self.initial)
@@ -55,11 +55,15 @@ class CoreTests(unittest.TestCase):
         self.assertNotEqual(new["id"], original["id"])
         self.assertEqual(new["identity_state"], "unresolved")
         self.assertIn(original["id"], new["possible_predecessors"])
+        new["possible_predecessors"] = []
+        new["identity_state"] = "observed"
+        with self.assertRaises(ValueError):
+            core.validate(reused)
 
     def test_matching_sha_does_not_merge_rename(self):
         old = self.observe(self.initial, {"old": SHA})
         new = self.observe(old, {"new": SHA}, T2)
-        self.assertEqual(len(records(new)), 3)
+        self.assertEqual(len(records(new)), 4)
         self.assertEqual(next(r for r in records(new) if r["name"] == "new")["identity_state"], "unresolved")
 
     def test_tip_change_and_classification_preserved(self):
@@ -169,7 +173,7 @@ class CoreTests(unittest.TestCase):
             core.prepare_installation(42, "owner/example", "main", SHA, NEXT, snapshot({"main": SHA}), altered, hashes, T0)
 
     def test_complete_inventory_requires_expected_canonical_head(self):
-        for bad in (snapshot({"main": SHA}), snapshot({"main": SHA, "A.R.C.H": NEXT})):
+        for bad in (snapshot({"main": SHA}), snapshot({"A.R.C.H": SHA}), snapshot({"main": SHA, "A.R.C.H": NEXT})):
             with self.assertRaises(ValueError):
                 core.prepare_observation(self.initial, bad, 42, SHA, T1)
         # Partial scans may omit the ref; they may not contradict its pinned head.

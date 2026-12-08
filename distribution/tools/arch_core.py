@@ -139,7 +139,9 @@ def validate_shapes(state):
                for name in SCHEMA_NAMES}
     for path, value in state.items():
         require(isinstance(path, str), "invalid canonical path")
-        check_schema(value, schemas[schema_name(path)], path)
+        name = schema_name(path)
+        require(name not in ("report", "operation"), "record workflow is not enabled")
+        check_schema(value, schemas[name], path)
 
 def initial_state(provider_id, repository, default_branch, source_revision, recorded_at):
     require(isinstance(provider_id, int) and not isinstance(provider_id, bool) and provider_id > 0, "positive provider repository ID required")
@@ -210,7 +212,9 @@ def validate(state):
                     and all(isinstance(x, str) for x in record["limitations"])
                     and record.get("source") == "github:branches" and sha(record.get("expected_head")), "invalid observation")
             require(record["coverage"] != "complete" or (record["pages"] > 0 and not record["limitations"]), "false complete coverage")
-            require(record["coverage"] != "complete" or "A.R.C.H" in record["refs"], "complete inventory lacks canonical ref")
+            require(record["coverage"] != "complete" or ("A.R.C.H" in record["refs"] and m["default_branch"] in record["refs"]), "complete inventory lacks canonical or default ref")
+            require(record["coverage"] != "partial" or bool(record["limitations"]), "partial inventory lacks limitation")
+            require(record["pages"] > 0 or not record["refs"], "refs without completed pages")
             require("A.R.C.H" not in record["refs"] or record["refs"]["A.R.C.H"] == record["expected_head"], "canonical head disagrees with observation")
             for name, tip in record["refs"].items():
                 branch_name(name); require(sha(tip), "invalid observed tip")
@@ -270,7 +274,8 @@ def validate_history(state, records, observations):
             bid = event["branch_id"]
             require(bid not in pending and event["recorded_at"] == observation["recorded_at"], "ambiguous event receipt")
             pending[bid] = event
-        live = {r["name"]: bid for bid, r in replay.items() if r["presence"] == "present"}
+        prior = {bid: dict(r) for bid, r in replay.items()}
+        live = {r["name"]: bid for bid, r in prior.items() if r["presence"] == "present"}
         refs = observation["refs"]
         stamp = observation["recorded_at"]
         for name, tip in refs.items():
@@ -282,7 +287,9 @@ def validate_history(state, records, observations):
                 bid, event = matches[0]
                 require(bid not in replay and event["before"] is None, "discovery reuses identity")
                 del pending[bid]
-                replay[bid] = {**after, "first_seen": stamp, "last_seen": stamp, "last_observation": observation["id"]}
+                candidates = sorted(i for i, r in prior.items() if ((r["name"] == name or r["tip"] == tip) and r["name"] not in refs) or (r["name"] == name and r["presence"] == "absent"))
+                replay[bid] = {**after, "first_seen": stamp, "last_seen": stamp, "last_observation": observation["id"],
+                               "possible_predecessors": candidates, "identity_state": "unresolved" if candidates else "observed"}
             else:
                 previous = replay[bid]
                 before = {k: previous[k] for k in ("name", "tip", "presence")}
@@ -342,12 +349,14 @@ def prepare_observation(state, snapshot, provider_id, expected_head, recorded_at
     require(instant(recorded_at) >= instant(state["manifest.json"]["installed_at"]), "observation predates installation")
     for _, previous in entries(state, "observations/runs/"):
         require(instant(recorded_at) > instant(previous["recorded_at"]), "observation must advance time")
+    require(type(snapshot) is dict and set(snapshot) == {"refs", "pages", "coverage", "limitations"}, "malformed observation snapshot")
     result = deepcopy(state)
     rid = result["manifest.json"]["id"]
     oid = allocate("obs", result)
     obs = {"schema_version": 1, "id": oid, "repository_id": rid, "source": "github:branches",
            "recorded_at": recorded_at, "expected_head": expected_head,
            **{key: deepcopy(snapshot[key]) for key in ("refs", "pages", "coverage", "limitations")}}
+    check_schema(obs, strict_json((SCHEMA_ROOT / "schemas/v1/observation.schema.json").read_text(encoding="utf-8")))
     result["observations/runs/" + oid + ".json"] = obs
     prior = entries(result, "branches/records/")
     by_name = {r["name"]: (p, r) for p, r in prior if r["presence"] == "present"}
