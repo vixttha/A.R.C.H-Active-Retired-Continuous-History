@@ -1,0 +1,63 @@
+{
+  "branch_id": "br_4d1eb58121554bd68a7356284a24df77",
+  "changed_records": [
+    {
+      "after": "db7f9dd77b92f66930a5b42e70a5f6db8351afa2",
+      "before": "0e6586b647816eb4bc18d38297414fe2a1b2b061",
+      "path": "branches/records/br_4d1eb58121554bd68a7356284a24df77.json"
+    },
+    {
+      "after": "eb90e33c65c9ee4cb4f42d6e80665fc9757630d4",
+      "before": null,
+      "path": "history/events/evt_775a344e65ee45c2a1f336e886d6c154.json"
+    }
+  ],
+  "expected_head": "1a39c85e34092c8e30649d3c1ea746e73744aa63",
+  "id": "op_d508b8abb05e470b891381c5453b55d1",
+  "intent_head": "e1ea5361a24a20a329746eaa580625d2551df698",
+  "kind": "metadata",
+  "limitations": [],
+  "observed_head": "1a39c85e34092c8e30649d3c1ea746e73744aa63",
+  "observed_refs": {
+    "A.R.C.H": "1a39c85e34092c8e30649d3c1ea746e73744aa63",
+    "Instructions-HQ": "cecf7b1751e044a498661575334f11a48f32d67b",
+    "Provenistem": "389eb46c34a2705b4bef6e798796118291664611",
+    "arch-validation/native-integrated-v0.0.0.9": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+    "architecture/r1": "c6f57e665445f9324ffa031ac5faef495fd64816",
+    "development/self-dogfood": "344f0155e290d8eae54c36fdf1139ac206bfff5e",
+    "development/v0.0.0.10": "5d3061a4731a11e468e69d8708eb54df33f1a259",
+    "development/v0.0.0.11": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
+    "development/v0.0.0.12": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+    "development/v0.0.0.2": "947e9329887fcd5b89d624236673fadc7badb849",
+    "development/v0.0.0.3": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+    "development/v0.0.0.4": "c1d6adba445dbbb2058576206e1863087dd09028",
+    "development/v0.0.0.5": "64061f471d69a25c8b459f49651731e4bf36e613",
+    "development/v0.0.0.6": "53de42e9cd500641b024a597828ed4a26a4b6f02",
+    "development/v0.0.0.7": "cacdf44008ed75d11c564972edf726e10f350793",
+    "development/v0.0.0.8": "4b155694a14663a39cad67b149c3516bc6732f6c",
+    "development/v0.0.0.9": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f",
+    "development/v0.0.1": "d6c2aa830ff46ab937b9555468aaaa2426950132",
+    "development/v0.0.1-first-release": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+    "development/v0.0.1.1": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+    "development/v0.0.1.2": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+    "docs/readme-adoption": "74ecbd36b9cab8ed827de2168a3962c42643e21c",
+    "main": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+    "review/arch-provenistem-reconciliation": "a347a93f324465879b6986a1e4d3d00287d5fcb1",
+    "review/provenistem-032-qualified": "72df2a8b8ee743925427494c65c5064d65310a3c",
+    "review/provenistem-032-release-adoption": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d",
+    "review/provenistem-catalog-reconciliation-v0.0.0.12": "79e5347bf0210d5c62616589ed316c5220a1d497",
+    "review/provenistem-master-history-v0.0.0.12": "37016d04a0e29a1b51cc8f40232cab2f166f1e66",
+    "review/provenistem-upgrade-v0.0.2.30": "1b45b06f37d15b80eb47fc351cf7326a9b433366",
+    "review/provenistem-v0.0.2.31-upgrade": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
+  },
+  "observed_tree": "57790e63cc7dace0a651f3f4030e57884d3f4ed9",
+  "operation": "context_decision",
+  "outcome": "verified",
+  "previous_receipt_id": null,
+  "readback_reference": "historical isolated Git effect tree and current unrelated ref readback",
+  "record_type": "receipt",
+  "recorded_at": "2026-12-09T12:08:43.928709+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "request_id": "op_9cfb3ae193914285910571df49900e7a",
+  "schema_version": 1
+}
