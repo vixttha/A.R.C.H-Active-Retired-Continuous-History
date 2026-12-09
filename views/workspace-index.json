@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "902c287176e6edde7afae70c31f49304cbc47b109599ed00fa5b19f252919764",
+  "canonical_digest": "7ab1c5f70ab62e976adbe01ee2aefc32da7aae966beb9272a8114a3132268243",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:34:08.833957+00:00",
+  "generated_at": "2026-12-09T08:34:13.230938+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "def0b312e99d4effda031516facde28a5a316e9f",
+  "source_head": "1a729d9eb1b4bb6310bb91593fc901e6d27f7308",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -743,10 +743,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.8; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/4b155694a14663a39cad67b149c3516bc6732f6c",
+              "revision": "4b155694a14663a39cad67b149c3516bc6732f6c"
+            }
+          ],
+          "what_happened": "Record live initial observation and verify installed pilot readback"
+        },
+        "event_id": "evt_13252fce455e483c8626db2a5cd547af",
+        "revision": "4b155694a14663a39cad67b149c3516bc6732f6c"
+      },
       "branch_id": "br_4d1eb58121554bd68a7356284a24df77",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
