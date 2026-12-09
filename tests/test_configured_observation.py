@@ -87,6 +87,28 @@ class ConfiguredObservationTests(unittest.TestCase):
         self.assertEqual(after["package_integrity"],"not_independently_checked")
         self.assertEqual(self.store.head(),head)
 
+    def test_window_invocation_and_interrupted_readback_are_not_redispatched(self):
+        from unittest.mock import patch
+        head=self.configure(self.head,interval_seconds=3600)["candidate"]
+        at="2026-12-08T10:19:00Z"
+        with patch.object(core,"now",return_value=at):
+            first=self.trigger(head,window_offset_seconds=1020)
+            self.assertEqual(first["status"],"verified")
+            self.assertEqual(self.trigger(first["candidate"],window_offset_seconds=1020)["status"],"not_due")
+            with self.assertRaises(ValueError):
+                self.trigger(head,window_offset_seconds=1020)
+        with patch.object(core,"now",return_value="2026-12-08T11:17:00Z"):
+            # Readback can fail after the actual atomic write. Do not repeat it.
+            with patch.object(storage,"_adoption_readback",side_effect=ValueError("fixture interrupted readback")):
+                with self.assertRaises(ValueError):
+                    self.trigger(first["candidate"],window_offset_seconds=1020)
+            actual=self.store.head()
+            self.assertNotEqual(actual,first["candidate"])
+            self.assertEqual(self.trigger(actual,window_offset_seconds=1020)["status"],"not_due")
+        state=storage.load_tree(self.store.tree(actual))
+        self.assertEqual(len(core.entries(state,"observations/runs/")),3)
+        self.assertEqual(storage.inventory_heads(self.store)["refs"]["work"],self.main)
+
     def test_opt_in_due_refresh_manual_and_not_due(self):
         self.assertEqual(self.trigger(self.head)["status"],"manual_mode")
         with self.assertRaises(ValueError):

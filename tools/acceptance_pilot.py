@@ -104,7 +104,8 @@ def main():
         core.require(verified["status"]=="verified","upgraded package/view readback failed")
         snapshot=storage.collect_bare_observation(store,provider_id=PROVIDER_ID,repository=TARGET,expected_head=head,include_activity=True)
         refreshed=storage.refresh_observation(store,expected_head=head,provider_id=PROVIDER_ID,repository=TARGET,
-                 snapshot=snapshot,recorded_at=core.now(),authorization="synthetic isolated observation")["candidate"]
+                 snapshot=snapshot,recorded_at=core.now(),authorization="synthetic isolated observation",
+                 actor="isolated fixture operator",verifier=lambda q:{"request":q,"allowed":q["operation"]=="manual_observation" and q["required_role"]=="Operator","reference":"synthetic isolated observation grant"})["candidate"]
         final_inventory=storage.inventory_heads(store)
         core.require({n:v for n,v in final_inventory["refs"].items() if n!="A.R.C.H"}==
                      {n:v for n,v in before["refs"].items() if n!="A.R.C.H"},"unrelated refs changed in fixture")

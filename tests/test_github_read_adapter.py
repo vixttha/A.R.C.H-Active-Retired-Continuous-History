@@ -179,6 +179,13 @@ class ProviderTests(unittest.TestCase):
         self.fx.repo["permissions"]["push"]=True
         with self.assertRaises(ValueError):
             check(client.authority_verifier(lambda q:False))
+        def timed(q,expires,revoked):
+            return {"request":q,"allowed":True,"reference":"fixture grant","expires_at":expires,"revoked":revoked}
+        self.assertIn("authenticated GitHub repository access",check(client.authority_verifier(
+            lambda q:timed(q,"2099-01-01T00:00:00Z",False))))
+        for expires,revoked in ((T2,False),("2099-01-01T00:00:00Z",True)):
+            with self.assertRaises(ValueError):
+                check(client.authority_verifier(lambda q:timed(q,expires,revoked)))
 
 if __name__=="__main__":
     unittest.main()
