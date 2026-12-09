@@ -13,6 +13,11 @@ sys.path.insert(0, str(ROOT / "distribution/tools"))
 import arch_core as core
 import arch_storage as storage
 
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
+
 SHA = "a" * 40
 NEXT = "b" * 40
 T0 = "2026-12-08T00:00:00+00:00"
@@ -154,7 +159,7 @@ class PersistenceTests(unittest.TestCase):
                             snapshot=snapshot({"main": main, "work": main, "A.R.C.H": head}),
                             recorded_at=when, authorization="synthetic fixture approval")
                 args.update(override)
-                return storage.refresh_observation(store, **args)
+                return fixture_refresh(store, **args)
             for override in ({"authorization": ""}, {"provider_id": 43}, {"repository": "other/repo"}):
                 with self.assertRaises(ValueError):
                     refresh(first, T1, **override)
@@ -178,18 +183,18 @@ class PersistenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 refresh(first, T2)
             # Simulate another writer advancing the canonical ref during publication.
-            orig = store.compare_and_swap
-            def race(expected, candidate):
-                other = store.create(store.tree(expected), expected)
-                orig(expected, other)
-                orig(expected, candidate)
-            store.compare_and_swap = race
+            orig = storage._adoption_transaction
+            def race(target, inventory, candidate, expected, **kw):
+                other = target.create(target.tree(expected), expected)
+                target.compare_and_swap(expected, other)
+                orig(target,inventory,candidate,expected,**kw)
+            storage._adoption_transaction = race
             with self.assertRaises(ValueError):
                 refresh(second, T2)
             third = store.head()
             self.assertNotEqual(third, second)
             self.assertEqual(store.tree(third), store.tree(second))
-            store.compare_and_swap = orig
+            storage._adoption_transaction = orig
             final = refresh(third, T3)["candidate"]
             self.assertEqual(store.tree(final)[receipt], original_files[receipt])
             after = storage.load_tree(store.tree(final))

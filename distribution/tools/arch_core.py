@@ -364,6 +364,41 @@ def collect_pages(fetch_page, max_pages=100):
         limitations.append("page bound reached")
     return {"refs": refs, "pages": pages, "coverage": "partial", "limitations": limitations}
 
+def observation_health(state, as_of, *, current_refs=None, current_default=None, window_offset_seconds=None):
+    """Advisory health. Compare only an independently established complete current inventory."""
+    validate(state)
+    when = instant(as_of)
+    manifest = state["manifest.json"]
+    require(when >= instant(manifest["installed_at"]), "health predates installation")
+    receipts = [o for _,o in entries(state,"observations/runs/")]
+    last = max(receipts,key=lambda o:instant(o["recorded_at"]),default=None)
+    success = max((o for o in receipts if o["coverage"]=="complete"),key=lambda o:instant(o["recorded_at"]),default=None)
+    require(last is None or when >= instant(last["recorded_at"]), "health predates observation")
+    policy=state["config/policy.json"]
+    config=policy.get("configuration")
+    timing=observation_due(state,as_of,interval_seconds=config["interval_seconds"],automatic_enabled=True,
+                           window_offset_seconds=window_offset_seconds) if policy["observation_mode"]=="interval" else None
+    drift={"status":"unverified","added":[],"missing":[],"changed":[]}
+    if current_refs is not None:
+        require(type(current_refs) is dict and all(branch_name(n)==n and sha(t) for n,t in current_refs.items()),
+                "invalid current inventory")
+        require(current_default is not None and current_default in current_refs and "A.R.C.H" in current_refs,
+                "complete current inventory required")
+        if success:
+            old={n:t for n,t in success["refs"].items() if n!="A.R.C.H"}
+            new={n:t for n,t in current_refs.items() if n!="A.R.C.H"}
+            drift={"added":sorted(set(new)-set(old)),"missing":sorted(set(old)-set(new)),
+                   "changed":sorted(n for n in set(old)&set(new) if old[n]!=new[n])}
+            drift["status"]="drift" if any(drift.values()) else "matches_last_complete"
+    default_status="unverified" if current_default is None else ("matches" if current_default==manifest["default_branch"] else "changed")
+    return {"mode":policy["observation_mode"],"last_attempt":last["recorded_at"] if last else None,
+            "last_success":success["recorded_at"] if success else None,"coverage":last["coverage"] if last else "unavailable",
+            "seconds_since_success":(when-instant(success["recorded_at"])).total_seconds() if success else None,
+            "timing":timing,"inventory_drift":drift,"default_branch_status":default_status,
+            "pending_operations":len(pending_rename_requests(state))+len(pending_metadata_requests(state)),
+            "live_schedule_verified":False,"advisory_only":True}
+
+
 def validate_observation_provenance(record):
     p = record.get("provenance")
     if p is None:
@@ -467,7 +502,7 @@ def prepare_observation_policy(state, *, provider_id, repository, expected_head,
     validate(result)
     return result
 
-def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False):
+def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False, window_offset_seconds=None):
     """Evaluate a caller-configured trigger; does not schedule or authorize writes."""
     validate(state)
     require(type(automatic_enabled) is bool and type(interval_seconds) is int and interval_seconds >= 60,
@@ -478,8 +513,20 @@ def observation_due(state, as_of, *, interval_seconds, automatic_enabled=False):
     complete = max((o for o in receipts if o["coverage"] == "complete"), key=lambda o: instant(o["recorded_at"]), default=None)
     require(when >= instant(state["manifest.json"]["installed_at"]) and
             (last is None or when >= instant(last["recorded_at"])), "schedule evaluation predates state")
-    due = automatic_enabled and (last is None or (when - instant(last["recorded_at"])).total_seconds() >= interval_seconds)
-    return {"due": due, "automatic_enabled": automatic_enabled, "manual_refresh_available": True,
+    require(window_offset_seconds is None or (type(window_offset_seconds) is int and
+            0 <= window_offset_seconds < interval_seconds), "invalid scheduling window offset")
+    missed = None
+    if window_offset_seconds is None:
+        due = automatic_enabled and (last is None or (when - instant(last["recorded_at"])).total_seconds() >= interval_seconds)
+    else:
+        def window(at):
+            return (int(at.timestamp()) - window_offset_seconds) // interval_seconds
+        last_start = instant(last.get("provenance", {}).get("started_at", last["recorded_at"])) if last else None
+        gap = window(when) - window(last_start) if last_start is not None else None
+        due = automatic_enabled and (gap is None or gap > 0)
+        missed = max(0, gap - 1) if gap is not None else None
+    return {"due": due, "missed_windows_since_attempt": missed,
+            "timing_mode": "elapsed" if window_offset_seconds is None else "utc_window", "automatic_enabled": automatic_enabled, "manual_refresh_available": True,
             "last_attempt": last["recorded_at"] if last else None,
             "last_success": complete["recorded_at"] if complete else None,
             "last_coverage": last["coverage"] if last else "unavailable",
@@ -601,6 +648,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     reports = report_projection(state, generated_at)
     pending = {q["branch_id"]:q for q in pending_rename_requests(state)}
     pending_metadata = {q["branch_id"]:q for q in pending_metadata_requests(state)}
+    newest_observations = sorted(observations.values(), key=lambda x: instant(x["recorded_at"]), reverse=True)
     for path, record in entries(state, "branches/records/"):
         row = deepcopy(record)
         receipt = observations[record["last_observation"]]
@@ -632,7 +680,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             attention.append("recorded_incomplete")
         activity = None
         facts = [e for _,e in history if e["kind"] in ("discovered","tip_changed","absent","renamed")]
-        for o in sorted(observations.values(), key=lambda x: instant(x["recorded_at"]), reverse=True):
+        for o in newest_observations:
             if instant(o["recorded_at"]) < instant(record["first_seen"]):
                 break
             lineage = max((e for e in facts if instant(e["recorded_at"]) <= instant(o["recorded_at"])), key=lambda e:instant(e["recorded_at"]), default=None)
@@ -721,6 +769,12 @@ def repository_library(state, source_head, generated_at, stale_after_seconds=604
 def search_library(state, source_head, generated_at, *, query="", filters=None,
                    offset=0, limit=100, stale_after_seconds=604800):
     """Search canonical records, not a user-edited or stale index. AND filters."""
+    index = repository_library(state, source_head, generated_at, stale_after_seconds)
+    return _search_projection(index,query=query,filters=filters,offset=offset,limit=limit)
+
+
+def _search_projection(index, *, query="", filters=None, offset=0, limit=100):
+    """Private helper for a projection generated during this same pinned read."""
     require(isinstance(query, str), "query must be text")
     require(type(offset) is int and offset >= 0 and type(limit) is int and 1 <= limit <= 1000,
             "invalid result window")
@@ -728,7 +782,6 @@ def search_library(state, source_head, generated_at, *, query="", filters=None,
     require(type(filters) is dict and set(filters) <= set(LIBRARY_DIMENSIONS), "unsupported filter")
     for key, value in filters.items():
         require(type(value) is (bool if key in ("system_branch", "default_branch") else str), "invalid filter value")
-    index = repository_library(state, source_head, generated_at, stale_after_seconds)
     terms = query.casefold().split()
     matches = []
     for row in index["branches"]:
@@ -968,7 +1021,7 @@ def validate_workspace_records(state, records, scopes):
 # Authority is externally established, never derived from a report or role label.
 AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
-                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator", "rename_execute": "Operator", "canonical_migration": "Owner"}
+                        "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "manual_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator", "rename_execute": "Operator", "canonical_migration": "Owner"}
 
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
@@ -1968,7 +2021,8 @@ def route_workspace(state, source_head, generated_at, *, query="", include_unres
                     stale_after_seconds=604800):
     """Advisory route to current scope context; never grants authority."""
     require(type(query) is str and type(include_unresolved) is bool and type(limit) is int and 1 <= limit <= 1000, "invalid route request")
-    view = workspace_view(state, source_head, generated_at, stale_after_seconds)
+    library = repository_library(state, source_head, generated_at, stale_after_seconds)
+    view = _workspace_projection(state,library)
     terms = query.casefold().split()
     candidates = view["participating"] + (view["unresolved"] if include_unresolved else [])
     matched = []
@@ -1984,8 +2038,7 @@ def route_workspace(state, source_head, generated_at, *, query="", include_unres
             values.extend(claim["proposal"][k] for k in ("proposed_field", "proposed_value", "reason"))
         if all(t in "\n".join(values).casefold() for t in terms):
             matched.append(row)
-    historical = search_library(state, source_head, generated_at, query=query, limit=limit,
-                                stale_after_seconds=stale_after_seconds)
+    historical = _search_projection(library,query=query,limit=limit)
     return {"advisory_only": True, "coverage": view["coverage"], "match_count": len(matched),
             "branches": matched[:limit], "library_matches": historical["branches"],
             "library_match_count": historical["match_count"]}

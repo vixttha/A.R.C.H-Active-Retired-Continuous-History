@@ -12,6 +12,11 @@ sys.path.insert(0,str(ROOT / "distribution/tools"))
 import arch_core as core
 import arch_storage as storage
 
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
+
 A,B = "a"*40,"b"*40
 T0,T1,T2,T3,T4 = [f"2026-12-08T00:0{i}:00Z" for i in range(5)]
 def snap(refs):
@@ -99,7 +104,7 @@ class ActualGitObservationTests(unittest.TestCase):
             self.assertEqual(observed["provenance"]["metadata"]["activity"],"complete")
             self.assertEqual(observed["refs"]["work"],main)
             stamp=core.now()
-            head=storage.refresh_observation(store,expected_head=first,provider_id=42,repository="fixture/consumer",
+            head=fixture_refresh(store,expected_head=first,provider_id=42,repository="fixture/consumer",
                      snapshot=observed,recorded_at=stamp,authorization="fixture")["candidate"]
             state=storage.load_tree(store.tree(head))
             view=core.repository_library(state,head,stamp)

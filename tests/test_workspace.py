@@ -14,6 +14,11 @@ sys.path.insert(0, str(ROOT / "distribution/tools"))
 import arch_core as core
 import arch_storage as storage
 
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
+
 A, B, C, D = ("a" * 40, "b" * 40, "c" * 40, "d" * 40)
 T0, T1, T2, T3, T4, T5 = [f"2026-12-08T00:0{i}:00Z" for i in range(6)]
 
@@ -252,7 +257,7 @@ class WorkspacePersistenceTests(unittest.TestCase):
                         snap({"main": main, "work": main}), package, {p: core.git_blob_sha(v) for p,v in package.items()}, T0)
             first = store.create(staged["files"], main)
             store.git("update-ref", storage.REF, first, "0" * 40)
-            observed = storage.refresh_observation(store, expected_head=first, provider_id=42,
+            observed = fixture_refresh(store, expected_head=first, provider_id=42,
                        repository="fixture/consumer", snapshot=snap({"main": main, "work": main, "A.R.C.H": first}),
                        recorded_at=T1, authorization="fixture")["candidate"]
             state = storage.load_tree(store.tree(observed))

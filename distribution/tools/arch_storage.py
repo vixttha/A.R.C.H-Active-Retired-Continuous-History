@@ -36,7 +36,15 @@ def load_tree(files):
 
 class BareGitStore:
     """Explicit bare SHA-1 repository only. No worktree or remote mutation."""
-    def __init__(self, directory):
+    def __init__(self, directory, *, timeout_seconds=30, max_output_bytes=64*1024*1024,
+                 max_tree_bytes=128*1024*1024, max_tree_entries=20000):
+        core.require(type(timeout_seconds) in (int,float) and 0<timeout_seconds<=600 and
+                     all(type(v) is int and v>0 for v in (max_output_bytes,max_tree_bytes,max_tree_entries)),
+                     "invalid Git resource limits")
+        self.timeout_seconds=timeout_seconds
+        self.max_output_bytes=max_output_bytes
+        self.max_tree_bytes=max_tree_bytes
+        self.max_tree_entries=max_tree_entries
         self.directory = Path(directory).resolve(strict=True)
         core.require(self.git("rev-parse", "--is-bare-repository").strip() == b"true", "bare repository required")
         core.require(self.git("rev-parse", "--show-object-format").strip() == b"sha1", "SHA-1 repository required")
@@ -49,9 +57,18 @@ class BareGitStore:
                    GIT_COMMITTER_NAME="A.R.C.H", GIT_COMMITTER_EMAIL="arch@example.invalid")
         if index is not None:
             env["GIT_INDEX_FILE"] = str(index)
-        result = subprocess.run(["git", "--git-dir=" + str(self.directory), "-c", "core.hooksPath=" + os.devnull, *args],
-                                input=data, capture_output=True, env=env, check=True)
-        return result.stdout
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            try:
+                result = subprocess.run(["git", "--git-dir=" + str(self.directory), "-c", "core.hooksPath=" + os.devnull, *args],
+                                        input=data, stdout=stdout, stderr=stderr, env=env, timeout=self.timeout_seconds)
+            except subprocess.TimeoutExpired:
+                raise ValueError("Git command timed out; inspect actual state before retry") from None
+            core.require(stdout.tell()<=self.max_output_bytes and stderr.tell()<=self.max_output_bytes,
+                         "Git command output bound reached")
+            if result.returncode:
+                raise subprocess.CalledProcessError(result.returncode,["git",args[0]])
+            stdout.seek(0)
+            return stdout.read(self.max_output_bytes+1)
 
     def reject_symbolic_canonical(self):
         try:
@@ -71,6 +88,7 @@ class BareGitStore:
     def tree(self, commit):
         core.require(core.sha(commit), "invalid commit")
         result = {}
+        total=0
         for item in self.git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
             if not item:
                 continue
@@ -78,11 +96,18 @@ class BareGitStore:
             mode, kind, blob = meta.decode("ascii").split()
             path = name.decode("utf-8")
             core.require(mode == "100644" and kind == "blob" and core.sha(blob) and path not in result, "unsupported tree entry")
-            result[path] = self.git("cat-file", "blob", blob).decode("utf-8")
+            raw=self.git("cat-file","blob",blob)
+            total+=len(raw)
+            core.require(len(result)<self.max_tree_entries and total<=self.max_tree_bytes,"Git tree resource bound reached")
+            result[path]=raw.decode("utf-8")
         return result
 
     def create(self, files, expected_head):
         core.require(core.sha(expected_head), "expected head required")
+        core.require(len(files)<=self.max_tree_entries and
+                     sum(len(v.encode("utf-8")) for v in files.values())<=self.max_tree_bytes and
+                     all(len(v.encode("utf-8"))<=self.max_output_bytes for v in files.values()),
+                     "Git candidate resource bound reached")
         with tempfile.TemporaryDirectory() as directory:
             index = Path(directory) / "index"
             for name, content in sorted(files.items()):
@@ -101,45 +126,49 @@ class BareGitStore:
         self.git("update-ref", "--no-deref", REF, candidate, expected_head)
 
 def refresh_observation(store, *, expected_head, provider_id, repository, snapshot,
-                        recorded_at, authorization):
-    core.require(isinstance(store, BareGitStore), "unsupported store")
+                        recorded_at, authorization, actor=None, verifier=None):
+    """Supported manual observation; exact host attestation precedes publication."""
+    return _publish_observation(store,expected_head=expected_head,provider_id=provider_id,
+           repository=repository,snapshot=snapshot,recorded_at=recorded_at,authorization=authorization,
+           actor=actor,verifier=verifier,operation="manual_observation")
+
+
+def _publish_observation(store, *, expected_head, provider_id, repository, snapshot,
+                         recorded_at, authorization, actor, verifier, operation, expected_inventory=None):
+    core.require(isinstance(store,BareGitStore) and operation in ("manual_observation","automatic_observation"),
+                 "unsupported observation publisher")
     _require_recording_time(recorded_at)
-    core.require(isinstance(authorization, str) and bool(authorization.strip()), "explicit authorization reference required")
-    core.require(core.sha(expected_head) and store.head() == expected_head, "stale canonical head")
-    original = store.tree(expected_head)
-    state = load_tree(original)
-    manifest = state["manifest.json"]
-    core.require(store.default_ref() == "refs/heads/" + manifest["default_branch"], "default ref binding mismatch")
-    core.require(type(provider_id) is int and provider_id == manifest["provider_id"] and repository == manifest["repository"], "repository identity mismatch")
-    actual = None
-    if snapshot.get("source") == "git:bare" and snapshot.get("coverage") == "complete":
-        actual = inventory_heads(store)
-        core.require(snapshot.get("refs")==actual["refs"],"actual bare inventory mismatch")
-    updated = core.prepare_observation(state, snapshot, provider_id, expected_head, recorded_at)
-    for path, record in state.items():
-        if not path.startswith("branches/records/"):
-            core.require(updated.get(path) == record, "immutable state changed")
-    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
-             **core.prepare_files(updated, expected_head, recorded_at)}
-    # Retain exact bytes for all unchanged canonical records, including history.
-    for path, record in state.items():
-        if updated.get(path) == record:
-            files[path] = original[path]
-    load_tree(files)
-    candidate = store.create(files, expected_head)
-    core.require(store.tree(candidate) == files, "candidate tree mismatch")
-    try:
-        if actual is None:
-            store.compare_and_swap(expected_head, candidate)
-        else:
-            _adoption_transaction(store,actual,candidate,expected_head)
-    except subprocess.CalledProcessError as error:
-        raise ValueError("publication rejected; read back and reconcile") from error
-    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
-    if actual is not None:
-        _adoption_readback(store,actual,candidate,files)
-    return {"status": "verified", "repository": repository, "provider_id": provider_id,
-            "previous_head": expected_head, "candidate": candidate, "authorization": authorization}
+    core.require(core.sha(expected_head) and store.head()==expected_head,"stale canonical head")
+    original=store.tree(expected_head)
+    state=load_tree(original)
+    before=inventory_heads(store)
+    m=_bind_installed(state,before,provider_id,repository)
+    core.require(expected_inventory is None or expected_inventory==before,"observation inventory drift")
+    snapshot=core.deepcopy(snapshot)
+    if "provenance" not in snapshot:
+        snapshot=core.observation_provenance(source="git:bare",refs=snapshot["refs"],pages=snapshot["pages"],
+                coverage=snapshot["coverage"],limitations=snapshot["limitations"],started_at=recorded_at,
+                completed_at=recorded_at,permission_scope="authorized_visible",reference="isolated Git inventory")
+    if snapshot["coverage"]=="complete":
+        core.require(snapshot["refs"]==before["refs"],"complete snapshot differs from actual inventory")
+    else:
+        core.require(all(before["refs"].get(n)==t for n,t in snapshot["refs"].items()),"partial snapshot differs from actual inventory")
+    staged=core.prepare_observation(state,snapshot,provider_id,expected_head,recorded_at)
+    rows=[v for _,v in core.entries(staged,"branches/records/") if v["system_branch"] and v["presence"]=="present"]
+    core.require(len(rows)==1,"canonical observation identity unavailable; bootstrap requires complete inventory")
+    payload={"snapshot":snapshot,"inventory":before,"policy":state["config/policy.json"]}
+    reference=core.require_authority(verifier,operation=operation,manifest=m,actor=actor,
+              authorization=authorization,expected_head=expected_head,branch_id=rows[0]["id"],
+              expected_tip=expected_head,recorded_at=recorded_at,payload=payload)
+    core.require(inventory_heads(store)==before and store.head()==expected_head,"observation authority/readback drift")
+    path=next(p for p in staged if p not in state and p.startswith("observations/runs/"))
+    staged[path]["provenance"]["reference"] += "; authority: "+reference+"; actor: "+actor+"; request digest: "+core.library_digest(payload)
+    for p,v in state.items():
+        if not p.startswith("branches/records/"):
+            core.require(staged.get(p)==v,"immutable state changed")
+    candidate=_publish_operation_state(store,expected_head,before,state,staged,recorded_at)
+    return {"status":"verified","repository":repository,"provider_id":provider_id,"previous_head":expected_head,
+            "candidate":candidate,"authorization":authorization,"authority_reference":reference,"observation_path":path}
 
 
 def _publish_legacy_metadata_tree(store, original, state, updated, expected, recorded_at, target):
@@ -744,6 +773,7 @@ def verify_consumer(store, *, provider_id, repository, expected_head, expected_i
             "source_revision": source_revision, "package_digest": digest,
             "library": library, "workspace": workspace,
             "observation_required": library["coverage"] != "complete" or library["freshness"] != "fresh",
+            "operational_health":core.observation_health(state,as_of,current_refs=before["refs"],current_default=before["default_branch"]),
             "live_provider_verified": False}
 
 
@@ -1343,7 +1373,7 @@ def publish_observation_policy(store, *, verifier, **decision):
 
 
 def refresh_configured_observation(store, *, provider_id, repository, expected_head, actor,
-                                  authorization, verifier, include_activity=False):
+                                  authorization, verifier, include_activity=False, window_offset_seconds=None):
     """One due-check invocation, not a background scheduler.
 
     The host independently triggers this function. Manual mode never writes.
@@ -1359,11 +1389,11 @@ def refresh_configured_observation(store, *, provider_id, repository, expected_h
         return {"status":"manual_mode","candidate":None}
     config=policy["configuration"]
     at=core.now()
-    due=core.observation_due(state,at,interval_seconds=config["interval_seconds"],automatic_enabled=True)
+    due=core.observation_due(state,at,interval_seconds=config["interval_seconds"],automatic_enabled=True,window_offset_seconds=window_offset_seconds)
     if not due["due"]:
         return {"status":"not_due","candidate":None,**due}
     row=next(r for _,r in core.entries(state,"branches/records/") if r["system_branch"] and r["presence"]=="present")
-    reference=core.require_authority(verifier,operation="automatic_observation",manifest=m,actor=actor,
+    core.require_authority(verifier,operation="automatic_observation",manifest=m,actor=actor,
              authorization=authorization,expected_head=expected_head,branch_id=row["id"],expected_tip=expected_head,
              recorded_at=at,payload={"policy":policy,"include_activity":include_activity,"inventory":before})
     try:
@@ -1373,8 +1403,9 @@ def refresh_configured_observation(store, *, provider_id, repository, expected_h
     except (ValueError,subprocess.CalledProcessError,UnicodeError):
         core.require(store.head()==expected_head and store.default_ref()=="refs/heads/"+m["default_branch"],"observation target drift; no failure receipt published")
         snapshot=core.observation_provenance(source="git:bare",refs={},pages=0,coverage="failed",limitations=["configured observation failed or inventory changed"],started_at=at,completed_at=core.now(),permission_scope="authorized_visible",reference="isolated configured attempt",activity_coverage="unavailable" if include_activity else "not_requested")
-    return refresh_observation(store,expected_head=expected_head,provider_id=provider_id,repository=repository,
-                  snapshot=snapshot,recorded_at=core.now(),authorization=reference)
+    return _publish_observation(store,expected_head=expected_head,provider_id=provider_id,repository=repository,
+                  snapshot=snapshot,recorded_at=core.now(),authorization=authorization,actor=actor,
+                  verifier=verifier,operation="automatic_observation",expected_inventory=before if snapshot["coverage"]=="complete" else None)
 
 
 def _isolated_rename_preflight(store, state, expected_head, request_id):

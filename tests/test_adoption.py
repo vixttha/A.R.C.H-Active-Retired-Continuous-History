@@ -13,6 +13,11 @@ sys.path.insert(0, str(ROOT / "distribution/tools"))
 import arch_core as core
 import arch_storage as storage
 
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
+
 A = "a" * 40
 T0,T1,T2,T3,T4,T5 = [f"2026-12-08T00:0{i}:00Z" for i in range(6)]
 
@@ -59,7 +64,7 @@ class AdoptionTests(unittest.TestCase):
         return storage.install_consumer(self.store, **(self.common(expected_default_head=self.main, source_revision=self.source) | kw))
 
     def refresh(self, head, when=T1):
-        return storage.refresh_observation(self.store, expected_head=head, provider_id=42, repository="fixture/consumer",
+        return fixture_refresh(self.store, expected_head=head, provider_id=42, repository="fixture/consumer",
                     snapshot=snapshot(storage.inventory_heads(self.store)["refs"]), recorded_at=when,
                     authorization="synthetic observation approval")["candidate"]
 

@@ -10,6 +10,11 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"distribution/tools"))
 import arch_core as core
 import arch_storage as storage
+
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
 A="a"*40
 T0,T1,T2=[f"2026-12-08T00:0{i}:00Z" for i in range(3)]
 def snap(refs):
@@ -31,7 +36,7 @@ class ConfiguredObservationTests(unittest.TestCase):
                snap({"main":self.main,"work":self.main}),package,{p:core.git_blob_sha(v) for p,v in package.items()},T0)
         first=self.store.create(staged["files"],self.main)
         self.store.git("update-ref",storage.REF,first,"0"*40)
-        self.head=storage.refresh_observation(self.store,expected_head=first,provider_id=42,repository="fixture/consumer",
+        self.head=fixture_refresh(self.store,expected_head=first,provider_id=42,repository="fixture/consumer",
             snapshot=snap({"main":self.main,"work":self.main,"A.R.C.H":first}),recorded_at=T1,authorization="fixture")["candidate"]
     def configure(self,head,**kw):
         state=storage.load_tree(self.store.tree(head))

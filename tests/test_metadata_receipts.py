@@ -5,6 +5,11 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"distribution/tools"))
 import arch_core as core
 import arch_storage as storage
+
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
 A="a"*40
 T0,T1="2026-12-08T00:00:00Z","2026-12-08T00:01:00Z"
 def snap(refs):
@@ -25,7 +30,7 @@ class ReceiptTests(unittest.TestCase):
                    snap({"main":self.tip,"work":self.tip}),package,{p:core.git_blob_sha(v) for p,v in package.items()},T0)
         h=self.store.create(staged["files"],self.tip)
         self.store.git("update-ref",storage.REF,h,"0"*40)
-        self.head=storage.refresh_observation(self.store,expected_head=h,provider_id=42,repository="fixture/consumer",
+        self.head=fixture_refresh(self.store,expected_head=h,provider_id=42,repository="fixture/consumer",
                  snapshot=snap({"main":self.tip,"work":self.tip,"A.R.C.H":h}),recorded_at=T1,authorization="fixture")["candidate"]
         self.state=storage.load_tree(self.store.tree(self.head))
         self.bid=next(v["id"] for _,v in core.entries(self.state,"branches/records/") if v["name"]=="work")
@@ -149,7 +154,7 @@ class ReceiptTests(unittest.TestCase):
         rid=storage.load_tree(self.store.tree(proposal["candidate"]))[proposal["report_path"]]["id"]
         advanced=self.store.create({"fixture.txt":"changed"},self.tip)
         self.store.git("update-ref","refs/heads/work",advanced,self.tip)
-        head=storage.refresh_observation(self.store,expected_head=proposal["candidate"],provider_id=42,
+        head=fixture_refresh(self.store,expected_head=proposal["candidate"],provider_id=42,
              repository="fixture/consumer",snapshot=snap(storage.inventory_heads(self.store)["refs"]),
              recorded_at=core.now(),authorization="fixture")["candidate"]
         common={"provider_id":42,"repository":"fixture/consumer","expected_head":head,"branch_id":self.bid,
@@ -174,7 +179,7 @@ class ReceiptTests(unittest.TestCase):
         old=storage.load_tree(self.store.tree(first["candidate"]))[first["report_path"]]["id"]
         advanced=self.store.create({"fixture.txt":"advanced"},self.tip)
         self.store.git("update-ref","refs/heads/work",advanced,self.tip)
-        head=storage.refresh_observation(self.store,expected_head=first["candidate"],provider_id=42,
+        head=fixture_refresh(self.store,expected_head=first["candidate"],provider_id=42,
              repository="fixture/consumer",snapshot=snap(storage.inventory_heads(self.store)["refs"]),
              recorded_at=core.now(),authorization="fixture")["candidate"]
         new=storage.publish_report_record(self.store,expected_head=head,expected_tip=advanced,
@@ -256,7 +261,7 @@ class ReceiptTests(unittest.TestCase):
 
     def test_future_observation_cannot_poison_recording_chronology(self):
         with self.assertRaises(ValueError):
-            storage.refresh_observation(self.store,expected_head=self.head,provider_id=42,
+            fixture_refresh(self.store,expected_head=self.head,provider_id=42,
                  repository="fixture/consumer",snapshot=snap(storage.inventory_heads(self.store)["refs"]),
                  recorded_at="2099-01-01T00:00:00Z",authorization="fixture")
         self.assertEqual(self.store.head(),self.head)

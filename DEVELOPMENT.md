@@ -124,3 +124,7 @@ Final documentation regression 48181112924: 136 of 137 tests passed; the origina
 ## v0.0.0.10 — Core Reliability & Recovery
 
 Owner-authorized WP01–WP04 / AC01–AC16 from `de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f`, BNAI `fe222bdaca8d5bd4d050799b35af1023e594c763`. Isolated development only; preserve schemas, architecture R1, 12 features/102 criteria, license and history. Repair CI triggers, metadata receipt reconciliation/exact-byte verification, publication consistency and pinned upgrade paths. Ordinary public runner tests; no live adopter changes, merge, release or formal qualification. Implementation `3f3745e4026bedb541da2f389e836dd2f107a712` passed 148/148 ordinary regressions in run 48194156727, job 147929414358. Same-agent review corrections and AC01–AC16 scoped evidence are recorded in ACCEPTANCE.md. This documentation-only closure does not authorize main integration, release or .11.
+
+## v0.0.0.11 — Authority & Operational Reliability
+
+Owner-approved WP05–WP07 / AC01–AC16 from `5d3061a4731a11e468e69d8708eb54df33f1a259`, BNAI v0.0.0.4.1 `8b92d4b1690fc768b7746866d775e5c2982a813a`. Scope: consistent observation authority, durable provenance, aligned scheduling windows, operational health, and bounded/projection-efficient execution. Preserve schemas, R1, frozen requirements, licensing, history. Public ordinary regression tests only; no main, external installation, publication or .12 changes. Real schedule evidence separately required; a push run is not cron. Candidate evidence pending.

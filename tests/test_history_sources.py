@@ -11,6 +11,11 @@ sys.path.insert(0, str(ROOT / "distribution/tools"))
 import arch_core as core
 import arch_storage as storage
 
+
+def fixture_refresh(store, **kwargs):
+    return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
+
+
 A = "a" * 40
 T0, T1, T2, T3 = [f"2026-12-08T00:0{i}:00Z" for i in range(4)]
 
@@ -33,10 +38,10 @@ class HistoricalSourceTests(unittest.TestCase):
                   snapshot({"main":self.new,"work":self.old}),package,{p:core.git_blob_sha(v) for p,v in package.items()},T0)
         initial = self.store.create(staged["files"],self.new)
         self.store.git("update-ref",storage.REF,initial,"0"*40)
-        first = storage.refresh_observation(self.store,expected_head=initial,provider_id=42,repository="fixture/consumer",
+        first = fixture_refresh(self.store,expected_head=initial,provider_id=42,repository="fixture/consumer",
                     snapshot=snapshot({"main":self.new,"work":self.old,"A.R.C.H":initial}),recorded_at=T1,authorization="fixture")["candidate"]
         self.store.git("update-ref","refs/heads/work",self.new,self.old)
-        self.head = storage.refresh_observation(self.store,expected_head=first,provider_id=42,repository="fixture/consumer",
+        self.head = fixture_refresh(self.store,expected_head=first,provider_id=42,repository="fixture/consumer",
                     snapshot=snapshot({"main":self.new,"work":self.new,"A.R.C.H":first}),recorded_at=T2,authorization="fixture")["candidate"]
         state = storage.load_tree(self.store.tree(self.head))
         self.bid = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["name"]=="work")
