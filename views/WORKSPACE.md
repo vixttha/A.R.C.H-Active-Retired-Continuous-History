@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 8be4c853ce42696295b70ceadd0ee1660ff5acc7
+Source head: 029119e8146b76e6569ccedaedcabd8c72208bc1
 
-Generated: 2026&#45;12&#45;09T11&#58;02&#58;39&#46;387260&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;02&#58;41&#46;821185&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -59,7 +59,7 @@ None recorded.
   - [Branch context](../history/events/evt_2154c27547bf462cb695769641d2aa06.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Former cron blocker is superseded&#44; not passed&#59; earlier scopes remain outstanding until separately evidenced release or withdrawal&#46; No new ongoing assignment inferred&#46;
   - [Latest decision](../workspace/memberships/mem_4da9aac43bbd41ca944adb67a2ef0368.json) · basis uncertainty
-  - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
+  - Uncertainty: decision_tip_changed
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
     - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
     - Earlier or unresolved scope recorded blocker (reconcile): Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
