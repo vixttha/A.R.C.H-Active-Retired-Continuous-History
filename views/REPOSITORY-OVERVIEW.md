@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: c4ee3f77f5f5feb859d453a2d1a0ebd495d11d41
+Source head: 39f38d4ce5ababd6b1f83a037857313cfd477b81
 
-Generated: 2026&#45;12&#45;09T08&#58;32&#58;31&#46;418142&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;32&#58;32&#46;492361&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -27,7 +27,7 @@ Known identities: 25 | Present: 25 | Absent: 0 | Unresolved: 0
 
 Observation configuration: manual | Host schedule activation: unverified
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -44,7 +44,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 | [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) | present / fresh / identity observed | Documentation / Unknown / Snapshot | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip c6f57e665445f9324ffa031ac5faef495fd64816 · [context](../history/events/evt_993085d9db324170bc30abdab18da089.json) · 3 event(s) · [Context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; |
 | [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) | present / fresh / identity observed / recorded_incomplete | Experiment / Active / Unknown | In Progress / Incomplete / Unintegrated / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 5dce57565395c5b18dc4c8fc56048f7f5091e356 · [context](../history/events/evt_a8e9a4216eb943fc9407ba2b151090c8.json) · 3 event(s) · [Context](../history/events/evt_a8e9a4216eb943fc9407ba2b151090c8.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; |
 | [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) | present / fresh / identity observed | Feature / Unknown / Snapshot | Unknown / Unknown / Integrated / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 5d3061a4731a11e468e69d8708eb54df33f1a259 · [context](../history/events/evt_8fe4454c07c24cd69afba9b2d37a8c4a.json) · 3 event(s) · [Context](../history/events/evt_8fe4454c07c24cd69afba9b2d37a8c4a.json): Preserved development checkpoint v0&#46;0&#46;0&#46;10&#59; branch label is not a release declaration&#46; |
-| [development&#47;v0&#46;0&#46;0&#46;11](../branches/records/br_8067b4134cfe4ba9aa055e4fedd72438.json) | present / fresh / identity observed | Feature / Unknown / Snapshot | Unknown / Unknown / Integrated / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip e2e3e49a8d69d4194dbab64f1649d8aebdc3145e · [classification](../history/events/evt_9e105e27c1894814a3a46b3199d2ae64.json) · 2 event(s) |
+| [development&#47;v0&#46;0&#46;0&#46;11](../branches/records/br_8067b4134cfe4ba9aa055e4fedd72438.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Feature / Unknown / Snapshot | Unknown / Unknown / Integrated / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip e2e3e49a8d69d4194dbab64f1649d8aebdc3145e · [classification](../history/events/evt_9e105e27c1894814a3a46b3199d2ae64.json) · 2 event(s) · [Unresolved metadata operation](../operations/requests/op_90c80217554a405ea072349bc61cb6cc.json) |
 | [development&#47;v0&#46;0&#46;0&#46;12](../branches/records/br_62a3b621409143179e567972bf6829df.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d · [discovered](../history/events/evt_8b573e81fa3b4f7d933d979c96281eaa.json) · 1 event(s) |
 | [development&#47;v0&#46;0&#46;0&#46;2](../branches/records/br_80efc0c96bb444f29ff02a5519f7949a.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 947e9329887fcd5b89d624236673fadc7badb849 · [discovered](../history/events/evt_3a9ee5e17f46481382038f348dd28ab8.json) · 1 event(s) |
 | [development&#47;v0&#46;0&#46;0&#46;3](../branches/records/br_ff90ebc9a9a94ca4bbb143e1bf2e993f.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 08f104b5fe0f428e3fb04e2dc9643bf05fd22083 · [discovered](../history/events/evt_19145206f6e04c71bcc0dbcf781cd156.json) · 1 event(s) |
