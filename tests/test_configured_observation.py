@@ -89,7 +89,8 @@ class ConfiguredObservationTests(unittest.TestCase):
 
     def test_window_invocation_and_interrupted_readback_are_not_redispatched(self):
         from unittest.mock import patch
-        head=self.configure(self.head,interval_seconds=3600)["candidate"]
+        with patch.object(core,"now",return_value="2026-12-08T00:03:00Z"):
+            head=self.configure(self.head,interval_seconds=3600)["candidate"]
         at="2026-12-08T10:19:00Z"
         with patch.object(core,"now",return_value=at):
             first=self.trigger(head,window_offset_seconds=1020)
