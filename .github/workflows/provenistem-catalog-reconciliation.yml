@@ -1,0 +1,65 @@
+name: Provenistem catalog reconciliation
+on:
+  push:
+    branches: ['review/provenistem-catalog-reconciliation-v0.0.0.12']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check exact reconciled catalog
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = "afee3e3a5f9a415886e92f6e97ee5540f572abce"
+          git checkout --detach "afee3e3a5f9a415886e92f6e97ee5540f572abce"
+          test "$(git rev-parse HEAD)" = "afee3e3a5f9a415886e92f6e97ee5540f572abce"
+          test "$(git rev-parse HEAD^)" = "c463034124b019fd8ec4731c50da40a6a642b34b"
+          python3 -B - <<'PY'
+          import pathlib,json,subprocess
+          base="c463034124b019fd8ec4731c50da40a6a642b34b"
+          product="cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+          root=pathlib.Path("provenistem")
+          def old(p):
+              return subprocess.check_output(["git","show",base+":"+str(p)])
+          features=sorted((root/"features/records").glob("*.json"))
+          assert len(features)==12
+          total=0
+          verified=0
+          for p in features:
+              original=json.loads(old(p))
+              current=json.loads(p.read_bytes())
+              for field in original:
+                  if field not in {"lifecycle_status","implementation_status","testing","evidence"}:
+                      assert current[field]==original[field],(p,field)
+              assert set(current)==set(original)
+              assert current["implementation_status"]=="implemented"
+              assert current["testing"]["status"]=="tested" and current["testing"]["outcome"]=="pass"
+              assert current["release_membership"]=="NOT_ASSERTED"
+              expected="implemented" if current["id"] in {"FEAT-000002","FEAT-000006","FEAT-000011"} else "verified"
+              assert current["lifecycle_status"]==expected
+              verified+=expected=="verified"
+              total+=len(current["acceptance_criteria"])
+              assert len(current["evidence"])>=4
+              for e in current["evidence"]:
+                  assert e["source_sha"]==product
+                  subprocess.check_call(["git","cat-file","-e",product+":"+e["source_path"]])
+              if current["id"]=="FEAT-000006":
+                  assert any("NOT RUN" in e["claim"] and ".11 AC12" in e["claim"] for e in current["evidence"])
+          assert total==102 and verified==9
+          allowed={str(p) for p in features}|{"provenistem/features/INDEX.md"}
+          changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
+          assert changed==allowed
+          print("CATALOG_PRESERVATION PASS 12 feature identities; 102 criteria unchanged; 9 scoped verified; 3 implemented; 12 tested; no release membership; original idea/package unchanged")
+          PY
+          cd provenistem
+          python3 -B tools/library.py check
+          python3 -B tools/library.py build
+          python3 -B tools/library.py check
+          git diff --exit-code
+          echo "NATIVE_CATALOG_AND_INDEX_PARITY PASS"
