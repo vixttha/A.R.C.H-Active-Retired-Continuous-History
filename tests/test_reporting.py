@@ -288,7 +288,7 @@ class ReportingPersistenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 storage.publish_report_record(store, **request)
             current_state = storage.load_tree(store.tree(current))
-            d = lifecycle(current_state, bid, expected_head=current, expected_tree=tree)
+            d = lifecycle(current_state, bid, expected_head=current, expected_tree=tree, recorded_at=core.now())
             with self.assertRaises(ValueError):
                 storage.publish_authorized_decision(store, operation="lifecycle_decision", verifier=grant("Reporter"), **d)
             approved = storage.publish_authorized_decision(store, operation="lifecycle_decision", verifier=grant("Approver"), **d)

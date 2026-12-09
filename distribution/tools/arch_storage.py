@@ -136,7 +136,7 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
             "previous_head": expected_head, "candidate": candidate, "authorization": authorization}
 
 
-def publish_workspace_decision(store, **decision):
+def _publish_workspace_decision_legacy(store, **decision):
     """Publish one independently authorized, append-only workspace decision.
 
     The caller establishes actual authority and evidence authenticity. The Git
@@ -144,6 +144,7 @@ def publish_workspace_decision(store, **decision):
     decisions, the target project ref. This is not remote atomicity or authentication.
     """
     core.require(isinstance(store, BareGitStore), "unsupported store")
+    core.require(core.instant(decision["recorded_at"]) <= core.instant(core.now()), "future operation recording time")
     expected_head = decision.get("expected_head")
     core.require(core.sha(expected_head) and store.head() == expected_head, "stale canonical head")
     original = store.tree(expected_head)
@@ -214,13 +215,14 @@ def _publish_lifecycle_transaction(store, expected, candidate, name, tip):
                 "\nprepare\ncommit\n")
     store.git("update-ref", "--stdin", data=commands.encode("utf-8"))
 
-def publish_lifecycle_decision(store, **decision):
+def _publish_lifecycle_decision_legacy(store, **decision):
     """Record one independently authorized lifecycle decision in an isolated bare Git store.
 
     No project ref is changed. Readback is required, and a concurrent project
     ref change makes the outcome unresolved rather than authorizing a retry.
     """
     core.require(isinstance(store, BareGitStore), "unsupported store")
+    core.require(core.instant(decision["recorded_at"]) <= core.instant(core.now()), "future operation recording time")
     expected = decision.get("expected_head")
     core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
     original = store.tree(expected)
@@ -270,33 +272,56 @@ def publish_lifecycle_decision(store, **decision):
             "preserved_tip": tip, "preserved_tree": tree, "authorization": decision["authorization"]}
 
 
-def publish_report_record(store, *, review=False, **request):
-    """Publish a proposal or review only, with external exact-request verification."""
-    core.require(type(review) is bool and isinstance(store, BareGitStore), "invalid report store")
-    expected = request.get("expected_head")
-    core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
-    original = store.tree(expected)
-    state = load_tree(original)
-    core.require(store.default_ref() == "refs/heads/" + state["manifest.json"]["default_branch"], "default ref binding mismatch")
-    prepare = core.prepare_report_review if review else core.prepare_report
-    updated = prepare(state, **request)
-    additions = set(updated) - set(state)
-    core.require(len(additions) == 1 and all(p.startswith("reports/proposals/") for p in additions)
-                 and all(updated.get(p) == v for p,v in state.items()), "report changed canonical facts")
-    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
-             **core.prepare_files(updated, expected, request["recorded_at"])}
-    for p in state:
-        files[p] = original[p]
-    load_tree(files)
-    candidate = store.create(files, expected)
-    core.require(store.tree(candidate) == files, "candidate tree mismatch")
-    try:
-        store.compare_and_swap(expected, candidate)
-    except subprocess.CalledProcessError as error:
-        raise ValueError("publication rejected; reconcile without retry") from error
-    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
-    return {"status": "verified", "candidate": candidate, "previous_head": expected,
-            "report_path": next(iter(additions))}
+def _receipt_compatibility_result(store, operation, result, decision):
+    """Preserve legacy result fields without introducing an alternate host write."""
+    state=load_tree(store.tree(result["candidate"]))
+    request=state["operations/requests/"+result["request_id"]+".json"]
+    output={**result,"previous_head":decision["expected_head"],"authorization":decision["authorization"],
+            "authority_reference":request["authority_reference"]}
+    if result["status"]!="verified":
+        return output
+    paths=[c["path"] for c in request["planned_changes"]]
+    if operation=="workspace_decision":
+        output["membership_path"]=next(p for p in paths if p.startswith("workspace/memberships/"))
+    elif operation=="lifecycle_decision":
+        output.update(event_path=next(p for p in paths if p.startswith("history/events/")),
+                      preserved_tip=request["expected_tip"],preserved_tree=request["expected_tree"])
+    elif operation in ("submit_report","review_report"):
+        output["report_path"]=next(p for p in paths if p.startswith("reports/proposals/"))
+    elif operation=="context_decision":
+        output["context_path"]=next(p for p in paths if p.startswith("history/events/"))
+    elif operation=="configure_observation":
+        output["schedule_activated"]=False
+    return output
+
+
+def publish_workspace_decision(store, *, verifier=None, **decision):
+    """Compatibility wrapper; use the exact host verifier for durable receipts.
+
+    The historical no-verifier isolated primitive remains available only to
+    callers with independently established authority; it is not a host entry point.
+    """
+    if verifier is None:
+        return _publish_workspace_decision_legacy(store,**decision)
+    return _receipt_compatibility_result(store,"workspace_decision",
+           publish_receipted_metadata(store,operation="workspace_decision",verifier=verifier,**decision),decision)
+
+
+def publish_lifecycle_decision(store, *, verifier=None, **decision):
+    """Compatibility wrapper; prefer exact host verifier and durable receipts."""
+    if verifier is None:
+        return _publish_lifecycle_decision_legacy(store,**decision)
+    return _receipt_compatibility_result(store,"lifecycle_decision",
+           publish_receipted_metadata(store,operation="lifecycle_decision",verifier=verifier,**decision),decision)
+
+
+def publish_report_record(store, *, review=False, verifier, **request):
+    """Publish through the shared receipt-backed metadata path."""
+    core.require(type(review) is bool,"invalid report review selector")
+    operation="review_report" if review else "submit_report"
+    return _receipt_compatibility_result(store,operation,
+           publish_receipted_metadata(store,operation=operation,verifier=verifier,**request),request)
+
 
 def collect_git_dependencies(store, state, *, source_head, branch_id, comparison_head, recorded_at,
                              max_files=500, max_bytes=262144, max_matches=1000):
@@ -910,29 +935,9 @@ def publish_rename_record(store, *, result=False, verifier, **request):
 
 
 def publish_context_decision(store, *, verifier, **decision):
-    """Persist an attributable branch context event without touching project refs."""
-    core.require(isinstance(store,BareGitStore),"unsupported store")
-    expected=decision["expected_head"]
-    core.require(store.head()==expected,"stale canonical head")
-    original=store.tree(expected)
-    state=load_tree(original)
-    before=inventory_heads(store)
-    _bind_installed(state,before,decision["provider_id"],decision["repository"])
-    updated=core.prepare_context_decision(state,verifier=verifier,**decision)
-    path="branches/records/"+decision["branch_id"]+".json"
-    additions=set(updated)-set(state)
-    core.require(len(additions)==1 and all(p.startswith("history/events/") for p in additions)
-                 and all(updated[p]==v for p,v in state.items() if p!=path),"unexpected context changes")
-    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,decision["recorded_at"])}
-    for p in state:
-        if updated[p]==state[p]:
-            files[p]=original[p]
-    load_tree(files)
-    candidate=store.create(files,expected)
-    core.require(store.tree(candidate)==files,"candidate tree mismatch")
-    _adoption_transaction(store,before,candidate,expected)
-    _adoption_readback(store,before,candidate,files)
-    return {"candidate":candidate,"context_path":next(iter(additions)),"status":"verified"}
+    """Persist a context event using the supported metadata receipt contract."""
+    return _receipt_compatibility_result(store,"context_decision",
+           publish_receipted_metadata(store,operation="context_decision",verifier=verifier,**decision),decision)
 
 
 class GitHubReadClient:
@@ -1330,27 +1335,10 @@ class GitHubReadClient:
 
 
 def publish_observation_policy(store, *, verifier, **decision):
-    """Persist explicit configuration in the isolated canonical branch only."""
-    core.require(isinstance(store,BareGitStore),"unsupported store")
-    expected=decision["expected_head"]
-    core.require(store.head()==expected,"stale canonical head")
-    original=store.tree(expected)
-    state=load_tree(original)
-    before=inventory_heads(store)
-    _bind_installed(state,before,decision["provider_id"],decision["repository"])
-    updated=core.prepare_observation_policy(state,verifier=verifier,**decision)
-    core.require(set(updated)==set(state) and all(updated[p]==v for p,v in state.items() if p!="config/policy.json"),
-                 "unexpected policy change")
-    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,decision["recorded_at"])}
-    for p in state:
-        if updated[p]==state[p]:
-            files[p]=original[p]
-    load_tree(files)
-    candidate=store.create(files,expected)
-    core.require(store.tree(candidate)==files,"candidate tree mismatch")
-    _adoption_transaction(store,before,candidate,expected)
-    _adoption_readback(store,before,candidate,files)
-    return {"candidate":candidate,"status":"verified","schedule_activated":False}
+    """Persist configuration using the supported metadata receipt contract."""
+    return _receipt_compatibility_result(store,"configure_observation",
+           publish_receipted_metadata(store,operation="configure_observation",verifier=verifier,**decision),decision)
+
 
 def refresh_configured_observation(store, *, provider_id, repository, expected_head, actor,
                                   authorization, verifier, include_activity=False):
@@ -1760,7 +1748,8 @@ def _metadata_effect(store, q, intent_head, effect_head):
         return []
     core.require(store.git("rev-list","--parents","-n","1",effect_head).decode().split()==[effect_head,intent_head],
                  "unexpected operation ancestry; no result fabricated")
-    load_tree(observed)
+    # Historical effect packages can predate the currently installed source.
+    # The exact path/blob comparison binds the effect to its own intent.
     return _actual_metadata_delta(intent,observed)
 
 

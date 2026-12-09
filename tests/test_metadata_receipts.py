@@ -120,6 +120,66 @@ class ReceiptTests(unittest.TestCase):
             storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=last["candidate"])
         self.assert_project_refs()
 
+    def test_unresolved_effect_can_be_verified_without_reexecution(self):
+        original=storage.reconcile_metadata_operation
+        changed=self.store.create({"fixture.txt":"changed"},self.tip)
+        def drift(store,**kw):
+            store.git("update-ref","refs/heads/work",changed,self.tip)
+            return original(store,**kw)
+        storage.reconcile_metadata_operation=drift
+        try:
+            first=self.publish()
+        finally:
+            storage.reconcile_metadata_operation=original
+        self.assertEqual(first["status"],"unresolved")
+        self.store.git("update-ref","refs/heads/work",self.tip,changed)
+        last=original(self.store,request_id=first["request_id"],intent_head=first["intent_head"],expected_head=first["candidate"])
+        self.assertEqual(last["status"],"verified")
+        self.assertEqual(last["operation_head"],first["operation_head"])
+        self.assertEqual(last["record"]["previous_receipt_id"],first["record"]["id"])
+        self.assertEqual(storage.load_tree(self.store.tree(last["candidate"]))["branches/records/"+self.bid+".json"]["activity"],"Paused")
+        self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=last["candidate"],request_id=first["request_id"])["historical_commit_tree_verified"])
+        self.assert_project_refs()
+
+    def test_historical_nonaccepting_review_uses_current_transaction_tip(self):
+        proposal=storage.publish_report_record(self.store,provider_id=42,repository="fixture/consumer",
+             expected_head=self.head,branch_id=self.bid,expected_tip=self.tip,reporter="fixture reporter",
+             source="fixture",authorization="fixture",proposed_field="activity",proposed_value="Paused",
+             reason="fixture report",evidence=[],confidence="Unknown",limitations=["fixture"],recorded_at=core.now(),verifier=grant("Reporter"))
+        rid=storage.load_tree(self.store.tree(proposal["candidate"]))[proposal["report_path"]]["id"]
+        advanced=self.store.create({"fixture.txt":"changed"},self.tip)
+        self.store.git("update-ref","refs/heads/work",advanced,self.tip)
+        head=storage.refresh_observation(self.store,expected_head=proposal["candidate"],provider_id=42,
+             repository="fixture/consumer",snapshot=snap(storage.inventory_heads(self.store)["refs"]),
+             recorded_at=core.now(),authorization="fixture")["candidate"]
+        common={"provider_id":42,"repository":"fixture/consumer","expected_head":head,"branch_id":self.bid,
+                "expected_tip":self.tip,"report_id":rid,"expected_previous":None,"reviewer":"fixture reviewer",
+                "authorization":"fixture","reason":"historical review","recorded_at":core.now()}
+        with self.assertRaises(ValueError):
+            storage.publish_report_record(self.store,review=True,review_status="accepted",verifier=grant("Approver"),**common)
+        self.assertEqual(self.store.head(),head)
+        review=storage.publish_report_record(self.store,review=True,review_status="rejected",verifier=grant("Approver"),**common)
+        self.assertEqual(review["status"],"verified")
+        state=storage.load_tree(self.store.tree(review["candidate"]))
+        self.assertEqual(state[review["report_path"]]["expected_tip"],self.tip)
+        self.assertEqual(state["operations/requests/"+review["request_id"]+".json"]["expected_tip"],advanced)
+
+    def test_compatibility_wrappers_have_uniform_receipts(self):
+        result=storage.publish_lifecycle_decision(self.store,verifier=grant("Approver"),**self.decision())
+        self.assertEqual(result["status"],"verified")
+        self.assertIn("event_path",result)
+        state=storage.load_tree(self.store.tree(result["candidate"]))
+        self.assertEqual(len(core.entries(state,"operations/receipts/")),1)
+        self.assertEqual(state[result["event_path"]]["kind"],"classification")
+        configured=storage.publish_observation_policy(self.store,verifier=grant("Approver"),
+             provider_id=42,repository="fixture/consumer",expected_head=result["candidate"],
+             mode="interval",interval_seconds=3600,expected_policy_digest=core.library_digest(state["config/policy.json"]),
+             actor="fixture owner",authorization="fixture",recorded_at=core.now())
+        self.assertEqual(configured["status"],"verified")
+        self.assertFalse(configured["schedule_activated"])
+        final=storage.load_tree(self.store.tree(configured["candidate"]))
+        self.assertEqual(len(core.entries(final,"operations/receipts/")),2)
+
     def test_future_recording_time_rejected_before_intent(self):
         with self.assertRaises(ValueError):
             self.publish(recorded_at="2099-01-01T00:00:00Z")
