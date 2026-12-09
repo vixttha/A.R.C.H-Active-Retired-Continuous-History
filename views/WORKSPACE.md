@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 990d52e81aee830d98e9d0ac8e0a55045e3501ac
+Source head: 2ded6faf3dab3c0f67e86c5e93ed82e2b689ee68
 
-Generated: 2026&#45;12&#45;09T08&#58;31&#58;46&#46;045948&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;31&#58;46&#46;761588&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T08&#58;31&#58;23&#46;725639&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 1
+Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -71,7 +71,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 4819f0938587245bd9d5f2ee8c45bf574885a131
   - [Branch context](../history/events/evt_e146ca5d0032419a9884ca445c5c08f5.json): Permanent product knowledge catalog&#59; v0&#46;0&#46;2&#46;31 with one master idea and twelve features&#46; (recorded_current_revision)
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;catalog&#45;reconciliation&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 79e5347bf0210d5c62616589ed316c5220a1d497

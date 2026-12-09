@@ -1586,9 +1586,7 @@
     },
     {
       "activity": "Unknown",
-      "attention": [
-        "metadata_operation_reconciliation_required"
-      ],
+      "attention": [],
       "bound_default_name": false,
       "classification_provenance": "decision_recorded_not_authenticated",
       "completion": "Unknown",
@@ -1827,7 +1825,6 @@
         "status": "commit_timestamp_claim",
         "tip": "4819f0938587245bd9d5f2ee8c45bf574885a131"
       },
-      "pending_metadata_operation_path": "operations/requests/op_179b59d4296842f0986184abd06e2bdd.json",
       "possible_predecessors": [],
       "presence": "present",
       "previous_names": [],
@@ -2192,7 +2189,7 @@
       "tip": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
     }
   ],
-  "canonical_digest": "2351e40e2436f4277ad3f41a6426a1b07e7f62bfe9abc04c77c25da5d4fd8efd",
+  "canonical_digest": "5f7587610aa7113d484aa3e8ba2b35cd56f88d2649fa569230d5e4f5a24c90cb",
   "counts": {
     "absent": 0,
     "present": 25,
@@ -2201,7 +2198,7 @@
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:31:46.045948+00:00",
+  "generated_at": "2026-12-09T08:31:46.761588+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -2332,11 +2329,11 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 1
+    "pending_operations": 0
   },
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "990d52e81aee830d98e9d0ac8e0a55045e3501ac",
+  "source_head": "2ded6faf3dab3c0f67e86c5e93ed82e2b689ee68",
   "stale_after_seconds": 604800,
   "view_version": 1
 }
