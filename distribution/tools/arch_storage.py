@@ -560,7 +560,27 @@ CHECKPOINT_10_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "29f0906abc872746724ed0ce730eb00dddec6e8f"
 }
 
+CHECKPOINT_11_PREDECESSOR = "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e"
+CHECKPOINT_11_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "cc72fd7534087b6e8749bd2ee9df9905fd2ead65",
+    "README.md": "3216185f999eade53165c2e6e0a7ed26baba67d5",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "0ed03683716c813e1d307a8e791e25df8b9fcf6f",
+    "tools/arch_core.py": "0abe07689ce33b3301ee700aed40571950da0346",
+    "tools/arch_storage.py": "b7299464e25d70fcda7ad9465eb23a363e7602c9"
+}
+
 SUPPORTED_PREDECESSOR_BLOBS = {
+    CHECKPOINT_11_PREDECESSOR: CHECKPOINT_11_PREDECESSOR_BLOBS,
     CHECKPOINT_10_PREDECESSOR: CHECKPOINT_10_PREDECESSOR_BLOBS,
     PREDECESSOR: PREDECESSOR_BLOBS,
     PILOT_PREDECESSOR: PILOT_PREDECESSOR_BLOBS,
