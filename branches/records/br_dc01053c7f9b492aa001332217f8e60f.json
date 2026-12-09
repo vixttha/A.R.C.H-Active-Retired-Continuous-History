@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved Provenistem .32 adoption review evidence.",
+      "next_context": "Inspect pinned review and Actions evidence; no current work inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/72df2a8b8ee743925427494c65c5064d65310a3c",
+          "revision": "72df2a8b8ee743925427494c65c5064d65310a3c"
+        }
+      ],
+      "what_happened": "adopt: qualify official Provenistem .32 in existing library"
+    },
+    "event_id": "evt_02dbe34464c14053a137000a6670ad7b",
+    "revision": "72df2a8b8ee743925427494c65c5064d65310a3c"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-09T08:53:49.975468+00:00",
   "historical_role": "Audit Evidence",
