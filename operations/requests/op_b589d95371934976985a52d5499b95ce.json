@@ -1,0 +1,61 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for development/v0.0.0.5; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "branch_id": "br_83bd4ffb2acd4279b0562f48c94f7b2f",
+  "expected_head": "a5a1e546f0738113d9ba0dfc5f11351fbfa23de0",
+  "expected_refs": {
+    "A.R.C.H": "a5a1e546f0738113d9ba0dfc5f11351fbfa23de0",
+    "Instructions-HQ": "cecf7b1751e044a498661575334f11a48f32d67b",
+    "Provenistem": "4819f0938587245bd9d5f2ee8c45bf574885a131",
+    "arch-validation/native-integrated-v0.0.0.9": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
+    "architecture/r1": "c6f57e665445f9324ffa031ac5faef495fd64816",
+    "development/self-dogfood": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+    "development/v0.0.0.10": "5d3061a4731a11e468e69d8708eb54df33f1a259",
+    "development/v0.0.0.11": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
+    "development/v0.0.0.12": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+    "development/v0.0.0.2": "947e9329887fcd5b89d624236673fadc7badb849",
+    "development/v0.0.0.3": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+    "development/v0.0.0.4": "c1d6adba445dbbb2058576206e1863087dd09028",
+    "development/v0.0.0.5": "64061f471d69a25c8b459f49651731e4bf36e613",
+    "development/v0.0.0.6": "53de42e9cd500641b024a597828ed4a26a4b6f02",
+    "development/v0.0.0.7": "cacdf44008ed75d11c564972edf726e10f350793",
+    "development/v0.0.0.8": "4b155694a14663a39cad67b149c3516bc6732f6c",
+    "development/v0.0.0.9": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f",
+    "development/v0.0.1": "d6c2aa830ff46ab937b9555468aaaa2426950132",
+    "docs/readme-adoption": "74ecbd36b9cab8ed827de2168a3962c42643e21c",
+    "main": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+    "review/arch-provenistem-reconciliation": "a347a93f324465879b6986a1e4d3d00287d5fcb1",
+    "review/provenistem-catalog-reconciliation-v0.0.0.12": "79e5347bf0210d5c62616589ed316c5220a1d497",
+    "review/provenistem-master-history-v0.0.0.12": "37016d04a0e29a1b51cc8f40232cab2f166f1e66",
+    "review/provenistem-upgrade-v0.0.2.30": "1b45b06f37d15b80eb47fc351cf7326a9b433366",
+    "review/provenistem-v0.0.2.31-upgrade": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
+  },
+  "expected_tip": "64061f471d69a25c8b459f49651731e4bf36e613",
+  "expected_tree": "1ce799461c56738cc3f8c52747aeee72f4488ee6",
+  "id": "op_b589d95371934976985a52d5499b95ce",
+  "kind": "metadata",
+  "name": "development/v0.0.0.5",
+  "operation": "context_decision",
+  "payload_digest": "b279022faeb88026b54bfeac117a2eb8d35407ac2ea9b004e0172bb4454ede5d",
+  "planned_changes": [
+    {
+      "after": "a193d145ce12cff2dd68aea24879c5da79587aec",
+      "before": "274c5a0d7f979890dc674bdf917017c49930c86e",
+      "path": "branches/records/br_83bd4ffb2acd4279b0562f48c94f7b2f.json"
+    },
+    {
+      "after": "71def0bd7117f34d340081180792a2b50c4edd86",
+      "before": null,
+      "path": "history/events/evt_8021a7f41e0c4561af49d11fe210f567.json"
+    }
+  ],
+  "preservation_plan": "canonical metadata only; preserve every project ref and all prior records",
+  "preservation_ref": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "record_type": "request",
+  "recorded_at": "2026-12-09T08:33:30.570463+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "target_presence": "present"
+}
