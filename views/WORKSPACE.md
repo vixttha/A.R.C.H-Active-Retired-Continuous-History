@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 2f0ebf3e980afbcfef548a7030c991ceab6be62a
+Source head: 0dcd792c21e7f73071ffd98536a2e7bed9b1346a
 
-Generated: 2026&#45;12&#45;09T10&#58;34&#58;30&#46;218876&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T10&#58;34&#58;36&#46;300460&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -38,20 +38,20 @@ None recorded.
 - [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip c6f57e665445f9324ffa031ac5faef495fd64816
   - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Participating; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 622f9a61a83ef2503099afc5aea8798b80070019
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 622f9a61a83ef2503099afc5aea8798b80070019
   - [Branch context](../history/events/evt_a6b8c2d4c2424064a0dfa5f7045ac414.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_current_revision)
-  - [Latest decision](../workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json) · basis current&#95;work
-  - Uncertainty: decision_tip_changed, no_current_evidenced_unreleased_scope, metadata_operation_reconciliation_required
+  - [Latest decision](../workspace/memberships/mem_4da9aac43bbd41ca944adb67a2ef0368.json) · basis uncertainty
+  - Uncertainty: metadata_operation_reconciliation_required
+  - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
+    - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
+    - Recorded blocker: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
+    - Next context: Review actual adoption evidence&#44; continue remaining v0&#46;0&#46;1 integration work without speculative feature expansion&#46;
+    - Recorded depends_on: [branch](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json)
   - [Scope](../workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json): Continuous self&#45;dogfooding and product intelligence &#40;current unreleased work&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision ca842681edeeac0f24690058f47bf996ad55f4af
     - [Scope status decision](../workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json)
     - Recorded blocker: Genuine scheduled observation &#46;11 AC12 NOT RUN&#59; requires separate default&#45;branch workflow activation&#46;
     - Recorded blocker: Live canonical migration and generalized provider&#45;side coverage remain unverified&#46;
     - Next context: Continue practical agent use and reconcile new evidence&#59; do not promote to release or create new features without demonstrated need&#46;
-    - Recorded depends_on: [branch](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json)
-  - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
-    - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
-    - Recorded blocker: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
-    - Next context: Review actual adoption evidence&#44; continue remaining v0&#46;0&#46;1 integration work without speculative feature expansion&#46;
     - Recorded depends_on: [branch](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json)
 - [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 5d3061a4731a11e468e69d8708eb54df33f1a259
   - [Branch context](../history/events/evt_8fe4454c07c24cd69afba9b2d37a8c4a.json): Preserved development checkpoint v0&#46;0&#46;0&#46;10&#59; branch label is not a release declaration&#46; (recorded_current_revision)
