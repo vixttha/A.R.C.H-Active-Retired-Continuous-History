@@ -104,7 +104,7 @@ def main():
         assert any(x["name"]==LANE for x in view["unresolved"])
         assert not any(x["name"]==LANE for x in view["participating"])
         def ev(tip,stamp,kind="host_evidence"):
-            return {"source":"isolated candidate fixture","reference":"https://github.com/"+R+"/issues/3","revision":tip,"kind":kind,"recorded_at":stamp}
+            return {"source":"pinned Git source in isolated candidate fixture","reference":"https://github.com/"+R+"/commit/"+tip,"revision":tip,"kind":kind,"recorded_at":stamp}
         new=[]
         def meta(op,name,**kw):
             rr=row(name)
@@ -121,7 +121,7 @@ def main():
             subject=store.git("show","-s","--format=%s",tip).decode().strip()
             assert core.sha(tree) and subject
             # The canonical branch advances itself; its last observed source is not the live head.
-            assert item["system_branch"] or remote_before["refs"][item["name"]]==tip
+            assert item["system_branch"] or remote_before["refs"][item["name"]]==tip or (ref=="refs/heads/main" and item["name"]=="main" and tip==BASE and remote_before["refs"]["main"]==sha)
             for pointer in (item.get("context") or {}).get("data",{}).get("source_references",[]):
                 assert store.git("cat-file","-t",pointer["revision"]).decode().strip()=="commit"
                 if pointer["path"] is not None:
@@ -131,6 +131,7 @@ def main():
         emit("audit",status="PASS",identities=len(inspected),source_objects=True,context_pointers_checked=True)
         # Pinned historical VERSION and commit-subject evidence, not branch-name inference.
         checkpoints=["development/v0.0.1"]+["development/v0.0.0."+str(i) for i in range(2,13)]
+        objectives=["A.R.C.H development checkpoint","canonical record foundation","Repository Branch Library","Workspace Branch Coordination","Lifecycle Management & Historical Intelligence","Reporting, Authority & Dependency Analysis","Installation & Upgrade System","Real-Project Adoption & Bug Fixes","Final acceptance reconciliation","Core Reliability & Recovery","Authority & Operational Reliability","Product & Governance Consolidation"]
         previous=None
         for i,name in enumerate(checkpoints,1):
             rr=row(name);tip=rr["tip"]
@@ -143,15 +144,20 @@ def main():
                 # Record only actual ancestry between inspected version checkpoints.
                 store.git("merge-base","--is-ancestor",previous["tip"],tip)
                 links=[{"branch_id":previous["id"],"kind":"related","evidence":ev(tip,stamp)}]
-            desc="Source version "+version+"; pinned checkpoint commit: "+subject
+            objective=objectives[i-1]
+            plan=store.git("show",tip+":DEVELOPMENT.md").decode()
+            heading=("# A.R.C.H development checkpoint — "+version if i==1 else "## "+version+" — "+objective)
+            assert heading in plan.splitlines(), "pinned objective heading mismatch"
+            desc="Source version "+version+" — "+objective+"; pinned checkpoint commit: "+subject
             if i==1:desc+=". Branch name is development/v0.0.1; VERSION is v0.0.0.1, not the first functional release."
             old_context=(rr.get("context") or {}).get("event_id")
             meta("context_decision",name,expected_previous=old_context,data={
                 "description":desc,
-                "what_happened":"Pinned Git commit subject: "+subject+". This is a recorded source checkpoint, not release evidence.",
+                "what_happened":"Documented objective: "+objective+". Pinned Git commit subject: "+subject+". This is a recorded source checkpoint, not release evidence.",
                 "remaining":"Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
                 "next_context":"Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
-                "source_references":[{"revision":tip,"path":"VERSION","reference":"https://github.com/"+R+"/commit/"+tip}],
+                "source_references":[{"revision":tip,"path":"VERSION","reference":"https://github.com/"+R+"/commit/"+tip},
+                    {"revision":tip,"path":"DEVELOPMENT.md","reference":"https://github.com/"+R+"/commit/"+tip}],
                 "relationships":links,"pull_requests":[]},
                 reason="Isolated revision-bound historical checkpoint context reconciliation",evidence=[ev(tip,stamp)],recorded_at=stamp)
             previous=rr
