@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: c335f19123058fdd6cc5069014d4478439860014
+Source head: a920ad03e61e89607bc14d3be124a7c193dcd2e4
 
-Generated: 2026&#45;12&#45;09T12&#58;10&#58;11&#46;382260&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;10&#58;20&#46;444617&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -129,7 +129,7 @@ None recorded.
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
     - Earlier or unresolved scope recorded blocker (reconcile): Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
-- [development&#47;v0&#46;0&#46;1&#46;2](../branches/records/br_bc057769caaa48d29b0c48de5ee6adbd.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
+- [development&#47;v0&#46;0&#46;1&#46;2](../branches/records/br_bc057769caaa48d29b0c48de5ee6adbd.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)

@@ -1,0 +1,60 @@
+{
+  "actor": "github-actions:arch-v0012-production-adoption",
+  "after": {
+    "name": "development/v0.0.1.2",
+    "presence": "present",
+    "tip": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+  },
+  "after_classification": {
+    "activity": "Idle",
+    "completion": "Complete",
+    "disposition": "Active",
+    "historical_role": "Snapshot",
+    "integration": "Integrated",
+    "purpose": "Feature",
+    "restrictions": "Unknown"
+  },
+  "authorization": "Owner-approved exact v0.0.1.2 integration, live upgrade and on-demand Library reconciliation; no release or recurring scheduler",
+  "before": {
+    "name": "development/v0.0.1.2",
+    "presence": "present",
+    "tip": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+  },
+  "before_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Unknown",
+    "integration": "Unknown",
+    "purpose": "Unknown",
+    "restrictions": "Unknown"
+  },
+  "branch_id": "br_bc057769caaa48d29b0c48de5ee6adbd",
+  "corrects": null,
+  "dependency_review": null,
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T12:10:11.382260+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48297185253",
+      "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "c335f19123058fdd6cc5069014d4478439860014",
+  "id": "evt_627c8eb768d44bd2a18d4411463606cc",
+  "kind": "classification",
+  "lessons": null,
+  "observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
+  "occurred_at": null,
+  "preservation_plan": null,
+  "previous_lifecycle_id": null,
+  "reason": "Exact owner-approved integrated engineering checkpoint, not a release",
+  "recorded_at": "2026-12-09T12:10:11.382260+00:00",
+  "replacement_branch_id": null,
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "retirement_id": null,
+  "schema_version": 1,
+  "tree": "6f9c9a18ff34bf3b1bd53a88c146973db1066538",
+  "workspace_membership_id": null
+}
