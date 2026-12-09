@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: 019399331d4043bdb0b2c52242923e652cb30e7e
+Source head: d406b347319d9f7314b3029956c8c5b7accc9904
 
-Generated: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;01&#58;28&#46;972718&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -27,7 +27,7 @@ Known identities: 29 | Present: 29 | Absent: 0 | Unresolved: 0
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -56,7 +56,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 | [development&#47;v0&#46;0&#46;0&#46;9](../branches/records/br_9f90638ed1e64963a042636f6dee5a9e.json) | present / fresh / identity observed | Feature / Unknown / Snapshot | Unknown / Unknown / Integrated / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f · [context](../history/events/evt_61a7aa2bac174f53895a50f0a8a92c4f.json) · 4 event(s) · [Context](../history/events/evt_61a7aa2bac174f53895a50f0a8a92c4f.json): Preserved development checkpoint v0&#46;0&#46;0&#46;9&#59; branch label is not a release declaration&#46; (recorded_current_revision) |
 | [development&#47;v0&#46;0&#46;1](../branches/records/br_5c9c0173c3894bd6aa8c7be3a55d8c04.json) | present / fresh / identity observed | Feature / Unknown / Snapshot | Unknown / Unknown / Integrated / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip d6c2aa830ff46ab937b9555468aaaa2426950132 · [context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json) · 3 event(s) · [Context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json): Preserved development checkpoint v0&#46;0&#46;0&#46;1&#59; branch label is not a release declaration&#46; (recorded_current_revision) |
 | [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) | present / fresh / identity observed | Feature / Active / Snapshot | Idle / Complete / Integrated / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa · [context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json) · 3 event(s) · [Context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision) |
-| [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip ab3a32080b1f15bcebc48cc90cd534299c04caf2 · [discovered](../history/events/evt_2dd37cc029c943e1bda5b98556057f23.json) · 1 event(s) |
+| [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip ab3a32080b1f15bcebc48cc90cd534299c04caf2 · [discovered](../history/events/evt_2dd37cc029c943e1bda5b98556057f23.json) · 1 event(s) · [Unresolved metadata operation](../operations/requests/op_1f3e6ddd12b94d23a0d8b94071f71a84.json) |
 | [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) | present / fresh / identity observed | Documentation / Unknown / Previous Implementation | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip 74ecbd36b9cab8ed827de2168a3962c42643e21c · [context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json) · 3 event(s) · [Context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision) |
 | [Instructions&#45;HQ](../branches/records/br_260d38aa4ae54d359fa0bd980a9dce61.json) | present / fresh / identity observed | Infrastructure / Active / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip cecf7b1751e044a498661575334f11a48f32d67b · [context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json) · 3 event(s) · [Context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json): Permanent Instructions HQ package and A&#46;R&#46;C&#46;H project profile&#46; (recorded_current_revision) |
 | [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) | present / fresh / identity observed | Unknown / Active / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json) · tip ab3a32080b1f15bcebc48cc90cd534299c04caf2 · [tip_changed](../history/events/evt_5c807c5670b3427280ded0a3d707b1c0.json) · 7 event(s) · [Context](../history/events/evt_c911ca81b51d414f8674d7851d15ed8d.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1 source&#59; not a published release&#46; (recorded_prior_revision) |

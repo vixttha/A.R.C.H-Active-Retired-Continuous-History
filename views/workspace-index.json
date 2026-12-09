@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "7891ece0bfc4002058da4b03f8339aa5cfa8e3ff5864f33f00afefa038d10261",
+  "canonical_digest": "1bcf9c6a68b98f24242baaeaa492fb15851ff5b107c8ac4f18e09c8b4eea353d",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T11:01:23.411215+00:00",
+  "generated_at": "2026-12-09T11:01:28.972718+00:00",
   "last_observed_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
@@ -156,7 +156,7 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 0
+    "pending_operations": 1
   },
   "participating": [
     {
@@ -299,7 +299,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "019399331d4043bdb0b2c52242923e652cb30e7e",
+  "source_head": "d406b347319d9f7314b3029956c8c5b7accc9904",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1201,7 +1201,8 @@
       "scopes": [],
       "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
       "uncertainty": [
-        "membership_not_evidenced"
+        "membership_not_evidenced",
+        "metadata_operation_reconciliation_required"
       ]
     },
     {
