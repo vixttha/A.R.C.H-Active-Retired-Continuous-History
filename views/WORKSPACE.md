@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 3b5a3d7488b8d4c891c7f3c114e6364b22d0e51b
+Source head: 9d5229de3a1ad91c6eeb0bbaac6edf335bc2b439
 
-Generated: 2026&#45;12&#45;09T10&#58;33&#58;33&#46;524332&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T10&#58;33&#58;36&#46;475348&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T10&#58;33&#58;21&#46;632885&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 0
+Live inventory and schedule: unverified by saved view | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -99,7 +99,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
   - [Branch context](../history/events/evt_a46d13d5f6124e3181feb9dc771c4bf7.json): Authoritative integrated product source&#44; v0&#46;0&#46;0&#46;12 pre&#45;release&#46; (recorded_prior_revision)
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip c1b5d4461afd900fb211413ce63cd336f233f761
   - [Branch context](../history/events/evt_3cfd5f0530124a40ba8b9ca83a96d67e.json): Permanent Provenistem v0&#46;0&#46;2&#46;32 catalog&#59; existing master idea and twelve features&#46; (recorded_prior_revision)
   - Uncertainty: membership_not_evidenced
