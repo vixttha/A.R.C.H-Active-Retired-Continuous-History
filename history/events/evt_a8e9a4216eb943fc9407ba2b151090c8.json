@@ -1,0 +1,63 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+  },
+  "after_context": {
+    "description": "Owner-authorized self-dogfooding and practical product maturation.",
+    "next_context": "Use the actual installation and reconcile remaining integration evidence before v0.0.1.",
+    "pull_requests": [],
+    "relationships": [
+      {
+        "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+        "evidence": {
+          "kind": "host_evidence",
+          "recorded_at": "2026-12-09T08:32:11.591257+00:00",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+          "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+          "source": "GitHub pinned repository evidence"
+        },
+        "kind": "upstream"
+      }
+    ],
+    "remaining": "Live product integration and evidence-based maturation remain in progress.",
+    "source_references": [
+      {
+        "path": "README.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
+        "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+      }
+    ],
+    "what_happened": "Authorize bounded self-adoption, branch intelligence and workspace reconciliation"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for development/self-dogfood; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+  },
+  "before_context": null,
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:32:11.591257+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
+      "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "762ae9003640a57f091d14fcd03f2bfb9dcdfadd",
+  "id": "evt_a8e9a4216eb943fc9407ba2b151090c8",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:32:11.591257+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

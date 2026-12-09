@@ -1,6 +1,37 @@
 {
   "activity": "In Progress",
   "completion": "Incomplete",
+  "context": {
+    "data": {
+      "description": "Owner-authorized self-dogfooding and practical product maturation.",
+      "next_context": "Use the actual installation and reconcile remaining integration evidence before v0.0.1.",
+      "pull_requests": [],
+      "relationships": [
+        {
+          "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+          "evidence": {
+            "kind": "host_evidence",
+            "recorded_at": "2026-12-09T08:32:11.591257+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+            "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+            "source": "GitHub pinned repository evidence"
+          },
+          "kind": "upstream"
+        }
+      ],
+      "remaining": "Live product integration and evidence-based maturation remain in progress.",
+      "source_references": [
+        {
+          "path": "README.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
+          "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+        }
+      ],
+      "what_happened": "Authorize bounded self-adoption, branch intelligence and workspace reconciliation"
+    },
+    "event_id": "evt_a8e9a4216eb943fc9407ba2b151090c8",
+    "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+  },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
   "historical_role": "Unknown",

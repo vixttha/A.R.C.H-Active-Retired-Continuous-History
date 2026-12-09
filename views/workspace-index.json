@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "8ed5b0af0cef1f52350cc794b6a12f149c32ffdec9a8191a7a19e0343f9196da",
+  "canonical_digest": "4a2ede4ca30ab74b4b2f78595b550eca9530ecaa15708fc27ce2c452173f2dce",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:32:11.591257+00:00",
+  "generated_at": "2026-12-09T08:32:15.279911+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "762ae9003640a57f091d14fcd03f2bfb9dcdfadd",
+  "source_head": "f583b95e0afbc3a89cc506a2e9db4a90a01d2892",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -271,10 +271,40 @@
     {
       "activity": "In Progress",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Owner-authorized self-dogfooding and practical product maturation.",
+          "next_context": "Use the actual installation and reconcile remaining integration evidence before v0.0.1.",
+          "pull_requests": [],
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T08:32:11.591257+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+                "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "upstream"
+            }
+          ],
+          "remaining": "Live product integration and evidence-based maturation remain in progress.",
+          "source_references": [
+            {
+              "path": "README.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
+              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+            }
+          ],
+          "what_happened": "Authorize bounded self-adoption, branch intelligence and workspace reconciliation"
+        },
+        "event_id": "evt_a8e9a4216eb943fc9407ba2b151090c8",
+        "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356"
+      },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Incomplete",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
