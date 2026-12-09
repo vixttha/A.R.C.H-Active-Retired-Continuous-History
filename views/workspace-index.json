@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "9c7a56f04493c0330c8d9b93d3ee3b0b68c4635bd02a1d5dbaea0d7dc7f79e65",
+  "canonical_digest": "4cefa0f6a0770493949ffca3312082487b515d2cb7dd3d132691093eae347850",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:35:29.707730+00:00",
+  "generated_at": "2026-12-09T08:35:33.549037+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "1f1cb03817fb29c1a46a1ed3507d31d2e5663af1",
+  "source_head": "f0b5e241f1be6d79ba39891d20ed6722a709b741",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1111,10 +1111,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved review and validation evidence: Validate exact catalog reconciliation with native Provenistem on public runner (review-only workflow)",
+          "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/79e5347bf0210d5c62616589ed316c5220a1d497",
+              "revision": "79e5347bf0210d5c62616589ed316c5220a1d497"
+            }
+          ],
+          "what_happened": "Validate exact catalog reconciliation with native Provenistem on public runner (review-only workflow)"
+        },
+        "event_id": "evt_49a599058b8a42fca29599b6449e4037",
+        "revision": "79e5347bf0210d5c62616589ed316c5220a1d497"
+      },
       "branch_id": "br_715c63f4cd044d2c8f6a46155f1ae652",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

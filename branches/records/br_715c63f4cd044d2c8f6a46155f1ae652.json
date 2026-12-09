@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved review and validation evidence: Validate exact catalog reconciliation with native Provenistem on public runner (review-only workflow)",
+      "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/79e5347bf0210d5c62616589ed316c5220a1d497",
+          "revision": "79e5347bf0210d5c62616589ed316c5220a1d497"
+        }
+      ],
+      "what_happened": "Validate exact catalog reconciliation with native Provenistem on public runner (review-only workflow)"
+    },
+    "event_id": "evt_49a599058b8a42fca29599b6449e4037",
+    "revision": "79e5347bf0210d5c62616589ed316c5220a1d497"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
   "historical_role": "Audit Evidence",
