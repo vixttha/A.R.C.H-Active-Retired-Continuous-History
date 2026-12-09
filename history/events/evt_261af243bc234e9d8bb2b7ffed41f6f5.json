@@ -1,0 +1,65 @@
+{
+  "actor": "github-actions:arch-v0012-production-adoption",
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+  },
+  "after_context": {
+    "description": "Historical one-time self-adoption evidence; not a recurring development task.",
+    "next_context": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
+    "source_references": [
+      {
+        "path": "tools/production_v0012.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/344f0155e290d8eae54c36fdf1139ac206bfff5e",
+        "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+      }
+    ],
+    "what_happened": "Prior .1.1 closure verified; this one-time operation reconciles .1.2 Library intelligence."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301; bounded context_decision for development/self-dogfood; verified owner-triggered GitHub Actions run 48298044301/1",
+  "authorization": "Owner-approved exact v0.0.1.2 integration, live upgrade and on-demand Library reconciliation; no release or recurring scheduler",
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+  },
+  "before_context": {
+    "description": "Historical one-time self-adoption and operational closure evidence.",
+    "next_context": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+    "source_references": [
+      {
+        "path": "tools/close_v0011.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+        "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+      }
+    ],
+    "what_happened": "Actual live .1.1 adoption passed and issue #2 closed; this on-demand reconciliation records closure."
+  },
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T12:11:20.733253+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/344f0155e290d8eae54c36fdf1139ac206bfff5e",
+      "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "32208904e5d4e3a57fbe39bf5814832bbfd5fe4f",
+  "id": "evt_261af243bc234e9d8bb2b7ffed41f6f5",
+  "kind": "context",
+  "observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
+  "occurred_at": null,
+  "previous_context_id": "evt_eb54e5207316461d805529169e477e5f",
+  "reason": "Revision-bound production Library reconciliation after owner-approved integration",
+  "recorded_at": "2026-12-09T12:11:20.733253+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

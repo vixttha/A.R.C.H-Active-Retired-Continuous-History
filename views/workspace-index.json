@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "d8c104b6c705ff079d87eaecdfb115bd77ab6d65832d0f2f85302846e81ede37",
+  "canonical_digest": "0279eed352951e0103b0556913dc66d0fec0c5b3b18342f68fe9d78e52500296",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:11:20.733253+00:00",
+  "generated_at": "2026-12-09T12:11:31.960534+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "32208904e5d4e3a57fbe39bf5814832bbfd5fe4f",
+  "source_head": "14f83a17605e7f62dd75f70646bcb48076da51ae",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -483,26 +483,26 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Historical one-time self-adoption and operational closure evidence.",
-          "next_context": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+          "description": "Historical one-time self-adoption evidence; not a recurring development task.",
+          "next_context": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+          "remaining": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
           "source_references": [
             {
-              "path": "tools/close_v0011.py",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
-              "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+              "path": "tools/production_v0012.py",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/344f0155e290d8eae54c36fdf1139ac206bfff5e",
+              "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
             }
           ],
-          "what_happened": "Actual live .1.1 adoption passed and issue #2 closed; this on-demand reconciliation records closure."
+          "what_happened": "Prior .1.1 closure verified; this one-time operation reconciles .1.2 Library intelligence."
         },
-        "event_id": "evt_eb54e5207316461d805529169e477e5f",
-        "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+        "event_id": "evt_261af243bc234e9d8bb2b7ffed41f6f5",
+        "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
       },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": {
         "actor": "github-actions:arch-v0011-production-adoption",

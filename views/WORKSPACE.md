@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 32208904e5d4e3a57fbe39bf5814832bbfd5fe4f
+Source head: 14f83a17605e7f62dd75f70646bcb48076da51ae
 
-Generated: 2026&#45;12&#45;09T12&#58;11&#58;20&#46;733253&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;11&#58;31&#46;960534&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -58,8 +58,8 @@ None recorded.
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Experiment; disposition Active; completion Unknown; integration Unintegrated; tip 344f0155e290d8eae54c36fdf1139ac206bfff5e
-  - [Branch context](../history/events/evt_eb54e5207316461d805529169e477e5f.json): Historical one&#45;time self&#45;adoption and operational closure evidence&#46; (recorded_prior_revision)
-  - Prior-revision continuation (reconcile before use): No recurring work inferred&#46; Earlier scopes and superseded cron claims remain historical obligations until separately reconciled&#46;
+  - [Branch context](../history/events/evt_261af243bc234e9d8bb2b7ffed41f6f5.json): Historical one&#45;time self&#45;adoption evidence&#59; not a recurring development task&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Earlier scopes remain historical obligations unless explicitly reconciled&#46; See actual workflow result for completion&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
   - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356

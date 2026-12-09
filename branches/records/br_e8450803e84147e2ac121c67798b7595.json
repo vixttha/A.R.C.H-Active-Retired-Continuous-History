@@ -3,22 +3,22 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Historical one-time self-adoption and operational closure evidence.",
-      "next_context": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+      "description": "Historical one-time self-adoption evidence; not a recurring development task.",
+      "next_context": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+      "remaining": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
       "source_references": [
         {
-          "path": "tools/close_v0011.py",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
-          "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+          "path": "tools/production_v0012.py",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/344f0155e290d8eae54c36fdf1139ac206bfff5e",
+          "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
         }
       ],
-      "what_happened": "Actual live .1.1 adoption passed and issue #2 closed; this on-demand reconciliation records closure."
+      "what_happened": "Prior .1.1 closure verified; this one-time operation reconciles .1.2 Library intelligence."
     },
-    "event_id": "evt_eb54e5207316461d805529169e477e5f",
-    "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+    "event_id": "evt_261af243bc234e9d8bb2b7ffed41f6f5",
+    "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
   },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
