@@ -203,12 +203,16 @@ class WorkspaceTests(unittest.TestCase):
         debt = next(s for s in row["scopes"] if s["description"]=="old serializer debt")
         self.assertFalse(debt["selected"])
         self.assertTrue(debt["outstanding"])
+        self.assertEqual(debt["scope_status_decision_path"],"workspace/memberships/"+prior+".json")
         self.assertIn(debt["path"],core.render_workspace(core.workspace_view(updated,A,T3)))
         self.assertEqual(core.route_workspace(updated,A,T3,query="serializer debt")["branches"][0]["branch_id"],self.bid)
         prior = core.latest_memberships(updated)[self.bid]["id"]
-        uncertain = self.decide(updated,membership="Unresolved",scopes=[],expected_previous=prior,recorded_at=T4)
+        uncertain = self.decide(updated,membership="Unresolved",scopes=[debt["id"]],expected_previous=prior,recorded_at=T4)
         row = next(r for r in core.workspace_view(uncertain,A,T4)["unresolved"] if r["branch_id"]==self.bid)
         self.assertEqual({s["scope_status"] for s in row["scopes"]},{"outstanding"})
+        retained = next(s for s in row["scopes"] if s["id"]==debt["id"])
+        self.assertEqual(retained["scope_status_decision_path"],debt["scope_status_decision_path"])
+        self.assertTrue(retained["selected"])
         edges = core.workspace_relationship_analysis(uncertain,A,T4)["edges"]
         self.assertEqual([(e["scope_status"],e["status"]) for e in edges],[("outstanding","requires_reconciliation")])
         self.assertFalse(core.route_workspace(uncertain,A,T4,query="serializer debt")["branches"])

@@ -1012,7 +1012,7 @@ def _advance_scope_obligations(member, scopes, outstanding_scopes, dispositions=
 
 def _workspace_scope_history(state, scopes):
     """Return current obligations and prior resolution labels from canonical decisions."""
-    outstanding, dispositions, members, last_selected, history = {}, {}, {}, {}, {}
+    outstanding, dispositions, members, last_selected, last_participating, history = {}, {}, {}, {}, {}, {}
     for path, member in sorted(entries(state, "workspace/memberships/"),
                                key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"])):
         bid = member["branch_id"]
@@ -1020,8 +1020,10 @@ def _workspace_scope_history(state, scopes):
         history.setdefault(bid, []).append(path)
         for sid in member["scope_ids"]:
             last_selected[sid] = member
+            if member["state"] == "Participating":
+                last_participating[sid] = member
         _advance_scope_obligations(member, scopes, outstanding, dispositions)
-    return outstanding, dispositions, members, last_selected, history
+    return outstanding, dispositions, members, last_selected, last_participating, history
 
 
 def validate_workspace_records(state, records, scopes):
@@ -2006,7 +2008,7 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
 
 def _workspace_projection(state, library):
     scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
-    outstanding, dispositions, members, last_selected, history = _workspace_scope_history(state, scopes)
+    outstanding, dispositions, members, last_selected, last_participating, history = _workspace_scope_history(state, scopes)
     scopes_by_branch = {}
     for sid, scope in scopes.items():
         scopes_by_branch.setdefault(scope["branch_id"], []).append(sid)
@@ -2050,11 +2052,13 @@ def _workspace_projection(state, library):
             if not current_scopes:
                 gaps.append("no_current_evidenced_unreleased_scope")
 
-        relevant_ids = set(decision["scope_ids"] if decision else ()) | set(outstanding.get(bid, {}).values())
+        outstanding_ids = set(outstanding.get(bid, {}).values())
+        relevant_ids = set(decision["scope_ids"] if decision else ()) | outstanding_ids
         for sid in sorted(relevant_ids):
             scope = scopes[sid]
             evidence = scope_evidence.get(sid)
-            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and sid in last_selected and instant(evidence["data"]["recorded_at"]) >= instant(last_selected[sid]["recorded_at"]) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
+            basis_member = last_participating.get(sid) if sid in outstanding_ids else last_selected.get(sid)
+            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and basis_member and instant(evidence["data"]["recorded_at"]) >= instant(basis_member["recorded_at"]) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
                 if "release_evidence_requires_reconciliation" not in gaps:
                     gaps.append("release_evidence_requires_reconciliation")
         if row.get("pending_operation_path"):
@@ -2065,14 +2069,13 @@ def _workspace_projection(state, library):
             effective = "Unresolved"
         decision_path = "workspace/memberships/" + decision["id"] + ".json" if decision else None
         selected_ids = [s["id"] for s in selected]
-        outstanding_ids = set(outstanding.get(bid, {}).values())
         visible_ids = list(dict.fromkeys(selected_ids + sorted(outstanding_ids)))
         def decorate_scope(sid):
             s = deepcopy(scopes[sid])
             is_current = (effective == "Participating" and sid in selected_ids
                           and sid in outstanding_ids and s["head"] == row["tip"]
                           and s["release_condition"] in ("Unreleased", "Mixed"))
-            selected_member = last_selected.get(sid)
+            selected_member = last_participating.get(sid) if sid in outstanding_ids else last_selected.get(sid)
             selected_path = "workspace/memberships/" + selected_member["id"] + ".json" if selected_member else None
             if is_current or sid in outstanding_ids:
                 status, status_path = ("current" if is_current else "outstanding"), selected_path
