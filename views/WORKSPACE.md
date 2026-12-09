@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 200c35edbfe56a6e423205f80b6c8044891a40b8
+Source head: c7eba57b783c7f64a2754a164f48af3d4eb18af1
 
-Generated: 2026&#45;12&#45;09T08&#58;33&#58;42&#46;888230&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;33&#58;47&#46;090677&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -63,6 +63,7 @@ None recorded.
   - [Branch context](../history/events/evt_8021a7f41e0c4561af49d11fe210f567.json): Preserved development checkpoint v0&#46;0&#46;0&#46;5&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;6](../branches/records/br_1a821f37cfed47ce8fc757e5b31b933e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 53de42e9cd500641b024a597828ed4a26a4b6f02
+  - [Branch context](../history/events/evt_aa9b86d6ec0d415c9e350cfb6d96b23b.json): Preserved development checkpoint v0&#46;0&#46;0&#46;6&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;0&#46;7](../branches/records/br_754bc9c360334dd98a83252d5eca224b.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip cacdf44008ed75d11c564972edf726e10f350793
   - Uncertainty: membership_not_evidenced
