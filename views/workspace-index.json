@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "231fb6cb5fc7cbe750ead99f3fabde8844389d41ae8ed3bb008e9e39e02a565d",
+  "canonical_digest": "4fa44f9a5fbdf24effa0d72c39300fe41bf2afddd210baeb88ab16adf3d21b6f",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T10:34:00.795258+00:00",
+  "generated_at": "2026-12-09T10:34:07.969845+00:00",
   "last_observed_at": "2026-12-09T10:33:21.632885+00:00",
   "last_successful_observation_at": "2026-12-09T10:33:21.632885+00:00",
   "last_successful_observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
@@ -157,7 +157,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "94103532ada157fa27897e945a93acc74440ba5a",
+  "source_head": "7e3ff54845d595ce3224c5c2164b3ba43581e287",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1249,26 +1249,26 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Permanent Provenistem v0.0.2.32 catalog; existing master idea and twelve features.",
-          "next_context": "Preserve 102 criteria; live self-adoption evidence reconciled. Update only from verified evidence.",
+          "description": "Permanent Provenistem .32 master idea and twelve-feature catalog.",
+          "next_context": "Reconcile future verified adoption findings; retain original evidence and no recurring schedule requirement.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": null,
+          "remaining": "Reconcile future verified adoption findings; retain original evidence and no recurring schedule requirement.",
           "source_references": [
             {
-              "path": "provenistem/README.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/8612c182d26ef37d1ec63d7de8ea3bbda7eb4465",
-              "revision": "8612c182d26ef37d1ec63d7de8ea3bbda7eb4465"
+              "path": "provenistem/ideas/records/IDEA-000001.json",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c1b5d4461afd900fb211413ce63cd336f233f761",
+              "revision": "c1b5d4461afd900fb211413ce63cd336f233f761"
             }
           ],
-          "what_happened": "Reconcile verified self-adoption evidence on latest Provenistem .32 installation"
+          "what_happened": "Option C correction and frozen 102 original criteria; no feature expansion or release membership."
         },
-        "event_id": "evt_3cfd5f0530124a40ba8b9ca83a96d67e",
-        "revision": "8612c182d26ef37d1ec63d7de8ea3bbda7eb4465"
+        "event_id": "evt_26d04f8b10f34e208d8e80a7c3a923d6",
+        "revision": "c1b5d4461afd900fb211413ce63cd336f233f761"
       },
       "branch_id": "br_5b2eb0e2719f4447bd2ca7456047f094",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
