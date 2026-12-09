@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "d47d5e761c268fa8b4ea28983473d62444eacb7e4e526d374b3b31665c634b0a",
+  "canonical_digest": "b2a290dce3415996c2cab853dd5853f078f72b5fe011a087cc296cd806c60e4c",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:07:57.085698+00:00",
+  "generated_at": "2026-12-09T12:08:07.340138+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "685835dc32275244499d0f447320f591c198d441",
+  "source_head": "4faf659f8230b55ec9b460721ef484b8e8ea18c8",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1076,21 +1076,38 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Preserved development checkpoint v0.0.0.6; branch label is not a release declaration.",
-          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "description": "Source version v0.0.0.6 \u2014 Reporting, Authority & Dependency Analysis; pinned checkpoint commit: Preserve superseded reviews and harden report freshness and dependency coverage",
+          "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
           "pull_requests": [],
-          "relationships": [],
-          "remaining": null,
+          "relationships": [
+            {
+              "branch_id": "br_83bd4ffb2acd4279b0562f48c94f7b2f",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T12:07:57.085698+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/53de42e9cd500641b024a597828ed4a26a4b6f02",
+                "revision": "53de42e9cd500641b024a597828ed4a26a4b6f02",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
           "source_references": [
+            {
+              "path": "VERSION",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/53de42e9cd500641b024a597828ed4a26a4b6f02",
+              "revision": "53de42e9cd500641b024a597828ed4a26a4b6f02"
+            },
             {
               "path": "DEVELOPMENT.md",
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/53de42e9cd500641b024a597828ed4a26a4b6f02",
               "revision": "53de42e9cd500641b024a597828ed4a26a4b6f02"
             }
           ],
-          "what_happened": "Preserve superseded reviews and harden report freshness and dependency coverage"
+          "what_happened": "Documented objective: Reporting, Authority & Dependency Analysis. Pinned Git commit subject: Preserve superseded reviews and harden report freshness and dependency coverage. This is a recorded source checkpoint, not release evidence."
         },
-        "event_id": "evt_aa9b86d6ec0d415c9e350cfb6d96b23b",
+        "event_id": "evt_d8c26a16c4824396b9b82b6b510d2930",
         "revision": "53de42e9cd500641b024a597828ed4a26a4b6f02"
       },
       "branch_id": "br_1a821f37cfed47ce8fc757e5b31b933e",
