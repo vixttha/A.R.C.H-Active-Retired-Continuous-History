@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 89c19430a7a56a3c1bfc2240bc172cd43cd2a366
+Source head: 3b1fab3332dfe30d2b7dc8acf388e443e22dda5f
 
-Generated: 2026&#45;12&#45;09T08&#58;34&#58;50&#46;083396&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;34&#58;53&#46;740280&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -78,6 +78,7 @@ None recorded.
   - [Branch context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json): Preserved development checkpoint v0&#46;0&#46;0&#46;1&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
+  - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Instructions&#45;HQ](../branches/records/br_260d38aa4ae54d359fa0bd980a9dce61.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip cecf7b1751e044a498661575334f11a48f32d67b
   - [Branch context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json): Permanent Instructions HQ package and A&#46;R&#46;C&#46;H project profile&#46; (recorded_current_revision)

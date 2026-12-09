@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "cafaa3a5cbf63ed7272d49fafb1a022190fcfd5d763d5b48ad5a7da723604e1e",
+  "canonical_digest": "50a8282a78a215989fa5f5ae2d8b4f4f656bc161aa66181ffa3f31dc9157d32d",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:34:50.083396+00:00",
+  "generated_at": "2026-12-09T08:34:53.740280+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "89c19430a7a56a3c1bfc2240bc172cd43cd2a366",
+  "source_head": "3b1fab3332dfe30d2b7dc8acf388e443e22dda5f",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -881,10 +881,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "README adoption and owner-selected license history.",
+          "next_context": "Use pinned documentation and license evidence; no current assignment established.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "README.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/74ecbd36b9cab8ed827de2168a3962c42643e21c",
+              "revision": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+            }
+          ],
+          "what_happened": "docs: adopt owner-selected PolyForm Strict 1.0.0 license"
+        },
+        "event_id": "evt_0d8e248d48c64f0fbd33459922d35853",
+        "revision": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+      },
       "branch_id": "br_9b46020b4ce44ca587adb5404b6f95c9",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "README adoption and owner-selected license history.",
+      "next_context": "Use pinned documentation and license evidence; no current assignment established.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": "README.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/74ecbd36b9cab8ed827de2168a3962c42643e21c",
+          "revision": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+        }
+      ],
+      "what_happened": "docs: adopt owner-selected PolyForm Strict 1.0.0 license"
+    },
+    "event_id": "evt_0d8e248d48c64f0fbd33459922d35853",
+    "revision": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Previous Implementation",
