@@ -245,6 +245,66 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(self.store.tree(prior),original)
         self.preserved()
 
+    def test_exact_11_upgrade_from_actual_predecessor_runtime(self):
+        import importlib.util
+        old = package_previous(storage.CHECKPOINT_11_PREDECESSOR,storage.CHECKPOINT_11_PREDECESSOR_BLOBS)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for p,v in old.items():
+                path = root/p
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_text(v,encoding="utf-8")
+            def load(name,path):
+                spec = importlib.util.spec_from_file_location(name,path)
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                return module
+            old_core = load("arch_11_core",root/"tools/arch_core.py")
+            previous = sys.modules["arch_core"]
+            try:
+                sys.modules["arch_core"] = old_core
+                old_storage = load("arch_11_storage",root/"tools/arch_storage.py")
+            finally:
+                sys.modules["arch_core"] = previous
+            old_store = old_storage.BareGitStore(self.directory.name)
+            first = old_storage.install_consumer(old_store,**self.common(expected_default_head=self.main,
+                      source_revision=storage.CHECKPOINT_11_PREDECESSOR,package=old,blobs=storage.CHECKPOINT_11_PREDECESSOR_BLOBS))["candidate"]
+            head = old_storage.refresh_observation(old_store,expected_head=first,provider_id=42,repository="fixture/consumer",
+                       snapshot=snapshot(old_storage.inventory_heads(old_store)["refs"]),recorded_at=T1,
+                       authorization="fixture",actor="fixture operator",verifier=attest)["candidate"]
+            state = old_storage.load_tree(old_store.tree(head))
+            bid = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["name"]=="work")
+            ev = {"source":"fixture","reference":"fixture approval","revision":self.main,"kind":"owner_declaration","recorded_at":T1}
+            scope = {"base":self.main,"head":self.main,"description":"historical continuation",
+                     "release_condition":"Unreleased","integration":"Unknown","work_condition":"Blocked",
+                     "release_evidence":[ev],"context_evidence":[ev],"blockers":["fixture blocker"],"next_context":"resume fixture","relationships":[]}
+            result = old_storage.publish_receipted_metadata(old_store,operation="workspace_decision",verifier=attest,
+                        provider_id=42,repository="fixture/consumer",expected_head=head,branch_id=bid,expected_tip=self.main,
+                        expected_previous=None,membership="Participating",scopes=[scope],actor="fixture owner",authorization="fixture",
+                        reason="fixture",evidence=[{**ev,"revision":head}],recorded_at=T2)
+            self.assertEqual(result["status"],"verified")
+            prior = result["candidate"]
+            old_files = old_store.tree(prior)
+            old_state = old_storage.load_tree(old_files)
+            self.assertEqual(json.loads(old_files["views/workspace-index.json"])["view_version"],1)
+            self.assertEqual(old_storage.verify_consumer(old_store,provider_id=42,repository="fixture/consumer",expected_head=prior,
+                        expected_inventory=old_storage.inventory_heads(old_store),source_revision=storage.CHECKPOINT_11_PREDECESSOR,
+                        package=old,blobs=storage.CHECKPOINT_11_PREDECESSOR_BLOBS,as_of=T2)["status"],"verified")
+            upgraded = storage.upgrade_consumer(self.store,**self.common(expected_head=prior,source_revision=self.source,old_package=old,recorded_at=T3))
+            final = upgraded["candidate"]
+            after = self.store.tree(final)
+            self.assertEqual(self.store.tree(prior),old_files)
+            for p in old_state:
+                if p not in ("manifest.json","repository/repository.json"):
+                    self.assertEqual(after[p],old_files[p])
+                else:
+                    self.assertEqual(json.loads(after[p]),{**json.loads(old_files[p]),"source_revision":self.source})
+            self.assertEqual(json.loads(after["views/workspace-index.json"])["view_version"],2)
+            self.assertEqual(self.verify(final,T3)["status"],"verified")
+            self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=final,request_id=result["request_id"])["historical_commit_tree_verified"])
+            self.assertEqual(storage.load_tree(after)["manifest.json"]["id"],old_state["manifest.json"]["id"])
+            self.preserved()
+
     def test_upgrade_rejects_unsupported_or_modified_source_and_drift(self):
         prior, old, state = self.previous_instance()
         for kw in ({"old_package": {**old, "README.md":"modified"}}, {"source_revision": storage.PREDECESSOR},

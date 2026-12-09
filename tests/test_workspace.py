@@ -193,6 +193,66 @@ class WorkspaceTests(unittest.TestCase):
                        expected_previous=latest, recorded_at=T4)
         self.assertEqual(core.workspace_view(closed, A, T4)["counts"]["not_participating"], 1)
 
+    def test_omitted_outstanding_scope_stays_visible_and_routable(self):
+        first = self.decide(scopes=[scope(description="current parser"), scope(head=C, base=B, description="old serializer debt",
+                           relationships=[{"branch_id":self.oid,"kind":"depends_on","evidence":evidence(C)}])])
+        prior = core.latest_memberships(first)[self.bid]["id"]
+        updated = self.decide(first, scopes=[scope(description="current parser replacement")], expected_previous=prior, recorded_at=T3)
+        row = core.workspace_view(updated,A,T3)["participating"][0]
+        self.assertEqual({s["scope_status"] for s in row["scopes"]},{"current","outstanding"})
+        debt = next(s for s in row["scopes"] if s["description"]=="old serializer debt")
+        self.assertFalse(debt["selected"])
+        self.assertTrue(debt["outstanding"])
+        self.assertIn(debt["path"],core.render_workspace(core.workspace_view(updated,A,T3)))
+        self.assertEqual(core.route_workspace(updated,A,T3,query="serializer debt")["branches"][0]["branch_id"],self.bid)
+        prior = core.latest_memberships(updated)[self.bid]["id"]
+        uncertain = self.decide(updated,membership="Unresolved",scopes=[],expected_previous=prior,recorded_at=T4)
+        row = next(r for r in core.workspace_view(uncertain,A,T4)["unresolved"] if r["branch_id"]==self.bid)
+        self.assertEqual({s["scope_status"] for s in row["scopes"]},{"outstanding"})
+        edges = core.workspace_relationship_analysis(uncertain,A,T4)["edges"]
+        self.assertEqual([(e["scope_status"],e["status"]) for e in edges],[("outstanding","requires_reconciliation")])
+        self.assertFalse(core.route_workspace(uncertain,A,T4,query="serializer debt")["branches"])
+        self.assertEqual(core.route_workspace(uncertain,A,T4,query="serializer debt",include_unresolved=True)["branches"][0]["branch_id"],self.bid)
+        for p,v in first.items():
+            self.assertEqual(uncertain[p],v)
+
+    def test_historical_scope_search_separates_release_and_withdrawal(self):
+        first = self.decide(scopes=[scope(description="archived parser context")])
+        prior = core.latest_memberships(first)[self.bid]["id"]
+        released = self.decide(first,membership="Not Participating",basis="released",
+                    scopes=[scope(release="Released",description="release evidence")],expected_previous=prior,recorded_at=T3)
+        row = core.workspace_view(released,A,T3)["not_participating"][0]
+        self.assertEqual(row["historical_scopes"][0]["scope_status"],"released")
+        self.assertEqual(row["historical_scopes"][0]["release_condition"],"Unreleased")
+        found = core.historical_context(released,A,T3,query="archived parser context")
+        self.assertEqual(found["branches"][0]["scope_matches"][0]["scope_status"],"released")
+        self.assertTrue(found["historical_evidence_is_not_current_authority"])
+        route = core.route_workspace(released,A,T3,query="archived parser context")
+        self.assertFalse(route["branches"])
+        self.assertEqual(route["library_matches"][0]["scope_matches"][0]["path"],row["historical_scopes"][0]["path"])
+        withdrawn = self.decide(first,membership="Not Participating",basis="withdrawn",scopes=[],expected_previous=prior,recorded_at=T3)
+        row = core.workspace_view(withdrawn,A,T3)["not_participating"][0]
+        self.assertEqual(row["historical_scopes"][0]["scope_status"],"withdrawn")
+        self.assertEqual(row["historical_scopes"][0]["release_condition"],"Unreleased")
+        self.assertIn("withdrawn",core.render_workspace(core.workspace_view(withdrawn,A,T3)))
+
+    def test_route_and_history_pagination(self):
+        state = self.decide()
+        state = core.prepare_workspace_decision(state,**args(state,self.oid,scopes=[scope(head=C)],recorded_at=T3))
+        before = copy.deepcopy(state)
+        all_rows = core.route_workspace(state,A,T3,query="parser")
+        page1 = core.route_workspace(state,A,T3,query="parser",limit=1)
+        page2 = core.route_workspace(state,A,T3,query="parser",limit=1,offset=page1["next_offset"],library_offset=page1["library_next_offset"])
+        self.assertEqual(page1["branches"]+page2["branches"],all_rows["branches"])
+        self.assertEqual(page1["library_matches"]+page2["library_matches"],all_rows["library_matches"])
+        self.assertIsNone(page2["next_offset"])
+        self.assertIsNone(page2["library_next_offset"])
+        self.assertEqual(core.historical_context(state,A,T3,query="parser",limit=1,offset=1)["branches"],page2["library_matches"])
+        for kw in ({"offset":-1},{"library_offset":True},{"limit":0}):
+            with self.assertRaises(ValueError):
+                core.route_workspace(state,A,T3,**kw)
+        self.assertEqual(state,before)
+
     def test_explicit_exclusion_without_prior_work(self):
         state = self.decide(membership="Not Participating", basis="excluded", scopes=[])
         self.assertEqual(core.workspace_view(state, A, T2)["counts"]["not_participating"], 1)
@@ -230,6 +290,10 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(core.check_workspace_views(state, A, T3, index, markdown + "bad")["integrity"], "invalid")
         self.assertEqual(core.check_workspace_views(state, A, T3, None, markdown)["integrity"], "missing")
         self.assertEqual(core.check_workspace_views(state, B, T3, index, markdown)["integrity"], "outdated")
+        self.assertEqual(index["view_version"],2)
+        old = {**index,"view_version":1}
+        self.assertEqual(core.check_workspace_views(state,A,T3,old,markdown)["integrity"],"outdated")
+        self.assertTrue(core.check_workspace_views(state,A,T3,old,markdown)["regeneration_required"])
 
     def test_views_reproducible_safe_and_linked(self):
         state = self.decide(scopes=[scope(description="parser <tag>|bad")])

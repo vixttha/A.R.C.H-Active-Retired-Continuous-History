@@ -639,7 +639,7 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     require(config is None or at>=instant(config["configured_at"]), "view predates observation configuration")
     require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
-    require(all(at >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "view predates workspace history")
+    require(all(at >= instant(d["recorded_at"]) for prefix in ("workspace/memberships/", "workspace/scopes/") for _, d in entries(state, prefix)), "view predates workspace history")
     require(all(at >= instant(d["recorded_at"]) for prefix in ("operations/requests/", "operations/receipts/") for _,d in entries(state,prefix)), "view predates operation history")
     by_branch = {}
     for path, event in entries(state, "history/events/"):
@@ -837,7 +837,7 @@ def _search_projection(index, *, query="", filters=None, offset=0, limit=100, sc
             values.extend(_scope_search_values(scope))
         haystack = "\n".join(values).casefold()
         if all(term in haystack for term in terms):
-            matches.append({**row, "scope_matches": deepcopy(scope_matches), "scope_matches_advisory_only": True})
+            matches.append({**row, "scope_matches": deepcopy(scope_matches), "scope_matches_advisory_only": True} if scope_matches else row)
     return {**{k: v for k, v in index.items() if k != "branches"},
             "match_count": len(matches), "offset": offset, "limit": limit,
             "next_offset": offset + limit if offset + limit < len(matches) else None,
@@ -2001,6 +2001,10 @@ def _workspace_projection(state, library):
     scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
     outstanding, dispositions = _workspace_scope_history(state, scopes)
     scopes_by_branch = {}
+    last_selected = {}
+    for _, member in entries(state, "workspace/memberships/"):
+        for sid in member["scope_ids"]:
+            last_selected[sid] = max(last_selected.get(sid, instant(member["recorded_at"])), instant(member["recorded_at"]))
     for sid, scope in scopes.items():
         scopes_by_branch.setdefault(scope["branch_id"], []).append(sid)
     when = instant(library["generated_at"])
@@ -2043,9 +2047,11 @@ def _workspace_projection(state, library):
             if not current_scopes:
                 gaps.append("no_current_evidenced_unreleased_scope")
 
-        for scope in selected:
-            evidence = scope_evidence.get(scope["id"])
-            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and instant(evidence["data"]["recorded_at"]) >= instant(decision["recorded_at"]) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
+        relevant_ids = set(decision["scope_ids"] if decision else ()) | set(outstanding.get(bid, {}).values())
+        for sid in sorted(relevant_ids):
+            scope = scopes[sid]
+            evidence = scope_evidence.get(sid)
+            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and instant(evidence["data"]["recorded_at"]) >= last_selected.get(sid, instant(scope["recorded_at"])) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
                 if "release_evidence_requires_reconciliation" not in gaps:
                     gaps.append("release_evidence_requires_reconciliation")
         if row.get("pending_operation_path"):
