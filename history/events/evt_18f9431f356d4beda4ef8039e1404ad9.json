@@ -1,0 +1,65 @@
+{
+  "actor": "github-actions:arch-v0011-production-adoption",
+  "after": {
+    "name": "main",
+    "presence": "present",
+    "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
+  "after_context": {
+    "description": "Authoritative integrated A.R.C.H v0.0.1.1 source; not a published release.",
+    "next_context": "Complete operational closure for issue #2; next version requires its approved scope.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Complete operational closure for issue #2; next version requires its approved scope.",
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+        "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+      }
+    ],
+    "what_happened": "Owner-approved exact fast-forward and passing main CI; Option C retained."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351; bounded context_decision for main; verified owner-triggered GitHub Actions run 48286965351/1",
+  "authorization": "Owner-approved exact v0.0.1.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
+  "before": {
+    "name": "main",
+    "presence": "present",
+    "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
+  "before_context": {
+    "description": "Authoritative integrated A.R.C.H v0.0.1 source; not a published release.",
+    "next_context": "Review final production evidence and obtain separate release authorization; do not start .1.1 early.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Review final production evidence and obtain separate release authorization; do not start .1.1 early.",
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+        "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
+      }
+    ],
+    "what_happened": "Owner-approved exact fast-forward and passing main CI; Option C retained."
+  },
+  "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:01:42.404785+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+      "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "70a307a1d789b93eade84f6879db48036e6764a3",
+  "id": "evt_18f9431f356d4beda4ef8039e1404ad9",
+  "kind": "context",
+  "observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
+  "occurred_at": null,
+  "previous_context_id": "evt_c911ca81b51d414f8674d7851d15ed8d",
+  "reason": "Revision-bound production continuation after owner-approved Option C integration",
+  "recorded_at": "2026-12-09T11:01:42.404785+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

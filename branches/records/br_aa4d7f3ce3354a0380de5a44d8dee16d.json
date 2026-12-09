@@ -3,22 +3,22 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Authoritative integrated A.R.C.H v0.0.1 source; not a published release.",
-      "next_context": "Review final production evidence and obtain separate release authorization; do not start .1.1 early.",
+      "description": "Authoritative integrated A.R.C.H v0.0.1.1 source; not a published release.",
+      "next_context": "Complete operational closure for issue #2; next version requires its approved scope.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "Review final production evidence and obtain separate release authorization; do not start .1.1 early.",
+      "remaining": "Complete operational closure for issue #2; next version requires its approved scope.",
       "source_references": [
         {
           "path": "ACCEPTANCE.md",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-          "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+          "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
         }
       ],
       "what_happened": "Owner-approved exact fast-forward and passing main CI; Option C retained."
     },
-    "event_id": "evt_c911ca81b51d414f8674d7851d15ed8d",
-    "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
+    "event_id": "evt_18f9431f356d4beda4ef8039e1404ad9",
+    "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
   },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
