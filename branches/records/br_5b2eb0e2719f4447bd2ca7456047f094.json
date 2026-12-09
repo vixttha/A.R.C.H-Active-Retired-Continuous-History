@@ -11,14 +11,14 @@
       "source_references": [
         {
           "path": "provenistem/ideas/records/IDEA-000001.json",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c1b5d4461afd900fb211413ce63cd336f233f761",
-          "revision": "c1b5d4461afd900fb211413ce63cd336f233f761"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/7a00c625386f68b79ae0f4fa4d63cd34b19ca741",
+          "revision": "7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
         }
       ],
       "what_happened": "Option C correction and frozen 102 original criteria; no feature expansion or release membership."
     },
-    "event_id": "evt_26d04f8b10f34e208d8e80a7c3a923d6",
-    "revision": "c1b5d4461afd900fb211413ce63cd336f233f761"
+    "event_id": "evt_c26b7c862cf7417d99a32e76e64e46a1",
+    "revision": "7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
   },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",

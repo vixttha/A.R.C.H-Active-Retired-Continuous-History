@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "a672e7cb1bc2a4b2b66c1222be8297ff1e2ae7b3f36d62c46e3fd79260bd769d",
+  "canonical_digest": "4c205ff398afccd6f31093ca5982706dbd2bfa0382fcf803f8fc13650e8a09d2",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T11:02:13.639639+00:00",
+  "generated_at": "2026-12-09T11:02:23.801897+00:00",
   "last_observed_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
@@ -299,7 +299,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "a2445d9815601471f8946877998e9f2a73095507",
+  "source_head": "77cd1913b4cd09425d8459224333a8f643d4a38d",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1385,18 +1385,18 @@
           "source_references": [
             {
               "path": "provenistem/ideas/records/IDEA-000001.json",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c1b5d4461afd900fb211413ce63cd336f233f761",
-              "revision": "c1b5d4461afd900fb211413ce63cd336f233f761"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/7a00c625386f68b79ae0f4fa4d63cd34b19ca741",
+              "revision": "7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
             }
           ],
           "what_happened": "Option C correction and frozen 102 original criteria; no feature expansion or release membership."
         },
-        "event_id": "evt_26d04f8b10f34e208d8e80a7c3a923d6",
-        "revision": "c1b5d4461afd900fb211413ce63cd336f233f761"
+        "event_id": "evt_c26b7c862cf7417d99a32e76e64e46a1",
+        "revision": "7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
       },
       "branch_id": "br_5b2eb0e2719f4447bd2ca7456047f094",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
