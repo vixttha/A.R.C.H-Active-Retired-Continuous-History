@@ -3,22 +3,22 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Permanent product knowledge catalog; v0.0.2.31 with one master idea and twelve features.",
-      "next_context": "Preserve all 102 criteria; reconcile actual evidence after engineering changes.",
+      "description": "Permanent Provenistem v0.0.2.32 catalog; existing master idea and twelve features.",
+      "next_context": "Preserve 102 criteria; live self-adoption evidence reconciled. Update only from verified evidence.",
       "pull_requests": [],
       "relationships": [],
       "remaining": null,
       "source_references": [
         {
           "path": "provenistem/README.md",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/4819f0938587245bd9d5f2ee8c45bf574885a131",
-          "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/8612c182d26ef37d1ec63d7de8ea3bbda7eb4465",
+          "revision": "8612c182d26ef37d1ec63d7de8ea3bbda7eb4465"
         }
       ],
-      "what_happened": "Upgrade permanent Provenistem installation to v0.0.2.31"
+      "what_happened": "Reconcile verified self-adoption evidence on latest Provenistem .32 installation"
     },
-    "event_id": "evt_e146ca5d0032419a9884ca445c5c08f5",
-    "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+    "event_id": "evt_3cfd5f0530124a40ba8b9ca83a96d67e",
+    "revision": "8612c182d26ef37d1ec63d7de8ea3bbda7eb4465"
   },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
