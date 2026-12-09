@@ -1,7 +1,7 @@
 name: A.R.C.H development validation
 on:
   push:
-    branches: ['development/v0.0.*']
+    branches: ['main', 'development/v0.0.*']
 permissions:
   contents: read
   actions: read
@@ -27,7 +27,7 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.0.9'
         run: python3 tools/verify_live_pilot.py
       - name: Actual authenticated workflow role delegation in isolated store
-        if: github.ref == 'refs/heads/development/v0.0.0.11'
+        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/main'
         env:
           ARCH_TOKEN: ${{ github.token }}
         run: python3 tools/validate_workflow_authority.py
