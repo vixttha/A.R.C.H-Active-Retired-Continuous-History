@@ -58,7 +58,7 @@ def main():
         storage.verify_distribution(package, blobs, SOURCE)
         original = store.tree(INITIAL_CANONICAL)
         old = {p: original[p] for p in core.PACKAGE_PATHS}
-        old_state = storage.load_tree(original)
+        old_state = storage._read_predecessor(original, old)
         assert old_state["manifest.json"]["source_revision"] == "0af1359131119b16bd2ddfc1a486fdf48efb2f41"
         up = storage.upgrade_consumer(store, provider_id=PROVIDER_ID, repository=REPOSITORY,
             expected_head=INITIAL_CANONICAL, expected_inventory=before, source_revision=SOURCE,
