@@ -1,14 +1,14 @@
 {
-  "canonical_digest": "442f4a9c6b0320e201ba84252c0f112e0ab0203d6802bb576517569d529a8f9c",
+  "canonical_digest": "7090f1befa9b66caf684b791ea4b6ad33d864cd4d489619af19e23cf5b733557",
   "counts": {
     "not_participating": 0,
-    "participating": 0,
-    "unresolved": 27
+    "participating": 1,
+    "unresolved": 26
   },
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:54:54.132974+00:00",
+  "generated_at": "2026-12-09T08:54:56.656982+00:00",
   "last_observed_at": "2026-12-09T08:53:49.975468+00:00",
   "last_successful_observation_at": "2026-12-09T08:53:49.975468+00:00",
   "last_successful_observation_id": "obs_147f4df28c2044a289ce613bfd105584",
@@ -148,12 +148,226 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 1
+    "pending_operations": 0
   },
-  "participating": [],
+  "participating": [
+    {
+      "activity": "In Progress",
+      "authority_status": "external_verification_required",
+      "branch_context": {
+        "data": {
+          "description": "Owner-authorized self-dogfooding and practical product maturation.",
+          "next_context": "Use the verified read-only navigation cycle; reconcile tip drift before relying on current assignment. Review remaining integration obligations.",
+          "pull_requests": [],
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T08:53:53.283508+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+                "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "upstream"
+            }
+          ],
+          "remaining": "Current practical maturation; genuine cron witness and separately scoped release obligations remain.",
+          "source_references": [
+            {
+              "path": "README.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ca842681edeeac0f24690058f47bf996ad55f4af",
+              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af"
+            }
+          ],
+          "what_happened": "Reconcile Phase V after observed .32 adoption and new review refs"
+        },
+        "event_id": "evt_908dc42f03a94e44b64fd95aeb491198",
+        "revision": "ca842681edeeac0f24690058f47bf996ad55f4af"
+      },
+      "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+      "completion": "Incomplete",
+      "context_status": "recorded_current_revision",
+      "current_presence": "present",
+      "decision": {
+        "actor": "github-actions:arch-phase-v",
+        "authorization": "Owner-authorized Phase V exact catalog reconciliation and canonical continuation",
+        "basis": "current_work",
+        "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+        "decision_status": "accepted",
+        "evidence": [
+          {
+            "kind": "owner_declaration",
+            "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859",
+            "revision": "0c4606792f06c94f7c940e545426098076e4bebb",
+            "source": "github-actions:arch-phase-v"
+          }
+        ],
+        "expected_head": "0c4606792f06c94f7c940e545426098076e4bebb",
+        "expected_tip": "ca842681edeeac0f24690058f47bf996ad55f4af",
+        "id": "mem_720f89ff04c74992af8db8463fe4098f",
+        "previous_membership_id": "mem_3fcfd8bc0db94c9a938c0d46fca0fe4e",
+        "reason": "Rebind actual current unreleased Phase V assignment; preserve prior outstanding scope",
+        "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+        "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+        "schema_version": 1,
+        "scope_ids": [
+          "scope_ff693ee4ce554c0a8f51ada02708d2f7"
+        ],
+        "state": "Participating",
+        "workspace_id": "ws_f10e252945c044349492228e57c3066b"
+      },
+      "decision_path": "workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json",
+      "disposition": "Active",
+      "effective_membership": "Participating",
+      "freshness": "fresh",
+      "historical_scopes": [],
+      "integration": "Unintegrated",
+      "membership_history": [
+        "workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json",
+        "workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json"
+      ],
+      "name": "development/self-dogfood",
+      "observation_path": "observations/runs/obs_147f4df28c2044a289ce613bfd105584.json",
+      "purpose": "Experiment",
+      "record_path": "branches/records/br_e8450803e84147e2ac121c67798b7595.json",
+      "recorded_membership": "Participating",
+      "reports": [],
+      "scopes": [
+        {
+          "base": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+          "blockers": [
+            "Genuine scheduled observation .11 AC12 NOT RUN; requires separate default-branch workflow activation.",
+            "Live canonical migration and generalized provider-side coverage remain unverified."
+          ],
+          "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+          "context_evidence": [
+            {
+              "kind": "host_evidence",
+              "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ca842681edeeac0f24690058f47bf996ad55f4af",
+              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+              "source": "GitHub pinned repository evidence"
+            },
+            {
+              "kind": "owner_declaration",
+              "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; Phase V owner-authorized current work",
+              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+              "source": "github-actions:arch-phase-v"
+            }
+          ],
+          "description": "Continuous self-dogfooding and product intelligence (current unreleased work)",
+          "head": "ca842681edeeac0f24690058f47bf996ad55f4af",
+          "id": "scope_ff693ee4ce554c0a8f51ada02708d2f7",
+          "integration": "Unintegrated",
+          "next_context": "Continue practical agent use and reconcile new evidence; do not promote to release or create new features without demonstrated need.",
+          "outstanding": true,
+          "path": "workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json",
+          "provider_evidence": null,
+          "provider_evidence_status": "unavailable",
+          "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+                "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "depends_on"
+            }
+          ],
+          "release_condition": "Unreleased",
+          "release_evidence": [
+            {
+              "kind": "owner_declaration",
+              "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; Phase V owner-authorized current work",
+              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+              "source": "github-actions:arch-phase-v"
+            }
+          ],
+          "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+          "schema_version": 1,
+          "scope_status": "current",
+          "scope_status_decision_path": "workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json",
+          "selected": true,
+          "work_condition": "In Progress"
+        },
+        {
+          "base": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+          "blockers": [
+            "Genuine scheduled observation witness remains outstanding under .11 AC12; no activation in this assignment."
+          ],
+          "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+          "context_evidence": [
+            {
+              "kind": "host_evidence",
+              "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
+              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+              "source": "GitHub pinned repository evidence"
+            },
+            {
+              "kind": "owner_declaration",
+              "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; owner-authorized phases II-IV",
+              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+              "source": "github-actions:arch-self-adoption"
+            }
+          ],
+          "description": "Self-dogfooding and practical product maturation (current unreleased assignment)",
+          "head": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+          "id": "scope_febdf1ceaccd4e53a9290ba9825b06b0",
+          "integration": "Unintegrated",
+          "next_context": "Review actual adoption evidence, continue remaining v0.0.1 integration work without speculative feature expansion.",
+          "outstanding": true,
+          "path": "workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json",
+          "provider_evidence": null,
+          "provider_evidence_status": "unavailable",
+          "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+                "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "depends_on"
+            }
+          ],
+          "release_condition": "Unreleased",
+          "release_evidence": [
+            {
+              "kind": "owner_declaration",
+              "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; owner-authorized phases II-IV",
+              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+              "source": "github-actions:arch-self-adoption"
+            }
+          ],
+          "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+          "schema_version": 1,
+          "scope_status": "outstanding",
+          "scope_status_decision_path": "workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json",
+          "selected": false,
+          "work_condition": "In Progress"
+        }
+      ],
+      "tip": "ca842681edeeac0f24690058f47bf996ad55f4af",
+      "uncertainty": []
+    }
+  ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "560a6e330f7614848d095cd130ef69eb6f765c3a",
+  "source_head": "4ff399fcd09670285a217fed79fe1877c0cb5829",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -274,221 +488,6 @@
       "tip": "c6f57e665445f9324ffa031ac5faef495fd64816",
       "uncertainty": [
         "membership_not_evidenced"
-      ]
-    },
-    {
-      "activity": "In Progress",
-      "authority_status": "external_verification_required",
-      "branch_context": {
-        "data": {
-          "description": "Owner-authorized self-dogfooding and practical product maturation.",
-          "next_context": "Use the verified read-only navigation cycle; reconcile tip drift before relying on current assignment. Review remaining integration obligations.",
-          "pull_requests": [],
-          "relationships": [
-            {
-              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
-              "evidence": {
-                "kind": "host_evidence",
-                "recorded_at": "2026-12-09T08:53:53.283508+00:00",
-                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-                "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
-                "source": "GitHub pinned repository evidence"
-              },
-              "kind": "upstream"
-            }
-          ],
-          "remaining": "Current practical maturation; genuine cron witness and separately scoped release obligations remain.",
-          "source_references": [
-            {
-              "path": "README.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ca842681edeeac0f24690058f47bf996ad55f4af",
-              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af"
-            }
-          ],
-          "what_happened": "Reconcile Phase V after observed .32 adoption and new review refs"
-        },
-        "event_id": "evt_908dc42f03a94e44b64fd95aeb491198",
-        "revision": "ca842681edeeac0f24690058f47bf996ad55f4af"
-      },
-      "branch_id": "br_e8450803e84147e2ac121c67798b7595",
-      "completion": "Incomplete",
-      "context_status": "recorded_current_revision",
-      "current_presence": "present",
-      "decision": {
-        "actor": "github-actions:arch-phase-v",
-        "authorization": "Owner-authorized Phase V exact catalog reconciliation and canonical continuation",
-        "basis": "current_work",
-        "branch_id": "br_e8450803e84147e2ac121c67798b7595",
-        "decision_status": "accepted",
-        "evidence": [
-          {
-            "kind": "owner_declaration",
-            "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859",
-            "revision": "0c4606792f06c94f7c940e545426098076e4bebb",
-            "source": "github-actions:arch-phase-v"
-          }
-        ],
-        "expected_head": "0c4606792f06c94f7c940e545426098076e4bebb",
-        "expected_tip": "ca842681edeeac0f24690058f47bf996ad55f4af",
-        "id": "mem_720f89ff04c74992af8db8463fe4098f",
-        "previous_membership_id": "mem_3fcfd8bc0db94c9a938c0d46fca0fe4e",
-        "reason": "Rebind actual current unreleased Phase V assignment; preserve prior outstanding scope",
-        "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-        "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-        "schema_version": 1,
-        "scope_ids": [
-          "scope_ff693ee4ce554c0a8f51ada02708d2f7"
-        ],
-        "state": "Participating",
-        "workspace_id": "ws_f10e252945c044349492228e57c3066b"
-      },
-      "decision_path": "workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json",
-      "disposition": "Active",
-      "effective_membership": "Unresolved",
-      "freshness": "fresh",
-      "historical_scopes": [],
-      "integration": "Unintegrated",
-      "membership_history": [
-        "workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json",
-        "workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json"
-      ],
-      "name": "development/self-dogfood",
-      "observation_path": "observations/runs/obs_147f4df28c2044a289ce613bfd105584.json",
-      "purpose": "Experiment",
-      "record_path": "branches/records/br_e8450803e84147e2ac121c67798b7595.json",
-      "recorded_membership": "Participating",
-      "reports": [],
-      "scopes": [
-        {
-          "base": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-          "blockers": [
-            "Genuine scheduled observation .11 AC12 NOT RUN; requires separate default-branch workflow activation.",
-            "Live canonical migration and generalized provider-side coverage remain unverified."
-          ],
-          "branch_id": "br_e8450803e84147e2ac121c67798b7595",
-          "context_evidence": [
-            {
-              "kind": "host_evidence",
-              "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ca842681edeeac0f24690058f47bf996ad55f4af",
-              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
-              "source": "GitHub pinned repository evidence"
-            },
-            {
-              "kind": "owner_declaration",
-              "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; Phase V owner-authorized current work",
-              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
-              "source": "github-actions:arch-phase-v"
-            }
-          ],
-          "description": "Continuous self-dogfooding and product intelligence (current unreleased work)",
-          "head": "ca842681edeeac0f24690058f47bf996ad55f4af",
-          "id": "scope_ff693ee4ce554c0a8f51ada02708d2f7",
-          "integration": "Unintegrated",
-          "next_context": "Continue practical agent use and reconcile new evidence; do not promote to release or create new features without demonstrated need.",
-          "outstanding": true,
-          "path": "workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json",
-          "provider_evidence": null,
-          "provider_evidence_status": "unavailable",
-          "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-          "relationships": [
-            {
-              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
-              "evidence": {
-                "kind": "host_evidence",
-                "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-                "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
-                "source": "GitHub pinned repository evidence"
-              },
-              "kind": "depends_on"
-            }
-          ],
-          "release_condition": "Unreleased",
-          "release_evidence": [
-            {
-              "kind": "owner_declaration",
-              "recorded_at": "2026-12-09T08:54:49.494066+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; Phase V owner-authorized current work",
-              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
-              "source": "github-actions:arch-phase-v"
-            }
-          ],
-          "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-          "schema_version": 1,
-          "scope_status": "outstanding",
-          "scope_status_decision_path": "workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json",
-          "selected": true,
-          "work_condition": "In Progress"
-        },
-        {
-          "base": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-          "blockers": [
-            "Genuine scheduled observation witness remains outstanding under .11 AC12; no activation in this assignment."
-          ],
-          "branch_id": "br_e8450803e84147e2ac121c67798b7595",
-          "context_evidence": [
-            {
-              "kind": "host_evidence",
-              "recorded_at": "2026-12-09T08:36:23.324688+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
-              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
-              "source": "GitHub pinned repository evidence"
-            },
-            {
-              "kind": "owner_declaration",
-              "recorded_at": "2026-12-09T08:36:23.324688+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; owner-authorized phases II-IV",
-              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
-              "source": "github-actions:arch-self-adoption"
-            }
-          ],
-          "description": "Self-dogfooding and practical product maturation (current unreleased assignment)",
-          "head": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
-          "id": "scope_febdf1ceaccd4e53a9290ba9825b06b0",
-          "integration": "Unintegrated",
-          "next_context": "Review actual adoption evidence, continue remaining v0.0.1 integration work without speculative feature expansion.",
-          "outstanding": true,
-          "path": "workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json",
-          "provider_evidence": null,
-          "provider_evidence_status": "unavailable",
-          "recorded_at": "2026-12-09T08:36:23.324688+00:00",
-          "relationships": [
-            {
-              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
-              "evidence": {
-                "kind": "host_evidence",
-                "recorded_at": "2026-12-09T08:36:23.324688+00:00",
-                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-                "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
-                "source": "GitHub pinned repository evidence"
-              },
-              "kind": "depends_on"
-            }
-          ],
-          "release_condition": "Unreleased",
-          "release_evidence": [
-            {
-              "kind": "owner_declaration",
-              "recorded_at": "2026-12-09T08:36:23.324688+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; owner-authorized phases II-IV",
-              "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
-              "source": "github-actions:arch-self-adoption"
-            }
-          ],
-          "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-          "schema_version": 1,
-          "scope_status": "outstanding",
-          "scope_status_decision_path": "workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json",
-          "selected": false,
-          "work_condition": "In Progress"
-        }
-      ],
-      "tip": "ca842681edeeac0f24690058f47bf996ad55f4af",
-      "uncertainty": [
-        "metadata_operation_reconciliation_required"
       ]
     },
     {
