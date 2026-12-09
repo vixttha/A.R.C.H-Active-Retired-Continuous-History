@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "ff8fc6da4b9dfb434b63e30f0a6937be03616024a794f3336f675483fe6f5857",
+  "canonical_digest": "13376dce7dafe12b3f734cab41169f5c8255aa88f0f10ebdff5024fd6a167c8d",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:35:43.429395+00:00",
+  "generated_at": "2026-12-09T08:35:47.374028+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "17efd19c3890a07045b05dea81e87d176c2186c8",
+  "source_head": "bef9e1c0c5855dced5c9aeffb8a2a1289842aa59",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1157,10 +1157,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved review and validation evidence: Verify master idea and historical traceability in isolated review on public runner",
+          "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/37016d04a0e29a1b51cc8f40232cab2f166f1e66",
+              "revision": "37016d04a0e29a1b51cc8f40232cab2f166f1e66"
+            }
+          ],
+          "what_happened": "Verify master idea and historical traceability in isolated review on public runner"
+        },
+        "event_id": "evt_5888910f996e4322b26b01a5f317b2aa",
+        "revision": "37016d04a0e29a1b51cc8f40232cab2f166f1e66"
+      },
       "branch_id": "br_355d62307a1243ecbdb6c07fc791a168",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

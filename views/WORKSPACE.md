@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 17efd19c3890a07045b05dea81e87d176c2186c8
+Source head: bef9e1c0c5855dced5c9aeffb8a2a1289842aa59
 
-Generated: 2026&#45;12&#45;09T08&#58;35&#58;43&#46;429395&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;35&#58;47&#46;374028&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -96,6 +96,7 @@ None recorded.
   - [Branch context](../history/events/evt_49a599058b8a42fca29599b6449e4037.json): Preserved review and validation evidence&#58; Validate exact catalog reconciliation with native Provenistem on public runner &#40;review&#45;only workflow&#41; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;master&#45;history&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_355d62307a1243ecbdb6c07fc791a168.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 37016d04a0e29a1b51cc8f40232cab2f166f1e66
+  - [Branch context](../history/events/evt_5888910f996e4322b26b01a5f317b2aa.json): Preserved review and validation evidence&#58; Verify master idea and historical traceability in isolated review on public runner (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;provenistem&#45;upgrade&#45;v0&#46;0&#46;2&#46;30](../branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 1b45b06f37d15b80eb47fc351cf7326a9b433366
   - Uncertainty: membership_not_evidenced
