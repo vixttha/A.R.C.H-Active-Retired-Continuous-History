@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "432e1d0ddcfb0500f20f83291c11fbb24f8a2fee5810f3b0e23e1c6119991a2e",
+  "canonical_digest": "c20b622cbe99cd528d5d3c67005b10fe2ac098e3e3cdf1d4c3685fe70dec552e",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:34:22.337427+00:00",
+  "generated_at": "2026-12-09T08:34:26.743813+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "2b1e0073fad11f8ccfde07b1df5c5784d9279837",
+  "source_head": "c5f01e8ddb020433980391d4cc5c52dcf58c32c9",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -789,10 +789,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.9; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f",
+              "revision": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f"
+            }
+          ],
+          "what_happened": "Restore explicit general adoption and distribution gate in README"
+        },
+        "event_id": "evt_61a7aa2bac174f53895a50f0a8a92c4f",
+        "revision": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f"
+      },
       "branch_id": "br_9f90638ed1e64963a042636f6dee5a9e",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
