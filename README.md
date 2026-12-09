@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.9 candidate reconciled the frozen requirements with implementation and pilot evidence. v0.0.0.10 completed core corrective reliability; v0.0.0.11 is integrated into main as a pre-release checkpoint; v0.0.0.12 consolidates workspace correctness, historical navigation and standalone readiness in development; the genuine scheduled execution witness (AC12) remains deferred to v0.0.1 integration. See [acceptance evidence](ACCEPTANCE.md). The first pilot was verified in RepoTracelith. All 102 frozen criteria have ordinary scoped acceptance evidence; release remains subject to explicit owner approval. The intended first functional version is v0.0.1; no product release is claimed.
+**Project status: pre-release development.** The requirements and first architecture revision are documented, and the v0.0.0.9 candidate reconciled the frozen requirements with implementation and pilot evidence. v0.0.0.10 completed core corrective reliability; v0.0.0.11 is integrated into main as a pre-release checkpoint; v0.0.0.12 consolidates workspace correctness, historical navigation and standalone readiness, with scoped engineering evidence recorded in [ACCEPTANCE.md](ACCEPTANCE.md); the genuine scheduled execution witness (AC12) remains deferred to v0.0.1 integration. See [acceptance evidence](ACCEPTANCE.md). The first pilot was verified in RepoTracelith. All 102 frozen criteria have ordinary scoped acceptance evidence; release remains subject to explicit owner approval. The intended first functional version is v0.0.1; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -76,7 +76,8 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
 | Product implementation | v0.0.0.12 consolidation candidate; historical and corrective evidence in ACCEPTANCE.md |
-| Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; renewed full-product acceptance remains pending; [criterion matrix](ACCEPTANCE.md) |
+| Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; [criterion matrix](ACCEPTANCE.md) |
+| .12 corrective acceptance | 102 original criteria reconciled, 20 scoped checks supported at the tested implementation; genuine schedule witness remains deferred and full live-product/release acceptance remains pending |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
 | Product release | Not published |
 
