@@ -1,0 +1,55 @@
+{
+  "base": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+  "blockers": [
+    "Genuine scheduled observation witness remains outstanding under .11 AC12; no activation in this assignment."
+  ],
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "context_evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5dce57565395c5b18dc4c8fc56048f7f5091e356",
+      "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; owner-authorized phases II-IV",
+      "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+      "source": "github-actions:arch-self-adoption"
+    }
+  ],
+  "description": "Self-dogfooding and practical product maturation (current unreleased assignment)",
+  "head": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+  "id": "scope_febdf1ceaccd4e53a9290ba9825b06b0",
+  "integration": "Unintegrated",
+  "next_context": "Review actual adoption evidence, continue remaining v0.0.1 integration work without speculative feature expansion.",
+  "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+  "relationships": [
+    {
+      "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+      "evidence": {
+        "kind": "host_evidence",
+        "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+        "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+        "source": "GitHub pinned repository evidence"
+      },
+      "kind": "depends_on"
+    }
+  ],
+  "release_condition": "Unreleased",
+  "release_evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; owner-authorized phases II-IV",
+      "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+      "source": "github-actions:arch-self-adoption"
+    }
+  ],
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "work_condition": "In Progress"
+}

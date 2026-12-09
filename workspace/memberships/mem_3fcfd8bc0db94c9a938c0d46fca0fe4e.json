@@ -1,0 +1,29 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "basis": "current_work",
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "decision_status": "accepted",
+  "evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310",
+      "revision": "4a5a660617e009f14c8b8fa19ab4f3e67a40124d",
+      "source": "github-actions:arch-self-adoption"
+    }
+  ],
+  "expected_head": "4a5a660617e009f14c8b8fa19ab4f3e67a40124d",
+  "expected_tip": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+  "id": "mem_3fcfd8bc0db94c9a938c0d46fca0fe4e",
+  "previous_membership_id": null,
+  "reason": "Owner-directed current unreleased self-dogfood assignment",
+  "recorded_at": "2026-12-09T08:36:23.324688+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "scope_ids": [
+    "scope_febdf1ceaccd4e53a9290ba9825b06b0"
+  ],
+  "state": "Participating",
+  "workspace_id": "ws_f10e252945c044349492228e57c3066b"
+}
