@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 8541c81498a83c9f58394a825f0c69ebe2a82c03
+Source head: ce0d444864c5e732a45a85f2aec3fb5feae1a3d8
 
-Generated: 2026&#45;12&#45;09T11&#58;02&#58;55&#46;881880&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;02&#58;58&#46;768349&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -26,24 +26,17 @@ Start with a supported participating decision and its current scope. Confirm the
 
 Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.
 
-Participating: 1 | Recorded exclusions: 0 | Unresolved membership: 28
+Participating: 0 | Recorded exclusions: 0 | Unresolved membership: 29
 
-## Supported participating decisions (1)
+## Supported participating decisions (0)
 
-- [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
-  - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
-  - [Latest decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json) · basis current&#95;work
-  - [Scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json): Integrated v0&#46;0&#46;1 product&#59; pending first functional release review; scope status current; work Awaiting Review; integration Integrated; release Unreleased; revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
-    - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
-    - Current scope recorded blocker: Separate first functional release authorization and applicable reuse rights remain pending&#46;
-    - Current scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
+None recorded.
 
 ## Recorded exclusions (0)
 
 None recorded.
 
-## Unresolved or requiring reconciliation (28)
+## Unresolved or requiring reconciliation (29)
 
 - [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 019399331d4043bdb0b2c52242923e652cb30e7e
   - Uncertainty: membership_not_evidenced
@@ -118,6 +111,15 @@ None recorded.
   - [Branch context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json): Preserved development checkpoint v0&#46;0&#46;0&#46;1&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
   - Uncertainty: membership_not_evidenced
+- [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
+  - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
+  - [Latest decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json) · basis current&#95;work
+  - Uncertainty: metadata_operation_reconciliation_required
+  - [Scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json): Integrated v0&#46;0&#46;1 product&#59; pending first functional release review; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
+    - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
+    - Earlier or unresolved scope recorded blocker (reconcile): Separate first functional release authorization and applicable reuse rights remain pending&#46;
+    - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
 - [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
   - [Branch context](../history/events/evt_3529c9ee888e4e348d580f5d40bf85f0.json): Exact integrated v0&#46;0&#46;1&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Complete issue &#35;2 operational closure&#59; publication remains separately authorized&#46;

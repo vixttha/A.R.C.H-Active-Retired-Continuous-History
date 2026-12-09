@@ -1,14 +1,14 @@
 {
-  "canonical_digest": "20a23d411d53823fbda6b5335064dc0a8eb28e232619406dbcc45a0fd7a509ae",
+  "canonical_digest": "a7129161ca335349f340f90513b8c16bc5d322d4234e751437dd5b2cc88f4baa",
   "counts": {
     "not_participating": 0,
-    "participating": 1,
-    "unresolved": 28
+    "participating": 0,
+    "unresolved": 29
   },
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T11:02:55.881880+00:00",
+  "generated_at": "2026-12-09T11:02:58.768349+00:00",
   "last_observed_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
@@ -156,150 +156,12 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 0
+    "pending_operations": 1
   },
-  "participating": [
-    {
-      "activity": "Idle",
-      "authority_status": "external_verification_required",
-      "branch_context": {
-        "data": {
-          "description": "Exact integrated v0.0.1 development checkpoint; unreleased.",
-          "next_context": "Review live adoption and continuity evidence; publication requires separate approval.",
-          "pull_requests": [],
-          "relationships": [
-            {
-              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
-              "evidence": {
-                "kind": "host_evidence",
-                "recorded_at": "2026-12-09T10:33:47.978500+00:00",
-                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-                "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-                "source": "GitHub pinned repository evidence"
-              },
-              "kind": "related"
-            }
-          ],
-          "remaining": "Review live adoption and continuity evidence; publication requires separate approval.",
-          "source_references": [
-            {
-              "path": "DEVELOPMENT.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
-            }
-          ],
-          "what_happened": "All ordinary engineering acceptance and main integration checks passed; permanent installation upgrade completed."
-        },
-        "event_id": "evt_0ce6e0b6eef94eee9b43d28404988800",
-        "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
-      },
-      "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
-      "completion": "Complete",
-      "context_status": "recorded_current_revision",
-      "current_presence": "present",
-      "decision": {
-        "actor": "github-actions:arch-v001-production-adoption",
-        "authorization": "Owner-approved exact v0.0.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
-        "basis": "current_work",
-        "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
-        "decision_status": "accepted",
-        "evidence": [
-          {
-            "kind": "owner_declaration",
-            "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783",
-            "revision": "bb712613d351c6c40fec7189eb7ac4b3bedcdf73",
-            "source": "github-actions:arch-v001-production-adoption"
-          }
-        ],
-        "expected_head": "bb712613d351c6c40fec7189eb7ac4b3bedcdf73",
-        "expected_tip": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-        "id": "mem_c44310321ff7493b8ed6f484f559e52a",
-        "previous_membership_id": null,
-        "reason": "Owner-authorized current unreleased first functional version review",
-        "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-        "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-        "schema_version": 1,
-        "scope_ids": [
-          "scope_b239dd03b09d4d88b9cc6f1c6e6dcd48"
-        ],
-        "state": "Participating",
-        "workspace_id": "ws_f10e252945c044349492228e57c3066b"
-      },
-      "decision_path": "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
-      "disposition": "Active",
-      "effective_membership": "Participating",
-      "freshness": "fresh",
-      "historical_scopes": [],
-      "integration": "Integrated",
-      "membership_history": [
-        "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json"
-      ],
-      "name": "development/v0.0.1-first-release",
-      "observation_path": "observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json",
-      "purpose": "Feature",
-      "record_path": "branches/records/br_01fa11fe96df4eab9512a42267f1c417.json",
-      "recorded_membership": "Participating",
-      "reports": [],
-      "scopes": [
-        {
-          "base": "0c9629037be9e15a74422804e0c9c7dce9fa163c",
-          "blockers": [
-            "Separate first functional release authorization and applicable reuse rights remain pending."
-          ],
-          "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
-          "context_evidence": [
-            {
-              "kind": "host_evidence",
-              "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-              "source": "GitHub pinned repository evidence"
-            },
-            {
-              "kind": "owner_declaration",
-              "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783",
-              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-              "source": "github-actions:arch-v001-production-adoption"
-            }
-          ],
-          "description": "Integrated v0.0.1 product; pending first functional release review",
-          "head": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-          "id": "scope_b239dd03b09d4d88b9cc6f1c6e6dcd48",
-          "integration": "Integrated",
-          "next_context": "Review actual permanent installation and Workspace readback; retain manual observation and frozen feature catalog.",
-          "outstanding": true,
-          "path": "workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json",
-          "provider_evidence": null,
-          "provider_evidence_status": "unavailable",
-          "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-          "relationships": [],
-          "release_condition": "Unreleased",
-          "release_evidence": [
-            {
-              "kind": "owner_declaration",
-              "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783; owner approved integration and no release publication",
-              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-              "source": "github-actions:arch-v001-production-adoption"
-            }
-          ],
-          "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-          "schema_version": 1,
-          "scope_status": "current",
-          "scope_status_decision_path": "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
-          "selected": true,
-          "work_condition": "Awaiting Review"
-        }
-      ],
-      "tip": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-      "uncertainty": []
-    }
-  ],
+  "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "8541c81498a83c9f58394a825f0c69ebe2a82c03",
+  "source_head": "ce0d444864c5e732a45a85f2aec3fb5feae1a3d8",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1173,6 +1035,145 @@
       "tip": "d6c2aa830ff46ab937b9555468aaaa2426950132",
       "uncertainty": [
         "membership_not_evidenced"
+      ]
+    },
+    {
+      "activity": "Idle",
+      "authority_status": "external_verification_required",
+      "branch_context": {
+        "data": {
+          "description": "Exact integrated v0.0.1 development checkpoint; unreleased.",
+          "next_context": "Review live adoption and continuity evidence; publication requires separate approval.",
+          "pull_requests": [],
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T10:33:47.978500+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+                "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Review live adoption and continuity evidence; publication requires separate approval.",
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
+            }
+          ],
+          "what_happened": "All ordinary engineering acceptance and main integration checks passed; permanent installation upgrade completed."
+        },
+        "event_id": "evt_0ce6e0b6eef94eee9b43d28404988800",
+        "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
+      },
+      "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
+      "completion": "Complete",
+      "context_status": "recorded_current_revision",
+      "current_presence": "present",
+      "decision": {
+        "actor": "github-actions:arch-v001-production-adoption",
+        "authorization": "Owner-approved exact v0.0.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
+        "basis": "current_work",
+        "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
+        "decision_status": "accepted",
+        "evidence": [
+          {
+            "kind": "owner_declaration",
+            "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783",
+            "revision": "bb712613d351c6c40fec7189eb7ac4b3bedcdf73",
+            "source": "github-actions:arch-v001-production-adoption"
+          }
+        ],
+        "expected_head": "bb712613d351c6c40fec7189eb7ac4b3bedcdf73",
+        "expected_tip": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+        "id": "mem_c44310321ff7493b8ed6f484f559e52a",
+        "previous_membership_id": null,
+        "reason": "Owner-authorized current unreleased first functional version review",
+        "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+        "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+        "schema_version": 1,
+        "scope_ids": [
+          "scope_b239dd03b09d4d88b9cc6f1c6e6dcd48"
+        ],
+        "state": "Participating",
+        "workspace_id": "ws_f10e252945c044349492228e57c3066b"
+      },
+      "decision_path": "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
+      "disposition": "Active",
+      "effective_membership": "Unresolved",
+      "freshness": "fresh",
+      "historical_scopes": [],
+      "integration": "Integrated",
+      "membership_history": [
+        "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json"
+      ],
+      "name": "development/v0.0.1-first-release",
+      "observation_path": "observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json",
+      "purpose": "Feature",
+      "record_path": "branches/records/br_01fa11fe96df4eab9512a42267f1c417.json",
+      "recorded_membership": "Participating",
+      "reports": [],
+      "scopes": [
+        {
+          "base": "0c9629037be9e15a74422804e0c9c7dce9fa163c",
+          "blockers": [
+            "Separate first functional release authorization and applicable reuse rights remain pending."
+          ],
+          "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
+          "context_evidence": [
+            {
+              "kind": "host_evidence",
+              "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+              "source": "GitHub pinned repository evidence"
+            },
+            {
+              "kind": "owner_declaration",
+              "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783",
+              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+              "source": "github-actions:arch-v001-production-adoption"
+            }
+          ],
+          "description": "Integrated v0.0.1 product; pending first functional release review",
+          "head": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+          "id": "scope_b239dd03b09d4d88b9cc6f1c6e6dcd48",
+          "integration": "Integrated",
+          "next_context": "Review actual permanent installation and Workspace readback; retain manual observation and frozen feature catalog.",
+          "outstanding": true,
+          "path": "workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json",
+          "provider_evidence": null,
+          "provider_evidence_status": "unavailable",
+          "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+          "relationships": [],
+          "release_condition": "Unreleased",
+          "release_evidence": [
+            {
+              "kind": "owner_declaration",
+              "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783; owner approved integration and no release publication",
+              "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+              "source": "github-actions:arch-v001-production-adoption"
+            }
+          ],
+          "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+          "schema_version": 1,
+          "scope_status": "outstanding",
+          "scope_status_decision_path": "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
+          "selected": true,
+          "work_condition": "Awaiting Review"
+        }
+      ],
+      "tip": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+      "uncertainty": [
+        "metadata_operation_reconciliation_required"
       ]
     },
     {
