@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: 7e3ff54845d595ce3224c5c2164b3ba43581e287
+Source head: a7d00ad906f2d42d64fb46d5234519ca02a36b05
 
-Generated: 2026&#45;12&#45;09T10&#58;34&#58;07&#46;969845&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T10&#58;34&#58;10&#46;202946&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -27,7 +27,7 @@ Known identities: 28 | Present: 28 | Absent: 0 | Unresolved: 0
 
 Observation configuration: manual | Host schedule activation: unverified
 
-Live inventory: unverified by saved view | Pending operations: 1
+Live inventory: unverified by saved view | Pending operations: 0
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -59,7 +59,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 | [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) | present / fresh / identity observed | Documentation / Unknown / Previous Implementation | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip 74ecbd36b9cab8ed827de2168a3962c42643e21c · [context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json) · 3 event(s) · [Context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; |
 | [Instructions&#45;HQ](../branches/records/br_260d38aa4ae54d359fa0bd980a9dce61.json) | present / fresh / identity observed | Infrastructure / Active / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip cecf7b1751e044a498661575334f11a48f32d67b · [context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json) · 3 event(s) · [Context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json): Permanent Instructions HQ package and A&#46;R&#46;C&#46;H project profile&#46; |
 | [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) | present / fresh / identity observed | Unknown / Active / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa · [context](../history/events/evt_c911ca81b51d414f8674d7851d15ed8d.json) · 6 event(s) · [Context](../history/events/evt_c911ca81b51d414f8674d7851d15ed8d.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1 source&#59; not a published release&#46; |
-| [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Infrastructure / Active / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip c1b5d4461afd900fb211413ce63cd336f233f761 · [context](../history/events/evt_26d04f8b10f34e208d8e80a7c3a923d6.json) · 8 event(s) · [Unresolved metadata operation](../operations/requests/op_ef4d197f4a0a4522b0252360f97785e7.json) · [Context](../history/events/evt_26d04f8b10f34e208d8e80a7c3a923d6.json): Permanent Provenistem &#46;32 master idea and twelve&#45;feature catalog&#46; |
+| [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) | present / fresh / identity observed | Infrastructure / Active / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip c1b5d4461afd900fb211413ce63cd336f233f761 · [context](../history/events/evt_26d04f8b10f34e208d8e80a7c3a923d6.json) · 8 event(s) · [Context](../history/events/evt_26d04f8b10f34e208d8e80a7c3a923d6.json): Permanent Provenistem &#46;32 master idea and twelve&#45;feature catalog&#46; |
 | [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip a347a93f324465879b6986a1e4d3d00287d5fcb1 · [context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json) · 3 event(s) · [Context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json): Preserved review and validation evidence&#58; Complete A&#46;R&#46;C&#46;H historical Provenistem reconciliation audit |
 | [review&#47;provenistem&#45;032&#45;qualified](../branches/records/br_dc01053c7f9b492aa001332217f8e60f.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip 72df2a8b8ee743925427494c65c5064d65310a3c · [context](../history/events/evt_02dbe34464c14053a137000a6670ad7b.json) · 3 event(s) · [Context](../history/events/evt_02dbe34464c14053a137000a6670ad7b.json): Preserved Provenistem &#46;32 adoption review evidence&#46; |
 | [review&#47;provenistem&#45;032&#45;release&#45;adoption](../branches/records/br_961d943e197f4240b5bc243ba9801f6e.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_d8ccda35fb944cb0bd4fc34ec6298bcd.json) · tip 49d1c0df0fd210eb8efe04ca2a716e7594af6d0d · [context](../history/events/evt_bbbfb79b104646bc9d003d2993a7c739.json) · 3 event(s) · [Context](../history/events/evt_bbbfb79b104646bc9d003d2993a7c739.json): Preserved Provenistem &#46;32 adoption review evidence&#46; |
