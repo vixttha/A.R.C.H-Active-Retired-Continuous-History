@@ -1,0 +1,20 @@
+# A.R.C.H — Self-Dogfooding & Practical Product Maturation
+
+This is the dedicated **self-dogfooding development workspace**, not a second canonical A.R.C.H installation. Its purpose is to exercise A.R.C.H against its own repository, discover practical defects and usability gaps, and improve the existing twelve features before v0.0.1.
+
+## Starting point
+
+- Product distribution: v0.0.0.12, exact source [cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d).
+- Canonical live installation: [A.R.C.H](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/A.R.C.H), initial readback f81cc5eaf2b9688291c41b909ef3abb23e98029e (.9).
+- Requirements: [Provenistem](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/4819f0938587245bd9d5f2ee8c45bf574885a131/provenistem), twelve features and 102 frozen criteria.
+- BNAI reference: v0.0.0.4.8, e87ff5a07058c09eb066b4dae571af4c2124ee40; Layers 1–3 only.
+
+The exact distribution is copied under [distribution/](distribution/README.md), with the original [license](LICENSE). No live manifest, canonical branch records or competing registry are stored here. The existing A.R.C.H branch remains the only authoritative installation. This branch is a development lab and may be updated through explicitly authorized work.
+
+## First practical cycle
+
+The [self-dogfood rehearsal](tools/self_dogfood.py) runs on a standard public GitHub-hosted runner, using the pinned package and a disposable bare clone of this public repository. It checks the existing supported predecessor, rehearses the in-place upgrade, verifies preserved records and unrelated refs, refreshes the clone inventory, and checks both Library and Workspace projections. Its test-only attestation is not authentication or permission for remote operations. It never pushes. Outputs in the Actions job are rehearsal evidence, not live observations or canonical decisions. A failed check is a finding, not permission to weaken the product contract.
+
+Use the resulting evidence to prioritize real gaps: current inventory, meaningful branch context, supported Workspace participation, practical navigation, and operation reliability. Record approved product findings against the existing catalog; no new canonical feature or schema is implied. The live upgrade, accepted classifications and Workspace decisions, schedule activation, canonical migration, provider operations, merge and release remain separately scoped actions. An actual scheduled invocation is still outstanding under .11 AC12.
+
+See the [installation guide](distribution/INSTALLATION.md) and [product acceptance evidence](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md) for supported boundaries. No release or external distribution authorization is implied.
