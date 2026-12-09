@@ -36,3 +36,7 @@ The [exact proposed main integration candidate](https://github.com/vixttha/A.R.C
 ## v0.0.1 production adoption
 
 One-time owner-authorized upgrade and continuity run, exact integrated source b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa. The workflow is push/path scoped, requires the exact predecessor and successful main CI, and cannot replay after publication. It is not a recurring observation service. Read actual Actions evidence before relying on any outcome. No release publication or external repository changes.
+
+## v0.0.1.1 production adoption
+
+Exact owner-approved integrated source ab3a32080b1f15bcebc48cc90cd534299c04caf2; main validation run 48286684304. One-time guarded upgrade and on-demand reconciliation; prior scope history remains intact. No recurring schedule, release or external writes. Read actual run evidence before treating the operation as successful.

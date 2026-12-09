@@ -1,8 +1,8 @@
-name: A.R.C.H one-time v0.0.1 production adoption
+name: A.R.C.H one-time v0.0.1.1 production adoption
 on:
   push:
     branches: ['development/self-dogfood']
-    paths: ['tools/production_v001.py']
+    paths: ['tools/production_v0011.py']
 permissions:
   contents: write
   actions: read
@@ -20,4 +20,4 @@ jobs:
       - name: Upgrade exact integrated package and reconcile Workspace on demand
         env:
           ARCH_TOKEN: ${{ github.token }}
-        run: python3 -B tools/production_v001.py
+        run: python3 -B tools/production_v0011.py
