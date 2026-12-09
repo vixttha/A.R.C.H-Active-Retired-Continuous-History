@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 12209cb6627fff628fd2dd0489ac6a11db607083
+Source head: 0b19664673578e40773bd2445b479f5e9f978b2a
 
-Generated: 2026&#45;12&#45;09T08&#58;34&#58;02&#46;687314&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;34&#58;06&#46;033720&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -68,7 +68,7 @@ None recorded.
 - [development&#47;v0&#46;0&#46;0&#46;7](../branches/records/br_754bc9c360334dd98a83252d5eca224b.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip cacdf44008ed75d11c564972edf726e10f350793
   - [Branch context](../history/events/evt_4f67f9db9f724434bbb03e12f37cd8d1.json): Preserved development checkpoint v0&#46;0&#46;0&#46;7&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [development&#47;v0&#46;0&#46;0&#46;8](../branches/records/br_4d1eb58121554bd68a7356284a24df77.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 4b155694a14663a39cad67b149c3516bc6732f6c
+- [development&#47;v0&#46;0&#46;0&#46;8](../branches/records/br_4d1eb58121554bd68a7356284a24df77.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 4b155694a14663a39cad67b149c3516bc6732f6c
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;0&#46;9](../branches/records/br_9f90638ed1e64963a042636f6dee5a9e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f
   - Uncertainty: membership_not_evidenced
