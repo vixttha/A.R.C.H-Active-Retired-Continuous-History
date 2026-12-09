@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "2a6dcd7b4191931f741652d03ba2b00d04551b90968fd334b16c84136468e808",
+  "canonical_digest": "41baacc7e09813778506f8254203b44c539aab1221cc2e4767fa34781256e76c",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:54:30.588908+00:00",
+  "generated_at": "2026-12-09T08:54:34.926648+00:00",
   "last_observed_at": "2026-12-09T08:53:49.975468+00:00",
   "last_successful_observation_at": "2026-12-09T08:53:49.975468+00:00",
   "last_successful_observation_id": "obs_147f4df28c2044a289ce613bfd105584",
@@ -153,7 +153,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "2af78b6f07c114af30de1684e182fd5969ccdca8",
+  "source_head": "42f12161bb1cb4855610273bfa644c5be883c080",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1274,7 +1274,7 @@
       "membership_history": [],
       "name": "review/provenistem-032-release-adoption",
       "observation_path": "observations/runs/obs_147f4df28c2044a289ce613bfd105584.json",
-      "purpose": "Unknown",
+      "purpose": "Audit",
       "record_path": "branches/records/br_961d943e197f4240b5bc243ba9801f6e.json",
       "recorded_membership": "Unresolved",
       "reports": [],
