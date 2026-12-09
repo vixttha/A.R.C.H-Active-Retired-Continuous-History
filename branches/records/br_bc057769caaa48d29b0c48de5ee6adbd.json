@@ -1,6 +1,37 @@
 {
   "activity": "Idle",
   "completion": "Complete",
+  "context": {
+    "data": {
+      "description": "Integrated v0.0.1.2 Repository Library Intelligence checkpoint; unreleased.",
+      "next_context": "Use this exact source and read actual operational closure evidence in issue #3. No publication asserted.",
+      "pull_requests": [],
+      "relationships": [
+        {
+          "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+          "evidence": {
+            "kind": "host_evidence",
+            "recorded_at": "2026-12-09T12:10:45.538715+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f8325416758a4b7e58fd7eb670bef5b997fd7285",
+            "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+            "source": "GitHub pinned repository evidence"
+          },
+          "kind": "related"
+        }
+      ],
+      "remaining": "Use this exact source and read actual operational closure evidence in issue #3. No publication asserted.",
+      "source_references": [
+        {
+          "path": "DEVELOPMENT.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f8325416758a4b7e58fd7eb670bef5b997fd7285",
+          "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+        }
+      ],
+      "what_happened": "Ordinary engineering acceptance and main integration passed; permanent package upgrade verified."
+    },
+    "event_id": "evt_7c80053fb4d646c2a03777b660f8f55b",
+    "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+  },
   "disposition": "Active",
   "first_seen": "2026-12-09T12:06:30.892577+00:00",
   "historical_role": "Snapshot",
