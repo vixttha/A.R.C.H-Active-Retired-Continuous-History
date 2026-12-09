@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 77cd1913b4cd09425d8459224333a8f643d4a38d
+Source head: b3d1d02ead5f14261ba4d7f6eab34fc3f6457bab
 
-Generated: 2026&#45;12&#45;09T11&#58;02&#58;23&#46;801897&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;02&#58;26&#46;361427&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -138,7 +138,7 @@ None recorded.
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 7a00c625386f68b79ae0f4fa4d63cd34b19ca741
   - [Branch context](../history/events/evt_c26b7c862cf7417d99a32e76e64e46a1.json): Permanent Provenistem &#46;32 master idea and twelve&#45;feature catalog&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Reconcile future verified adoption findings&#59; retain original evidence and no recurring schedule requirement&#46;
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
   - [Branch context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json): Preserved review and validation evidence&#58; Complete A&#46;R&#46;C&#46;H historical Provenistem reconciliation audit (recorded_current_revision)
   - Recorded continuation at current revision: Inspect the exact review commit and associated Actions evidence&#46; No current work inferred&#46;
