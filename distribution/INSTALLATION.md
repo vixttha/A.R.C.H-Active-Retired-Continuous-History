@@ -1,4 +1,4 @@
-# Installation, upgrade and recovery — v0.0.1.1 candidate
+# Installation, upgrade and recovery — v0.0.1.2 candidate
 
 This is an agent-driven pre-release procedure, not a public release or live adoption receipt. Only use with explicit target authorization and verified reuse rights. PolyForm Strict does not grant general redistribution or modification rights. No paid hosting or local computer is required; development execution uses public GitHub-hosted runners.
 
@@ -15,7 +15,7 @@ Resolve the repository's stable provider ID and authorized visible branch invent
 | Verified package and canonical records, damaged derived views | View recovery only, not observation |
 | Partial visibility, conflict, unknown source or pending operation | Stop affected writes; inspect evidence and reconcile |
 
-Pin actual installed manifest source and all package blobs; never infer version from a branch name. The integrated v0.0.1 predecessor is supported by its exact fifteen blob identities. It preserves canonical schema 1 and manual mode. New view wording is generated during upgrade; previous output remains in ancestry. Do not run new helpers against old installed package bytes as if they were current. No public distribution permission or external installation follows.
+Pin actual installed manifest source and all package blobs; never infer version from a branch name. The integrated v0.0.1 and v0.0.1.1 predecessors are supported by their exact fifteen blob identities. The .1.1 pin is ab3a32080b1f15bcebc48cc90cd534299c04caf2. It preserves canonical schema 1 and manual mode. New view wording is generated during upgrade; previous output remains in ancestry. Do not run new helpers against old installed package bytes as if they were current. No public distribution permission or external installation follows.
 
 ## Isolated installation
 Use install_consumer in tools/arch_storage.py against a trusted isolated bare SHA-1 Git store. Supply the exact verified complete inventory, default head, source package and blob map, actor, authorization, reuse-rights reference and trusted exact-request verifier. The helper stages the fresh tree, verifies existing refs in one Git transaction, creates only A.R.C.H at a child of the host default head and verifies readback. Bootstrap is not a completed observation. Run an independently authorized refresh_observation against the verified canonical ref and a new complete inventory. Use verify_consumer against the actual canonical head and a fresh complete ref inventory. This checks installed bytes, identity, canonical records and both saved views against the actual parent revision. Observation freshness remains separate from package/view integrity; do not infer participation.

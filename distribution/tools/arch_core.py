@@ -771,11 +771,11 @@ def repository_library(state, source_head, generated_at, stale_after_seconds=604
     return _library_projection(state, source_head, generated_at, stale_after_seconds)
 
 def search_library(state, source_head, generated_at, *, query="", filters=None,
-                   offset=0, limit=100, stale_after_seconds=604800):
-    """Search canonical records, not a user-edited or stale index. AND filters."""
+                   offset=0, limit=100, stale_after_seconds=604800, explain=False, compact=False):
+    """Search canonical records; optional explanations and compact navigation, same AND matching."""
     index = repository_library(state, source_head, generated_at, stale_after_seconds)
     scope_rows = _scope_rows(_workspace_projection(state, index)) if any(p.startswith("workspace/scopes/") for p in state) else None
-    return _search_projection(index,query=query,filters=filters,offset=offset,limit=limit,scope_rows=scope_rows)
+    return _search_projection(index,query=query,filters=filters,offset=offset,limit=limit,scope_rows=scope_rows,explain=explain,compact=compact)
 
 
 def _scope_rows(view):
@@ -793,9 +793,11 @@ def _scope_search_values(scope):
     return values
 
 
-def _search_projection(index, *, query="", filters=None, offset=0, limit=100, scope_rows=None):
+def _search_projection(index, *, query="", filters=None, offset=0, limit=100, scope_rows=None,
+                       explain=False, compact=False):
     """Private helper for a projection generated during this same pinned read."""
     require(isinstance(query, str), "query must be text")
+    require(type(explain) is bool and type(compact) is bool, "invalid search presentation options")
     require(type(offset) is int and offset >= 0 and type(limit) is int and 1 <= limit <= 1000,
             "invalid result window")
     filters = {} if filters is None else filters
@@ -807,13 +809,19 @@ def _search_projection(index, *, query="", filters=None, offset=0, limit=100, sc
     for row in index["branches"]:
         if any((value not in row[key] if key == "attention" else row[key] != value) for key, value in filters.items()):
             continue
-        # Only recorded fields; never open historical source or infer relationships.
-        values = [row[key] for key in ("id", "name", "tip", "purpose", "disposition", "historical_role",
-                                      "activity", "completion", "integration", "restrictions", "identity_state",
-                                      "presence", "current_presence", "freshness")]
-        values += row["previous_names"] + row["possible_predecessors"] + row["attention"]
+        # Group the same recorded values used by the legacy literal AND search.
+        # Explanations identify record locations, not new authority or source scans.
+        groups = []
+        def add(field, status, path, values):
+            groups.append((field, status, path, list(values)))
+        for key in ("id", "name", "tip", "purpose", "disposition", "historical_role",
+                    "activity", "completion", "integration", "restrictions", "identity_state",
+                    "presence", "current_presence", "freshness"):
+            add(key, "recorded_projection", row["record_path"], [row[key]])
+        for key in ("previous_names", "possible_predecessors", "attention"):
+            add(key, "historical_or_advisory", row["record_path"], row[key])
         for event in row["history"]:
-            values.extend((event["id"], event["kind"], event["recorded_at"]))
+            values = [event["id"], event["kind"], event["recorded_at"]]
             for transition in (event["before"], event["after"]):
                 if transition:
                     values.extend(transition.values())
@@ -822,23 +830,51 @@ def _search_projection(index, *, query="", filters=None, offset=0, limit=100, sc
                 values.extend([decision["reason"], decision["lessons"] or "", decision["tree"]])
                 values.extend(decision["before_classification"].values())
                 values.extend(decision["after_classification"].values())
+            add("history", "historical_event", event["path"], values)
         if row.get("context"):
             context = row["context"]["data"]
-            values.extend(context[k] or "" for k in ("description","what_happened","remaining","next_context"))
+            path = "history/events/" + row["context"]["event_id"] + ".json"
+            for key in ("description", "what_happened", "remaining", "next_context"):
+                add("context." + key, row["context_status"], path, [context[key] or ""])
             for rel in context["relationships"]:
-                values.extend((rel["kind"],rel["branch_id"]))
+                add("context.relationship", row["context_status"], path, (rel["kind"], rel["branch_id"]))
         for event in row["history"]:
             if "context_decision" in event:
-                values.extend(event["context_decision"]["after_context"][k] or "" for k in ("description","what_happened","remaining","next_context"))
+                add("context_history", "historical_event", event["path"],
+                    [event["context_decision"]["after_context"][k] or "" for k in ("description","what_happened","remaining","next_context")])
         for claim in row["reports"]:
-            values.extend(claim["proposal"][k] for k in ("id", "proposed_field", "proposed_value", "reason"))
+            add("report", "recorded_claim", row["record_path"],
+                [claim["proposal"][k] for k in ("id", "proposed_field", "proposed_value", "reason")])
         recorded_scopes = (scope_rows or {}).get(row["id"], [])
         scope_matches = [s for s in recorded_scopes if all(term in "\n".join(_scope_search_values(s)).casefold() for term in terms)]
         for scope in recorded_scopes:
-            values.extend(_scope_search_values(scope))
-        haystack = "\n".join(values).casefold()
-        if all(term in haystack for term in terms):
-            matches.append({**row, "scope_matches": deepcopy(scope_matches), "scope_matches_advisory_only": True} if scope_matches else row)
+            add("scope", scope["scope_status"], scope["path"], _scope_search_values(scope))
+        haystack = "\n".join(value for _, _, _, values in groups for value in values).casefold()
+        if not all(term in haystack for term in terms):
+            continue
+        result = row
+        if compact:
+            result = {k: deepcopy(row[k]) for k in ("id","name","tip","record_path","observation_path",
+                      "purpose","disposition","historical_role","activity","completion","integration",
+                      "restrictions","current_presence","freshness","identity_state","context_status")}
+            result["description"] = row["context"]["data"]["description"] if row.get("context") else None
+            result["context_path"] = "history/events/" + row["context"]["event_id"] + ".json" if row.get("context") else None
+            result["history_count"] = len(row["history"])
+            result["scope_match_paths"] = [s["path"] for s in scope_matches]
+        elif scope_matches:
+            result = {**row, "scope_matches": deepcopy(scope_matches), "scope_matches_advisory_only": True}
+        if explain:
+            hits = []
+            for field,status,path,values in groups:
+                normalized = "\n".join(values).casefold()
+                matched = list(dict.fromkeys(t for t in terms if t in normalized))
+                if matched:
+                    hits.append({"field":field,"status":status,"path":path,"terms":matched})
+            # Bound returned detail; retain exact matched-term coverage in the summary.
+            result = {**result, "match_explanation":{"terms":list(dict.fromkeys(terms)),
+                "filters":deepcopy(filters),"evidence":hits[:20],"evidence_count":len(hits),
+                "truncated":len(hits)>20,"advisory_only":True}}
+        matches.append(result)
     return {**{k: v for k, v in index.items() if k != "branches"},
             "match_count": len(matches), "offset": offset, "limit": limit,
             "next_offset": offset + limit if offset + limit < len(matches) else None,
@@ -924,6 +960,16 @@ def render_repository_library(index):
         lines.append("- Coverage limitation: " + markdown_literal(limitation))
     if any(row.get("pending_operation_path") for row in index["branches"]):
         lines += ["", "Native rename reconciliation pending. Ordinary observation publication is suspended to preserve identity; last recorded facts are not current confirmation."]
+    lines += ["", "## Find branches", "",
+              "Choose a purpose or historical role independently of disposition. Unknown means insufficient recorded evidence, not inactive work.",
+              "", "Use compact, explained search results for selective inspection; follow the canonical record and exact context event. Search matches may come from prior revisions or scope evidence, not current instructions.", ""]
+    for dimension in ("purpose", "disposition", "historical_role", "completion"):
+        counts = {}
+        for row in index["branches"]:
+            value = row[dimension]
+            counts[value] = counts.get(value, 0) + 1
+        lines.append("- " + dimension.replace("_", " ").capitalize() + ": " +
+                     ("; ".join(markdown_literal(k) + " " + str(v) for k,v in sorted(counts.items())) or "no recorded identities"))
     lines += ["", "## Inventory", "",
               "Search the JSON index or use the read-only library helper to filter independent dimensions. Attention labels are advisory.", "",
               "| Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |",

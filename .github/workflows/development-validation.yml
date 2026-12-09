@@ -27,7 +27,7 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.0.9'
         run: python3 tools/verify_live_pilot.py
       - name: Actual authenticated workflow role delegation in isolated store
-        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/development/v0.0.1.1'
+        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/development/v0.0.1.1' || github.ref == 'refs/heads/development/v0.0.1.2'
         env:
           ARCH_TOKEN: ${{ github.token }}
         run: python3 tools/validate_workflow_authority.py
@@ -44,3 +44,8 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.1.1' || github.ref == 'refs/heads/main'
         run: |
           if [ "$(cat VERSION)" = v0.0.1.1 ]; then python3 -B tools/verify_practical_adoption.py; else echo 'Practical adoption check NOT RUN for this version'; fi
+
+      - name: Verify Library intelligence using actual permanent installation
+        if: github.ref == 'refs/heads/development/v0.0.1.2' || github.ref == 'refs/heads/main'
+        run: |
+          if [ "$(cat VERSION)" = v0.0.1.2 ]; then python3 -B tools/verify_library_intelligence.py; else echo 'Library intelligence check NOT RUN for this version'; fi

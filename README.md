@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1.1 Practical Adoption Baseline candidate (unreleased).** v0.0.1 is integrated and self-adopted; this candidate improves ordinary entry, context navigation, scope clarity and exact predecessor upgrades. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. General-purpose live installation and supported distribution remain gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
+**Project status: v0.0.1.2 Repository Library Intelligence candidate (unreleased).** v0.0.1.1 is integrated, self-adopted and operationally closed; this candidate improves Library context, search explanations and compact navigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. No release or generalized live adoption asserted. See [acceptance evidence](ACCEPTANCE.md).
 
 ## Two pillars, one source of branch knowledge
 
@@ -77,7 +77,7 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
-| Product implementation | v0.0.1 integrated and installed; v0.0.1.1 candidate in development |
+| Product implementation | v0.0.1.1 integrated and installed; v0.0.1.2 candidate in development |
 | Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; [criterion matrix](ACCEPTANCE.md) |
 | .12 corrective acceptance | Historical: 102 criteria reconciled and 20 scoped checks supported. Former scheduled witness is owner-superseded, not passed. |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |

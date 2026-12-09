@@ -134,6 +134,26 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(core.check_library_views(self.first, A, T2, {**index, "generated_at": "bad"}, markdown)["integrity"], "invalid")
         self.assertEqual(core.check_library_views(self.first, A, T2, {**index, "counts": {"total": True}}, markdown)["integrity"], "invalid")
 
+    def test_explained_compact_search_preserves_matching_and_history(self):
+        before = copy.deepcopy(self.third)
+        full = core.search_library(self.third, A, T4, query="alpha " + B)
+        compact = core.search_library(self.third, A, T4, query="alpha " + B, explain=True, compact=True)
+        self.assertEqual(full["match_count"], compact["match_count"])
+        row = compact["branches"][0]
+        self.assertEqual(row["id"], full["branches"][0]["id"])
+        self.assertNotIn("history", row)
+        self.assertEqual(row["history_count"], len(full["branches"][0]["history"]))
+        explanation = row["match_explanation"]
+        self.assertTrue(explanation["advisory_only"])
+        self.assertTrue(any(e["status"] == "historical_event" and B in e["terms"] for e in explanation["evidence"]))
+        self.assertTrue(all(e["path"] in self.third for e in explanation["evidence"]))
+        self.assertEqual(core.search_library(self.third, A, T4, explain=True)["match_count"], 5)
+        self.assertEqual(core.search_library(self.third, A, T4, query="not-found", compact=True)["match_count"], 0)
+        for key in ("explain","compact"):
+            with self.assertRaises(ValueError):
+                core.search_library(self.third, A, T4, **{key:1})
+        self.assertEqual(self.third, before)
+
     def test_render_links_and_untrusted_names(self):
         state = observe(self.initial, {"main": A, "A.R.C.H": A, "x/<tag>|bad": B}, T1)
         before = copy.deepcopy(state)
@@ -142,6 +162,8 @@ class LibraryTests(unittest.TestCase):
         self.assertNotIn("<tag>", overview)
         self.assertIn("&#124;", overview)
         self.assertIn("canonical system branch", overview)
+        self.assertIn("## Find branches", overview)
+        self.assertIn("Unknown means insufficient recorded evidence", overview)
         for path in re.findall(r"\]\(([^)]+)\)", overview):
             actual = path[3:] if path.startswith("../") else "views/" + path
             self.assertIn(actual, files)
