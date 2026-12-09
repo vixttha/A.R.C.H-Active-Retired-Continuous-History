@@ -1,0 +1,66 @@
+name: Provenistem v0.0.2.31 host upgrade verification
+on:
+  push:
+    branches: ['review/provenistem-v0.0.2.31-upgrade']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4819f0938587245bd9d5f2ee8c45bf574885a131
+          fetch-depth: 0
+          path: host
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: vixttha/Provenistem
+          ref: e7b82f8bed195b177ee0f447acdda0aee3e2ac37
+          path: upstream
+          persist-credentials: false
+      - name: Verify exact candidate, manifest, all preserved files and source payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C host rev-parse HEAD)" = "4819f0938587245bd9d5f2ee8c45bf574885a131"
+          test "$(git -C host rev-parse HEAD^)" = "5e0b1f3004526d20133ce96a1d0ee621fba9c47f"
+          test "$(git -C upstream rev-parse HEAD)" = "e7b82f8bed195b177ee0f447acdda0aee3e2ac37"
+          python3 -B - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          host=Path('host/provenistem')
+          source=Path('upstream/packages/provenistem')
+          manifest=source/'DISTRIBUTION-MANIFEST.json'
+          assert hashlib.sha256(manifest.read_bytes()).hexdigest()=='aaff78cd64e26a845e58582f3e4aec11a800a4d72348685f8dba919f3f8274ce'
+          assert (host/manifest.name).read_bytes()==manifest.read_bytes()
+          m=json.loads(manifest.read_bytes())
+          assert m['version']=='v0.0.2.31'
+          allowed={'provenistem/'+x for x in ('DISTRIBUTION-MANIFEST.json','LIBRARY-AGENT-GUIDE.md','README.md','docs/ADOPTION.md','tools/adopter.py')}
+          actual=set(subprocess.check_output(['git','-C','host','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+          assert actual==allowed,(actual,allowed)
+          for f in m['files']:
+              p=f['path']; raw=(source/p).read_bytes()
+              assert len(raw)==f['size_bytes'] and hashlib.sha256(raw).hexdigest()==f['sha256'],p
+              if f['group'] in ('basic','tools') and p not in ('ideas/INDEX.md','features/INDEX.md'):
+                  assert (host/p).read_bytes()==raw,p
+          assert not (host/'tests').exists()
+          ideas=list((host/'ideas/records').glob('*.json'))
+          features=list((host/'features/records').glob('*.json'))
+          assert len(ideas)==1 and len(features)==12
+          assert ideas[0].name=='IDEA-000001.json'
+          assert {x.name for x in features}=={f'FEAT-{i:06d}.json' for i in range(1,13)}
+          print('PASS: all 13 canonical records, indexes, schemas, licenses and every other host path unchanged; source payloads and exact Tools profile match')
+          PY
+      - name: Run matching adopter planner and native catalog checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B upstream/packages/provenistem/tools/adopter.py host/provenistem --source upstream/packages/provenistem --profile tools --expect-manifest-sha256 aaff78cd64e26a845e58582f3e4aec11a800a4d72348685f8dba919f3f8274ce
+          cd host/provenistem
+          python3 -B tools/library.py check
+          python3 -B tools/library.py build
+          python3 -B tools/library.py check
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
