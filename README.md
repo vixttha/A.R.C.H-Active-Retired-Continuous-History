@@ -32,3 +32,7 @@ The owner-authorized bounded cycle uses the actual installed Library and Workspa
 See [Phase VI plan and acceptance boundaries](PHASE-VI.md). The previous one-shot write workflow is superseded by a read-only readiness check. No live schedule activation or release follows from this branch. A passing run establishes ordinary readiness evidence only; the deferred corrected-package schedule witness remains mandatory.
 
 The [exact proposed main integration candidate](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/0c9629037be9e15a74422804e0c9c7dce9fa163c) adds only the hourly observation workflow and repository-local shim. It is based on the current .12 main, not the self-dogfood tree. Its rehearsal on this branch uses a read-only runner, with no live activation or publication. See Actions for actual results; owner approval is required for main integration and initial policy activation.
+
+## v0.0.1 production adoption
+
+One-time owner-authorized upgrade and continuity run, exact integrated source b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa. The workflow is push/path scoped, requires the exact predecessor and successful main CI, and cannot replay after publication. It is not a recurring observation service. Read actual Actions evidence before relying on any outcome. No release publication or external repository changes.
