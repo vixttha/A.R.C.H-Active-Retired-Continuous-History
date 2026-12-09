@@ -10,7 +10,8 @@ PID=1478127836
 URL="https://github.com/"+R+".git"
 BASE="ab3a32080b1f15bcebc48cc90cd534299c04caf2"
 CANONICAL="873ed7f9c64162cd61c98f6e46b13ea47d7a0481"
-CATALOG="7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
+CATALOG_BASE="7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
+CATALOG="389eb46c34a2705b4bef6e798796118291664611"
 FROZEN="eb954e2879a525a0e94e3cdb99bdded6b3832aba"
 LANE="development/v0.0.1.2"
 def git(*args,cwd=None):
@@ -28,7 +29,7 @@ def main():
         store=storage.BareGitStore(dest)
         remote_before=storage.inventory_heads(store)
         assert remote_before["refs"][LANE]==sha and remote_before["refs"]["main"]==(BASE if ref!="refs/heads/main" else sha)
-        assert remote_before["refs"]["A.R.C.H"]==CANONICAL and remote_before["refs"]["Provenistem"]==CATALOG
+        assert remote_before["refs"]["A.R.C.H"]==CANONICAL and remote_before["refs"]["Provenistem"] in (CATALOG_BASE,CATALOG)
         assert not store.git("remote").strip()
         original=store.tree(CANONICAL);old={p:original[p] for p in core.PACKAGE_PATHS}
         prior=storage._read_predecessor(original,old)
@@ -203,6 +204,17 @@ def main():
         emit("continuity",status="PASS",refs=len(snapshot["refs"]),prior_scopes_preserved=len(old_scopes),new_receipts=len(new),
             no_inferred_membership=True,denied_no_write=True,manual_no_write=True,history_preserved=True,isolated=True)
         store.git("fetch","--no-tags",URL,FROZEN,CATALOG)
+        assert store.git("rev-parse",CATALOG+"^").decode().strip()==CATALOG_BASE
+        changed=set(store.git("diff","--name-only",CATALOG_BASE,CATALOG).decode().splitlines())
+        expected={"provenistem/ideas/records/IDEA-000001.json"}|{f"provenistem/features/records/FEAT-{i:06}.json" for i in (1,3,4,8,9)}
+        assert changed==expected
+        for path in changed:
+            old_record=json.loads(store.git("show",CATALOG_BASE+":"+path))
+            new_record=json.loads(store.git("show",CATALOG+":"+path))
+            assert len(new_record["evidence"])==len(old_record["evidence"])+1 and new_record["evidence"][:-1]==old_record["evidence"]
+            new_record["evidence"].pop()
+            assert new_record==old_record
+        emit("catalog_delta",status="PASS",records=len(changed),append_only=True,catalog=CATALOG)
         catdir=str(Path(directory)/"catalog");store.git("worktree","add","--detach",catdir,CATALOG)
         cat=Path(catdir)/"provenistem"
         assert json.loads((cat/"DISTRIBUTION-MANIFEST.json").read_text())["version"]=="v0.0.2.32"
