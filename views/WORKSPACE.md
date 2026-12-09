@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: e78dc1fe1baf95386a4ea02a22bf7d619d7826ad
+Source head: 705f42af65d4e3745738e919f65bfa5ca491f751
 
-Generated: 2026&#45;12&#45;09T12&#58;10&#58;39&#46;016048&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;10&#58;42&#46;094978&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T12&#58;06&#58;30&#46;892577&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -142,7 +142,7 @@ None recorded.
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
   - [Branch context](../history/events/evt_bd5939b4856d4816b4409f21a860169b.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;2 source&#59; unreleased&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Retain manual observation and frozen catalog&#59; separate release authority required&#46;
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 389eb46c34a2705b4bef6e798796118291664611
   - [Branch context](../history/events/evt_c26b7c862cf7417d99a32e76e64e46a1.json): Permanent Provenistem &#46;32 master idea and twelve&#45;feature catalog&#46; (recorded_prior_revision)
   - Prior-revision continuation (reconcile before use): Reconcile future verified adoption findings&#59; retain original evidence and no recurring schedule requirement&#46;
