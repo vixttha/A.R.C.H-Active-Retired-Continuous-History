@@ -27,9 +27,28 @@ def main():
         first=store.create(staged["files"],tip)
         store.git("update-ref",storage.REF,first,"0"*40)
         before=storage.inventory_heads(store)
-        observed=storage.refresh_observation(store,expected_head=first,provider_id=PROVIDER_ID,repository=TARGET,
-            snapshot={"refs":before["refs"],"pages":1,"coverage":"complete","limitations":[]},recorded_at=core.now(),
-            authorization="isolated authority fixture")["candidate"]
+        auth="owner-approved isolated observation validation"
+        stamp=core.now()
+        snapshot=core.observation_provenance(source="git:bare",refs=before["refs"],pages=1,coverage="complete",
+                 limitations=[],started_at=stamp,completed_at=stamp,permission_scope="authorized_visible",reference="isolated actual Git heads")
+        initial=storage.load_tree(store.tree(first))
+        expected_digest=core.library_digest({"snapshot":snapshot,"inventory":before,"policy":initial["config/policy.json"]})
+        def approve_observation(q):
+            allowed=(q["operation"]=="manual_observation" and q["required_role"]=="Operator" and q["repository"]==TARGET
+                and q["provider_id"]==PROVIDER_ID and q["repository_id"]==initial["manifest.json"]["id"]
+                and q["expected_head"]==store.head()==first and q["expected_tip"]==first and q["actor"]==ACTOR
+                and q["authorization"]==auth and q["payload_digest"]==expected_digest and core.ident(q["branch_id"],"br"))
+            return {"request":q,"allowed":allowed,"reference":"owner-approved isolated observation grant",
+                    "expires_at":__import__("datetime").datetime.fromtimestamp(__import__("time").time()+300,__import__("datetime").timezone.utc).isoformat(),
+                    "revoked":False}
+        observer=storage.workflow_authority_verifier(client,workflow_path=".github/workflows/development-validation.yml",
+                head_sha=head,head_branch=os.environ["GITHUB_REF_NAME"],run_id=int(os.environ["GITHUB_RUN_ID"]),
+                run_attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),event=os.environ["GITHUB_EVENT_NAME"],
+                actor=ACTOR,operations={"manual_observation"},approve=approve_observation)
+        observation=storage.refresh_observation(store,expected_head=first,provider_id=PROVIDER_ID,repository=TARGET,
+            snapshot=snapshot,recorded_at=stamp,authorization=auth,actor=ACTOR,verifier=observer)
+        observed=observation["candidate"]
+        core.require("verified owner-triggered GitHub Actions run" in observation["authority_reference"],"observation grant readback missing")
         state=storage.load_tree(store.tree(observed))
         bid=next(v["id"] for _,v in core.entries(state,"branches/records/") if v["name"]=="authority-fixture")
         def delegation(operation,role,authorization):
@@ -40,7 +59,7 @@ def main():
                          q["actor"]==ACTOR and q["authorization"]==authorization)
                 return {"request":q,"allowed":allowed,"reference":"owner-approved isolated "+role+" validation"}
             return storage.workflow_authority_verifier(client,workflow_path=".github/workflows/development-validation.yml",
-                head_sha=head,head_branch="development/v0.0.0.9",run_id=int(os.environ["GITHUB_RUN_ID"]),
+                head_sha=head,head_branch=os.environ["GITHUB_REF_NAME"],run_id=int(os.environ["GITHUB_RUN_ID"]),
                 run_attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),event=os.environ["GITHUB_EVENT_NAME"],
                 actor=ACTOR,operations={operation},approve=approve)
         auth="owner-approved isolated Reporter validation"
@@ -72,7 +91,7 @@ def main():
         core.require(final["branches/records/"+bid+".json"]["activity"]=="Unknown","report changed authoritative facts")
         core.require(storage.inventory_heads(store)["refs"]["main"]==tip and storage.inventory_heads(store)["refs"]["authority-fixture"]==tip,"fixture project refs changed")
         print("ARCH_WORKFLOW_AUTHORITY "+json.dumps({"owner_trigger_verified":True,"actual_workflow_run":int(os.environ["GITHUB_RUN_ID"]),
-               "reporter_grant":"verified","approver_grant":"verified_separately","reporter_escalation":"denied",
+               "observation_operator_grant":"verified","reporter_grant":"verified","approver_grant":"verified_separately","reporter_escalation":"denied",
                "metadata_receipts":len(core.entries(final,"operations/receipts/")),"live_project_metadata_mutation":False},sort_keys=True))
 if __name__=="__main__":
     main()

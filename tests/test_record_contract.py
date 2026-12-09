@@ -223,7 +223,8 @@ class ResourceBoundsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,"timed out"):
                     store.git("status")
             self.assertEqual(store.head(),tip)
-            candidate=store.create({"a":"x"*128},tip)
+            candidate=store.create({"a":"x"*128,"b":"unicode \u03bb\n","c":""},tip)
+            self.assertEqual(store.tree(candidate),{"a":"x"*128,"b":"unicode \u03bb\n","c":""})
             store.max_tree_bytes=64
             with self.assertRaisesRegex(ValueError,"resource bound"):
                 store.tree(candidate)

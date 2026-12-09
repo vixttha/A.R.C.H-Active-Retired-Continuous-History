@@ -87,22 +87,56 @@ class BareGitStore:
 
     def tree(self, commit):
         core.require(core.sha(commit), "invalid commit")
-        result = {}
+        entries={}
         total=0
-        for item in self.git("ls-tree", "-l", "-r", "-z", "--full-tree", commit).split(b"\0"):
+        for item in self.git("ls-tree","-l","-r","-z","--full-tree",commit).split(b"\0"):
             if not item:
                 continue
-            meta, name = item.split(b"\t", 1)
-            mode, kind, blob, size_text = meta.decode("ascii").split()
-            path = name.decode("utf-8")
-            core.require(mode == "100644" and kind == "blob" and core.sha(blob) and path not in result, "unsupported tree entry")
+            meta,name=item.split(b"\t",1)
+            mode,kind,blob,size_text=meta.decode("ascii").split()
+            path=name.decode("utf-8")
+            core.require(mode=="100644" and kind=="blob" and core.sha(blob) and path not in entries,
+                         "unsupported tree entry")
             size=int(size_text)
-            core.require(len(result)<self.max_tree_entries and 0<=size<=self.max_output_bytes and
+            core.require(len(entries)<self.max_tree_entries and 0<=size<=self.max_output_bytes and
                          total+size<=self.max_tree_bytes,"Git tree resource bound reached")
-            raw=self.git("cat-file","blob",blob)
-            core.require(len(raw)==size,"Git blob size mismatch")
             total+=size
-            result[path]=raw.decode("utf-8")
+            entries[path]=(blob,size)
+        # Bound batches by known blob sizes; validate every response header and
+        # byte count. Avoid one subprocess per small canonical file.
+        result={}
+        batch=[]
+        batch_size=0
+        cap=min(self.max_output_bytes,8*1024*1024)
+        def flush():
+            if not batch:
+                return
+            raw=self.git("cat-file","--batch",data=("".join(blob+"\n" for _,blob,_ in batch)).encode("ascii"))
+            cursor=0
+            for path,blob,size in batch:
+                end=raw.find(b"\n",cursor)
+                core.require(end>=cursor and raw[cursor:end].decode("ascii").split()==[blob,"blob",str(size)],
+                             "Git batch blob header mismatch")
+                begin=end+1
+                stop=begin+size
+                core.require(stop<len(raw) and raw[stop:stop+1]==b"\n","Git batch blob size mismatch")
+                result[path]=raw[begin:stop].decode("utf-8")
+                cursor=stop+1
+            core.require(cursor==len(raw),"unexpected Git batch output")
+            batch.clear()
+        for path,(blob,size) in entries.items():
+            cost=size+96
+            if batch and batch_size+cost>cap:
+                flush()
+                batch_size=0
+            if cost>cap:
+                raw=self.git("cat-file","blob",blob)
+                core.require(len(raw)==size,"Git blob size mismatch")
+                result[path]=raw.decode("utf-8")
+            else:
+                batch.append((path,blob,size))
+                batch_size+=cost
+        flush()
         return result
 
     def create(self, files, expected_head):

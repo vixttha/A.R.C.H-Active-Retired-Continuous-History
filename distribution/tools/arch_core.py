@@ -752,6 +752,9 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
             "observation_source": latest["source"] if latest else None,
             "observation_provenance": deepcopy(latest.get("provenance")) if latest else None,
             "observation_configuration": {"mode":state["config/policy.json"]["observation_mode"],"interval_seconds":config["interval_seconds"] if config else None,"host_schedule_activation":"unverified"},
+            "operational_status": {"live_inventory":"unverified","live_schedule":"unverified",
+                "pending_operations":len(pending)+len(pending_metadata),
+                "latest_attempt_complete":coverage=="complete"},
             "last_successful_observation_id": successful["id"] if successful else None,
             "last_successful_observation_at": successful["recorded_at"] if successful else None,
             "observation_path": "observations/runs/" + latest["id"] + ".json" if latest else None,
@@ -888,7 +891,8 @@ def render_repository_library(index):
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
     if index["observation_path"]:
         lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
-    lines += ["", "Observation configuration: " + index["observation_configuration"]["mode"] + " | Host schedule activation: unverified"]
+    lines += ["", "Observation configuration: " + index["observation_configuration"]["mode"] + " | Host schedule activation: unverified",
+              "", "Live inventory: unverified by saved view | Pending operations: " + str(index["operational_status"]["pending_operations"])]
     if index["observation_provenance"]:
         p = index["observation_provenance"]
         lines += ["", "Scope: " + markdown_literal(p["scope"]) + " | Access: " + markdown_literal(p["permission_scope"]),
@@ -2019,7 +2023,7 @@ def _workspace_projection(state, library):
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
                      "last_observed_at", "observation_source", "observation_path", "limitations", "observation_provenance",
-                     "last_successful_observation_id", "last_successful_observation_at", "observation_configuration")},
+                     "last_successful_observation_id", "last_successful_observation_at", "observation_configuration", "operational_status")},
             "view_version": 1, "workspace_id": state["manifest.json"]["workspace_id"],
             **groups, "counts": {k: len(v) for k, v in groups.items()},
             "dependency_coverage": "recorded_scope_relationships_only"}
@@ -2102,6 +2106,7 @@ def render_workspace(view):
              "", "Last attempted observation: " + markdown_literal(view["last_observed_at"] or "unavailable"),
              "", "Last complete observation: " + markdown_literal(view["last_successful_observation_at"] or "unavailable"),
              "", "Observation source: " + markdown_literal(view["observation_source"] or "unavailable"),
+             "", "Live inventory and schedule: unverified by saved view | Pending operations: " + str(view["operational_status"]["pending_operations"]),
              "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
     for group, title in (("participating", "Supported participating decisions"), ("not_participating", "Recorded exclusions"), ("unresolved", "Unresolved or requiring reconciliation")):
         lines += ["## " + title + " (" + str(view["counts"][group]) + ")", ""]
