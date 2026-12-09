@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved Provenistem .32 adoption review evidence.",
+      "next_context": "Inspect pinned review and Actions evidence; no current work inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/49d1c0df0fd210eb8efe04ca2a716e7594af6d0d",
+          "revision": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d"
+        }
+      ],
+      "what_happened": "test: exact .32 in-place upgrade qualification"
+    },
+    "event_id": "evt_bbbfb79b104646bc9d003d2993a7c739",
+    "revision": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-09T08:53:49.975468+00:00",
   "historical_role": "Audit Evidence",

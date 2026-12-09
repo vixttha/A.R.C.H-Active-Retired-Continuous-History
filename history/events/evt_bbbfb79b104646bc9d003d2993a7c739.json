@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-phase-v",
+  "after": {
+    "name": "review/provenistem-032-release-adoption",
+    "presence": "present",
+    "tip": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d"
+  },
+  "after_context": {
+    "description": "Preserved Provenistem .32 adoption review evidence.",
+    "next_context": "Inspect pinned review and Actions evidence; no current work inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/49d1c0df0fd210eb8efe04ca2a716e7594af6d0d",
+        "revision": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d"
+      }
+    ],
+    "what_happened": "test: exact .32 in-place upgrade qualification"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; scoped Phase V context_decision for review/provenistem-032-release-adoption; verified owner-triggered GitHub Actions run 48265205859/1",
+  "authorization": "Owner-authorized Phase V exact catalog reconciliation and canonical continuation",
+  "before": {
+    "name": "review/provenistem-032-release-adoption",
+    "presence": "present",
+    "tip": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d"
+  },
+  "before_context": null,
+  "branch_id": "br_961d943e197f4240b5bc243ba9801f6e",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:54:39.568452+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/49d1c0df0fd210eb8efe04ca2a716e7594af6d0d",
+      "revision": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "ea35d5bdbc7d34fc596d5b71098404820a068524",
+  "id": "evt_bbbfb79b104646bc9d003d2993a7c739",
+  "kind": "context",
+  "observation_id": "obs_147f4df28c2044a289ce613bfd105584",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Revision-bound review evidence context",
+  "recorded_at": "2026-12-09T08:54:39.568452+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
