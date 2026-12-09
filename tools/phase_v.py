@@ -29,20 +29,20 @@ def verify(store):
         expected_inventory=storage.inventory_heads(store),source_revision=SOURCE,package=files,blobs=blobs,as_of=core.now())
     assert v["status"]=="verified",v["status"]
     return storage.load_tree(store.tree(store.head()))
-def navigation(store, *, expected_tip, scope_count, label):
+def navigation(store, *, expected_tip, scope_count, label, count=25):
     state=verify(store);head=store.head();now=core.now()
     lib=core.repository_library(state,head,now)
-    assert len(lib["branches"])==25
+    assert len(lib["branches"])==count
     rows={r["name"]:r for r in lib["branches"]}
-    assert len(rows)==25 and rows["A.R.C.H"]["system_branch"]
-    assert sum(bool(r.get("context")) for r in lib["branches"])==24
+    assert len(rows)==count and rows["A.R.C.H"]["system_branch"]
+    assert sum(bool(r.get("context")) for r in lib["branches"])==count-1
     found=core.search_library(state,head,now,filters={"historical_role":"Snapshot"},limit=100)
     assert found["match_count"]==13
     pages=[];offset=0
     while offset is not None:
         page=core.search_library(state,head,now,offset=offset,limit=7)
         pages.extend(x["id"] for x in page["branches"]);offset=page["next_offset"]
-    assert len(pages)==25 and len(set(pages))==25
+    assert len(pages)==count and len(set(pages))==count
     history=core.historical_context(state,head,now,query="development/v0.0.1")
     assert any(x["id"]==rows["development/v0.0.1"]["id"] for x in history["branches"])
     version=storage.inspect_historical_source(store,source_head=head,branch_id=rows["development/v0.0.1"]["id"],
@@ -61,7 +61,7 @@ def navigation(store, *, expected_tip, scope_count, label):
     assert any(e["from"]==row["branch_id"] and e["to"]==rows["main"]["id"] and e["status"]=="requires_reconciliation" for e in graph["edges"])
     assert not graph["possible_cycle_branch_ids"]
     assert core.route_workspace(state,head,now,query="nonexistent-phase-v-query")["match_count"]==0
-    emit(label,status="PASS",canonical=head,inventory=25,snapshots=13,unique_paginated=25,
+    emit(label,status="PASS",canonical=head,inventory=count,snapshots=13,unique_paginated=count,
          actual_historical_version=version["file"]["content"].strip(),current_route=row["name"],scopes=scope_count,
          outstanding=sum(s["scope_status"]=="outstanding" for s in row["scopes"]),advisory_dependency=True)
     return state
@@ -104,10 +104,11 @@ def main():
         store=storage.BareGitStore(dest)
         assert store.git("rev-parse",HEAD+"^").decode().strip()==P["base"]
         assert storage.inventory_heads(store)["refs"]==initial
-        original=navigation(store,expected_tip=P["base"],scope_count=1,label="recover_existing_assignment")
+        original=navigation(store,expected_tip=P["observed_tip"],scope_count=1,label="recover_existing_assignment")
         health=core.observation_health(original,core.now(),current_refs=initial,current_default="main")
-        assert health["inventory_drift"]["changed"]==[WORK]
-        emit("drift_detected",status="PASS",changed=health["inventory_drift"]["changed"])
+        assert set(health["inventory_drift"]["changed"])=={WORK,"Provenistem"}
+        assert set(health["inventory_drift"]["added"])==set(P["new_reviews"])
+        emit("drift_detected",status="PASS",changed=health["inventory_drift"]["changed"],added=health["inventory_drift"]["added"])
         check_catalog(store,directory)
         # Separate explicit owner-requested catalog operation; not automatic product coupling.
         host.assert_owner(client);assert remote_heads()==initial
@@ -168,9 +169,24 @@ def main():
                 data["remaining"]="Current practical maturation; genuine cron witness and separately scoped release obligations remain."
                 data["next_context"]="Use the verified read-only navigation cycle; reconcile tip drift before relying on current assignment. Review remaining integration obligations."
             else:
+                data["description"]="Permanent Provenistem v0.0.2.32 catalog; existing master idea and twelve features."
                 data["next_context"]="Preserve 102 criteria; live self-adoption evidence reconciled. Update only from verified evidence."
             meta("context_decision",name,expected_previous=r["context"]["event_id"],data=data,
                  reason="Phase V continuation after exact branch tip advance",evidence=[host.evidence(tip,stamp)],recorded_at=stamp)
+        for name in P["new_reviews"]:
+            r=row(name);tip=r["tip"];stamp=core.now()
+            meta("lifecycle_decision",name,expected_tree=store.git("rev-parse",tip+"^{tree}").decode().strip(),
+                expected_previous=None,kind="classification",changes={"purpose":"Audit","historical_role":"Audit Evidence"},
+                reason="Newly observed Provenistem .32 adoption review; no inferred retirement or membership",
+                evidence=[host.evidence(tip,stamp)],recorded_at=stamp)
+            stamp=core.now()
+            data={"description":"Preserved Provenistem .32 adoption review evidence.",
+                "what_happened":store.git("show","-s","--format=%s",tip).decode().strip(),
+                "remaining":None,"next_context":"Inspect pinned review and Actions evidence; no current work inferred.",
+                "source_references":[{"revision":tip,"path":None,"reference":"https://github.com/"+R+"/commit/"+tip}],
+                "relationships":[],"pull_requests":[]}
+            meta("context_decision",name,expected_previous=None,data=data,reason="Revision-bound review evidence context",
+                evidence=[host.evidence(tip,stamp)],recorded_at=stamp)
         r=row(WORK);stamp=core.now();old=core.latest_memberships(state())[r["id"]]
         declaration=host.evidence(HEAD,stamp,source=actor,kind="owner_declaration",reference=ref+"; Phase V owner-authorized current work")
         scope={"base":SOURCE,"head":HEAD,"description":"Continuous self-dogfooding and product intelligence (current unreleased work)",
@@ -183,7 +199,7 @@ def main():
         meta("workspace_decision",WORK,expected_previous=old["id"],membership="Participating",scopes=[scope],
              reason="Rebind actual current unreleased Phase V assignment; preserve prior outstanding scope",
              evidence=[host.evidence(store.head(),stamp,source=actor,kind="owner_declaration",reference=ref)],recorded_at=stamp)
-        final=store.head();final_state=navigation(store,expected_tip=HEAD,scope_count=2,label="continued_assignment")
+        final=store.head();final_state=navigation(store,expected_tip=HEAD,scope_count=2,label="continued_assignment",count=len(initial))
         assert not core.pending_metadata_requests(final_state) and not core.pending_rename_requests(final_state)
         assert core.observation_health(final_state,core.now(),current_refs=storage.inventory_heads(store)["refs"],current_default="main")["inventory_drift"]["status"]=="matches_last_complete"
         for rid in receipts:assert storage.verify_metadata_receipt(store,expected_head=final,request_id=rid)["historical_commit_tree_verified"]
@@ -196,7 +212,7 @@ def main():
         actual=storage.BareGitStore(readback)
         assert actual.head()==final and actual.tree(final)==after
         assert storage.inventory_heads(actual)["refs"]=={**inventory,"A.R.C.H":final}
-        navigation(actual,expected_tip=HEAD,scope_count=2,label="remote_readback")
+        navigation(actual,expected_tip=HEAD,scope_count=2,label="remote_readback",count=len(initial))
         for rid in receipts:assert storage.verify_metadata_receipt(actual,expected_head=final,request_id=rid)["historical_commit_tree_verified"]
         emit("FINAL",status="PASS",canonical=final,catalog=P["catalog_candidate"],new_receipts=len(receipts),
              immutable_history=len(immutable),criteria=102,old_scope_preserved=True,unrelated_refs_preserved=True,

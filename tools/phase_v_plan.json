@@ -1,17 +1,17 @@
 {
   "source": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-  "base": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+  "base": "af1f687aec41ecd8e33eb06c5d7652dc2ad517f6",
   "canonical": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
-  "catalog": "4819f0938587245bd9d5f2ee8c45bf574885a131",
-  "catalog_candidate": "e4840f37a6df3f672b304494f22a2e7e9ac6cce3",
+  "catalog": "72df2a8b8ee743925427494c65c5064d65310a3c",
+  "catalog_candidate": "8612c182d26ef37d1ec63d7de8ea3bbda7eb4465",
   "bnai": "28603f77290b1abf38c99da87ed95c95bce04b4d",
   "refs": {
     "A.R.C.H": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
     "Instructions-HQ": "cecf7b1751e044a498661575334f11a48f32d67b",
-    "Provenistem": "4819f0938587245bd9d5f2ee8c45bf574885a131",
+    "Provenistem": "72df2a8b8ee743925427494c65c5064d65310a3c",
     "arch-validation/native-integrated-v0.0.0.9": "c963f7633caa55d5dad068ba03fa05c1bb36e867",
     "architecture/r1": "c6f57e665445f9324ffa031ac5faef495fd64816",
-    "development/self-dogfood": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+    "development/self-dogfood": "af1f687aec41ecd8e33eb06c5d7652dc2ad517f6",
     "development/v0.0.0.2": "947e9329887fcd5b89d624236673fadc7badb849",
     "development/v0.0.0.3": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
     "development/v0.0.0.4": "c1d6adba445dbbb2058576206e1863087dd09028",
@@ -33,5 +33,10 @@
     "review/provenistem-master-history-v0.0.0.12": "37016d04a0e29a1b51cc8f40232cab2f166f1e66",
     "review/provenistem-upgrade-v0.0.2.30": "1b45b06f37d15b80eb47fc351cf7326a9b433366",
     "review/provenistem-v0.0.2.31-upgrade": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
-  }
+  },
+  "observed_tip": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
+  "new_reviews": [
+    "review/provenistem-032-qualified",
+    "review/provenistem-032-release-adoption"
+  ]
 }
