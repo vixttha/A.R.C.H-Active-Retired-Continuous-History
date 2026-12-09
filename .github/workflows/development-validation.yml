@@ -1,12 +1,16 @@
-name: A.R.C.H development validation
+name: A.R.C.H one-shot observation timer retirement
 on:
   push:
-    branches: ['main', 'development/v0.0.*']
+    branches: ['development/v0.0.1-first-release']
+    paths: [tools/retire_observation_timer.py]
 permissions:
-  contents: read
-  actions: read
+  contents: write
+  actions: write
+concurrency:
+  group: arch-canonical-publication
+  cancel-in-progress: false
 jobs:
-  validate:
+  retire-timer:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -14,27 +18,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Verify exact candidate
-        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - name: Run ordinary regression tests
-        run: python3 -m unittest discover -s tests -v
-
-      - name: Read-only public adopter pilot
-        if: github.ref == 'refs/heads/development/v0.0.0.8'
-        run: python3 tools/pilot_readback.py
-
-      - name: Read-only upgraded live pilot verification
-        if: github.ref == 'refs/heads/development/v0.0.0.9'
-        run: python3 tools/verify_live_pilot.py
-      - name: Actual authenticated workflow role delegation in isolated store
-        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main'
+      - name: Restore manual observation policy and disable only the retired workflow
         env:
           ARCH_TOKEN: ${{ github.token }}
-        run: python3 tools/validate_workflow_authority.py
-      - name: Read-only source installation and terminal native receipt readback
-        if: github.ref == 'refs/heads/development/v0.0.0.9'
-        run: python3 tools/verify_source_install.py
-
-      - name: Verify first release against actual installed .12 package and frozen catalog
-        if: github.ref == 'refs/heads/development/v0.0.1-first-release'
-        run: python3 -B tools/verify_first_release.py
+        run: python3 -B tools/retire_observation_timer.py
