@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-09T12:06:30.892577+00:00",
+  "historical_role": "Unknown",
+  "id": "br_bc057769caaa48d29b0c48de5ee6adbd",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_dd90e778541c46aba0c7aa4b23546f14",
+  "last_seen": "2026-12-09T12:06:30.892577+00:00",
+  "name": "development/v0.0.1.2",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+}
