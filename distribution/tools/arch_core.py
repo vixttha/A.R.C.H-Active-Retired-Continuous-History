@@ -774,8 +774,8 @@ def search_library(state, source_head, generated_at, *, query="", filters=None,
                    offset=0, limit=100, stale_after_seconds=604800):
     """Search canonical records, not a user-edited or stale index. AND filters."""
     index = repository_library(state, source_head, generated_at, stale_after_seconds)
-    view = _workspace_projection(state, index)
-    return _search_projection(index,query=query,filters=filters,offset=offset,limit=limit,scope_rows=_scope_rows(view))
+    scope_rows = _scope_rows(_workspace_projection(state, index)) if any(p.startswith("workspace/scopes/") for p in state) else None
+    return _search_projection(index,query=query,filters=filters,offset=offset,limit=limit,scope_rows=scope_rows)
 
 
 def _scope_rows(view):
@@ -983,6 +983,8 @@ def _advance_scope_obligations(member, scopes, outstanding_scopes, dispositions=
     """Replay existing accepted membership semantics; optional derived history labels."""
     bid = member["branch_id"]
     labels = dispositions if dispositions is not None else {}
+    def label(sid, status):
+        labels[sid] = (status, "workspace/memberships/" + member["id"] + ".json")
     if member["state"] == "Participating":
         outstanding = outstanding_scopes.setdefault(bid, {})
         for sid in member["scope_ids"]:
@@ -991,30 +993,35 @@ def _advance_scope_obligations(member, scopes, outstanding_scopes, dispositions=
             prior = outstanding.get(key)
             if scope["release_condition"] == "Released" and _extended(scope, WORK_SCOPE_FIELDS):
                 if prior is not None:
-                    labels[prior] = "released"
-                labels[sid] = "released"
+                    label(prior, "released")
+                label(sid, "released")
                 outstanding.pop(key, None)
             elif scope["release_condition"] != "Released":
                 if prior is not None and prior != sid:
-                    labels[prior] = "historical"
+                    label(prior, "historical")
                 labels.pop(sid, None)
                 outstanding[key] = sid
     elif member["state"] == "Not Participating":
         basis = member.get("basis")
         for sid in outstanding_scopes.pop(bid, {}).values():
-            labels[sid] = basis if basis in ("released", "withdrawn") else "historical"
+            label(sid, basis if basis in ("released", "withdrawn") else "historical")
         if basis == "released":
             for sid in member["scope_ids"]:
-                labels[sid] = "released"
+                label(sid, "released")
 
 
 def _workspace_scope_history(state, scopes):
     """Return current obligations and prior resolution labels from canonical decisions."""
-    outstanding, dispositions = {}, {}
-    for _, member in sorted(entries(state, "workspace/memberships/"),
-                            key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"])):
+    outstanding, dispositions, members, last_selected, history = {}, {}, {}, {}, {}
+    for path, member in sorted(entries(state, "workspace/memberships/"),
+                               key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"])):
+        bid = member["branch_id"]
+        members[bid] = member
+        history.setdefault(bid, []).append(path)
+        for sid in member["scope_ids"]:
+            last_selected[sid] = member
         _advance_scope_obligations(member, scopes, outstanding, dispositions)
-    return outstanding, dispositions
+    return outstanding, dispositions, members, last_selected, history
 
 
 def validate_workspace_records(state, records, scopes):
@@ -1998,14 +2005,9 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
     return result
 
 def _workspace_projection(state, library):
-    members = latest_memberships(state)
     scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
-    outstanding, dispositions = _workspace_scope_history(state, scopes)
+    outstanding, dispositions, members, last_selected, history = _workspace_scope_history(state, scopes)
     scopes_by_branch = {}
-    last_selected = {}
-    for _, member in entries(state, "workspace/memberships/"):
-        for sid in member["scope_ids"]:
-            last_selected[sid] = max(last_selected.get(sid, instant(member["recorded_at"])), instant(member["recorded_at"]))
     for sid, scope in scopes.items():
         scopes_by_branch.setdefault(scope["branch_id"], []).append(sid)
     when = instant(library["generated_at"])
@@ -2052,7 +2054,7 @@ def _workspace_projection(state, library):
         for sid in sorted(relevant_ids):
             scope = scopes[sid]
             evidence = scope_evidence.get(sid)
-            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and sid in last_selected and instant(evidence["data"]["recorded_at"]) >= last_selected[sid] and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
+            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and sid in last_selected and instant(evidence["data"]["recorded_at"]) >= instant(last_selected[sid]["recorded_at"]) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
                 if "release_evidence_requires_reconciliation" not in gaps:
                     gaps.append("release_evidence_requires_reconciliation")
         if row.get("pending_operation_path"):
@@ -2070,9 +2072,14 @@ def _workspace_projection(state, library):
             is_current = (effective == "Participating" and sid in selected_ids
                           and sid in outstanding_ids and s["head"] == row["tip"]
                           and s["release_condition"] in ("Unreleased", "Mixed"))
-            status = ("current" if is_current else "outstanding" if sid in outstanding_ids
-                      else dispositions.get(sid, "unresolved" if effective == "Unresolved" and sid in selected_ids else "historical"))
+            selected_member = last_selected.get(sid)
+            selected_path = "workspace/memberships/" + selected_member["id"] + ".json" if selected_member else None
+            if is_current or sid in outstanding_ids:
+                status, status_path = ("current" if is_current else "outstanding"), selected_path
+            else:
+                status, status_path = dispositions.get(sid, ("unresolved" if effective == "Unresolved" and sid in selected_ids else "historical", selected_path))
             return {**s, "path": "workspace/scopes/" + sid + ".json", "scope_status": status,
+                    "scope_status_decision_path": status_path,
                     "outstanding": sid in outstanding_ids, "selected": sid in selected_ids,
                     "provider_evidence": deepcopy(scope_evidence.get(sid)),
                     "provider_evidence_status": "current_attempt" if sid in scope_evidence and scope_evidence[sid]["observation_id"] == library["observation_id"] else "prior_observation" if sid in scope_evidence else "unavailable"}
@@ -2086,9 +2093,7 @@ def _workspace_projection(state, library):
                 "scopes": [decorate_scope(sid) for sid in visible_ids],
                 "historical_scopes": [decorate_scope(sid) for sid in sorted(scopes_by_branch.get(bid, [])) if sid not in visible_ids],
                 "observation_path": row["observation_path"],
-                "membership_history": ["workspace/memberships/" + d["id"] + ".json" for _, d in
-                    sorted(entries(state, "workspace/memberships/"), key=lambda p: (instant(p[1]["recorded_at"]), p[1]["id"]))
-                    if d["branch_id"] == bid],
+                "membership_history": list(history.get(bid, [])),
                 "authority_status": "external_verification_required", "reports": deepcopy(row["reports"]),
                 "branch_context": deepcopy(row.get("context")), "context_status": row["context_status"]}
         groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
@@ -2202,6 +2207,8 @@ def render_workspace(view):
                              "; scope status " + scope["scope_status"] + "; work " + markdown_literal(scope.get("work_condition", "Unknown")) +
                              "; integration " + markdown_literal(scope.get("integration", "Unknown")) +
                              "; release " + markdown_literal(scope["release_condition"]) + "; revision " + scope["head"])
+                if scope["scope_status_decision_path"]:
+                    lines.append("    - [Scope status decision](../" + scope["scope_status_decision_path"] + ")")
                 if scope.get("provider_evidence"):
                     ev=scope["provider_evidence"]
                     lines.append("    - [Provider integration/release evidence](../observations/runs/" + ev["observation_id"] + ".json): " + scope["provider_evidence_status"] + " (ancestry and current tag targets, not a release decision)")
@@ -2215,7 +2222,8 @@ def render_workspace(view):
                 lines.append("  - Historical scope records (not current assignments):")
                 for scope in row["historical_scopes"]:
                     lines.append("    - [Scope](../" + scope["path"] + "): " + markdown_literal(scope["description"]) +
-                                 "; " + scope["scope_status"] + "; revision " + scope["head"])
+                                 "; " + scope["scope_status"] + "; revision " + scope["head"] +
+                                 (" · [Status decision](../" + scope["scope_status_decision_path"] + ")" if scope["scope_status_decision_path"] else ""))
         if not view[group]:
             lines.append("None recorded.")
         lines.append("")

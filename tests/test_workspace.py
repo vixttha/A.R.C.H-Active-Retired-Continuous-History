@@ -223,6 +223,7 @@ class WorkspaceTests(unittest.TestCase):
                     scopes=[scope(release="Released",description="release evidence")],expected_previous=prior,recorded_at=T3)
         row = core.workspace_view(released,A,T3)["not_participating"][0]
         self.assertEqual(row["historical_scopes"][0]["scope_status"],"released")
+        self.assertEqual(row["historical_scopes"][0]["scope_status_decision_path"],row["decision_path"])
         self.assertEqual(row["historical_scopes"][0]["release_condition"],"Unreleased")
         found = core.historical_context(released,A,T3,query="archived parser context")
         self.assertEqual(found["branches"][0]["scope_matches"][0]["scope_status"],"released")
@@ -233,6 +234,7 @@ class WorkspaceTests(unittest.TestCase):
         withdrawn = self.decide(first,membership="Not Participating",basis="withdrawn",scopes=[],expected_previous=prior,recorded_at=T3)
         row = core.workspace_view(withdrawn,A,T3)["not_participating"][0]
         self.assertEqual(row["historical_scopes"][0]["scope_status"],"withdrawn")
+        self.assertEqual(row["historical_scopes"][0]["scope_status_decision_path"],row["decision_path"])
         self.assertEqual(row["historical_scopes"][0]["release_condition"],"Unreleased")
         self.assertIn("withdrawn",core.render_workspace(core.workspace_view(withdrawn,A,T3)))
 
