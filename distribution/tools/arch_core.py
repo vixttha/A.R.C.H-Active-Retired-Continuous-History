@@ -1023,6 +1023,19 @@ AUTHORITY_OPERATIONS = {"read": "Reader", "submit_report": "Reporter",
                         "review_report": "Approver", "workspace_decision": "Approver",
                         "lifecycle_decision": "Approver", "context_decision": "Approver", "configure_observation": "Approver", "automatic_observation": "Operator", "manual_observation": "Operator", "rename_request": "Operator", "rename_result": "Operator", "rename_execute": "Operator", "canonical_migration": "Owner"}
 
+def check_authority_attestation(attested, request):
+    """Normalize trusted host attestation; timed grants use the actual execution clock."""
+    require(type(attested) is dict and attested.get("allowed") is True and
+            json_text(attested.get("request"))==json_text(request) and
+            _nonblank(attested.get("reference")), "authority denied or unbound")
+    minimal={"request","allowed","reference"}
+    if set(attested)!=minimal:
+        require(set(attested)==minimal|{"expires_at","revoked"} and
+                attested["revoked"] is False and instant(attested["expires_at"])>instant(now()),
+                "authority expired, revoked or malformed")
+    return attested["reference"]
+
+
 def require_authority(verifier, *, operation, manifest, actor, authorization,
                       expected_head, branch_id, expected_tip, recorded_at, payload):
     """Trusted host callback must explicitly attest the exact request.
@@ -1043,10 +1056,7 @@ def require_authority(verifier, *, operation, manifest, actor, authorization,
         receipt = verifier(deepcopy(request))
     except Exception as error:
         raise ValueError("authority verification unavailable") from error
-    require(type(receipt) is dict and set(receipt) == {"request", "allowed", "reference"}
-            and receipt["allowed"] is True and json_text(receipt["request"]) == json_text(request)
-            and _nonblank(receipt["reference"]), "authority denied or unbound")
-    return receipt["reference"]
+    return check_authority_attestation(receipt,request)
 
 def report_time(record):
     return record["submitted_at"] if record.get("record_type") == "proposal" else record["reviewed_at"]

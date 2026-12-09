@@ -89,16 +89,19 @@ class BareGitStore:
         core.require(core.sha(commit), "invalid commit")
         result = {}
         total=0
-        for item in self.git("ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
+        for item in self.git("ls-tree", "-l", "-r", "-z", "--full-tree", commit).split(b"\0"):
             if not item:
                 continue
             meta, name = item.split(b"\t", 1)
-            mode, kind, blob = meta.decode("ascii").split()
+            mode, kind, blob, size_text = meta.decode("ascii").split()
             path = name.decode("utf-8")
             core.require(mode == "100644" and kind == "blob" and core.sha(blob) and path not in result, "unsupported tree entry")
+            size=int(size_text)
+            core.require(len(result)<self.max_tree_entries and 0<=size<=self.max_output_bytes and
+                         total+size<=self.max_tree_bytes,"Git tree resource bound reached")
             raw=self.git("cat-file","blob",blob)
-            total+=len(raw)
-            core.require(len(result)<self.max_tree_entries and total<=self.max_tree_bytes,"Git tree resource bound reached")
+            core.require(len(raw)==size,"Git blob size mismatch")
+            total+=size
             result[path]=raw.decode("utf-8")
         return result
 
@@ -504,7 +507,27 @@ SELF_09_PREDECESSOR_BLOBS = {
 }
 
 
+CHECKPOINT_10_PREDECESSOR = "5d3061a4731a11e468e69d8708eb54df33f1a259"
+CHECKPOINT_10_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "cc72fd7534087b6e8749bd2ee9df9905fd2ead65",
+    "README.md": "3216185f999eade53165c2e6e0a7ed26baba67d5",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "0a567380f00da14c794e30042ab55347cbc9c0e5",
+    "tools/arch_core.py": "19d03dc1037023b6449878d11fa7ed654d4dda27",
+    "tools/arch_storage.py": "29f0906abc872746724ed0ce730eb00dddec6e8f"
+}
+
 SUPPORTED_PREDECESSOR_BLOBS = {
+    CHECKPOINT_10_PREDECESSOR: CHECKPOINT_10_PREDECESSOR_BLOBS,
     PREDECESSOR: PREDECESSOR_BLOBS,
     PILOT_PREDECESSOR: PILOT_PREDECESSOR_BLOBS,
     LIVE_09_PREDECESSOR: LIVE_09_PREDECESSOR_BLOBS,
@@ -734,6 +757,43 @@ def recover_views(store, *, provider_id, repository, expected_head, expected_inv
             "authority_reference": reference, "observation_refreshed": False}
 
 
+def inspect_observation_health(store, *, provider_id, repository, expected_head, as_of, window_offset_seconds=None):
+    """Read-only actual isolated inventory health; does not authorize a default transition."""
+    before=inventory_heads(store)
+    core.require(store.head()==expected_head and before["refs"].get("A.R.C.H")==expected_head,"health input drift")
+    state=load_tree(store.tree(expected_head))
+    m=state["manifest.json"]
+    core.require(type(provider_id) is int and m["provider_id"]==provider_id and m["repository"]==repository,
+                 "repository identity mismatch")
+    health=core.observation_health(state,as_of,current_refs=before["refs"],current_default=before["default_branch"],
+                                   window_offset_seconds=window_offset_seconds)
+    restrictions=[]
+    if health["default_branch_status"]=="changed":
+        restrictions.append("default branch changed; identity reconciliation required before writes")
+    if health["pending_operations"]:
+        restrictions.append("pending operation reconciliation required")
+    if any(n!="A.R.C.H" and (n.casefold()=="a.r.c.h" or n.casefold().startswith("a.r.c.h/")) for n in before["refs"]):
+        restrictions.append("canonical name collision")
+    core.require(inventory_heads(store)==before and store.head()==expected_head,"health input drift")
+    return {**health,"publication_restrictions":restrictions,"package_integrity":"not_independently_checked",
+            "provider_permissions":"not_checked","live_provider_verified":False}
+
+
+def verify_observation_workflow_pin(store, *, expected_head, source_revision, package, blobs,
+                                    workflow_source_revision, workflow_blobs):
+    """Check a caller-read, explicitly pinned shim against installed bytes, not its authority."""
+    core.require(store.head()==expected_head,"workflow pin input drift")
+    files=store.tree(expected_head)
+    state=load_tree(files)
+    digest=verify_distribution(package,blobs,source_revision)
+    core.require(state["manifest.json"]["source_revision"]==source_revision and
+                 all(files[p]==package[p] for p in core.PACKAGE_PATHS),"installed package mismatch")
+    matches=workflow_source_revision==source_revision and workflow_blobs==blobs
+    core.require(store.head()==expected_head,"workflow pin input drift")
+    return {"status":"matches" if matches else "repin_required","source_revision":source_revision,
+            "package_digest":digest,"schedule_authorized":False}
+
+
 def verify_consumer(store, *, provider_id, repository, expected_head, expected_inventory,
                     source_revision, package, blobs, as_of):
     """Verify pinned installed state and both views, separately from freshness.
@@ -768,12 +828,13 @@ def verify_consumer(store, *, provider_id, repository, expected_head, expected_i
     # Generated input head must be the installed commit's actual parent.
     # Freshness describes recorded evidence, not a live provider scan.
     status = "verified" if library["integrity"] == workspace["integrity"] == "valid" else "views_require_reconciliation"
+    health=core.observation_health(state,as_of,current_refs=before["refs"],current_default=before["default_branch"])
     core.require(inventory_heads(store) == before and store.head() == expected_head, "verification input drift")
     return {"status": status, "head": expected_head, "repository_id": m["id"],
             "source_revision": source_revision, "package_digest": digest,
             "library": library, "workspace": workspace,
-            "observation_required": library["coverage"] != "complete" or library["freshness"] != "fresh",
-            "operational_health":core.observation_health(state,as_of,current_refs=before["refs"],current_default=before["default_branch"]),
+            "observation_required": library["coverage"] != "complete" or library["freshness"] != "fresh" or health["inventory_drift"]["status"]=="drift",
+            "operational_health":{**health,"package_integrity":"verified"},
             "live_provider_verified": False}
 
 
@@ -1356,11 +1417,9 @@ class GitHubReadClient:
                 if request["required_role"]=="Owner":
                     core.require(user["id"]==repo["owner"]["id"],"canonical migration requires repository owner")
                 attested=approve(core.deepcopy(request))
-                core.require(type(attested) is dict and attested.get("allowed") is True and
-                    core.json_text(attested.get("request"))==core.json_text(request) and core._nonblank(attested.get("reference")),
-                    "owner grant not established")
+                reference=core.check_authority_attestation(attested,request)
                 return {"request":core.deepcopy(request),"allowed":True,
-                        "reference":attested["reference"]+"; authenticated GitHub repository access"}
+                        "reference":reference+"; authenticated GitHub repository access"}
             except Exception:
                 return {"request":core.deepcopy(request),"allowed":False,"reference":"host or owner authority unavailable"}
         return verify
@@ -1987,11 +2046,9 @@ def workflow_authority_verifier(client, *, workflow_path, head_sha, head_branch,
                          request["required_role"]==core.AUTHORITY_OPERATIONS[request["operation"]],
                          "delegated operation outside scope")
             grant=approve(core.deepcopy(request))
-            core.require(type(grant) is dict and set(grant)=={"request","allowed","reference"} and
-                         grant["allowed"] is True and core.json_text(grant["request"])==core.json_text(request)
-                         and core._nonblank(grant["reference"]),"exact independent workflow grant denied")
+            reference=core.check_authority_attestation(grant,request)
             return {"request":core.deepcopy(request),"allowed":True,
-                    "reference":grant["reference"]+"; verified owner-triggered GitHub Actions run "+str(run_id)+"/"+str(run_attempt)}
+                    "reference":reference+"; verified owner-triggered GitHub Actions run "+str(run_id)+"/"+str(run_attempt)}
         except Exception:
             return {"request":core.deepcopy(request),"allowed":False,"reference":"workflow context or grant unavailable"}
     return verify
