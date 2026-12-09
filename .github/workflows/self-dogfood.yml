@@ -1,8 +1,8 @@
-name: A.R.C.H one-time v0.0.1.1 operational closure
+name: A.R.C.H one-time v0.0.1.2 production adoption
 on:
   push:
     branches: ['development/self-dogfood']
-    paths: ['tools/close_v0011.py']
+    paths: ['tools/production_v0012.py']
 permissions:
   contents: write
   actions: read
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Reconcile actual completed issue and final Workspace projection
+      - name: Verify and publish exact authorized live upgrade and Library reconciliation
         env:
           ARCH_TOKEN: ${{ github.token }}
-        run: python3 -B tools/close_v0011.py
+        run: python3 -B tools/production_v0012.py
