@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 77f9c58c8e6126de4adde2bf7fcc096869fda878
+Source head: 55e942503346a7e0d890f4b7e09e3d259c4e551e
 
-Generated: 2026&#45;12&#45;09T08&#58;53&#58;58&#46;068833&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;54&#58;00&#46;352075&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T08&#58;53&#58;49&#46;975468&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 1
+Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -41,7 +41,7 @@ None recorded.
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Participating; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip ca842681edeeac0f24690058f47bf996ad55f4af
   - [Branch context](../history/events/evt_908dc42f03a94e44b64fd95aeb491198.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; (recorded_current_revision)
   - [Latest decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json) · basis current&#95;work
-  - Uncertainty: decision_tip_changed, no_current_evidenced_unreleased_scope, metadata_operation_reconciliation_required
+  - Uncertainty: decision_tip_changed, no_current_evidenced_unreleased_scope
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
     - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
     - Recorded blocker: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
