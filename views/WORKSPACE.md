@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 4e387dc28938c6a4c99d52ff34f2a479ce1001f9
+Source head: fa7f85c88cbfc71178732f924d52a43206cc70ce
 
-Generated: 2026&#45;12&#45;09T12&#58;09&#58;55&#46;440637&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;10&#58;04&#46;684552&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -57,7 +57,7 @@ None recorded.
   - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
-- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 344f0155e290d8eae54c36fdf1139ac206bfff5e
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Experiment; disposition Active; completion Unknown; integration Unintegrated; tip 344f0155e290d8eae54c36fdf1139ac206bfff5e
   - [Branch context](../history/events/evt_eb54e5207316461d805529169e477e5f.json): Historical one&#45;time self&#45;adoption and operational closure evidence&#46; (recorded_prior_revision)
   - Prior-revision continuation (reconcile before use): No recurring work inferred&#46; Earlier scopes and superseded cron claims remain historical obligations until separately reconciled&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty

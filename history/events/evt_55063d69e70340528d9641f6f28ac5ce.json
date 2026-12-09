@@ -1,0 +1,60 @@
+{
+  "actor": "github-actions:arch-v0012-production-adoption",
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+  },
+  "after_classification": {
+    "activity": "Idle",
+    "completion": "Unknown",
+    "disposition": "Active",
+    "historical_role": "Audit Evidence",
+    "integration": "Unintegrated",
+    "purpose": "Experiment",
+    "restrictions": "Unknown"
+  },
+  "authorization": "Owner-approved exact v0.0.1.2 integration, live upgrade and on-demand Library reconciliation; no release or recurring scheduler",
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+  },
+  "before_classification": {
+    "activity": "In Progress",
+    "completion": "Incomplete",
+    "disposition": "Active",
+    "historical_role": "Unknown",
+    "integration": "Unintegrated",
+    "purpose": "Experiment",
+    "restrictions": "Unknown"
+  },
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "corrects": null,
+  "dependency_review": null,
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T12:09:55.440637+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301; exact successor of prior closure https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48287997518",
+      "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "4e387dc28938c6a4c99d52ff34f2a479ce1001f9",
+  "id": "evt_55063d69e70340528d9641f6f28ac5ce",
+  "kind": "classification",
+  "lessons": null,
+  "observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
+  "occurred_at": null,
+  "preservation_plan": null,
+  "previous_lifecycle_id": "evt_ad3e2607731e4f09bc6a609a6125f942",
+  "reason": "Previous operational closure verified; this one-time operation records no recurring work; earlier scopes remain outstanding",
+  "recorded_at": "2026-12-09T12:09:55.440637+00:00",
+  "replacement_branch_id": null,
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "retirement_id": null,
+  "schema_version": 1,
+  "tree": "0ac2e10c04e124b6b89aed149ed4c838f03523c7",
+  "workspace_membership_id": null
+}

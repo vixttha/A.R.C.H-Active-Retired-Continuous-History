@@ -1,6 +1,6 @@
 {
-  "activity": "In Progress",
-  "completion": "Incomplete",
+  "activity": "Idle",
+  "completion": "Unknown",
   "context": {
     "data": {
       "description": "Historical one-time self-adoption and operational closure evidence.",
@@ -22,7 +22,7 @@
   },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
-  "historical_role": "Unknown",
+  "historical_role": "Audit Evidence",
   "id": "br_e8450803e84147e2ac121c67798b7595",
   "identity_state": "observed",
   "integration": "Unintegrated",
