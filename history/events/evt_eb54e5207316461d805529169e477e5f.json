@@ -1,0 +1,72 @@
+{
+  "actor": "github-actions:arch-v0011-operational-closure",
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+  },
+  "after_context": {
+    "description": "Historical one-time self-adoption and operational closure evidence.",
+    "next_context": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
+    "source_references": [
+      {
+        "path": "tools/close_v0011.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+        "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+      }
+    ],
+    "what_happened": "Actual live .1.1 adoption passed and issue #2 closed; this on-demand reconciliation records closure."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48287997518; bounded context_decision for development/self-dogfood; verified owner-triggered GitHub Actions run 48287997518/1",
+  "authorization": "Owner-approved v0.0.1.1 G8 operational closure and final projection; no release or recurring scheduler",
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
+  },
+  "before_context": {
+    "description": "Self-dogfood and one-shot adoption evidence, not a recurring task or new development lane.",
+    "next_context": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+    "source_references": [
+      {
+        "path": "tools/production_v0011.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6186762de3befba02d0cce7b796f9d4210196b0f",
+        "revision": "6186762de3befba02d0cce7b796f9d4210196b0f"
+      }
+    ],
+    "what_happened": "v0.0.1 self-adoption verified; this one-time operation adopts .1.1 and reconciles current context."
+  },
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:07:32.206849+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+      "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:07:32.206849+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351",
+      "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "5cf3b534ccb8fc4029040fb6989a9418ce0101da",
+  "id": "evt_eb54e5207316461d805529169e477e5f",
+  "kind": "context",
+  "observation_id": "obs_18c0f5e8a2e44ce48553fec2529032c1",
+  "occurred_at": null,
+  "previous_context_id": "evt_2154c27547bf462cb695769641d2aa06",
+  "reason": "Reconcile actual closed issue #2 and verified live production adoption",
+  "recorded_at": "2026-12-09T11:07:32.206849+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

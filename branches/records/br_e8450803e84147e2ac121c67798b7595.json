@@ -3,22 +3,22 @@
   "completion": "Incomplete",
   "context": {
     "data": {
-      "description": "Self-dogfood and one-shot adoption evidence, not a recurring task or new development lane.",
-      "next_context": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+      "description": "Historical one-time self-adoption and operational closure evidence.",
+      "next_context": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+      "remaining": "No recurring work inferred. Earlier scopes and superseded cron claims remain historical obligations until separately reconciled.",
       "source_references": [
         {
-          "path": "tools/production_v0011.py",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6186762de3befba02d0cce7b796f9d4210196b0f",
-          "revision": "6186762de3befba02d0cce7b796f9d4210196b0f"
+          "path": "tools/close_v0011.py",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+          "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
         }
       ],
-      "what_happened": "v0.0.1 self-adoption verified; this one-time operation adopts .1.1 and reconciles current context."
+      "what_happened": "Actual live .1.1 adoption passed and issue #2 closed; this on-demand reconciliation records closure."
     },
-    "event_id": "evt_2154c27547bf462cb695769641d2aa06",
-    "revision": "6186762de3befba02d0cce7b796f9d4210196b0f"
+    "event_id": "evt_eb54e5207316461d805529169e477e5f",
+    "revision": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
   },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
