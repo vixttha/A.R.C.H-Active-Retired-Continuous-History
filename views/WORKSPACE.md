@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 6cbbc6087876a16354e51360a342a62e307fee15
+Source head: e78dc1fe1baf95386a4ea02a22bf7d619d7826ad
 
-Generated: 2026&#45;12&#45;09T12&#58;10&#58;26&#46;878813&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;10&#58;39&#46;016048&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -140,8 +140,8 @@ None recorded.
   - Recorded continuation at current revision: Consult the pinned project instructions&#59; do not infer an engineering assignment&#46;
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
-  - [Branch context](../history/events/evt_37ee152e673b4666a3015a05bc268bbd.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;1 source&#59; unreleased&#46; (recorded_prior_revision)
-  - Prior-revision continuation (reconcile before use): Retain manual mode and frozen catalog&#59; next development version requires approved scope&#46;
+  - [Branch context](../history/events/evt_bd5939b4856d4816b4409f21a860169b.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;2 source&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Retain manual observation and frozen catalog&#59; separate release authority required&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 389eb46c34a2705b4bef6e798796118291664611
   - [Branch context](../history/events/evt_c26b7c862cf7417d99a32e76e64e46a1.json): Permanent Provenistem &#46;32 master idea and twelve&#45;feature catalog&#46; (recorded_prior_revision)
