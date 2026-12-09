@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: c1986b327035c10da8b34b15f8a1a197dd214fd3
+Source head: aa5c256d517dadcfddd4b7cf9ece557694f39811
 
-Generated: 2026&#45;12&#45;09T09&#58;54&#58;14&#46;362293&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T09&#58;54&#58;20&#46;760430&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -25,7 +25,7 @@ Known identities: 27 | Present: 27 | Absent: 0 | Unresolved: 0
 [Latest observation receipt](../observations/runs/obs_147f4df28c2044a289ce613bfd105584.json)
 
 
-Observation configuration: manual | Host schedule activation: unverified
+Observation configuration: interval | Host schedule activation: unverified
 
 Live inventory: unverified by saved view | Pending operations: 1
 

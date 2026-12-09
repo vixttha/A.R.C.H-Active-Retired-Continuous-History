@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "61047558baa54131798fc8c18b28ef52d9e599c1fee3005c272bd16be297f7d7",
+  "canonical_digest": "584b8e0e985122bd3450ca2002c571f08dc5d6538cb27b3a6d6e70cd5db836e2",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T09:54:14.362293+00:00",
+  "generated_at": "2026-12-09T09:54:20.760430+00:00",
   "last_observed_at": "2026-12-09T08:53:49.975468+00:00",
   "last_successful_observation_at": "2026-12-09T08:53:49.975468+00:00",
   "last_successful_observation_id": "obs_147f4df28c2044a289ce613bfd105584",
@@ -16,8 +16,8 @@
   "not_participating": [],
   "observation_configuration": {
     "host_schedule_activation": "unverified",
-    "interval_seconds": null,
-    "mode": "manual"
+    "interval_seconds": 3600,
+    "mode": "interval"
   },
   "observation_id": "obs_147f4df28c2044a289ce613bfd105584",
   "observation_path": "observations/runs/obs_147f4df28c2044a289ce613bfd105584.json",
@@ -367,7 +367,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "c1986b327035c10da8b34b15f8a1a197dd214fd3",
+  "source_head": "aa5c256d517dadcfddd4b7cf9ece557694f39811",
   "stale_after_seconds": 604800,
   "unresolved": [
     {

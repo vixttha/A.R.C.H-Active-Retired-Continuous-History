@@ -1,7 +1,16 @@
 {
   "automatic_membership": false,
   "branch_deletion": false,
-  "observation_mode": "manual",
+  "configuration": {
+    "actor": "github-actions:arch-observation",
+    "authority_reference": "reviewed repository-local push grant; https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48275530669; verified owner-triggered GitHub Actions run 48275530669/1",
+    "authorization": "Owner-approved repository-local hourly observation; exact .12 package; no other write authority",
+    "configured_at": "2026-12-09T09:54:14.362293+00:00",
+    "expected_head": "c1986b327035c10da8b34b15f8a1a197dd214fd3",
+    "interval_seconds": 3600,
+    "previous_policy_digest": "405274fb8a492973c27f71814572a735e44f747b69a920e433b202c86ef78af0"
+  },
+  "observation_mode": "interval",
   "provider_writes": false,
   "schema_version": 1
 }
