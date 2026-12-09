@@ -182,6 +182,13 @@
       "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
       "commit": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
       "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "supports",
+      "claim": "v0.0.1.2 Library Intelligence ordinary candidate run 48292203597 job 148262300351 PASS: 162 regressions, all 29 prior identity source objects and pointers checked, 30 observed refs, twelve isolated checkpoint context corrections, eleven evidenced ancestry relationships, one isolated lifecycle update, 13 new isolated receipts, 322 canonical records and 77 previous receipts preserved, five prior scopes and frozen 12/102 retained. Compact explained search and exact .1.1 predecessor verified. No live candidate upgrade, release or advanced qualification asserted.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "e5b178f4c465a6bfb979d486be50f415c51348be",
+      "path": "tools/verify_library_intelligence.py"
     }
   ],
   "decision": {

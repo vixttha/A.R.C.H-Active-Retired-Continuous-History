@@ -110,6 +110,13 @@
       "source_sha": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
       "source_path": "tools/verify_practical_adoption.py",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48285040940"
+    },
+    {
+      "kind": "test",
+      "claim": "v0.0.1.2 exact candidate e5b178f4c465a6bfb979d486be50f415c51348be; run 48292203597 job 148262300351 PASS, 162 ordinary tests. All 29 existing stable identity source objects and context pointers checked; complete isolated inventory of 30 refs, no inferred membership. Ordinary isolated evidence only; no live candidate upgrade or release.",
+      "source_sha": "e5b178f4c465a6bfb979d486be50f415c51348be",
+      "source_path": "tools/verify_library_intelligence.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48292203597"
     }
   ],
   "release_membership": "NOT_ASSERTED"

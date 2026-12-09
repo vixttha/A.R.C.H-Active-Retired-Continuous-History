@@ -104,6 +104,13 @@
       "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
       "source_path": "views/branch-index.json",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
+    },
+    {
+      "kind": "test",
+      "claim": "v0.0.1.2 exact candidate e5b178f4c465a6bfb979d486be50f415c51348be; run 48292203597 job 148262300351 PASS, 162 ordinary tests. Twelve revision-bound context corrections and eleven related predecessor claims supported by exact ancestry; preserved all historical identity and evidence records, 13 new isolated receipts. Ordinary isolated evidence only; no live candidate upgrade or release.",
+      "source_sha": "e5b178f4c465a6bfb979d486be50f415c51348be",
+      "source_path": "tools/verify_library_intelligence.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48292203597"
     }
   ],
   "release_membership": "NOT_ASSERTED"
