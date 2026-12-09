@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: f583b95e0afbc3a89cc506a2e9db4a90a01d2892
+Source head: 6da590658fa752a179005b156436b1177494610d
 
-Generated: 2026&#45;12&#45;09T08&#58;32&#58;15&#46;279911&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;32&#58;16&#46;125584&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T08&#58;31&#58;23&#46;725639&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 1
+Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -40,7 +40,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 5dce57565395c5b18dc4c8fc56048f7f5091e356
   - [Branch context](../history/events/evt_a8e9a4216eb943fc9407ba2b151090c8.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; (recorded_current_revision)
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 5d3061a4731a11e468e69d8708eb54df33f1a259
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;11](../branches/records/br_8067b4134cfe4ba9aa055e4fedd72438.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip e2e3e49a8d69d4194dbab64f1649d8aebdc3145e
