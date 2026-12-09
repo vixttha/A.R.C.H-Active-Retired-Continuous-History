@@ -123,7 +123,9 @@ def main():
             # The canonical branch advances itself; its last observed source is not the live head.
             assert item["system_branch"] or remote_before["refs"][item["name"]]==tip
             for pointer in (item.get("context") or {}).get("data",{}).get("source_references",[]):
-                store.git("cat-file","-e",pointer["revision"]+":"+pointer["path"])
+                assert store.git("cat-file","-t",pointer["revision"]).decode().strip()=="commit"
+                if pointer["path"] is not None:
+                    store.git("cat-file","-e",pointer["revision"]+":"+pointer["path"])
             inspected.append(item["id"])
         assert len(set(inspected))==29
         emit("audit",status="PASS",identities=len(inspected),source_objects=True,context_pointers_checked=True)

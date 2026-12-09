@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1.2 Repository Library Intelligence candidate (unreleased).** v0.0.1.1 is integrated, self-adopted and operationally closed; this candidate improves Library context, search explanations and compact navigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. No release or generalized live adoption asserted. See [acceptance evidence](ACCEPTANCE.md).
+**Project status: v0.0.1.2 Repository Library Intelligence candidate (unreleased).** v0.0.1.1 is integrated, self-adopted and operationally closed; this candidate improves Library context, search explanations and compact navigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. Generalized live adoption remains gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
 
 ## Two pillars, one source of branch knowledge
 
@@ -49,7 +49,7 @@ For this repository's installed instance, open the [canonical manifest](https://
 | Reader task | Reference |
 | --- | --- |
 | Understand the system design | [Product Architecture — Revision 1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/ARCHITECTURE-R1.md) |
-| Review requirements | [Provenistem feature records](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/c1b5d4461afd900fb211413ce63cd336f233f761/provenistem/features/records) |
+| Review requirements | [Provenistem feature records](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/7a00c625386f68b79ae0f4fa4d63cd34b19ca741/provenistem/features/records) |
 | Inspect acceptance-criterion design coverage | [Traceability matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Understand the current project operating contract | [A.R.C.H project instructions](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cecf7b1751e044a498661575334f11a48f32d67b/projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md) |
 | Check distribution availability | [Releases](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/releases) |
@@ -82,7 +82,8 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | .12 corrective acceptance | Historical: 102 criteria reconciled and 20 scoped checks supported. Former scheduled witness is owner-superseded, not passed. |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
 | v0.0.1 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48281712927) and [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783) PASS; publication separate. |
-| v0.0.1.1 acceptance | [Current plan and evidence](DEVELOPMENT.md#v0011--practical-adoption-baseline) |
+| v0.0.1.1 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286684304), [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351) and [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48287997518) PASS; publication separate. |
+| v0.0.1.2 acceptance | [Current plan](DEVELOPMENT.md#v0012--repository-library-intelligence) |
 | Product release | Not published |
 
 The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote or merge a new candidate without exact owner approval; publication remains separate.
