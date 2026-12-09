@@ -54,6 +54,20 @@
       "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
       "source_path": "ACCEPTANCE.md",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical v0.0.0.5 development checkpoint; this is a provenance/navigation reference, not new test or release evidence. Independent classification, retirement with dependency-review claims and workspace withdrawal, reinstatement, corrections and exact isolated readback; rename not yet live.",
+      "source_sha": "64061f471d69a25c8b459f49651731e4bf36e613",
+      "source_path": "DEVELOPMENT.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/64061f471d69a25c8b459f49651731e4bf36e613/DEVELOPMENT.md"
+    },
+    {
+      "kind": "other",
+      "claim": "Historical v0.0.0.9 development checkpoint; this is a provenance/navigation reference, not new test or release evidence. Historical source inspection/comparison, typed context and advisory relationships, provenance/failed attempts, exact provider scope evidence, guarded native rename, opt-in schedule, durable receipts and isolated canonical generation migration. Dedicated live rename, self-adoption and pilot upgrade evidence bounded; actual cron invocation NOT RUN.",
+      "source_sha": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f",
+      "source_path": "DEVELOPMENT.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f/DEVELOPMENT.md"
     }
   ],
   "release_membership": "NOT_ASSERTED"

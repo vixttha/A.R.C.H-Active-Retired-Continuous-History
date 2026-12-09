@@ -8,10 +8,15 @@
     "created_by": "joint",
     "source": "Owner-approved A.R.C.H Branch Lifecycle discussion in this ChatGPT conversation (2026-11-30), refined against the original branch-cleanup, retirement, dedicated-branch and agent-continuity requirements. Owner locked the two-pillar product definition and clarified workspace as current unreleased development in the same discussion; recorded in https://github.com/vixttha/Provenistem/issues/54."
   },
-  "lifecycle_status": "captured",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "adopted",
+  "implementation_status": "implemented",
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
   "importance": "unknown",
   "complexity": "unknown",
@@ -44,5 +49,123 @@
     "Historical material may be obsolete, incomplete or inaccessible; use it as evidence for investigation rather than automatically as current instructions, source authority or proof of a root cause."
   ],
   "related_ideas": [],
-  "evidence": []
+  "evidence": [
+    {
+      "relation": "supports",
+      "claim": "Owner-authorized frozen twelve-feature/102-criterion requirements and two-pillar definition; earlier canonical wording and identity preserved.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "eb954e2879a525a0e94e3cdb99bdded6b3832aba",
+      "path": "provenistem/ideas/records/IDEA-000001.json"
+    },
+    {
+      "relation": "context",
+      "claim": "Architecture R1 traceability maps requirements to design, not implementation or release evidence.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "c6f57e665445f9324ffa031ac5faef495fd64816",
+      "path": "architecture/TRACEABILITY-R1.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.1 historical checkpoint: Foundation, canonical branch bootstrap, normalized observations and isolated stale-write checks. Historical branch development/v0.0.1 actually contains VERSION v0.0.0.1; not first functional release. Existing feature coverage: FEAT-000001, FEAT-000002, FEAT-000004, FEAT-000006, FEAT-000009.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "d6c2aa830ff46ab937b9555468aaaa2426950132",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.2 historical checkpoint: Strict v1 record shape/semantic validation, observation replay, immutable bytes and atomic isolated publication. Draft report/operation contracts did not yet authorize runtime. Existing feature coverage: FEAT-000001, FEAT-000004, FEAT-000005, FEAT-000006, FEAT-000011.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "947e9329887fcd5b89d624236673fadc7badb849",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.3 historical checkpoint: Canonical-derived Library, independent filters, exact historical navigation, advisory freshness and separate saved-view integrity. Existing feature coverage: FEAT-000001, FEAT-000004, FEAT-000005, FEAT-000009, FEAT-000010.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.4 historical checkpoint: Revision-bound Workspace membership, independent integration/release, explicit withdrawal/closure and outstanding obligations across unresolved decisions. Existing feature coverage: FEAT-000007, FEAT-000012.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "c1d6adba445dbbb2058576206e1863087dd09028",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.5 historical checkpoint: Independent classification, retirement with dependency-review claims and workspace withdrawal, reinstatement, corrections and exact isolated readback; rename not yet live. Existing feature coverage: FEAT-000003, FEAT-000004, FEAT-000005, FEAT-000008, FEAT-000011, FEAT-000012.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "64061f471d69a25c8b459f49651731e4bf36e613",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.6 historical checkpoint: Append-only reporting and supersession, exact-request role attestation, bounded dependency evidence, no automatic clearance. Existing feature coverage: FEAT-000007, FEAT-000010, FEAT-000011.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "53de42e9cd500641b024a597828ed4a26a4b6f02",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.7 historical checkpoint: Repository-local discovery, exact source package and predecessor upgrade, derived-view recovery, isolation/preservation checks. Existing feature coverage: FEAT-000002, FEAT-000009, FEAT-000011.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "cacdf44008ed75d11c564972edf726e10f350793",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.8 historical checkpoint: Authorized RepoTracelith pilot, fractional-second chronology fix, bootstrap and live initial observed inventory/readback. Historical snapshot only; no inferred membership. Existing feature coverage: FEAT-000001, FEAT-000002, FEAT-000005, FEAT-000006, FEAT-000009.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "4b155694a14663a39cad67b149c3516bc6732f6c",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.9 historical checkpoint: Historical source inspection/comparison, typed context and advisory relationships, provenance/failed attempts, exact provider scope evidence, guarded native rename, opt-in schedule, durable receipts and isolated canonical generation migration. Dedicated live rename, self-adoption and pilot upgrade evidence bounded; actual cron invocation NOT RUN. Existing feature coverage: FEAT-000001, FEAT-000002, FEAT-000004, FEAT-000005, FEAT-000006, FEAT-000007, FEAT-000008, FEAT-000010, FEAT-000011, FEAT-000012.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.10 historical checkpoint: Core reliability: shared receipt publisher, exact-byte/path readback, unresolved receipt reconciliation without redispatch, pending-operation and time boundaries, historical report supersession and exact predecessor pins. Existing feature coverage: FEAT-000002, FEAT-000005, FEAT-000006, FEAT-000007, FEAT-000011.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "5d3061a4731a11e468e69d8708eb54df33f1a259",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.11 historical checkpoint: Authority/operational reliability: consistent exact-request observation grants and durable provenance, UTC attempt windows, read-only health/drift and shim pin checks, bounded Git batches and reused projections. Owner deferred .11 AC12 genuine scheduled event to v0.0.1 integration; NOT RUN. Existing feature coverage: FEAT-000001, FEAT-000002, FEAT-000006, FEAT-000007, FEAT-000009, FEAT-000011, FEAT-000012.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "context",
+      "claim": "v0.0.0.12 historical checkpoint: Product/governance consolidation: shared scope-obligation replay, originating participation decision links, historical scope search and bounded pagination, unresolved relationship visibility, format 2 derived Workspace, genuine isolated .11 runtime upgrade and historical receipt readback. 20 scoped checks and 102 frozen criteria reconciled; first functional release not begun. Existing feature coverage: FEAT-000002, FEAT-000004, FEAT-000005, FEAT-000009, FEAT-000010, FEAT-000011, FEAT-000012.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "path": "DEVELOPMENT.md"
+    },
+    {
+      "relation": "supports",
+      "claim": "Exact integrated .12 main public runner 48225393289 job 148035705328: 161/161 ordinary regression tests and isolated authenticated workflow validation PASS; see https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289. Not a fresh live schedule, generalized adopter or release qualification.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "path": ".github/workflows/development-validation.yml"
+    },
+    {
+      "relation": "context",
+      "claim": "Current acceptance reconciliation retains 12 features, 102 original criteria, 20/20 scoped .12 checks and deferred .11 AC12 genuine schedule witness. Live canonical migration NOT RUN; generalized provider effects/exclusive writer and older pending cross-version recovery not established. See https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "path": "ACCEPTANCE.md"
+    }
+  ],
+  "decision": {
+    "decided_by": "owner",
+    "decided_at": "2026-11-30T21:56:40Z",
+    "reason": "Owner-locked two-pillar product definition and owner-authorized requirements freeze ARCH-PRR-R2 on 2026-11-30, durably recorded at eb954e2879a525a0e94e3cdb99bdded6b3832aba. The timestamp is the exact Git recording time of that decision, not a claimed conversation-time witness. Adoption describes the documented product intent, not release approval or fresh implementation authority. Subsequent owner-authorized .12 integration and exact main CI establish pre-release implementation; remaining live verification stays open."
+  }
 }
