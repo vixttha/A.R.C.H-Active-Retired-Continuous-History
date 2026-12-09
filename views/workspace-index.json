@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "ad4a92fcae7f2c4b2b73bb869e89d0267b4cd564d9cd8ad05dc2af90d1bd9556",
+  "canonical_digest": "d4bb5fd35001d45d1298d04d19c6b93e24e971af7d9e52aa45eff99545cda3b5",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:09:04.408123+00:00",
+  "generated_at": "2026-12-09T12:09:15.019516+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "23d44184b0816f30618626992d40f3deea699020",
+  "source_head": "1f94f7d3daa7636e127565c8263985184b9ff3f7",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -686,21 +686,38 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Preserved development checkpoint v0.0.0.10; branch label is not a release declaration.",
-          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "description": "Source version v0.0.0.10 \u2014 Core Reliability & Recovery; pinned checkpoint commit: Record .10 scoped acceptance and exact 148-test public-runner evidence",
+          "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
           "pull_requests": [],
-          "relationships": [],
-          "remaining": null,
+          "relationships": [
+            {
+              "branch_id": "br_9f90638ed1e64963a042636f6dee5a9e",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T12:09:04.408123+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5d3061a4731a11e468e69d8708eb54df33f1a259",
+                "revision": "5d3061a4731a11e468e69d8708eb54df33f1a259",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
           "source_references": [
+            {
+              "path": "VERSION",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5d3061a4731a11e468e69d8708eb54df33f1a259",
+              "revision": "5d3061a4731a11e468e69d8708eb54df33f1a259"
+            },
             {
               "path": "DEVELOPMENT.md",
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5d3061a4731a11e468e69d8708eb54df33f1a259",
               "revision": "5d3061a4731a11e468e69d8708eb54df33f1a259"
             }
           ],
-          "what_happened": "Record .10 scoped acceptance and exact 148-test public-runner evidence"
+          "what_happened": "Documented objective: Core Reliability & Recovery. Pinned Git commit subject: Record .10 scoped acceptance and exact 148-test public-runner evidence. This is a recorded source checkpoint, not release evidence."
         },
-        "event_id": "evt_8fe4454c07c24cd69afba9b2d37a8c4a",
+        "event_id": "evt_88865249b06546c5b5dc568bab8a02e5",
         "revision": "5d3061a4731a11e468e69d8708eb54df33f1a259"
       },
       "branch_id": "br_2a159259faa74af5afeee9c5ceaa1ace",
