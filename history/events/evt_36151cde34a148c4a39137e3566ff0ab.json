@@ -1,0 +1,60 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "development/v0.0.0.3",
+    "presence": "present",
+    "tip": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
+  },
+  "after_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Snapshot",
+    "integration": "Integrated",
+    "purpose": "Feature",
+    "restrictions": "Unknown"
+  },
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "development/v0.0.0.3",
+    "presence": "present",
+    "tip": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
+  },
+  "before_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Unknown",
+    "integration": "Unknown",
+    "purpose": "Unknown",
+    "restrictions": "Unknown"
+  },
+  "branch_id": "br_ff90ebc9a9a94ca4bbb143e1bf2e993f",
+  "corrects": null,
+  "dependency_review": null,
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:33:00.859471+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+      "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "2bb804cb27dbae20df35553d95283ac5ec89779b",
+  "id": "evt_36151cde34a148c4a39137e3566ff0ab",
+  "kind": "classification",
+  "lessons": null,
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "preservation_plan": null,
+  "previous_lifecycle_id": null,
+  "reason": "Revision-bound practical branch classification; no retirement or release assertion",
+  "recorded_at": "2026-12-09T08:33:00.859471+00:00",
+  "replacement_branch_id": null,
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "retirement_id": null,
+  "schema_version": 1,
+  "tree": "06fcdb62358d7b5c857bbf158cfa305748c6697c",
+  "workspace_membership_id": null
+}
