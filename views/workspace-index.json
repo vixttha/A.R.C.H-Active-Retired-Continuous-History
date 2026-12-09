@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "7a0b6ad21de9cb03aa34e271cf5a7f7fe6133403878b8ad0b72114295fb91782",
+  "canonical_digest": "030bdb2eaf23492ea434e71787814362f24fd28aad97fc37982effe70223c566",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T11:07:21.239343+00:00",
+  "generated_at": "2026-12-09T11:07:28.792387+00:00",
   "last_observed_at": "2026-12-09T11:07:06.294031+00:00",
   "last_successful_observation_at": "2026-12-09T11:07:06.294031+00:00",
   "last_successful_observation_id": "obs_18c0f5e8a2e44ce48553fec2529032c1",
@@ -161,7 +161,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "750104ea940b2fe2be42edd7f4ca36d852dbcf1e",
+  "source_head": "9f790f47ec36c0dbf7d173c75d1f802a1e24b91e",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1180,15 +1180,15 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Exact integrated v0.0.1.1 development checkpoint; unreleased.",
-          "next_context": "Complete issue #2 operational closure; publication remains separately authorized.",
+          "description": "Completed integrated v0.0.1.1 practical adoption checkpoint; unreleased.",
+          "next_context": "Engineering and operational work complete; separate release authorization remains pending. Use this exact revision as the next approved development baseline.",
           "pull_requests": [],
           "relationships": [
             {
               "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
               "evidence": {
                 "kind": "host_evidence",
-                "recorded_at": "2026-12-09T11:01:58.082412+00:00",
+                "recorded_at": "2026-12-09T11:07:21.239343+00:00",
                 "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
                 "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
                 "source": "GitHub pinned repository evidence"
@@ -1196,17 +1196,17 @@
               "kind": "related"
             }
           ],
-          "remaining": "Complete issue #2 operational closure; publication remains separately authorized.",
+          "remaining": "Engineering and operational work complete; separate release authorization remains pending. Use this exact revision as the next approved development baseline.",
           "source_references": [
             {
               "path": "DEVELOPMENT.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
               "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
             }
           ],
-          "what_happened": "All ordinary engineering acceptance and main integration checks passed; permanent installation upgrade completed."
+          "what_happened": "Live installation and Workspace reconciliation verified; issue #2 closed as completed."
         },
-        "event_id": "evt_3529c9ee888e4e348d580f5d40bf85f0",
+        "event_id": "evt_88aaf0fffcde4b12abb0f50e34fbb454",
         "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
       },
       "branch_id": "br_faaeb9f836ab4a5ea9ae6b5f7c71a525",

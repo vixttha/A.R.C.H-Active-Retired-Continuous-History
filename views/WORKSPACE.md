@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 750104ea940b2fe2be42edd7f4ca36d852dbcf1e
+Source head: 9f790f47ec36c0dbf7d173c75d1f802a1e24b91e
 
-Generated: 2026&#45;12&#45;09T11&#58;07&#58;21&#46;239343&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;07&#58;28&#46;792387&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -121,8 +121,8 @@ None recorded.
     - Earlier or unresolved scope recorded blocker (reconcile): Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
 - [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
-  - [Branch context](../history/events/evt_3529c9ee888e4e348d580f5d40bf85f0.json): Exact integrated v0&#46;0&#46;1&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Complete issue &#35;2 operational closure&#59; publication remains separately authorized&#46;
+  - [Branch context](../history/events/evt_88aaf0fffcde4b12abb0f50e34fbb454.json): Completed integrated v0&#46;0&#46;1&#46;1 practical adoption checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Engineering and operational work complete&#59; separate release authorization remains pending&#46; Use this exact revision as the next approved development baseline&#46;
   - [Latest decision](../workspace/memberships/mem_5a60c5edf74d4212bbce53e8dd241475.json) · basis current&#95;work
   - Uncertainty: metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_c87836028afe4f31b30f1b5e2b9902ec.json): Integrated v0&#46;0&#46;1&#46;1 practical adoption baseline&#59; pending operational closure; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision ab3a32080b1f15bcebc48cc90cd534299c04caf2
