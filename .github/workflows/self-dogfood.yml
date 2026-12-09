@@ -1,16 +1,66 @@
-name: A.R.C.H scheduling integration rehearsal
+name: A.R.C.H Provenistem catalog freeze validation
 on:
   push:
     branches: ['development/self-dogfood']
 permissions:
   contents: read
 jobs:
-  schedule-integration:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Rehearse exact main integration payload with no remote writes
-        run: python3 -B tools/verify_schedule_integration.py
+          fetch-depth: 0
+      - name: Check exact catalog candidate and installed .32 profile
+        run: |
+          python3 -B - <<'PY'
+          import hashlib,json,subprocess,tempfile
+          from pathlib import Path
+          def git(*a,cwd=None):
+              return subprocess.check_output(["git",*a],cwd=cwd)
+          base="8612c182d26ef37d1ec63d7de8ea3bbda7eb4465"
+          candidate="6c88c4d2ab2cd58047e6b2b8422463678ced8bbc"
+          frozen="eb954e2879a525a0e94e3cdb99bdded6b3832aba"
+          path="provenistem/ideas/records/IDEA-000001.json"
+          git("fetch","--no-tags","origin",base,candidate,frozen)
+          assert git("rev-parse",candidate+"^").decode().strip()==base
+          assert git("diff","--name-only",base,candidate).decode().splitlines()==[path]
+          def read(rev,p):return json.loads(git("show",rev+":"+p))
+          old=read(base,path);new=read(candidate,path)
+          before=old["decision"]["reason"];after=new["decision"]["reason"]
+          assert after.startswith(before+"\n\n") and "freeze the original twelve-feature catalog through the v0.1 generation" in after
+          new["decision"]["reason"]=before
+          assert old==new
+          total=0
+          for i in range(1,13):
+              p=f"provenistem/features/records/FEAT-{i:06}.json"
+              item=read(candidate,p)
+              assert git("show",base+":"+p)==git("show",candidate+":"+p)
+              assert read(frozen,p)["acceptance_criteria"]==item["acceptance_criteria"]
+              assert item["release_membership"]=="NOT_ASSERTED"
+              total+=len(item["acceptance_criteria"])
+          assert total==102
+          with tempfile.TemporaryDirectory() as td:
+              git("worktree","add","--detach",td,candidate)
+              root=Path(td)/"provenistem"
+              manifest=json.loads((root/"DISTRIBUTION-MANIFEST.json").read_text())
+              receipt=json.loads((root/"PROVENISTEM-ADOPTION-032.json").read_text())
+              assert manifest["version"]=="v0.0.2.32" and receipt["profile"]=="tools"
+              assert receipt["source_commit"]=="9e0308b01b1276869eeb3021b748da3677ff4ce5"
+              assert hashlib.sha256((root/"DISTRIBUTION-MANIFEST.json").read_bytes()).hexdigest()==receipt["manifest_sha256"]
+              checked=0
+              for f in manifest["files"]:
+                  if f["group"]=="full" or f["path"] in ("ideas/INDEX.md","features/INDEX.md"):continue
+                  data=(root/f["path"]).read_bytes()
+                  assert len(data)==f["size_bytes"] and hashlib.sha256(data).hexdigest()==f["sha256"],f["path"]
+                  checked+=1
+              assert len(list((root/"ideas/records").glob("*.json")))==1
+              assert len(list((root/"features/records").glob("*.json")))==12
+              for action in ("check","build","check"):
+                  subprocess.run(["python3","-B","tools/library.py",action],cwd=root,check=True)
+              assert not git("status","--porcelain",cwd=td).strip()
+              print("CATALOG_FREEZE_PASS "+json.dumps({"candidate":candidate,"version":manifest["version"],"profile":receipt["profile"],"immutable_manifest_files_verified":checked,"manifest_verified":True,"features":12,"criteria":total,"master_ideas":1,"index_parity":True,"prior_decision_preserved":True}))
+              git("worktree","remove",td)
+          PY
