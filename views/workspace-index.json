@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "908c6a65b469fd811065b16a410a060fe17fcb4a0f5124bf5ff5e2192bba6de2",
+  "canonical_digest": "966e224d5b95c3e0d827be67b2805e32303b16502aec33a62a400a0932e69c5d",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:35:10.008940+00:00",
+  "generated_at": "2026-12-09T08:35:13.143629+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "1544bb0b4defa8d26465b0a91e98acf73d0f5c89",
+  "source_head": "4ec6b45e918333330f6e7821dfc83fe941d86d64",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1080,7 +1080,7 @@
       "membership_history": [],
       "name": "review/arch-provenistem-reconciliation",
       "observation_path": "observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json",
-      "purpose": "Unknown",
+      "purpose": "Audit",
       "record_path": "branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json",
       "recorded_membership": "Unresolved",
       "reports": [],
