@@ -121,8 +121,16 @@ def main():
             tree=store.git("rev-parse",tip+"^{tree}").decode().strip()
             subject=store.git("show","-s","--format=%s",tip).decode().strip()
             assert core.sha(tree) and subject
+            # Permit only the exact pre-authorized source and catalog transitions.
             # The canonical branch advances itself; its last observed source is not the live head.
-            assert item["system_branch"] or remote_before["refs"][item["name"]]==tip or (ref=="refs/heads/main" and item["name"]=="main" and tip==BASE and remote_before["refs"]["main"]==sha)
+            actual=remote_before["refs"][item["name"]]
+            main_transition=ref=="refs/heads/main" and item["name"]=="main" and tip==BASE and actual==sha
+            catalog_transition=item["name"]=="Provenistem" and tip==CATALOG_BASE and actual==CATALOG
+            if catalog_transition:
+                assert store.git("rev-parse",actual+"^").decode().strip()==tip
+                assert row(item["name"])["id"]==item["id"] and row(item["name"])["tip"]==actual
+                emit("catalog_transition",status="PASS",recorded=tip,observed=actual,identity_preserved=True)
+            assert item["system_branch"] or actual==tip or main_transition or catalog_transition, (item["name"],tip,actual)
             for pointer in (item.get("context") or {}).get("data",{}).get("source_references",[]):
                 assert store.git("cat-file","-t",pointer["revision"]).decode().strip()=="commit"
                 if pointer["path"] is not None:
