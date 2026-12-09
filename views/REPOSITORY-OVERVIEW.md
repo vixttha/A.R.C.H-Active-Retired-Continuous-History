@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: 4fb3c258743d13319f88c7d88bd70f956aa6fc44
+Source head: 9d08e15cfeb0785b8c8939733e00e3723f19a8dc
 
-Generated: 2026&#45;12&#45;09T08&#58;31&#58;51&#46;052177&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;31&#58;51&#46;866465&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -27,7 +27,7 @@ Known identities: 25 | Present: 25 | Absent: 0 | Unresolved: 0
 
 Observation configuration: manual | Host schedule activation: unverified
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -40,7 +40,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 | Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |
 | --- | --- | --- | --- | --- |
 | [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) (canonical system branch) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip e3311ceb607f2758f592af7b49dc603a49c1f395 · [tip_changed](../history/events/evt_26af07821ed3429fbe54c91b7b3365b5.json) · 3 event(s) |
-| [arch&#45;validation&#47;native&#45;integrated&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip c963f7633caa55d5dad068ba03fa05c1bb36e867 · [classification](../history/events/evt_dab290037da84af48266f9319c833072.json) · 3 event(s) · prior names: arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9 |
+| [arch&#45;validation&#47;native&#45;integrated&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip c963f7633caa55d5dad068ba03fa05c1bb36e867 · [classification](../history/events/evt_dab290037da84af48266f9319c833072.json) · 3 event(s) · [Unresolved metadata operation](../operations/requests/op_2d8d9acf35d343f685d552bffc27478d.json) · prior names: arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9 |
 | [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip c6f57e665445f9324ffa031ac5faef495fd64816 · [discovered](../history/events/evt_592ad220ea9443d48785b0a77fb6d23d.json) · 1 event(s) |
 | [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 5dce57565395c5b18dc4c8fc56048f7f5091e356 · [discovered](../history/events/evt_b542318a8d7b47f685cb2e5bb4aea36e.json) · 1 event(s) |
 | [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 5d3061a4731a11e468e69d8708eb54df33f1a259 · [discovered](../history/events/evt_dac8101f08ae41b5b07e778b6d9f27e6.json) · 1 event(s) |
