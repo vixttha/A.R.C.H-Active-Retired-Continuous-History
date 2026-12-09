@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: ce0d444864c5e732a45a85f2aec3fb5feae1a3d8
+Source head: 7478c516ce6e57d3c2b1a28f63194ec1662c382c
 
-Generated: 2026&#45;12&#45;09T11&#58;02&#58;58&#46;768349&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;03&#58;06&#46;696993&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -111,10 +111,10 @@ None recorded.
   - [Branch context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json): Preserved development checkpoint v0&#46;0&#46;0&#46;1&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
   - Uncertainty: membership_not_evidenced
-- [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
+- [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
   - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
-  - [Latest decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json) · basis current&#95;work
+  - [Latest decision](../workspace/memberships/mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d.json) · basis uncertainty
   - Uncertainty: metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json): Integrated v0&#46;0&#46;1 product&#59; pending first functional release review; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)

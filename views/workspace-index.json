@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "a7129161ca335349f340f90513b8c16bc5d322d4234e751437dd5b2cc88f4baa",
+  "canonical_digest": "f8fa4c0f3256deca843d5163a45c75841f83b9451c03811c68fd21e207e85500",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T11:02:58.768349+00:00",
+  "generated_at": "2026-12-09T11:03:06.696993+00:00",
   "last_observed_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_at": "2026-12-09T11:01:23.411215+00:00",
   "last_successful_observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
@@ -161,7 +161,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "ce0d444864c5e732a45a85f2aec3fb5feae1a3d8",
+  "source_head": "7478c516ce6e57d3c2b1a28f63194ec1662c382c",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1076,48 +1076,47 @@
       "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": {
-        "actor": "github-actions:arch-v001-production-adoption",
-        "authorization": "Owner-approved exact v0.0.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
-        "basis": "current_work",
+        "actor": "github-actions:arch-v0011-production-adoption",
+        "authorization": "Owner-approved exact v0.0.1.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
+        "basis": "uncertainty",
         "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
         "decision_status": "accepted",
         "evidence": [
           {
             "kind": "owner_declaration",
-            "recorded_at": "2026-12-09T10:34:41.764019+00:00",
-            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783",
-            "revision": "bb712613d351c6c40fec7189eb7ac4b3bedcdf73",
-            "source": "github-actions:arch-v001-production-adoption"
+            "recorded_at": "2026-12-09T11:02:58.768349+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351",
+            "revision": "ce0d444864c5e732a45a85f2aec3fb5feae1a3d8",
+            "source": "github-actions:arch-v0011-production-adoption"
           }
         ],
-        "expected_head": "bb712613d351c6c40fec7189eb7ac4b3bedcdf73",
+        "expected_head": "ce0d444864c5e732a45a85f2aec3fb5feae1a3d8",
         "expected_tip": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
-        "id": "mem_c44310321ff7493b8ed6f484f559e52a",
-        "previous_membership_id": null,
-        "reason": "Owner-authorized current unreleased first functional version review",
-        "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+        "id": "mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d",
+        "previous_membership_id": "mem_c44310321ff7493b8ed6f484f559e52a",
+        "reason": "Earlier exact scopes retained; current work is the owner-approved .1.1 adoption. No release or withdrawal of prior scopes asserted.",
+        "recorded_at": "2026-12-09T11:02:58.768349+00:00",
         "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
         "schema_version": 1,
-        "scope_ids": [
-          "scope_b239dd03b09d4d88b9cc6f1c6e6dcd48"
-        ],
-        "state": "Participating",
+        "scope_ids": [],
+        "state": "Unresolved",
         "workspace_id": "ws_f10e252945c044349492228e57c3066b"
       },
-      "decision_path": "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
+      "decision_path": "workspace/memberships/mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d.json",
       "disposition": "Active",
       "effective_membership": "Unresolved",
       "freshness": "fresh",
       "historical_scopes": [],
       "integration": "Integrated",
       "membership_history": [
-        "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json"
+        "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
+        "workspace/memberships/mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d.json"
       ],
       "name": "development/v0.0.1-first-release",
       "observation_path": "observations/runs/obs_c58f9d31e1104c2381d5961cef877ca8.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_01fa11fe96df4eab9512a42267f1c417.json",
-      "recorded_membership": "Participating",
+      "recorded_membership": "Unresolved",
       "reports": [],
       "scopes": [
         {
@@ -1167,7 +1166,7 @@
           "schema_version": 1,
           "scope_status": "outstanding",
           "scope_status_decision_path": "workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json",
-          "selected": true,
+          "selected": false,
           "work_condition": "Awaiting Review"
         }
       ],
