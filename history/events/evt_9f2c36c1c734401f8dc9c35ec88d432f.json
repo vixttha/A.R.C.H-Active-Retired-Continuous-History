@@ -1,0 +1,60 @@
+{
+  "actor": "github-actions:arch-v0011-production-adoption",
+  "after": {
+    "name": "development/v0.0.1.1",
+    "presence": "present",
+    "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
+  "after_classification": {
+    "activity": "Idle",
+    "completion": "Complete",
+    "disposition": "Active",
+    "historical_role": "Snapshot",
+    "integration": "Integrated",
+    "purpose": "Feature",
+    "restrictions": "Unknown"
+  },
+  "authorization": "Owner-approved exact v0.0.1.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
+  "before": {
+    "name": "development/v0.0.1.1",
+    "presence": "present",
+    "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
+  "before_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Unknown",
+    "integration": "Unknown",
+    "purpose": "Unknown",
+    "restrictions": "Unknown"
+  },
+  "branch_id": "br_faaeb9f836ab4a5ea9ae6b5f7c71a525",
+  "corrects": null,
+  "dependency_review": null,
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:01:28.972718+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+      "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "d406b347319d9f7314b3029956c8c5b7accc9904",
+  "id": "evt_9f2c36c1c734401f8dc9c35ec88d432f",
+  "kind": "classification",
+  "lessons": null,
+  "observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
+  "occurred_at": null,
+  "preservation_plan": null,
+  "previous_lifecycle_id": null,
+  "reason": "Exact v0.0.1.1 engineering candidate integrated; publication remains separate",
+  "recorded_at": "2026-12-09T11:01:28.972718+00:00",
+  "replacement_branch_id": null,
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "retirement_id": null,
+  "schema_version": 1,
+  "tree": "60ee39ba41d09150284abd6e53afcd7a7346cb67",
+  "workspace_membership_id": null
+}
