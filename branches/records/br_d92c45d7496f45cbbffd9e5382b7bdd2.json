@@ -3,7 +3,7 @@
   "completion": "Unknown",
   "disposition": "Unknown",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
-  "historical_role": "Unknown",
+  "historical_role": "Audit Evidence",
   "id": "br_d92c45d7496f45cbbffd9e5382b7bdd2",
   "identity_state": "observed",
   "integration": "Unknown",
@@ -15,7 +15,7 @@
   "previous_names": [
     "arch-validation/native-after-v0.0.0.9"
   ],
-  "purpose": "Unknown",
+  "purpose": "Audit",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
   "restrictions": "Unknown",
   "schema_version": 1,

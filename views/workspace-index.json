@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "a37bd1d2a40038df719f1866a4d0c1ec0e123bf20661fefeefca8bbb65ae0aa3",
+  "canonical_digest": "f9442863e412c70aea90974e94c74524df3700bd45e85e67997c6cbaa6658aec",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:31:47.579199+00:00",
+  "generated_at": "2026-12-09T08:31:50.302100+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "ca55173aa878a364b60f5e4d187b9f028c29caab",
+  "source_head": "00e7e92192144d7efc2acef97435522e7609303b",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -194,7 +194,7 @@
       "membership_history": [],
       "name": "arch-validation/native-integrated-v0.0.0.9",
       "observation_path": "observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json",
-      "purpose": "Unknown",
+      "purpose": "Audit",
       "record_path": "branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json",
       "recorded_membership": "Unresolved",
       "reports": [],
