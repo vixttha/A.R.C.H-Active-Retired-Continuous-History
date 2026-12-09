@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "development/v0.0.0.5",
+    "presence": "present",
+    "tip": "64061f471d69a25c8b459f49651731e4bf36e613"
+  },
+  "after_context": {
+    "description": "Preserved development checkpoint v0.0.0.5; branch label is not a release declaration.",
+    "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": "DEVELOPMENT.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
+        "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
+      }
+    ],
+    "what_happened": "Bind lifecycle decisions to historical identity and atomic target ref verification"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for development/v0.0.0.5; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "development/v0.0.0.5",
+    "presence": "present",
+    "tip": "64061f471d69a25c8b459f49651731e4bf36e613"
+  },
+  "before_context": null,
+  "branch_id": "br_83bd4ffb2acd4279b0562f48c94f7b2f",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:33:30.570463+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
+      "revision": "64061f471d69a25c8b459f49651731e4bf36e613",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "a5a1e546f0738113d9ba0dfc5f11351fbfa23de0",
+  "id": "evt_8021a7f41e0c4561af49d11fe210f567",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:33:30.570463+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "ff46670c8110ce78f812482a5ade9456a2466edc1bcaeab468b4be0fb58db65c",
+  "canonical_digest": "223167c0a0f1c3654b9ba0519e821c48d2e2372f0d8eb085666e72570a7382b5",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:33:30.570463+00:00",
+  "generated_at": "2026-12-09T08:33:34.584782+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "a5a1e546f0738113d9ba0dfc5f11351fbfa23de0",
+  "source_head": "ee73c3045507fdae597461d3db44e3cd439fe6d0",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -605,10 +605,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.5; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
+              "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
+            }
+          ],
+          "what_happened": "Bind lifecycle decisions to historical identity and atomic target ref verification"
+        },
+        "event_id": "evt_8021a7f41e0c4561af49d11fe210f567",
+        "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
+      },
       "branch_id": "br_83bd4ffb2acd4279b0562f48c94f7b2f",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

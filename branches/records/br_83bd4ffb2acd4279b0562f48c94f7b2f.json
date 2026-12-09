@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved development checkpoint v0.0.0.5; branch label is not a release declaration.",
+      "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": "DEVELOPMENT.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
+          "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
+        }
+      ],
+      "what_happened": "Bind lifecycle decisions to historical identity and atomic target ref verification"
+    },
+    "event_id": "evt_8021a7f41e0c4561af49d11fe210f567",
+    "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Snapshot",
