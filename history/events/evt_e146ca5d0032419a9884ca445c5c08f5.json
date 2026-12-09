@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "Provenistem",
+    "presence": "present",
+    "tip": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+  },
+  "after_context": {
+    "description": "Permanent product knowledge catalog; v0.0.2.31 with one master idea and twelve features.",
+    "next_context": "Preserve all 102 criteria; reconcile actual evidence after engineering changes.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": "provenistem/README.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/4819f0938587245bd9d5f2ee8c45bf574885a131",
+        "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+      }
+    ],
+    "what_happened": "Upgrade permanent Provenistem installation to v0.0.2.31"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for Provenistem; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "Provenistem",
+    "presence": "present",
+    "tip": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+  },
+  "before_context": null,
+  "branch_id": "br_5b2eb0e2719f4447bd2ca7456047f094",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:31:42.215131+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/4819f0938587245bd9d5f2ee8c45bf574885a131",
+      "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "c59629cc7a713a989c1db022bacd2ef31aaa3599",
+  "id": "evt_e146ca5d0032419a9884ca445c5c08f5",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:31:42.215131+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

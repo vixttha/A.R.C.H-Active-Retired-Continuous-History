@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "0077f87306109057282b86a6561ea4f58bf9a5821fba5c7dbeb8a38d0b978300",
+  "canonical_digest": "2351e40e2436f4277ad3f41a6426a1b07e7f62bfe9abc04c77c25da5d4fd8efd",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:31:42.215131+00:00",
+  "generated_at": "2026-12-09T08:31:46.045948+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "c59629cc7a713a989c1db022bacd2ef31aaa3599",
+  "source_head": "990d52e81aee830d98e9d0ac8e0a55045e3501ac",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -701,10 +701,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Permanent product knowledge catalog; v0.0.2.31 with one master idea and twelve features.",
+          "next_context": "Preserve all 102 criteria; reconcile actual evidence after engineering changes.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "provenistem/README.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/4819f0938587245bd9d5f2ee8c45bf574885a131",
+              "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+            }
+          ],
+          "what_happened": "Upgrade permanent Provenistem installation to v0.0.2.31"
+        },
+        "event_id": "evt_e146ca5d0032419a9884ca445c5c08f5",
+        "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+      },
       "branch_id": "br_5b2eb0e2719f4447bd2ca7456047f094",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

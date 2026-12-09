@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Permanent product knowledge catalog; v0.0.2.31 with one master idea and twelve features.",
+      "next_context": "Preserve all 102 criteria; reconcile actual evidence after engineering changes.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": "provenistem/README.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/4819f0938587245bd9d5f2ee8c45bf574885a131",
+          "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+        }
+      ],
+      "what_happened": "Upgrade permanent Provenistem installation to v0.0.2.31"
+    },
+    "event_id": "evt_e146ca5d0032419a9884ca445c5c08f5",
+    "revision": "4819f0938587245bd9d5f2ee8c45bf574885a131"
+  },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Unknown",
