@@ -204,7 +204,12 @@ class WorkspaceTests(unittest.TestCase):
         self.assertFalse(debt["selected"])
         self.assertTrue(debt["outstanding"])
         self.assertEqual(debt["scope_status_decision_path"],"workspace/memberships/"+prior+".json")
-        self.assertIn(debt["path"],core.render_workspace(core.workspace_view(updated,A,T3)))
+        rendered=core.render_workspace(core.workspace_view(updated,A,T3))
+        self.assertIn(debt["path"],rendered)
+        self.assertIn("## Resume work",rendered)
+        self.assertIn("Earlier or unresolved scope recorded blocker (reconcile)",rendered)
+        self.assertIn("Current scope recorded blocker",rendered)
+        self.assertIn("Unknown membership does not mean active work",rendered)
         self.assertEqual(core.route_workspace(updated,A,T3,query="serializer debt")["branches"][0]["branch_id"],self.bid)
         prior = core.latest_memberships(updated)[self.bid]["id"]
         uncertain = self.decide(updated,membership="Unresolved",scopes=[debt["id"]],expected_previous=prior,recorded_at=T4)

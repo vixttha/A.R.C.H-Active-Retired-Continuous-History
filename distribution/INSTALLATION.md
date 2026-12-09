@@ -1,15 +1,27 @@
-# Installation, upgrade and recovery — v0.0.1 candidate
+# Installation, upgrade and recovery — v0.0.1.1 candidate
 
 This is an agent-driven pre-release procedure, not a public release or live adoption receipt. Only use with explicit target authorization and verified reuse rights. PolyForm Strict does not grant general redistribution or modification rights. No paid hosting or local computer is required; development execution uses public GitHub-hosted runners.
 
 ## Discovery and source
 Resolve the repository's stable provider ID and authorized visible branch inventory. Discover exactly A.R.C.H using the predictable Git ref convention, not main's README. Partial access cannot establish absence. If present, check manifest identity and package independently; never replace a collision. Pin an approved source commit and its blob identities. Map LICENSE to LICENSE and only distribution/README.md, AGENTS.md, tools/README.md, tools/arch_core.py, tools/arch_storage.py and the nine schemas/v1 documents to their relative consumer paths. Do not import development records, workflows or source history.
 
+## Choose the smallest operation
+
+| Observed state | Appropriate path |
+| --- | --- |
+| Verified installed package and current views | Read only; no upgrade or refresh merely to enter |
+| Complete visible inventory, exact canonical ref absent | Isolated installation, with explicit rights and authorization |
+| Verified exact supported older package | Isolated upgrade; preserve records and policy |
+| Verified package and canonical records, damaged derived views | View recovery only, not observation |
+| Partial visibility, conflict, unknown source or pending operation | Stop affected writes; inspect evidence and reconcile |
+
+Pin actual installed manifest source and all package blobs; never infer version from a branch name. The integrated v0.0.1 predecessor is supported by its exact fifteen blob identities. It preserves canonical schema 1 and manual mode. New view wording is generated during upgrade; previous output remains in ancestry. Do not run new helpers against old installed package bytes as if they were current. No public distribution permission or external installation follows.
+
 ## Isolated installation
 Use install_consumer in tools/arch_storage.py against a trusted isolated bare SHA-1 Git store. Supply the exact verified complete inventory, default head, source package and blob map, actor, authorization, reuse-rights reference and trusted exact-request verifier. The helper stages the fresh tree, verifies existing refs in one Git transaction, creates only A.R.C.H at a child of the host default head and verifies readback. Bootstrap is not a completed observation. Run an independently authorized refresh_observation against the verified canonical ref and a new complete inventory. Use verify_consumer against the actual canonical head and a fresh complete ref inventory. This checks installed bytes, identity, canonical records and both saved views against the actual parent revision. Observation freshness remains separate from package/view integrity; do not infer participation.
 
 ## Upgrade
-The exact v0.0.0.6 source commit 53de42e9cd500641b024a597828ed4a26a4b6f02 and exact v0.0.0.8 pilot source f9ba0bb52885a204b0271962914a80604d39b8d9 and initial v0.0.0.9 source 9f16a06ec4b844f97b8b95fde442df78db03c632 and self-installation source 0af1359131119b16bd2ddfc1a486fdf48efb2f41, .10 closure 5d3061a4731a11e468e69d8708eb54df33f1a259 and integrated .11 e2e3e49a8d69d4194dbab64f1649d8aebdc3145e and installed .12 cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d are supported as predecessors. Read its exact package from that revision. upgrade_consumer checks installed bytes against the pinned predecessor blobs, same repository identity and compatible schemas. It changes only installed package, source revision in the two identity records and derived views; all other canonical record bytes and prior commits survive. No arbitrary older package migration is implied. Recheck the exact canonical head and host inventory. Never reinstall over an existing canonical ref.
+The exact v0.0.0.6 source commit 53de42e9cd500641b024a597828ed4a26a4b6f02 and exact v0.0.0.8 pilot source f9ba0bb52885a204b0271962914a80604d39b8d9 and initial v0.0.0.9 source 9f16a06ec4b844f97b8b95fde442df78db03c632 and self-installation source 0af1359131119b16bd2ddfc1a486fdf48efb2f41, .10 closure 5d3061a4731a11e468e69d8708eb54df33f1a259 and integrated .11 e2e3e49a8d69d4194dbab64f1649d8aebdc3145e installed .12 cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d and integrated v0.0.1 b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa are supported as predecessors. Read its exact package from that revision. upgrade_consumer checks installed bytes against the pinned predecessor blobs, same repository identity and compatible schemas. It changes only installed package, source revision in the two identity records and derived views; all other canonical record bytes and prior commits survive. No arbitrary older package migration is implied. Recheck the exact canonical head and host inventory. Never reinstall over an existing canonical ref.
 
 ## Recovery
 recover_views regenerates missing or damaged derived views only after canonical validation and exact current package verification. It does not refresh observations or change canonical data. Malformed canonical records block publication; preserve evidence and reconcile with owner authorization. Previous commits remain inspectable; no force update, ref deletion or destructive rollback. If publication is uncertain, read back actual refs and stop for reconciliation rather than retrying.
@@ -42,7 +54,7 @@ The exact .10 closure package `5d3061a4731a11e468e69d8708eb54df33f1a259` is an a
 
 ### .12 workspace projection upgrade
 
-Workspace derived index format 2 adds outstanding and historical scope navigation; canonical schema version 1 and all record paths remain unchanged. An earlier-format Workspace view is outdated/unverified under the new renderer, not proof of canonical corruption. Verify old installed bytes with the old source where needed; upgrade regenerates both views from validated canonical records, preserving prior generated views in ancestry. A current-package independent view recovery can regenerate outdated views but cannot advance a pending metadata operation. Historical operation receipt verification uses actual historical commit/tree/record deltas, not the new renderer. Coordinate any existing observation shim source/blob repin separately; the genuine .11 AC12 schedule-event witness remains required at v0.0.1 integration. No live upgrade or schedule activation follows from this candidate.
+Workspace derived index format 2 adds outstanding and historical scope navigation; canonical schema version 1 and all record paths remain unchanged. An earlier-format Workspace view is outdated/unverified under the new renderer, not proof of canonical corruption. Verify old installed bytes with the old source where needed; upgrade regenerates both views from validated canonical records, preserving prior generated views in ancestry. A current-package independent view recovery can regenerate outdated views but cannot advance a pending metadata operation. Historical operation receipt verification uses actual historical commit/tree/record deltas, not the new renderer. Coordinate any existing observation shim source/blob repin separately; the former .11 AC12 schedule-event witness was historically deferred and has since been owner-superseded by Option C. No live upgrade or schedule activation follows from this candidate.
 
 ### First functional release transition — current owner-approved boundary
 

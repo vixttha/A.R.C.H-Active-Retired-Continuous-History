@@ -27,7 +27,7 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.0.9'
         run: python3 tools/verify_live_pilot.py
       - name: Actual authenticated workflow role delegation in isolated store
-        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development/v0.0.1-first-release'
+        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/development/v0.0.1.1'
         env:
           ARCH_TOKEN: ${{ github.token }}
         run: python3 tools/validate_workflow_authority.py
@@ -37,4 +37,10 @@ jobs:
 
       - name: Verify first release against actual installed .12 package and frozen catalog
         if: github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/main'
-        run: python3 -B tools/verify_first_release.py
+        run: |
+          if [ "$(cat VERSION)" = v0.0.1 ]; then python3 -B tools/verify_first_release.py; else echo 'First-release historical check NOT RUN for this version'; fi
+
+      - name: Verify practical adoption using actual permanent installation
+        if: github.ref == 'refs/heads/development/v0.0.1.1' || github.ref == 'refs/heads/main'
+        run: |
+          if [ "$(cat VERSION)" = v0.0.1.1 ]; then python3 -B tools/verify_practical_adoption.py; else echo 'Practical adoption check NOT RUN for this version'; fi

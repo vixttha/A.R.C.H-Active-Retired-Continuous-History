@@ -50,7 +50,12 @@ class ContextTests(unittest.TestCase):
         dep=core.dependency_analysis(updated,A,T2,self.bid)
         self.assertTrue(any("upstream" in x["fact"] for x in dep["checks"]["branch_relationships"]["findings"]))
         self.assertFalse(dep["retirement_clearance"])
-        self.assertIn("Parser",core.render_repository_library(core.repository_library(updated,A,T2)))
+        rendered=core.render_repository_library(core.repository_library(updated,A,T2))
+        self.assertIn("Parser",rendered)
+        self.assertIn("recorded_current_revision",rendered)
+        moved=core.prepare_observation(updated,snap({"main":A,"work":C,"other":C,"A.R.C.H":A}),42,A,T3)
+        self.assertIn("recorded_prior_revision",core.render_repository_library(core.repository_library(moved,A,T3)))
+        self.assertIn("Prior-revision continuation (reconcile before use)",core.render_workspace(core.workspace_view(moved,A,T3)))
 
     def test_context_revision_and_supersession_preserve_history(self):
         first=self.decide(occurred_at=T0)

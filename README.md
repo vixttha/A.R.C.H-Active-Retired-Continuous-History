@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1 first-functional-release candidate (unreleased).** Both original pillars, twelve features and 102 frozen acceptance criteria are implemented with ordinary scoped evidence. A.R.C.H is a repository branch intelligence and development continuity product, not a scheduler. Its observation capability is available on demand or through an independently authorized external caller; no recurring workflow is part of this candidate. The former hourly self-observation integration was retired by the owner. See [acceptance evidence](ACCEPTANCE.md). General-purpose live installation and supported distribution remain gated; no product release is claimed.
+**Project status: v0.0.1.1 Practical Adoption Baseline candidate (unreleased).** v0.0.1 is integrated and self-adopted; this candidate improves ordinary entry, context navigation, scope clarity and exact predecessor upgrades. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. General-purpose live installation and supported distribution remain gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
 
 ## Two pillars, one source of branch knowledge
 
@@ -44,6 +44,8 @@ The [candidate installation and upgrade procedure](distribution/INSTALLATION.md)
 
 ## Start here
 
+For this repository's installed instance, open the [canonical manifest](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/A.R.C.H/manifest.json), [Branch Library](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/A.R.C.H/views/REPOSITORY-OVERVIEW.md) or [Workspace](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/A.R.C.H/views/WORKSPACE.md). These links navigate to the live ref; pin its exact head before using evidence. To resume, compare the relevant observed tip against GitHub, then read the linked current scope and branch context. Earlier scope records are not automatically current instructions. See [installation entry](distribution/AGENTS.md) and [installation guide](distribution/INSTALLATION.md). No automatic refresh or write is required for reading.
+
 | Reader task | Reference |
 | --- | --- |
 | Understand the system design | [Product Architecture — Revision 1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/ARCHITECTURE-R1.md) |
@@ -75,14 +77,15 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
-| Product implementation | v0.0.1 first-functional-release candidate; historical and corrective evidence in ACCEPTANCE.md |
+| Product implementation | v0.0.1 integrated and installed; v0.0.1.1 candidate in development |
 | Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; [criterion matrix](ACCEPTANCE.md) |
 | .12 corrective acceptance | Historical: 102 criteria reconciled and 20 scoped checks supported. Former scheduled witness is owner-superseded, not passed. |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
-| v0.0.1 current acceptance | See the latest [acceptance disposition](ACCEPTANCE.md#current-v001-acceptance-boundary--owner-approved-option-c); external invocation and ordinary isolated upgrade replace the obsolete cron gate. Live upgrade and publication are separate. |
+| v0.0.1 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48281712927) and [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783) PASS; publication separate. |
+| v0.0.1.1 acceptance | [Current plan and evidence](DEVELOPMENT.md#v0011--practical-adoption-baseline) |
 | Product release | Not published |
 
-The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote or merge v0.0.1 without explicit owner approval and a separately verified release baseline.
+The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote or merge a new candidate without exact owner approval; publication remains separate.
 
 ## License and reuse
 
