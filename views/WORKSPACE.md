@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 6b7735743c1965d6ae0b29738e60b94e9191e40a
+Source head: b8949f9461245695ea099ae3d60e3785855d1ff5
 
-Generated: 2026&#45;12&#45;09T08&#58;32&#58;07&#46;179633&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;32&#58;09&#46;845949&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -38,7 +38,7 @@ None recorded.
 - [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip c6f57e665445f9324ffa031ac5faef495fd64816
   - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 5dce57565395c5b18dc4c8fc56048f7f5091e356
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 5dce57565395c5b18dc4c8fc56048f7f5091e356
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 5d3061a4731a11e468e69d8708eb54df33f1a259
   - Uncertainty: membership_not_evidenced
