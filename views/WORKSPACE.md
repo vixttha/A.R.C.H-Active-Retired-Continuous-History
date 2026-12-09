@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 1305a4f9cd0f8495b3868686cb1064d421cc9e29
+Source head: 1aaa2b14f6feb98a23f793f16b8d77479a8b5c73
 
-Generated: 2026&#45;12&#45;09T12&#58;07&#58;51&#46;044855&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;07&#58;53&#46;916091&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T12&#58;06&#58;30&#46;892577&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -100,7 +100,7 @@ None recorded.
 - [development&#47;v0&#46;0&#46;0&#46;5](../branches/records/br_83bd4ffb2acd4279b0562f48c94f7b2f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 64061f471d69a25c8b459f49651731e4bf36e613
   - [Branch context](../history/events/evt_ca08324a6cbe43d187c8f67d1d9a96c4.json): Source version v0&#46;0&#46;0&#46;5 &#8212; Lifecycle Management &#38; Historical Intelligence&#59; pinned checkpoint commit&#58; Bind lifecycle decisions to historical identity and atomic target ref verification (recorded_current_revision)
   - Recorded continuation at current revision: Use the pinned VERSION&#44; commit and previous checkpoint relationship to locate relevant implementation&#46;
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;6](../branches/records/br_1a821f37cfed47ce8fc757e5b31b933e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 53de42e9cd500641b024a597828ed4a26a4b6f02
   - [Branch context](../history/events/evt_aa9b86d6ec0d415c9e350cfb6d96b23b.json): Preserved development checkpoint v0&#46;0&#46;0&#46;6&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
