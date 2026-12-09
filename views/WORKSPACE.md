@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: c4f4a7aeb767e5e1d144a5c94cc772cb7d80c35f
+Source head: ee28fe51282e1fc71d880390d5a5cf17ca8851cd
 
-Generated: 2026&#45;12&#45;09T12&#58;06&#58;36&#46;388170&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;06&#58;46&#46;600855&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -118,8 +118,8 @@ None recorded.
   - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;1](../branches/records/br_5c9c0173c3894bd6aa8c7be3a55d8c04.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip d6c2aa830ff46ab937b9555468aaaa2426950132
-  - [Branch context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json): Preserved development checkpoint v0&#46;0&#46;0&#46;1&#59; branch label is not a release declaration&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
+  - [Branch context](../history/events/evt_6f1559c8e3964958a5957ae15a4c0955.json): Source version v0&#46;0&#46;0&#46;1 &#8212; A&#46;R&#46;C&#46;H development checkpoint&#59; pinned checkpoint commit&#58; Reject complete observations missing the pinned canonical branch head&#46; Branch name is development&#47;v0&#46;0&#46;1&#59; VERSION is v0&#46;0&#46;0&#46;1&#44; not the first functional release&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Use the pinned VERSION&#44; commit and previous checkpoint relationship to locate relevant implementation&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
   - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)

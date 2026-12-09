@@ -3,21 +3,26 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Preserved development checkpoint v0.0.0.1; branch label is not a release declaration.",
-      "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+      "description": "Source version v0.0.0.1 \u2014 A.R.C.H development checkpoint; pinned checkpoint commit: Reject complete observations missing the pinned canonical branch head. Branch name is development/v0.0.1; VERSION is v0.0.0.1, not the first functional release.",
+      "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": null,
+      "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
       "source_references": [
+        {
+          "path": "VERSION",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/d6c2aa830ff46ab937b9555468aaaa2426950132",
+          "revision": "d6c2aa830ff46ab937b9555468aaaa2426950132"
+        },
         {
           "path": "DEVELOPMENT.md",
           "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/d6c2aa830ff46ab937b9555468aaaa2426950132",
           "revision": "d6c2aa830ff46ab937b9555468aaaa2426950132"
         }
       ],
-      "what_happened": "Reject complete observations missing the pinned canonical branch head"
+      "what_happened": "Documented objective: A.R.C.H development checkpoint. Pinned Git commit subject: Reject complete observations missing the pinned canonical branch head. This is a recorded source checkpoint, not release evidence."
     },
-    "event_id": "evt_40e88290069e4b509f0d0b7e1d287de8",
+    "event_id": "evt_6f1559c8e3964958a5957ae15a4c0955",
     "revision": "d6c2aa830ff46ab937b9555468aaaa2426950132"
   },
   "disposition": "Unknown",

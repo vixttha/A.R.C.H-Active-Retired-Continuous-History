@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "8d2be12aba2af059d14a63dbb59d47e0d225d1b1672072b6c83d14fc768a680d",
+  "canonical_digest": "1957c5a9bb3bedd531b684522454283ab454e8ca3ecfe2c4349d289a4e86f296",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:06:36.388170+00:00",
+  "generated_at": "2026-12-09T12:06:46.600855+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "c4f4a7aeb767e5e1d144a5c94cc772cb7d80c35f",
+  "source_head": "ee28fe51282e1fc71d880390d5a5cf17ca8851cd",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1192,21 +1192,26 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Preserved development checkpoint v0.0.0.1; branch label is not a release declaration.",
-          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "description": "Source version v0.0.0.1 \u2014 A.R.C.H development checkpoint; pinned checkpoint commit: Reject complete observations missing the pinned canonical branch head. Branch name is development/v0.0.1; VERSION is v0.0.0.1, not the first functional release.",
+          "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": null,
+          "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
           "source_references": [
+            {
+              "path": "VERSION",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/d6c2aa830ff46ab937b9555468aaaa2426950132",
+              "revision": "d6c2aa830ff46ab937b9555468aaaa2426950132"
+            },
             {
               "path": "DEVELOPMENT.md",
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/d6c2aa830ff46ab937b9555468aaaa2426950132",
               "revision": "d6c2aa830ff46ab937b9555468aaaa2426950132"
             }
           ],
-          "what_happened": "Reject complete observations missing the pinned canonical branch head"
+          "what_happened": "Documented objective: A.R.C.H development checkpoint. Pinned Git commit subject: Reject complete observations missing the pinned canonical branch head. This is a recorded source checkpoint, not release evidence."
         },
-        "event_id": "evt_40e88290069e4b509f0d0b7e1d287de8",
+        "event_id": "evt_6f1559c8e3964958a5957ae15a4c0955",
         "revision": "d6c2aa830ff46ab937b9555468aaaa2426950132"
       },
       "branch_id": "br_5c9c0173c3894bd6aa8c7be3a55d8c04",
