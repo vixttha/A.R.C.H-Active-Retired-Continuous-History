@@ -97,6 +97,13 @@
       "source_sha": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
       "source_path": "DEVELOPMENT.md",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/e2e3e49a8d69d4194dbab64f1649d8aebdc3145e/DEVELOPMENT.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Phase II-IV self-dogfood witness, run 48261566310 job 148156464293 (PASS): Actual owner-triggered workflow used scoped delegated authority for accepted context, lifecycle and Workspace decisions; 49 metadata receipts verified against fresh remote clone. No new live Reporter submission claimed. Scoped adoption evidence, not release acceptance.",
+      "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
+      "source_path": "views/WORKSPACE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
     }
   ],
   "release_membership": "NOT_ASSERTED"

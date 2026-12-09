@@ -63,6 +63,13 @@
       "source_sha": "64061f471d69a25c8b459f49651731e4bf36e613",
       "source_path": "DEVELOPMENT.md",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/64061f471d69a25c8b459f49651731e4bf36e613/DEVELOPMENT.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Phase II-IV self-dogfood witness, run 48261566310 job 148156464293 (PASS): 24 non-system branch classifications published with evidence; independent lifecycle dimensions remain Unknown when unsupported. No retirement or release inferred. Scoped adoption evidence, not release acceptance.",
+      "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
+      "source_path": "views/REPOSITORY-OVERVIEW.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
     }
   ],
   "release_membership": "NOT_ASSERTED"

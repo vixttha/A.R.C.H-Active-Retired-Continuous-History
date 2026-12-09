@@ -105,6 +105,13 @@
       "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
       "source_path": "DEVELOPMENT.md",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/DEVELOPMENT.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Phase II-IV self-dogfood witness, run 48261566310 job 148156464293 (PASS): Live self-adoption preserved all 24 pre-existing immutable history/observation/operation paths; new context and lifecycle history appended; no ref deletion. Scoped adoption evidence, not release acceptance.",
+      "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
+      "source_path": "views/REPOSITORY-OVERVIEW.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
     }
   ],
   "release_membership": "NOT_ASSERTED"

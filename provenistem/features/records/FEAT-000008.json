@@ -68,6 +68,13 @@
       "source_sha": "de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f",
       "source_path": "DEVELOPMENT.md",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f/DEVELOPMENT.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Phase II-IV self-dogfood witness, run 48261566310 job 148156464293 (PASS): Existing verified native rename history retained; historical development/v0.0.1 name resolved via actual VERSION v0.0.0.1, not release inference. No new rename performed. Scoped adoption evidence, not release acceptance.",
+      "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
+      "source_path": "views/REPOSITORY-OVERVIEW.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
     }
   ],
   "release_membership": "NOT_ASSERTED"

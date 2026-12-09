@@ -161,6 +161,13 @@
       "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
       "commit": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
       "path": "ACCEPTANCE.md"
+    },
+    {
+      "relation": "supports",
+      "claim": "Owner-authorized self-dogfooding Phases II-IV: actual same-repository .12 upgrade, 25 visible branch identities, 24 non-system classifications/context decisions, one supported current unreleased scope and 49 verified metadata receipts. Both pillars exercised together. Run 48261566310 passed; no release, live canonical migration or genuine schedule witness asserted.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
+      "path": "views/WORKSPACE.md"
     }
   ],
   "decision": {

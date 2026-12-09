@@ -92,6 +92,13 @@
       "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
       "source_path": "DEVELOPMENT.md",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/DEVELOPMENT.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Phase II-IV self-dogfood witness, run 48261566310 job 148156464293 (PASS): First actual accepted current unreleased self-dogfood scope; one participating branch, 24 unresolved, exact revision, blocker, dependency and next context. No additional membership or release inferred. Scoped adoption evidence, not release acceptance.",
+      "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
+      "source_path": "views/WORKSPACE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
     }
   ],
   "release_membership": "NOT_ASSERTED"
