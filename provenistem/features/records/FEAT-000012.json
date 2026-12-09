@@ -106,6 +106,13 @@
       "source_sha": "905c3e593a3fa572beaf45103c1a0040a6320bef",
       "source_path": "config/policy.json",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634"
+    },
+    {
+      "kind": "test",
+      "claim": "v0.0.1.1 practical adoption candidate e6f768ba3d2b7ed58a2cb1df10440532e92ab821; public run 48285040940 job 148237327774 PASS (161 ordinary tests). Actual installed Workspace entry recovered one participating and 27 unresolved memberships; new lane remained unresolved until explicit isolated context/membership decisions, then routable. Three prior scopes preserved; two new isolated receipts verified. No inferred membership, release or closure. Scoped ordinary evidence only; no release membership or live candidate upgrade asserted.",
+      "source_sha": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
+      "source_path": "tools/verify_practical_adoption.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48285040940"
     }
   ],
   "release_membership": "NOT_ASSERTED"

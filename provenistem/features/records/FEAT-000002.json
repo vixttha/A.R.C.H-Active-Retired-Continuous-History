@@ -111,6 +111,13 @@
       "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
       "source_path": "manifest.json",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
+    },
+    {
+      "kind": "test",
+      "claim": "v0.0.1.1 practical adoption candidate e6f768ba3d2b7ed58a2cb1df10440532e92ab821; public run 48285040940 job 148237327774 PASS (161 ordinary tests). Exact installed .1 predecessor upgrade in disconnected real-repository clone: 15 package blobs, nine original schemas, 274 canonical records preserved, 65 historical metadata receipts verified, manual policy preserved. Live candidate upgrade not run. Scoped ordinary evidence only; no release membership or live candidate upgrade asserted.",
+      "source_sha": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
+      "source_path": "tools/verify_practical_adoption.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48285040940"
     }
   ],
   "release_membership": "NOT_ASSERTED"

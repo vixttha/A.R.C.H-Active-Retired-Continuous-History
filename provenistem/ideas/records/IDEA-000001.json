@@ -175,6 +175,13 @@
       "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
       "commit": "905c3e593a3fa572beaf45103c1a0040a6320bef",
       "path": "config/policy.json"
+    },
+    {
+      "relation": "supports",
+      "claim": "Owner-approved v0.0.1.1 Practical Adoption Baseline: actual v0.0.1 self-installation used as entry context; ordinary candidate run 48285040940 job 148237327774 PASS (161 tests, 29 visible refs in isolated rehearsal, 274 canonical records preserved, 65 historical receipts and two new isolated continuity receipts, 12 features/102 criteria unchanged). Navigation, revision-bound context, earlier-scope clarity and exact .1 predecessor upgrade improved. No live candidate upgrade, release or advanced qualification asserted.",
+      "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
+      "commit": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
+      "path": "DEVELOPMENT.md"
     }
   ],
   "decision": {

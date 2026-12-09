@@ -111,6 +111,13 @@
       "source_sha": "905c3e593a3fa572beaf45103c1a0040a6320bef",
       "source_path": "config/policy.json",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634"
+    },
+    {
+      "kind": "test",
+      "claim": "v0.0.1.1 practical adoption candidate e6f768ba3d2b7ed58a2cb1df10440532e92ab821; public run 48285040940 job 148237327774 PASS (161 ordinary tests). On-demand complete observation in isolated actual-repository clone, denied invocation and configured manual mode no-write; independently verified owner-triggered Operator role in separate isolated fixture. No recurring schedule. Scoped ordinary evidence only; no release membership or live candidate upgrade asserted.",
+      "source_sha": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
+      "source_path": "tools/verify_practical_adoption.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48285040940"
     }
   ],
   "release_membership": "NOT_ASSERTED"

@@ -103,6 +103,13 @@
       "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
       "source_path": "views/branch-index.json",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
+    },
+    {
+      "kind": "test",
+      "claim": "v0.0.1.1 practical adoption candidate e6f768ba3d2b7ed58a2cb1df10440532e92ab821; public run 48285040940 job 148237327774 PASS (161 ordinary tests). Actual installed .1 entry and complete isolated observation of 29 refs; new branch detected against 28 saved identities. Unresolved membership not inferred. Scoped ordinary evidence only; no release membership or live candidate upgrade asserted.",
+      "source_sha": "e6f768ba3d2b7ed58a2cb1df10440532e92ab821",
+      "source_path": "tools/verify_practical_adoption.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48285040940"
     }
   ],
   "release_membership": "NOT_ASSERTED"
