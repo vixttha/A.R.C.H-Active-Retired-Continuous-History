@@ -1,0 +1,29 @@
+{
+  "actor": "github-actions:arch-phase-v",
+  "authorization": "Owner-authorized Phase V exact catalog reconciliation and canonical continuation",
+  "basis": "current_work",
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "decision_status": "accepted",
+  "evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859",
+      "revision": "0c4606792f06c94f7c940e545426098076e4bebb",
+      "source": "github-actions:arch-phase-v"
+    }
+  ],
+  "expected_head": "0c4606792f06c94f7c940e545426098076e4bebb",
+  "expected_tip": "ca842681edeeac0f24690058f47bf996ad55f4af",
+  "id": "mem_720f89ff04c74992af8db8463fe4098f",
+  "previous_membership_id": "mem_3fcfd8bc0db94c9a938c0d46fca0fe4e",
+  "reason": "Rebind actual current unreleased Phase V assignment; preserve prior outstanding scope",
+  "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "scope_ids": [
+    "scope_ff693ee4ce554c0a8f51ada02708d2f7"
+  ],
+  "state": "Participating",
+  "workspace_id": "ws_f10e252945c044349492228e57c3066b"
+}

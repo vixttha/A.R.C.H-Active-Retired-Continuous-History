@@ -1,0 +1,56 @@
+{
+  "base": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+  "blockers": [
+    "Genuine scheduled observation .11 AC12 NOT RUN; requires separate default-branch workflow activation.",
+    "Live canonical migration and generalized provider-side coverage remain unverified."
+  ],
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "context_evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ca842681edeeac0f24690058f47bf996ad55f4af",
+      "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; Phase V owner-authorized current work",
+      "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+      "source": "github-actions:arch-phase-v"
+    }
+  ],
+  "description": "Continuous self-dogfooding and product intelligence (current unreleased work)",
+  "head": "ca842681edeeac0f24690058f47bf996ad55f4af",
+  "id": "scope_ff693ee4ce554c0a8f51ada02708d2f7",
+  "integration": "Unintegrated",
+  "next_context": "Continue practical agent use and reconcile new evidence; do not promote to release or create new features without demonstrated need.",
+  "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+  "relationships": [
+    {
+      "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+      "evidence": {
+        "kind": "host_evidence",
+        "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+        "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+        "source": "GitHub pinned repository evidence"
+      },
+      "kind": "depends_on"
+    }
+  ],
+  "release_condition": "Unreleased",
+  "release_evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T08:54:49.494066+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48265205859; Phase V owner-authorized current work",
+      "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
+      "source": "github-actions:arch-phase-v"
+    }
+  ],
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "work_condition": "In Progress"
+}
