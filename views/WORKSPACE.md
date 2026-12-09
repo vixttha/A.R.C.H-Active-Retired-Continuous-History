@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 42f12161bb1cb4855610273bfa644c5be883c080
+Source head: f88de580b342fceef33585a1d8503fb28e30ae12
 
-Generated: 2026&#45;12&#45;09T08&#58;54&#58;34&#46;926648&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;54&#58;37&#46;294826&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T08&#58;53&#58;49&#46;975468&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 1
+Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -102,7 +102,7 @@ None recorded.
   - [Branch context](../history/events/evt_02dbe34464c14053a137000a6670ad7b.json): Preserved Provenistem &#46;32 adoption review evidence&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;032&#45;release&#45;adoption](../branches/records/br_961d943e197f4240b5bc243ba9801f6e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 49d1c0df0fd210eb8efe04ca2a716e7594af6d0d
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;catalog&#45;reconciliation&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 79e5347bf0210d5c62616589ed316c5220a1d497
   - [Branch context](../history/events/evt_49a599058b8a42fca29599b6449e4037.json): Preserved review and validation evidence&#58; Validate exact catalog reconciliation with native Provenistem on public runner &#40;review&#45;only workflow&#41; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
