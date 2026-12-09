@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "FEAT-000006",
   "title": "Repository Branch Observation & Reconciliation",
-  "summary": "Observe repository branch references and reconcile verified provider facts with the A.R.C.H inventory, identifying changes, missing information and possible drift without making lifecycle decisions. Both pillars — shared observation and freshness.",
+  "summary": "Observe repository branch references and reconcile verified provider facts with the A.R.C.H inventory, identifying changes, missing information and possible drift without making lifecycle decisions. Both pillars — shared observation and freshness. Supports authorized on-demand observation or independently configured external invocation; A.R.C.H does not own a recurring timer, scheduler, task orchestration or periodic snapshot service. External triggering is optional and grants no write authority.",
   "kind": "capability",
   "lifecycle_status": "implemented",
   "implementation_status": "implemented",
@@ -104,6 +104,13 @@
       "source_sha": "8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a",
       "source_path": "views/branch-index.json",
       "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310"
+    },
+    {
+      "kind": "test",
+      "claim": "Owner-approved Option C supersedes the previous .11 AC12 scheduled-event integration obligation (historical NOT RUN, not PASS). Actual run 48279212634 verified restoration of manual mode, no-write configured invocation in manual mode, workflow disabled_manually, 215 prior history files and 27 unrelated refs preserved. FEAT-000006 criterion 7 retains externally configured invocation and manual fallback, coverage, freshness and provenance; the replacement acceptance route is externally triggered ordinary observation, not autonomous scheduling. Full revised candidate verification remains separate; no release assertion.",
+      "source_sha": "905c3e593a3fa572beaf45103c1a0040a6320bef",
+      "source_path": "config/policy.json",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634"
     }
   ],
   "release_membership": "NOT_ASSERTED"
