@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: f62c7300cc25308795a72030b0a187948c5943f7
+Source head: 7e95412b4a3c68b71d8efc6968043ed6a84eafca
 
-Generated: 2026&#45;12&#45;09T08&#58;35&#58;14&#46;634135&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;35&#58;16&#46;264974&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T08&#58;31&#58;23&#46;725639&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 0
+Live inventory and schedule: unverified by saved view | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -90,7 +90,7 @@ None recorded.
   - [Branch context](../history/events/evt_e146ca5d0032419a9884ca445c5c08f5.json): Permanent product knowledge catalog&#59; v0&#46;0&#46;2&#46;31 with one master idea and twelve features&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;provenistem&#45;catalog&#45;reconciliation&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 79e5347bf0210d5c62616589ed316c5220a1d497
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;master&#45;history&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_355d62307a1243ecbdb6c07fc791a168.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 37016d04a0e29a1b51cc8f40232cab2f166f1e66
