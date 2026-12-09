@@ -1,4 +1,4 @@
-# A.R.C.H — v0.0.1.1 consumer candidate
+# A.R.C.H — v0.0.1.2 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -19,6 +19,8 @@ An uninitialized source template is not an installation. No consumer record may 
 | Does recorded knowledge match today? | Compare actual authorized visible refs with the last complete observation; verify coverage and revision |
 
 These are navigation paths in the installed instance, not files of an uninitialized template. Reading requires no observation write. Prior-scope blockers and continuation remain evidence of earlier obligations, not automatically instructions for the current branch tip. Unresolved membership is not inferred active work. See [entry point](AGENTS.md) and [read helpers](tools/README.md).
+
+The Library Find branches section summarizes independent dimensions. Use the existing read-only helper with optional compact explained results to locate matching recorded evidence; retrieve full history by stable ID. No new classification, membership or relationship follows from search.
 
 ## Repository Branch Library — v0.0.0.3 candidate
 

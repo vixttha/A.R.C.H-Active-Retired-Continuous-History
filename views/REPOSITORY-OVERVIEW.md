@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: 8e8995d2fd14188ff5dc4d207f9d1beb04a0f534
+Source head: 873ed7f9c64162cd61c98f6e46b13ea47d7a0481
 
-Generated: 2026&#45;12&#45;09T11&#58;07&#58;50&#46;747020&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;05&#58;50&#46;088031&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -32,6 +32,17 @@ Live inventory: unverified by saved view | Pending operations: 0
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
 Metadata: activity&#58; complete&#44; integration&#58; not&#95;requested&#44; release&#58; not&#95;requested
+
+## Find branches
+
+Choose a purpose or historical role independently of disposition. Unknown means insufficient recorded evidence, not inactive work.
+
+Use compact, explained search results for selective inspection; follow the canonical record and exact context event. Search matches may come from prior revisions or scope evidence, not current instructions.
+
+- Purpose: Audit 8; Documentation 2; Experiment 1; Feature 14; Infrastructure 2; Unknown 2
+- Disposition: Active 6; Unknown 23
+- Historical role: Audit Evidence 8; Previous Implementation 1; Snapshot 15; Unknown 5
+- Completion: Complete 2; Incomplete 1; Unknown 26
 
 ## Inventory
 
