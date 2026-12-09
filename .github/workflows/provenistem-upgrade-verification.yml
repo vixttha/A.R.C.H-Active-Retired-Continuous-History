@@ -16,10 +16,11 @@ jobs:
       - name: Verify pinned candidate and source
         shell: bash
         run: |
+          test "$(git rev-parse HEAD^2)" = "c463034124b019fd8ec4731c50da40a6a642b34b"
+          git checkout --detach "c463034124b019fd8ec4731c50da40a6a642b34b"
+          test "$(git rev-parse HEAD)" = "c463034124b019fd8ec4731c50da40a6a642b34b"
           test "$(git rev-parse HEAD^)" = "c19429f4dbd867c0d4dfe9deefdaab33d21a15cf"
-          git checkout --detach "c19429f4dbd867c0d4dfe9deefdaab33d21a15cf"
-          test "$(git rev-parse HEAD)" = "c19429f4dbd867c0d4dfe9deefdaab33d21a15cf"
-          test "$(git rev-parse HEAD^)" = "eb954e2879a525a0e94e3cdb99bdded6b3832aba"
+          git merge-base --is-ancestor "eb954e2879a525a0e94e3cdb99bdded6b3832aba" HEAD
           git init "$RUNNER_TEMP/provenistem-source"
           git -C "$RUNNER_TEMP/provenistem-source" fetch --depth=1 https://github.com/vixttha/Provenistem.git "5648ecf1581e5257f5dd862cd54b582239cea64e"
           git -C "$RUNNER_TEMP/provenistem-source" checkout --detach FETCH_HEAD
@@ -52,15 +53,15 @@ jobs:
           records=[p for p in paths if (p.startswith("provenistem/ideas/records/") or p.startswith("provenistem/features/records/")) and p.endswith(".json")]
           assert len(records)==13
           assert sum(len(json.loads(old(p))["acceptance_criteria"]) for p in records if "/features/" in p)==102
-          for p in records+["provenistem/"+p for p in sorted(preserve)]+["README.md"]:
+          for p in records+["README.md"]:
               assert pathlib.Path(p).read_bytes()==old(p),p
           assert (host/"MIT-LICENSE.md").read_bytes()==old("provenistem/LICENSE")
-          allowed={"provenistem/"+p for p in {e["path"] for e in entries}|{"DISTRIBUTION-MANIFEST.json"} if p not in preserve}
+          allowed={"provenistem/"+p for p in {e["path"] for e in entries}|{"DISTRIBUTION-MANIFEST.json"} }
           changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
           assert changed<=allowed
           assert not subprocess.check_output(["git","diff","--diff-filter=D","--name-only",base,"HEAD"],text=True).strip()
           assert not (host/"tests").exists()
-          print("UPGRADE_INTEGRITY PASS 28 profile paths; 26 exact upstream paths; 2 preserved indexes; 13 canonical records; 102 criteria; MIT notice exact")
+          print("UPGRADE_INTEGRITY PASS 28 profile paths; 26 exact upstream paths; 2 derived indexes; 13 canonical records; 102 criteria; MIT notice exact")
           PY
       - name: Run matching adopter preflight and populated catalog check
         shell: bash
@@ -70,3 +71,10 @@ jobs:
           cd provenistem
           python3 -B tools/library.py check
           echo "POPULATED_CATALOG_CHECK PASS"
+          cp -a "$GITHUB_WORKSPACE/provenistem" "$RUNNER_TEMP/derived-replay"
+          cd "$RUNNER_TEMP/derived-replay"
+          python3 -B tools/library.py build
+          python3 -B tools/library.py check
+          cmp ideas/INDEX.md "$GITHUB_WORKSPACE/provenistem/ideas/INDEX.md"
+          cmp features/INDEX.md "$GITHUB_WORKSPACE/provenistem/features/INDEX.md"
+          echo "NATIVE_INDEX_BUILD_PARITY PASS"
