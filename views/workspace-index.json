@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "a21e7a091d8989ca50f52f9f4fa43edc77edf529686182f2e00a7c7bff9370cb",
+  "canonical_digest": "c3b8563920b7b36dda910974310efccee6dbf77d8583f042784f1c14f3e59c64",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:32:01.605380+00:00",
+  "generated_at": "2026-12-09T08:32:05.423312+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "6814ad1fc28795225357991628d9cfa4d68d1353",
+  "source_head": "0e3dcfec98269d7ac478af32c8409927b5913c07",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -225,10 +225,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Architecture Revision 1 and frozen requirement traceability.",
+          "next_context": "Use as design reference; do not infer implementation or release from architecture.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "architecture/TRACEABILITY-R1.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c6f57e665445f9324ffa031ac5faef495fd64816",
+              "revision": "c6f57e665445f9324ffa031ac5faef495fd64816"
+            }
+          ],
+          "what_happened": "Align architecture traceability with naming and authority decisions"
+        },
+        "event_id": "evt_993085d9db324170bc30abdab18da089",
+        "revision": "c6f57e665445f9324ffa031ac5faef495fd64816"
+      },
       "branch_id": "br_d32b1484dd494f689230955948fd3189",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

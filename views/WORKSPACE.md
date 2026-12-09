@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 6814ad1fc28795225357991628d9cfa4d68d1353
+Source head: 0e3dcfec98269d7ac478af32c8409927b5913c07
 
-Generated: 2026&#45;12&#45;09T08&#58;32&#58;01&#46;605380&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;32&#58;05&#46;423312&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -36,6 +36,7 @@ None recorded.
   - [Branch context](../history/events/evt_1ee7e3a17cb54907bab8ccb5f5c06482.json): Dedicated native rename validation ref from &#46;9&#44; preserved for evidence&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip c6f57e665445f9324ffa031ac5faef495fd64816
+  - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 5dce57565395c5b18dc4c8fc56048f7f5091e356
   - Uncertainty: membership_not_evidenced

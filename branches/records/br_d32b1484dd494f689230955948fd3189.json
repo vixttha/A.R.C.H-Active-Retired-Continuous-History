@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Architecture Revision 1 and frozen requirement traceability.",
+      "next_context": "Use as design reference; do not infer implementation or release from architecture.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": "architecture/TRACEABILITY-R1.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c6f57e665445f9324ffa031ac5faef495fd64816",
+          "revision": "c6f57e665445f9324ffa031ac5faef495fd64816"
+        }
+      ],
+      "what_happened": "Align architecture traceability with naming and authority decisions"
+    },
+    "event_id": "evt_993085d9db324170bc30abdab18da089",
+    "revision": "c6f57e665445f9324ffa031ac5faef495fd64816"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Snapshot",

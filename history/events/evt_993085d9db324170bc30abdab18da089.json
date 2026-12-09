@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "architecture/r1",
+    "presence": "present",
+    "tip": "c6f57e665445f9324ffa031ac5faef495fd64816"
+  },
+  "after_context": {
+    "description": "Architecture Revision 1 and frozen requirement traceability.",
+    "next_context": "Use as design reference; do not infer implementation or release from architecture.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": "architecture/TRACEABILITY-R1.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c6f57e665445f9324ffa031ac5faef495fd64816",
+        "revision": "c6f57e665445f9324ffa031ac5faef495fd64816"
+      }
+    ],
+    "what_happened": "Align architecture traceability with naming and authority decisions"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for architecture/r1; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "architecture/r1",
+    "presence": "present",
+    "tip": "c6f57e665445f9324ffa031ac5faef495fd64816"
+  },
+  "before_context": null,
+  "branch_id": "br_d32b1484dd494f689230955948fd3189",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:32:01.605380+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c6f57e665445f9324ffa031ac5faef495fd64816",
+      "revision": "c6f57e665445f9324ffa031ac5faef495fd64816",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "6814ad1fc28795225357991628d9cfa4d68d1353",
+  "id": "evt_993085d9db324170bc30abdab18da089",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:32:01.605380+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
