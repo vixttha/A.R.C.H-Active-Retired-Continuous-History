@@ -184,3 +184,31 @@ Preserve all 102 original criterion identities and the historical v0.0.0.9 ordin
 Second candidate `71e22331b0f7deae50c0453c08f13af500c36d36`: [run 48193366673](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48193366673), job 147926669942, exact candidate verified, 144/144 ordinary tests passed. The final review adds targeted migration interruption, abnormal byte readback, predecessor-history and recording-time checks, plus common legacy transaction code. Final exact-candidate run required.
 
 Third candidate `17867391cb6b41fb352a25de5ebc5a7d9dc3296c`: [run 48193857950](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48193857950), job 147928370267, 147/147 ordinary tests passed. Same-agent final review identified the residual public no-verifier compatibility bypass. Supported wrappers now reject it before writes; the historical internal primitives retain their isolated transaction tests. Historical supersession is explicitly tested, and predecessor pin selection uses one mapping. No live operation, architecture or schema change.
+
+
+### v0.0.0.10 scoped corrective acceptance
+
+Implementation candidate `3f3745e4026bedb541da2f389e836dd2f107a712`: [public GitHub Actions run 48194156727](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48194156727), job 147929414358, exact checkout verified, Ubuntu runner, `python3 -m unittest discover -s tests -v`: **148/148 PASS**, 74.642 seconds. Fourth candidate supersedes the preceding corrective candidates; historical evidence remains intact. Same-agent Internal Auditor reviewed exact effects, compatibility and scope. No independent or formal qualification.
+
+| Checkpoint check | Scoped result | Evidence |
+| --- | --- | --- |
+| AC01 | PASS | Automatic push CI ran on .10; development version pattern read back; live-only checks remain separately conditional. |
+| AC02 | PASS | 148/148 ordinary regressions, including legacy isolated transaction coverage; old version assertion updated to .10. |
+| AC03 | PASS | Existing unresolved receipt reaches linked failed or verified terminal result when exact evidence is sufficient. |
+| AC04 | PASS | Interrupted intent and actual effect reconciliation does not redispatch. |
+| AC05 | PASS | Terminal replay rejected; original receipt bytes retained. |
+| AC06 | PASS | All six supported public metadata operations share receipt-backed publication; no-verifier lifecycle/workspace public calls rejected; private historical isolated primitives not a supported host entry. |
+| AC07 | PASS | Actual Git path and blob delta, exact intent ancestry, immutable unrelated bytes; generated view integrity separate. |
+| AC08 | PASS | Abnormal formatting-only actual changes remain unresolved; unexpected paths and removals cannot be omitted from exact-delta checks. |
+| AC09 | PASS | Historical report rejection and supersession after branch-tip advance tested through supported publication. |
+| AC10 | PASS | Stale report acceptance denied before intent. |
+| AC11 | PASS | Future persisted recording time denied at isolated write boundaries, with ordinary observation and metadata regressions; historical occurrence claims remain separate. |
+| AC12 | PASS | Exact self-installation predecessor package upgraded in isolated fixture with preserved canonical history. |
+| AC13 | PASS | Exact RepoTracelith predecessor package upgraded in isolated fixture with preserved canonical history. |
+| AC14 | PASS | Successive owner-only isolated migrations and interrupted migration readback preserve prior generation and stable identity. No live migration. |
+| AC15 | PASS | Exact supported source pin mapping and ordinary tampered/unsupported/drift rejection tests. |
+| AC16 | PASS | Existing installation and helper guides record supported API, exact source compatibility, recovery and limitations. |
+
+WP01–WP04: engineering implementation and ordinary validation accepted within .10 scope. Affected original evidence includes FEAT-000002 / 1 and 6, FEAT-000005 / 1 and 6, FEAT-000007 / 2, 4, 6 and 8, and FEAT-000011 / 6 and 10; associated lifecycle/workspace publication regression coverage is retained. No new canonical criteria, full-product reacceptance, or production release assertion. The original 102 criterion rows and prior acceptance history remain unchanged.
+
+Residual limits: reconciliation requires provable intent/effect and unrelated-ref evidence; unresolved evidence stays contained, never fabricated or redispatched. Pending metadata must be reconciled before upgrade or independent view recovery; cross-version recovery of an already-stuck older pending operation is not established. Legacy private isolated primitives are not host authorization boundaries. Generalized authenticated host operations, current scheduled observation, resource and workspace improvements remain later scope. No external installation mutation, main integration, release, advanced qualification or .11 work. Documentation-only closure records this exact implementation evidence and receives ordinary CI independently; the implementation candidate remains immutable.
