@@ -1,0 +1,43 @@
+{
+  "base": "0c9629037be9e15a74422804e0c9c7dce9fa163c",
+  "blockers": [
+    "Separate first functional release authorization and applicable reuse rights remain pending."
+  ],
+  "branch_id": "br_01fa11fe96df4eab9512a42267f1c417",
+  "context_evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+      "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783",
+      "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+      "source": "github-actions:arch-v001-production-adoption"
+    }
+  ],
+  "description": "Integrated v0.0.1 product; pending first functional release review",
+  "head": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+  "id": "scope_b239dd03b09d4d88b9cc6f1c6e6dcd48",
+  "integration": "Integrated",
+  "next_context": "Review actual permanent installation and Workspace readback; retain manual observation and frozen feature catalog.",
+  "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+  "relationships": [],
+  "release_condition": "Unreleased",
+  "release_evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T10:34:41.764019+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48282221783; owner approved integration and no release publication",
+      "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
+      "source": "github-actions:arch-v001-production-adoption"
+    }
+  ],
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "work_condition": "Awaiting Review"
+}
