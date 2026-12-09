@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "bfff37119ca25c79649bdf8a33f7f1d549a9993e717c45329fc7a70c3f3c14f7",
+  "canonical_digest": "e955ba5920f35007efef2733d8601124410f2328e88f5254ae3666575110ba67",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:07:08.663590+00:00",
+  "generated_at": "2026-12-09T12:07:18.886538+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "aa80aa55b7397479b4ce6424f332eca8fffb63fc",
+  "source_head": "3c3bb800728efe6a304e6787fe561711ff539b9b",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -887,21 +887,38 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Preserved development checkpoint v0.0.0.3; branch label is not a release declaration.",
-          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "description": "Source version v0.0.0.3 \u2014 Repository Branch Library; pinned checkpoint commit: Separate saved Library integrity from observation freshness and reconcile documentation",
+          "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
           "pull_requests": [],
-          "relationships": [],
-          "remaining": null,
+          "relationships": [
+            {
+              "branch_id": "br_80efc0c96bb444f29ff02a5519f7949a",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T12:07:08.663590+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+                "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
           "source_references": [
+            {
+              "path": "VERSION",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+              "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
+            },
             {
               "path": "DEVELOPMENT.md",
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
               "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
             }
           ],
-          "what_happened": "Separate saved Library integrity from observation freshness and reconcile documentation"
+          "what_happened": "Documented objective: Repository Branch Library. Pinned Git commit subject: Separate saved Library integrity from observation freshness and reconcile documentation. This is a recorded source checkpoint, not release evidence."
         },
-        "event_id": "evt_3db1747293574ab48bc84ee09103f8d4",
+        "event_id": "evt_3914196dd46e4b0fa13e1e97cce18ed0",
         "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
       },
       "branch_id": "br_ff90ebc9a9a94ca4bbb143e1bf2e993f",
