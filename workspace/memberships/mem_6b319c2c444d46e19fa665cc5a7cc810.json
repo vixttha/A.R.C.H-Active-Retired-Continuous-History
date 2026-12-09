@@ -1,0 +1,29 @@
+{
+  "actor": "github-actions:arch-v0011-operational-closure",
+  "authorization": "Owner-approved v0.0.1.1 G8 operational closure and final projection; no release or recurring scheduler",
+  "basis": "current_work",
+  "branch_id": "br_faaeb9f836ab4a5ea9ae6b5f7c71a525",
+  "decision_status": "accepted",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:07:43.284465+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+      "revision": "0ed39b28abae1f5c6914cde44334812aaf7ae5f4",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "0ed39b28abae1f5c6914cde44334812aaf7ae5f4",
+  "expected_tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+  "id": "mem_6b319c2c444d46e19fa665cc5a7cc810",
+  "previous_membership_id": "mem_5a60c5edf74d4212bbce53e8dd241475",
+  "reason": "Same exact unreleased scope updated after actual engineering issue closure; no release or withdrawal inferred",
+  "recorded_at": "2026-12-09T11:07:43.284465+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "scope_ids": [
+    "scope_9a17aeeb918c4a7594fbb7ac0b5339e8"
+  ],
+  "state": "Participating",
+  "workspace_id": "ws_f10e252945c044349492228e57c3066b"
+}
