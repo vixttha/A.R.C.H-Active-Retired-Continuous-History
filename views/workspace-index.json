@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "fb161e7b1ab48f8996b9743580da9d8337ac58bacf73580222c7aa6108e9eca4",
+  "canonical_digest": "fc23577a979d578a98877a2da7727766d15dfa54689441a5e209753670edc39d",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:07:40.805784+00:00",
+  "generated_at": "2026-12-09T12:07:51.044855+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "f0805375a8696b500804df8247b607d6be51068f",
+  "source_head": "1305a4f9cd0f8495b3868686cb1064d421cc9e29",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1013,21 +1013,38 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Preserved development checkpoint v0.0.0.5; branch label is not a release declaration.",
-          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "description": "Source version v0.0.0.5 \u2014 Lifecycle Management & Historical Intelligence; pinned checkpoint commit: Bind lifecycle decisions to historical identity and atomic target ref verification",
+          "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
           "pull_requests": [],
-          "relationships": [],
-          "remaining": null,
+          "relationships": [
+            {
+              "branch_id": "br_0c0fbc5e22794698ae39e7ca732fca4e",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T12:07:40.805784+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
+                "revision": "64061f471d69a25c8b459f49651731e4bf36e613",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
           "source_references": [
+            {
+              "path": "VERSION",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
+              "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
+            },
             {
               "path": "DEVELOPMENT.md",
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/64061f471d69a25c8b459f49651731e4bf36e613",
               "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
             }
           ],
-          "what_happened": "Bind lifecycle decisions to historical identity and atomic target ref verification"
+          "what_happened": "Documented objective: Lifecycle Management & Historical Intelligence. Pinned Git commit subject: Bind lifecycle decisions to historical identity and atomic target ref verification. This is a recorded source checkpoint, not release evidence."
         },
-        "event_id": "evt_8021a7f41e0c4561af49d11fe210f567",
+        "event_id": "evt_ca08324a6cbe43d187c8f67d1d9a96c4",
         "revision": "64061f471d69a25c8b459f49651731e4bf36e613"
       },
       "branch_id": "br_83bd4ffb2acd4279b0562f48c94f7b2f",
