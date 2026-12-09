@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: bd5126668cd224a62e3edf5f81e4d6ed306e0b57
+Source head: c8e918cfe8f04d408dd537ddc13170b02d959065
 
-Generated: 2026&#45;12&#45;09T08&#58;54&#58;12&#46;041242&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;54&#58;16&#46;296997&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -98,7 +98,7 @@ None recorded.
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
   - [Branch context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json): Preserved review and validation evidence&#58; Complete A&#46;R&#46;C&#46;H historical Provenistem reconciliation audit (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [review&#47;provenistem&#45;032&#45;qualified](../branches/records/br_dc01053c7f9b492aa001332217f8e60f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 72df2a8b8ee743925427494c65c5064d65310a3c
+- [review&#47;provenistem&#45;032&#45;qualified](../branches/records/br_dc01053c7f9b492aa001332217f8e60f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 72df2a8b8ee743925427494c65c5064d65310a3c
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;provenistem&#45;032&#45;release&#45;adoption](../branches/records/br_961d943e197f4240b5bc243ba9801f6e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 49d1c0df0fd210eb8efe04ca2a716e7594af6d0d
   - Uncertainty: membership_not_evidenced
