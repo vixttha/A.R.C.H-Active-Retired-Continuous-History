@@ -10,7 +10,8 @@ PID=1478127836
 URL="https://github.com/"+R+".git"
 BASE="b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa"
 CANONICAL="cb3d3a05eb6f2e6b567ae492ec07378cbe89b255"
-CATALOG="c1b5d4461afd900fb211413ce63cd336f233f761"
+CATALOG_BASE="c1b5d4461afd900fb211413ce63cd336f233f761"
+CATALOG="7a00c625386f68b79ae0f4fa4d63cd34b19ca741"
 FROZEN="eb954e2879a525a0e94e3cdb99bdded6b3832aba"
 LANE="development/v0.0.1.1"
 def git(*args,cwd=None):
@@ -28,7 +29,7 @@ def main():
         store=storage.BareGitStore(dest)
         remote_before=storage.inventory_heads(store)
         assert remote_before["refs"][LANE]==sha and remote_before["refs"]["main"]==(BASE if ref!="refs/heads/main" else sha)
-        assert remote_before["refs"]["A.R.C.H"]==CANONICAL and remote_before["refs"]["Provenistem"]==CATALOG
+        assert remote_before["refs"]["A.R.C.H"]==CANONICAL and remote_before["refs"]["Provenistem"] in (CATALOG_BASE,CATALOG)
         assert not store.git("remote").strip()
         original=store.tree(CANONICAL);old={p:original[p] for p in core.PACKAGE_PATHS}
         prior=storage._read_predecessor(original,old)
@@ -142,7 +143,20 @@ def main():
         assert storage.inventory_heads(store)["refs"]=={**before["refs"],"A.R.C.H":final}
         emit("continuity",status="PASS",refs=len(snapshot["refs"]),prior_scopes_preserved=len(old_scopes),new_receipts=len(new),new_lane_routable=True,
             no_inferred_membership=True,denied_no_write=True,manual_no_write=True,history_preserved=True,isolated=True)
-        store.git("fetch","--no-tags",URL,FROZEN)
+        store.git("fetch","--no-tags",URL,FROZEN,CATALOG)
+        # Validate exact append-only evidence candidate before publishing it.
+        assert store.git("rev-parse",CATALOG+"^").decode().strip()==CATALOG_BASE
+        changed=set(store.git("diff","--name-only",CATALOG_BASE,CATALOG).decode().splitlines())
+        expected={"provenistem/ideas/records/IDEA-000001.json"}|{f"provenistem/features/records/FEAT-{i:06}.json" for i in (1,2,6,7,9,12)}
+        assert changed==expected
+        for p in changed:
+            old_record=json.loads(store.git("show",CATALOG_BASE+":"+p))
+            new_record=json.loads(store.git("show",CATALOG+":"+p))
+            assert len(new_record["evidence"])==len(old_record["evidence"])+1
+            assert new_record["evidence"][:-1]==old_record["evidence"]
+            new_record["evidence"].pop()
+            assert old_record==new_record
+        emit("catalog_delta",status="PASS",records=len(changed),append_only=True,catalog=CATALOG)
         catdir=str(Path(directory)/"catalog");store.git("worktree","add","--detach",catdir,CATALOG)
         cat=Path(catdir)/"provenistem"
         assert json.loads((cat/"DISTRIBUTION-MANIFEST.json").read_text())["version"]=="v0.0.2.32"
@@ -158,6 +172,6 @@ def main():
         remote={name.removeprefix("refs/heads/"):sha for sha,name in (line.split() for line in git("ls-remote","--heads",URL).decode().splitlines())}
         assert remote==remote_before["refs"]
         assert all("schedule:" not in p.read_text() for p in (ROOT/".github/workflows").glob("*.yml"))
-        emit("FINAL",status="PASS",candidate=sha,criteria=count,features=12,remote_write=False,release=False,
+        emit("FINAL",status="PASS",candidate=sha,criteria=count,features=12,catalog=CATALOG,remote_write=False,release=False,
             main_state="actual integrated main" if ref=="refs/heads/main" else "isolated fast-forward preview")
 if __name__=="__main__":main()
