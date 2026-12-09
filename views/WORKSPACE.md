@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 97d1a86bf44ff9d3cc20f0550cf6d586e4f8018c
+Source head: 3b1ef2523904a5381e8a9990a6e94b4a6b9fc10b
 
-Generated: 2026&#45;12&#45;09T08&#58;35&#58;50&#46;776001&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;35&#58;53&#46;940679&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -98,7 +98,7 @@ None recorded.
 - [review&#47;provenistem&#45;master&#45;history&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_355d62307a1243ecbdb6c07fc791a168.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 37016d04a0e29a1b51cc8f40232cab2f166f1e66
   - [Branch context](../history/events/evt_5888910f996e4322b26b01a5f317b2aa.json): Preserved review and validation evidence&#58; Verify master idea and historical traceability in isolated review on public runner (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [review&#47;provenistem&#45;upgrade&#45;v0&#46;0&#46;2&#46;30](../branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 1b45b06f37d15b80eb47fc351cf7326a9b433366
+- [review&#47;provenistem&#45;upgrade&#45;v0&#46;0&#46;2&#46;30](../branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 1b45b06f37d15b80eb47fc351cf7326a9b433366
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;provenistem&#45;v0&#46;0&#46;2&#46;31&#45;upgrade](../branches/records/br_6a982f073bba4b349ab6382b44404a9f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 7cd0316be26083d2442e88c20216f41dc91ff2d8
   - Uncertainty: membership_not_evidenced

@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "edf3e12a4a22772ff76140e5ef23891528f6c32b1ef88cc6a92c921b34953f6e",
+  "canonical_digest": "6f7426657712c9d5916ce72eec239cddb7209c121d7082bd4b2696ae4847d001",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:35:50.776001+00:00",
+  "generated_at": "2026-12-09T08:35:53.940679+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "97d1a86bf44ff9d3cc20f0550cf6d586e4f8018c",
+  "source_head": "3b1ef2523904a5381e8a9990a6e94b4a6b9fc10b",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1218,7 +1218,7 @@
       "membership_history": [],
       "name": "review/provenistem-upgrade-v0.0.2.30",
       "observation_path": "observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json",
-      "purpose": "Unknown",
+      "purpose": "Audit",
       "record_path": "branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json",
       "recorded_membership": "Unresolved",
       "reports": [],
