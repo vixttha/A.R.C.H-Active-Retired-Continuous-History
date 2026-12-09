@@ -2,15 +2,15 @@
   "automatic_membership": false,
   "branch_deletion": false,
   "configuration": {
-    "actor": "github-actions:arch-observation",
-    "authority_reference": "reviewed repository-local push grant; https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48275530669; verified owner-triggered GitHub Actions run 48275530669/1",
-    "authorization": "Owner-approved repository-local hourly observation; exact .12 package; no other write authority",
-    "configured_at": "2026-12-09T09:54:14.362293+00:00",
-    "expected_head": "c1986b327035c10da8b34b15f8a1a197dd214fd3",
-    "interval_seconds": 3600,
-    "previous_policy_digest": "405274fb8a492973c27f71814572a735e44f747b69a920e433b202c86ef78af0"
+    "actor": "github-actions:arch-observation-retirement",
+    "authority_reference": "owner-approved Option C; https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634; verified owner-triggered GitHub Actions run 48279212634/1",
+    "authorization": "Owner-approved Option C: no A.R.C.H-owned recurring scheduling; restore manual configuration only",
+    "configured_at": "2026-12-09T10:15:24.687145+00:00",
+    "expected_head": "e0f0f896d3a151a7c2d5e7efa5d389fa7bced276",
+    "interval_seconds": null,
+    "previous_policy_digest": "be19656d44480bac555f752163d2f3cd2d5b980eb8f25b9ea15d8da3d8e48ba8"
   },
-  "observation_mode": "interval",
+  "observation_mode": "manual",
   "provider_writes": false,
   "schema_version": 1
 }
