@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved review and validation evidence: Verify exact Provenistem .31 upgrade candidate on isolated public runner",
+      "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/7cd0316be26083d2442e88c20216f41dc91ff2d8",
+          "revision": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
+        }
+      ],
+      "what_happened": "Verify exact Provenistem .31 upgrade candidate on isolated public runner"
+    },
+    "event_id": "evt_f7ec8806cb81470b9e7f9abac26d867b",
+    "revision": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
   "historical_role": "Audit Evidence",

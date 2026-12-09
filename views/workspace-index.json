@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "92e18a04ad8be54ef535b2542c21a70807557a3105cdbc2311d8a61fca2423b5",
+  "canonical_digest": "b6b60439875d8c1a686fb0faad574227d7dd6dda13e5a86f86328a8e4711c89c",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:36:11.374767+00:00",
+  "generated_at": "2026-12-09T08:36:15.319061+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "b28c37d8306b84b4aaf92b9659a06852ea0baadf",
+  "source_head": "8432864f5860d786f4c5620563ae9ebe9897cf52",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1249,10 +1249,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved review and validation evidence: Verify exact Provenistem .31 upgrade candidate on isolated public runner",
+          "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/7cd0316be26083d2442e88c20216f41dc91ff2d8",
+              "revision": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
+            }
+          ],
+          "what_happened": "Verify exact Provenistem .31 upgrade candidate on isolated public runner"
+        },
+        "event_id": "evt_f7ec8806cb81470b9e7f9abac26d867b",
+        "revision": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
+      },
       "branch_id": "br_6a982f073bba4b349ab6382b44404a9f",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

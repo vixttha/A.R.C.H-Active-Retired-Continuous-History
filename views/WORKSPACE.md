@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: b28c37d8306b84b4aaf92b9659a06852ea0baadf
+Source head: 8432864f5860d786f4c5620563ae9ebe9897cf52
 
-Generated: 2026&#45;12&#45;09T08&#58;36&#58;11&#46;374767&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;36&#58;15&#46;319061&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -102,4 +102,5 @@ None recorded.
   - [Branch context](../history/events/evt_57ab0376989741bd95a20c70b47c2850.json): Preserved review and validation evidence&#58; Verify corrected candidate and native derived&#45;index build parity&#59; retain failed review evidence (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;v0&#46;0&#46;2&#46;31&#45;upgrade](../branches/records/br_6a982f073bba4b349ab6382b44404a9f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 7cd0316be26083d2442e88c20216f41dc91ff2d8
+  - [Branch context](../history/events/evt_f7ec8806cb81470b9e7f9abac26d867b.json): Preserved review and validation evidence&#58; Verify exact Provenistem &#46;31 upgrade candidate on isolated public runner (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
