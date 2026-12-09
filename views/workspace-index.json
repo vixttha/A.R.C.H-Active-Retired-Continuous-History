@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "abe14277cbdc901967e092b124f7e0eb5cc6f06f81aa3307455cc7ced16fc326",
+  "canonical_digest": "d3cd9905a48ad91e6bb746c1ea434678fa612093df97cd9d69973632b9e8d165",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:33:55.808393+00:00",
+  "generated_at": "2026-12-09T08:33:59.920677+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "68c65eb1548d26f16b384a1594cb20d70be2e3df",
+  "source_head": "0af79f22809ed7ec8ab49737bc21879ff8250dfd",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -697,10 +697,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.7; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cacdf44008ed75d11c564972edf726e10f350793",
+              "revision": "cacdf44008ed75d11c564972edf726e10f350793"
+            }
+          ],
+          "what_happened": "Verify installed package and views separately from discovery and preserve richer upgrade history"
+        },
+        "event_id": "evt_4f67f9db9f724434bbb03e12f37cd8d1",
+        "revision": "cacdf44008ed75d11c564972edf726e10f350793"
+      },
       "branch_id": "br_754bc9c360334dd98a83252d5eca224b",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
