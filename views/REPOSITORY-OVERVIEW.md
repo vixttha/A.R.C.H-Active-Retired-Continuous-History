@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: e35a1f3ee8a22eb1723dd5af16f853fa84b542af
+Source head: 92316caaab484de563e364a3111efaeab04aa6de
 
-Generated: 2026&#45;12&#45;09T08&#58;36&#58;02&#46;751095&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;36&#58;04&#46;619449&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -27,7 +27,7 @@ Known identities: 25 | Present: 25 | Absent: 0 | Unresolved: 0
 
 Observation configuration: manual | Host schedule activation: unverified
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -63,6 +63,6 @@ Search the JSON index or use the read-only library helper to filter independent 
 | [review&#47;provenistem&#45;catalog&#45;reconciliation&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 79e5347bf0210d5c62616589ed316c5220a1d497 · [context](../history/events/evt_49a599058b8a42fca29599b6449e4037.json) · 3 event(s) · [Context](../history/events/evt_49a599058b8a42fca29599b6449e4037.json): Preserved review and validation evidence&#58; Validate exact catalog reconciliation with native Provenistem on public runner &#40;review&#45;only workflow&#41; |
 | [review&#47;provenistem&#45;master&#45;history&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_355d62307a1243ecbdb6c07fc791a168.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 37016d04a0e29a1b51cc8f40232cab2f166f1e66 · [context](../history/events/evt_5888910f996e4322b26b01a5f317b2aa.json) · 3 event(s) · [Context](../history/events/evt_5888910f996e4322b26b01a5f317b2aa.json): Preserved review and validation evidence&#58; Verify master idea and historical traceability in isolated review on public runner |
 | [review&#47;provenistem&#45;upgrade&#45;v0&#46;0&#46;2&#46;30](../branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 1b45b06f37d15b80eb47fc351cf7326a9b433366 · [context](../history/events/evt_57ab0376989741bd95a20c70b47c2850.json) · 3 event(s) · [Context](../history/events/evt_57ab0376989741bd95a20c70b47c2850.json): Preserved review and validation evidence&#58; Verify corrected candidate and native derived&#45;index build parity&#59; retain failed review evidence |
-| [review&#47;provenistem&#45;v0&#46;0&#46;2&#46;31&#45;upgrade](../branches/records/br_6a982f073bba4b349ab6382b44404a9f.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 7cd0316be26083d2442e88c20216f41dc91ff2d8 · [discovered](../history/events/evt_f59e76c3e1d34dcb94ffb27b43231eca.json) · 1 event(s) |
+| [review&#47;provenistem&#45;v0&#46;0&#46;2&#46;31&#45;upgrade](../branches/records/br_6a982f073bba4b349ab6382b44404a9f.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json) · tip 7cd0316be26083d2442e88c20216f41dc91ff2d8 · [discovered](../history/events/evt_f59e76c3e1d34dcb94ffb27b43231eca.json) · 1 event(s) · [Unresolved metadata operation](../operations/requests/op_fb5a5d5cd9274c57adbdbae8ec1134ca.json) |
 
 Each row links to the latest branch receipt and most recent event; the machine-readable index lists every recorded event and its evidence. Recorded classifications are not authenticated decisions.
