@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: b8757aeea8eb1bc571ef23f48867c1af2d1cfc71
+Source head: 76d207b5237da5dae2ee088d33047733bbb2ad97
 
-Generated: 2026&#45;12&#45;09T12&#58;08&#58;47&#46;147218&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;08&#58;58&#46;232065&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -114,8 +114,8 @@ None recorded.
   - Recorded continuation at current revision: Use the pinned VERSION&#44; commit and previous checkpoint relationship to locate relevant implementation&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;9](../branches/records/br_9f90638ed1e64963a042636f6dee5a9e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip de29dfe4c21cfc5a37a2a7e878bd1aceddfc355f
-  - [Branch context](../history/events/evt_61a7aa2bac174f53895a50f0a8a92c4f.json): Preserved development checkpoint v0&#46;0&#46;0&#46;9&#59; branch label is not a release declaration&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
+  - [Branch context](../history/events/evt_6f1e96fbf2bd4bcf8fd8df711b10cfdf.json): Source version v0&#46;0&#46;0&#46;9 &#8212; Final acceptance reconciliation&#59; pinned checkpoint commit&#58; Restore explicit general adoption and distribution gate in README (recorded_current_revision)
+  - Recorded continuation at current revision: Use the pinned VERSION&#44; commit and previous checkpoint relationship to locate relevant implementation&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;1](../branches/records/br_5c9c0173c3894bd6aa8c7be3a55d8c04.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip d6c2aa830ff46ab937b9555468aaaa2426950132
   - [Branch context](../history/events/evt_6f1559c8e3964958a5957ae15a4c0955.json): Source version v0&#46;0&#46;0&#46;1 &#8212; A&#46;R&#46;C&#46;H development checkpoint&#59; pinned checkpoint commit&#58; Reject complete observations missing the pinned canonical branch head&#46; Branch name is development&#47;v0&#46;0&#46;1&#59; VERSION is v0&#46;0&#46;0&#46;1&#44; not the first functional release&#46; (recorded_current_revision)
