@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Dedicated native rename validation ref from .9, preserved for evidence.",
+      "next_context": "Use the prior-name history and native receipt; not a general authorization to rename.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c963f7633caa55d5dad068ba03fa05c1bb36e867",
+          "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+        }
+      ],
+      "what_happened": "Initial commit"
+    },
+    "event_id": "evt_1ee7e3a17cb54907bab8ccb5f5c06482",
+    "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Audit Evidence",

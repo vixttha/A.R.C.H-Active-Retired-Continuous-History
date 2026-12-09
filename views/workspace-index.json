@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "6ed7044363b9b660d9b96690bbcfe5ae6b427b33362ae2e7dd484e0e089b3a84",
+  "canonical_digest": "23ab528da7c0aed8398afbf754b2745a773fd3299fe1f1f016118c70de2400cb",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:31:51.866465+00:00",
+  "generated_at": "2026-12-09T08:31:55.618496+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "9d08e15cfeb0785b8c8939733e00e3723f19a8dc",
+  "source_head": "adde9e005d66901612459ccdbe30230f78b8ce8e",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -179,10 +179,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Dedicated native rename validation ref from .9, preserved for evidence.",
+          "next_context": "Use the prior-name history and native receipt; not a general authorization to rename.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c963f7633caa55d5dad068ba03fa05c1bb36e867",
+              "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+            }
+          ],
+          "what_happened": "Initial commit"
+        },
+        "event_id": "evt_1ee7e3a17cb54907bab8ccb5f5c06482",
+        "revision": "c963f7633caa55d5dad068ba03fa05c1bb36e867"
+      },
       "branch_id": "br_d92c45d7496f45cbbffd9e5382b7bdd2",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
