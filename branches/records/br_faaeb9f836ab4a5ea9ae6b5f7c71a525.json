@@ -1,6 +1,37 @@
 {
   "activity": "Idle",
   "completion": "Complete",
+  "context": {
+    "data": {
+      "description": "Exact integrated v0.0.1.1 development checkpoint; unreleased.",
+      "next_context": "Complete issue #2 operational closure; publication remains separately authorized.",
+      "pull_requests": [],
+      "relationships": [
+        {
+          "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+          "evidence": {
+            "kind": "host_evidence",
+            "recorded_at": "2026-12-09T11:01:58.082412+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+            "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+            "source": "GitHub pinned repository evidence"
+          },
+          "kind": "related"
+        }
+      ],
+      "remaining": "Complete issue #2 operational closure; publication remains separately authorized.",
+      "source_references": [
+        {
+          "path": "DEVELOPMENT.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+          "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+        }
+      ],
+      "what_happened": "All ordinary engineering acceptance and main integration checks passed; permanent installation upgrade completed."
+    },
+    "event_id": "evt_3529c9ee888e4e348d580f5d40bf85f0",
+    "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
   "disposition": "Active",
   "first_seen": "2026-12-09T11:01:23.411215+00:00",
   "historical_role": "Snapshot",

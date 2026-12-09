@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 115a47d39393ddf517a2ae9ac38dee4bc89b093f
+Source head: da81779c3c06df86533404212149df6080b14ce3
 
-Generated: 2026&#45;12&#45;09T11&#58;01&#58;58&#46;082412&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;02&#58;08&#46;194690&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -120,6 +120,8 @@ None recorded.
   - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
+  - [Branch context](../history/events/evt_3529c9ee888e4e348d580f5d40bf85f0.json): Exact integrated v0&#46;0&#46;1&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Complete issue &#35;2 operational closure&#59; publication remains separately authorized&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
