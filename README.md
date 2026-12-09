@@ -1,4 +1,4 @@
-# A.R.C.H — pre-release consumer candidate
+# A.R.C.H — v0.0.1 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -26,7 +26,7 @@ Report proposals and append-only reviews appear in the Library and Workspace vie
 
 ## Installation and recovery — v0.0.0.7
 
-Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10 and integrated .11 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication and an opt-in schedule shim are verified in a pilot; canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Configured manual/interval invocation is available in isolated stores. See [helper guide](tools/README.md).
+Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10, integrated .11 and installed .12 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication is verified in a pilot; historical opt-in schedule shim evidence is retained but recurring scheduling is not a product capability. Canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Use the authorized observation entry point on demand or through an external host caller. Configured interval invocation remains a compatibility interface for independently managed triggers; it does not schedule or authorize any task. Default installation is manual. See [helper guide](tools/README.md).
 
 
 ## Independent classification and transition guide
@@ -40,3 +40,7 @@ Branch context is an attributable, revision-bound record of description, history
 ## Durable operation results and canonical generations
 
 Use the receipted metadata entry point for new authorized operations. Requests bind the actual branch identity, exact refs/tree, grant and planned record digests; subsequent readback records verified, failed or unresolved outcomes without overwriting history. The Owner-only canonical generation operation preserves the exact former canonical head under a separate arch-preserved/ ref and retains the fixed A.R.C.H discovery name, identity and history. Isolated migration is verified; a live migration is a separately controlled host publication. Pending operations block incompatible writes.
+
+## Observation boundary
+
+A.R.C.H records and reconciles authorized observations of branch facts and meaningful development context. It owns no recurring timer, task scheduler, orchestration service or periodic snapshot workflow. An independently authorized host can call the observation entry point when needed; no peer product is required and an external trigger grants no authority. The existing manual/interval policy and due-check interface are retained for compatibility with previously installed data and caller-managed configurations, not a background service. Keep manual mode unless the owner independently configures an external caller. Prior observation and configuration receipts remain history.
