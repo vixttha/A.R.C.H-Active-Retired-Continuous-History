@@ -34,16 +34,18 @@ def main():
         assert store.git("merge-base","--is-ancestor",ACTIVATED,store.head())==b""
         old_head=store.head()
         original=store.tree(old_head)
-        old_state=storage.load_tree(original)
-        assert old_state["manifest.json"]["source_revision"]==OLD
-        assert old_state["config/policy.json"]["observation_mode"]=="interval"
-        assert old_state["config/policy.json"]["configuration"]["interval_seconds"]==3600
         old={p:original[p] for p in core.PACKAGE_PATHS}
         oldpins={p:core.git_blob_sha(v) for p,v in old.items()}
         assert oldpins==storage.CHECKPOINT_12_PREDECESSOR_BLOBS
         for p in old:
             src=p if p=="LICENSE" else "distribution/"+p
             assert old[p].encode()==store.git("show",OLD+":"+src)
+        # The current runtime must not interpret an older installed runtime as
+        # its own. Use the exact predecessor reader used by upgrade_consumer.
+        old_state=storage._read_predecessor(original,old)
+        assert old_state["manifest.json"]["source_revision"]==OLD
+        assert old_state["config/policy.json"]["observation_mode"]=="interval"
+        assert old_state["config/policy.json"]["configuration"]["interval_seconds"]==3600
         package={p:(ROOT/(p if p=="LICENSE" else "distribution/"+p)).read_text(encoding="utf-8") for p in core.PACKAGE_PATHS}
         blobs={p:core.git_blob_sha(v) for p,v in package.items()}
         for p in package:
