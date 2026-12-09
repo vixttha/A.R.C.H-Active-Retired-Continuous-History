@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "d799ce9ed6ea044f30d848ed2ec8f7ac37faff1191661cc9252b95be687f4228",
+  "canonical_digest": "ed79aa6d5589586943524ace8249ca3af81e5c1a5712372e7280f8d8d74b0547",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:32:21.814624+00:00",
+  "generated_at": "2026-12-09T08:32:25.570543+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "1443ed19e9979957107dc53f3cd9f78ee919f64d",
+  "source_head": "f347a24a99e99e5748cf6047d9a9fad2bcd5fa88",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -329,10 +329,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.10; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5d3061a4731a11e468e69d8708eb54df33f1a259",
+              "revision": "5d3061a4731a11e468e69d8708eb54df33f1a259"
+            }
+          ],
+          "what_happened": "Record .10 scoped acceptance and exact 148-test public-runner evidence"
+        },
+        "event_id": "evt_8fe4454c07c24cd69afba9b2d37a8c4a",
+        "revision": "5d3061a4731a11e468e69d8708eb54df33f1a259"
+      },
       "branch_id": "br_2a159259faa74af5afeee9c5ceaa1ace",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
