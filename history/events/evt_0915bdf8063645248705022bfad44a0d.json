@@ -1,0 +1,60 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "docs/readme-adoption",
+    "presence": "present",
+    "tip": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+  },
+  "after_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Previous Implementation",
+    "integration": "Unknown",
+    "purpose": "Documentation",
+    "restrictions": "Unknown"
+  },
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "docs/readme-adoption",
+    "presence": "present",
+    "tip": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
+  },
+  "before_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Unknown",
+    "integration": "Unknown",
+    "purpose": "Unknown",
+    "restrictions": "Unknown"
+  },
+  "branch_id": "br_9b46020b4ce44ca587adb5404b6f95c9",
+  "corrects": null,
+  "dependency_review": null,
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:34:43.592950+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/74ecbd36b9cab8ed827de2168a3962c42643e21c",
+      "revision": "74ecbd36b9cab8ed827de2168a3962c42643e21c",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "1bdef523369bc0b24d56530fc17dd304ab5ba674",
+  "id": "evt_0915bdf8063645248705022bfad44a0d",
+  "kind": "classification",
+  "lessons": null,
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "preservation_plan": null,
+  "previous_lifecycle_id": null,
+  "reason": "Revision-bound practical branch classification; no retirement or release assertion",
+  "recorded_at": "2026-12-09T08:34:43.592950+00:00",
+  "replacement_branch_id": null,
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "retirement_id": null,
+  "schema_version": 1,
+  "tree": "b79dbd0c73df3b97dc360af50170b0c8ef1ce3a2",
+  "workspace_membership_id": null
+}
