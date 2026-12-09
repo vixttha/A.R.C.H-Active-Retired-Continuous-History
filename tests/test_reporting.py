@@ -80,6 +80,29 @@ class ReportingTests(unittest.TestCase):
             for link in re.findall(r"\]\(([^)]+)\)", files[view]):
                 self.assertIn(link[3:] if link.startswith("../") else "views/" + link, files)
 
+    def test_explained_report_search_links_exact_proposals(self):
+        first = self.submit()
+        first_id = latest_report(first, self.state)
+        state = self.submit(first, reason="lexer investigation", recorded_at=T3)
+        second_id = latest_report(state, first)
+        before = copy.deepcopy(state)
+        for query, report_id in (("parser investigation", first_id),
+                                 ("lexer investigation", second_id)):
+            full = core.search_library(state, A, T3, query=query)
+            for compact in (False, True):
+                result = core.search_library(state, A, T3, query=query,
+                                             explain=True, compact=compact)
+                self.assertEqual(result["match_count"], full["match_count"])
+                row = result["branches"][0]
+                self.assertEqual(row["id"], self.bid)
+                hits = [e for e in row["match_explanation"]["evidence"]
+                        if e["field"] == "report" and query.split()[0] in e["terms"]]
+                expected = "reports/proposals/" + report_id + ".json"
+                self.assertEqual([e["path"] for e in hits], [expected])
+                self.assertEqual(state[expected]["reason"], query)
+                self.assertTrue(all(e["status"] == "recorded_claim" for e in hits))
+        self.assertEqual(state, before)
+
     def test_authority_fails_closed_and_no_role_inheritance(self):
         for verifier in (None, grant("Reader"), grant("Approver"), grant("Operator"),
                          lambda r: True, lambda r: {"request": {**r, "expected_head": C}, "allowed": True, "reference": "wrong"},

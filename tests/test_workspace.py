@@ -237,6 +237,12 @@ class WorkspaceTests(unittest.TestCase):
         found = core.historical_context(released,A,T3,query="archived parser context")
         self.assertEqual(found["branches"][0]["scope_matches"][0]["scope_status"],"released")
         self.assertTrue(found["historical_evidence_is_not_current_authority"])
+        explained = core.search_library(released,A,T3,query="archived parser context",
+                                        explain=True,compact=True)["branches"][0]
+        hits = [e for e in explained["match_explanation"]["evidence"] if e["field"]=="scope"]
+        self.assertEqual([e["path"] for e in hits],[row["historical_scopes"][0]["path"]])
+        self.assertEqual(hits[0]["status"],"released")
+        self.assertIn(hits[0]["path"],released)
         route = core.route_workspace(released,A,T3,query="archived parser context")
         self.assertFalse(route["branches"])
         self.assertEqual(route["library_matches"][0]["scope_matches"][0]["path"],row["historical_scopes"][0]["path"])

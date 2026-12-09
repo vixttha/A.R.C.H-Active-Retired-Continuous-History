@@ -843,7 +843,7 @@ def _search_projection(index, *, query="", filters=None, offset=0, limit=100, sc
                 add("context_history", "historical_event", event["path"],
                     [event["context_decision"]["after_context"][k] or "" for k in ("description","what_happened","remaining","next_context")])
         for claim in row["reports"]:
-            add("report", "recorded_claim", row["record_path"],
+            add("report", "recorded_claim", claim["proposal_path"],
                 [claim["proposal"][k] for k in ("id", "proposed_field", "proposed_value", "reason")])
         recorded_scopes = (scope_rows or {}).get(row["id"], [])
         scope_matches = [s for s in recorded_scopes if all(term in "\n".join(_scope_search_values(s)).casefold() for term in terms)]
