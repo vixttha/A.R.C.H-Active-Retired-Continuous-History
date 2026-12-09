@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: fb7bd5c69b663b483b83808935ef5dad3571df82
+Source head: 7dde853fb727dfe366a18f046cc1d84073f40eec
 
-Generated: 2026&#45;12&#45;09T10&#58;15&#58;30&#46;971264&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T10&#58;15&#58;32&#46;183044&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -27,7 +27,7 @@ Known identities: 27 | Present: 27 | Absent: 0 | Unresolved: 0
 
 Observation configuration: manual | Host schedule activation: unverified
 
-Live inventory: unverified by saved view | Pending operations: 1
+Live inventory: unverified by saved view | Pending operations: 0
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -39,7 +39,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 
 | Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |
 | --- | --- | --- | --- | --- |
-| [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) (canonical system branch) | present / fresh / identity observed / metadata_operation_reconciliation_required | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_147f4df28c2044a289ce613bfd105584.json) · tip 8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a · [tip_changed](../history/events/evt_8a7eff635c3b42548d1230d877e12b2d.json) · 4 event(s) · [Unresolved metadata operation](../operations/requests/op_dc0fec03d562427da169eb494b32b0b2.json) |
+| [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) (canonical system branch) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_147f4df28c2044a289ce613bfd105584.json) · tip 8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a · [tip_changed](../history/events/evt_8a7eff635c3b42548d1230d877e12b2d.json) · 4 event(s) |
 | [arch&#45;validation&#47;native&#45;integrated&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) | present / fresh / identity observed | Audit / Unknown / Audit Evidence | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_147f4df28c2044a289ce613bfd105584.json) · tip c963f7633caa55d5dad068ba03fa05c1bb36e867 · [context](../history/events/evt_1ee7e3a17cb54907bab8ccb5f5c06482.json) · 4 event(s) · prior names: arch&#45;validation&#47;native&#45;after&#45;v0&#46;0&#46;0&#46;9 · [Context](../history/events/evt_1ee7e3a17cb54907bab8ccb5f5c06482.json): Dedicated native rename validation ref from &#46;9&#44; preserved for evidence&#46; |
 | [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) | present / fresh / identity observed | Documentation / Unknown / Snapshot | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_147f4df28c2044a289ce613bfd105584.json) · tip c6f57e665445f9324ffa031ac5faef495fd64816 · [context](../history/events/evt_993085d9db324170bc30abdab18da089.json) · 3 event(s) · [Context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; |
 | [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) | present / fresh / identity observed / recorded_incomplete | Experiment / Active / Unknown | In Progress / Incomplete / Unintegrated / Unknown | [Observation](../observations/runs/obs_147f4df28c2044a289ce613bfd105584.json) · tip ca842681edeeac0f24690058f47bf996ad55f4af · [context](../history/events/evt_908dc42f03a94e44b64fd95aeb491198.json) · 5 event(s) · [Context](../history/events/evt_908dc42f03a94e44b64fd95aeb491198.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; |
