@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "Instructions-HQ",
+    "presence": "present",
+    "tip": "cecf7b1751e044a498661575334f11a48f32d67b"
+  },
+  "after_context": {
+    "description": "Permanent Instructions HQ package and A.R.C.H project profile.",
+    "next_context": "Consult the pinned project instructions; do not infer an engineering assignment.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": "projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cecf7b1751e044a498661575334f11a48f32d67b",
+        "revision": "cecf7b1751e044a498661575334f11a48f32d67b"
+      }
+    ],
+    "what_happened": "Install Instructions HQ v0.0.3 source and populate A.R.C.H profile v0.0.1"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for Instructions-HQ; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "Instructions-HQ",
+    "presence": "present",
+    "tip": "cecf7b1751e044a498661575334f11a48f32d67b"
+  },
+  "before_context": null,
+  "branch_id": "br_260d38aa4ae54d359fa0bd980a9dce61",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:31:33.297693+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cecf7b1751e044a498661575334f11a48f32d67b",
+      "revision": "cecf7b1751e044a498661575334f11a48f32d67b",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "35a54ed28279137453bd46ccdfd4e04b7d8cdbbd",
+  "id": "evt_dc0138875caf482aae3084dd3a7144c0",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:31:33.297693+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
