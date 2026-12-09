@@ -196,7 +196,7 @@ class LifecyclePersistenceTests(unittest.TestCase):
                             **retirement_args(dependency_review=review(tip=main, tree=tree)))
             before = store.tree(observed)
             with self.assertRaises(ValueError):
-                storage.publish_lifecycle_decision(store, **{**decision, "expected_tree": C})
+                storage._publish_lifecycle_decision_legacy(store, **{**decision, "expected_tree": C})
             # Simulate a competing project-ref advance after preflight, before
             # the atomic canonical metadata update. No stale decision may publish.
             original_transaction = storage._publish_lifecycle_transaction
@@ -207,14 +207,14 @@ class LifecyclePersistenceTests(unittest.TestCase):
             storage._publish_lifecycle_transaction = advance_then_publish
             try:
                 with self.assertRaises(ValueError):
-                    storage.publish_lifecycle_decision(store, **decision)
+                    storage._publish_lifecycle_decision_legacy(store, **decision)
                 self.assertEqual(store.head(), observed)
                 self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), competing)
             finally:
                 storage._publish_lifecycle_transaction = original_transaction
             # A fresh, independent fixture observation is needed after the race.
             store.git("update-ref", "refs/heads/work", main, competing)
-            result = storage.publish_lifecycle_decision(store, **decision)
+            result = storage._publish_lifecycle_decision_legacy(store, **decision)
             self.assertEqual(result["preserved_tip"], main)
             self.assertEqual(result["preserved_tree"], tree)
             after = store.tree(result["candidate"])
@@ -224,7 +224,7 @@ class LifecyclePersistenceTests(unittest.TestCase):
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), main)
             with self.assertRaises(ValueError):
-                storage.publish_lifecycle_decision(store, **decision)
+                storage._publish_lifecycle_decision_legacy(store, **decision)
             self.assertEqual(store.head(), result["candidate"])
 
 if __name__ == "__main__":

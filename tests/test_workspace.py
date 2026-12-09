@@ -267,13 +267,13 @@ class WorkspacePersistenceTests(unittest.TestCase):
             storage._publish_lifecycle_transaction = advance_then_publish
             try:
                 with self.assertRaises(ValueError):
-                    storage.publish_workspace_decision(store, **decision)
+                    storage._publish_workspace_decision_legacy(store, **decision)
                 self.assertEqual(store.head(), observed)
                 self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), competing)
             finally:
                 storage._publish_lifecycle_transaction = original_transaction
             store.git("update-ref", "refs/heads/work", main, competing)
-            result = storage.publish_workspace_decision(store, **decision)
+            result = storage._publish_workspace_decision_legacy(store, **decision)
             final = result["candidate"]
             self.assertEqual(store.head(), final)
             after = store.tree(final)
@@ -282,7 +282,7 @@ class WorkspacePersistenceTests(unittest.TestCase):
                     self.assertEqual(after[p], v)
             self.assertEqual(json.loads(after["views/workspace-index.json"])["counts"]["participating"], 1)
             with self.assertRaises(ValueError):
-                storage.publish_workspace_decision(store, **decision)
+                storage._publish_workspace_decision_legacy(store, **decision)
             self.assertEqual(store.head(), final)
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), main)

@@ -293,21 +293,15 @@ def _receipt_compatibility_result(store, operation, result, decision):
 
 
 def publish_workspace_decision(store, *, verifier=None, **decision):
-    """Compatibility wrapper; use the exact host verifier for durable receipts.
-
-    The historical no-verifier isolated primitive remains available only to
-    callers with independently established authority; it is not a host entry point.
-    """
-    if verifier is None:
-        return _publish_workspace_decision_legacy(store,**decision)
+    """Supported compatibility entry point; shared durable publication."""
+    core.require(callable(verifier), "trusted verifier required for supported workspace publication")
     return _receipt_compatibility_result(store,"workspace_decision",
            publish_receipted_metadata(store,operation="workspace_decision",verifier=verifier,**decision),decision)
 
 
 def publish_lifecycle_decision(store, *, verifier=None, **decision):
-    """Compatibility wrapper; prefer exact host verifier and durable receipts."""
-    if verifier is None:
-        return _publish_lifecycle_decision_legacy(store,**decision)
+    """Supported compatibility entry point; shared durable publication."""
+    core.require(callable(verifier), "trusted verifier required for supported lifecycle publication")
     return _receipt_compatibility_result(store,"lifecycle_decision",
            publish_receipted_metadata(store,operation="lifecycle_decision",verifier=verifier,**decision),decision)
 
@@ -481,6 +475,14 @@ SELF_09_PREDECESSOR_BLOBS = {
 }
 
 
+SUPPORTED_PREDECESSOR_BLOBS = {
+    PREDECESSOR: PREDECESSOR_BLOBS,
+    PILOT_PREDECESSOR: PILOT_PREDECESSOR_BLOBS,
+    LIVE_09_PREDECESSOR: LIVE_09_PREDECESSOR_BLOBS,
+    SELF_09_PREDECESSOR: SELF_09_PREDECESSOR_BLOBS,
+}
+
+
 def inventory_heads(store):
     core.require(isinstance(store, BareGitStore), "unsupported store")
     refs = {}
@@ -625,7 +627,7 @@ def _read_predecessor(files, old_package):
         canonical[p] = core.strict_json(v)
     core.validate(canonical)
     prior=canonical["manifest.json"]["source_revision"]
-    supported={PREDECESSOR:PREDECESSOR_BLOBS,PILOT_PREDECESSOR:PILOT_PREDECESSOR_BLOBS,LIVE_09_PREDECESSOR:LIVE_09_PREDECESSOR_BLOBS,SELF_09_PREDECESSOR:SELF_09_PREDECESSOR_BLOBS}
+    supported=SUPPORTED_PREDECESSOR_BLOBS
     core.require(prior in supported,"unsupported predecessor")
     core.require(all(core.git_blob_sha(v)==supported[prior][p] for p,v in old_package.items()),"previous source mismatch")
     return canonical
@@ -647,7 +649,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     """
     before = inventory_heads(store)
     core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
-    core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR,LIVE_09_PREDECESSOR,SELF_09_PREDECESSOR), "new source revision required")
+    core.require(source_revision not in SUPPORTED_PREDECESSOR_BLOBS, "new source revision required")
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
     core.require(not core.pending_metadata_requests(state), "reconcile pending metadata before upgrade; preserve intent and receipt ancestry")

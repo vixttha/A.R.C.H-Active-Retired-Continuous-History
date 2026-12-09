@@ -164,7 +164,41 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(state[review["report_path"]]["expected_tip"],self.tip)
         self.assertEqual(state["operations/requests/"+review["request_id"]+".json"]["expected_tip"],advanced)
 
+    def test_supersede_historical_report_after_tip_advances(self):
+        common={"provider_id":42,"repository":"fixture/consumer","branch_id":self.bid,
+                "reporter":"fixture reporter","source":"fixture","authorization":"fixture",
+                "proposed_field":"activity","proposed_value":"Paused","reason":"fixture report",
+                "evidence":[],"confidence":"Unknown","limitations":["fixture"]}
+        first=storage.publish_report_record(self.store,expected_head=self.head,expected_tip=self.tip,
+              recorded_at=core.now(),verifier=grant("Reporter"),**common)
+        old=storage.load_tree(self.store.tree(first["candidate"]))[first["report_path"]]["id"]
+        advanced=self.store.create({"fixture.txt":"advanced"},self.tip)
+        self.store.git("update-ref","refs/heads/work",advanced,self.tip)
+        head=storage.refresh_observation(self.store,expected_head=first["candidate"],provider_id=42,
+             repository="fixture/consumer",snapshot=snap(storage.inventory_heads(self.store)["refs"]),
+             recorded_at=core.now(),authorization="fixture")["candidate"]
+        new=storage.publish_report_record(self.store,expected_head=head,expected_tip=advanced,
+              recorded_at=core.now(),verifier=grant("Reporter"),**common)
+        before=storage.load_tree(self.store.tree(new["candidate"]))
+        replacement=before[new["report_path"]]["id"]
+        review=storage.publish_report_record(self.store,review=True,verifier=grant("Approver"),
+               provider_id=42,repository="fixture/consumer",expected_head=new["candidate"],branch_id=self.bid,
+               expected_tip=self.tip,report_id=old,expected_previous=None,reviewer="fixture reviewer",
+               authorization="fixture",reason="superseded by current revision",review_status="superseded",
+               superseded_by=replacement,recorded_at=core.now())
+        self.assertEqual(review["status"],"verified")
+        after=storage.load_tree(self.store.tree(review["candidate"]))
+        self.assertEqual(after[review["report_path"]]["superseded_by"],replacement)
+        self.assertEqual(after[first["report_path"]],before[first["report_path"]])
+        self.assertEqual(after[new["report_path"]],before[new["report_path"]])
+
     def test_compatibility_wrappers_have_uniform_receipts(self):
+        # A supported host publisher may not fall back to receipt-free writes.
+        with self.assertRaises(ValueError):
+            storage.publish_lifecycle_decision(self.store,**self.decision())
+        with self.assertRaises(ValueError):
+            storage.publish_workspace_decision(self.store,**self.decision())
+        self.assertEqual(self.store.head(),self.head)
         result=storage.publish_lifecycle_decision(self.store,verifier=grant("Approver"),**self.decision())
         self.assertEqual(result["status"],"verified")
         self.assertIn("event_path",result)
