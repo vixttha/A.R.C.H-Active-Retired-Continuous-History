@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: fdb8523e1970b409a76523ac83b13a8370f5cb36
+Source head: 8605c659526410ccbb61dde6e31dad7e4fda94c4
 
-Generated: 2026&#45;12&#45;09T10&#58;34&#58;12&#46;596285&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T10&#58;34&#58;24&#46;418549&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -39,7 +39,7 @@ None recorded.
   - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Participating; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 622f9a61a83ef2503099afc5aea8798b80070019
-  - [Branch context](../history/events/evt_908dc42f03a94e44b64fd95aeb491198.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; (recorded_prior_revision)
+  - [Branch context](../history/events/evt_a6b8c2d4c2424064a0dfa5f7045ac414.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_current_revision)
   - [Latest decision](../workspace/memberships/mem_720f89ff04c74992af8db8463fe4098f.json) · basis current&#95;work
   - Uncertainty: decision_tip_changed, no_current_evidenced_unreleased_scope, metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json): Continuous self&#45;dogfooding and product intelligence &#40;current unreleased work&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision ca842681edeeac0f24690058f47bf996ad55f4af

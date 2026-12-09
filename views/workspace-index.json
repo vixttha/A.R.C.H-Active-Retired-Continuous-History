@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "4540afcbbb54b84ccbe3516fe6c8e15622a5a1e4e2bcc9a85db3cec1bb283c92",
+  "canonical_digest": "5a99d4ece4ea79e12d8f03a164860f960fb17aedbbb3cd7d6a73e54772d41c03",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T10:34:12.596285+00:00",
+  "generated_at": "2026-12-09T10:34:24.418549+00:00",
   "last_observed_at": "2026-12-09T10:33:21.632885+00:00",
   "last_successful_observation_at": "2026-12-09T10:33:21.632885+00:00",
   "last_successful_observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
@@ -157,7 +157,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "fdb8523e1970b409a76523ac83b13a8370f5cb36",
+  "source_head": "8605c659526410ccbb61dde6e31dad7e4fda94c4",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -285,38 +285,26 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Owner-authorized self-dogfooding and practical product maturation.",
-          "next_context": "Use the verified read-only navigation cycle; reconcile tip drift before relying on current assignment. Review remaining integration obligations.",
+          "description": "Self-dogfood and one-shot adoption evidence, not a recurring task or new development lane.",
+          "next_context": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
           "pull_requests": [],
-          "relationships": [
-            {
-              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
-              "evidence": {
-                "kind": "host_evidence",
-                "recorded_at": "2026-12-09T08:53:53.283508+00:00",
-                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
-                "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
-                "source": "GitHub pinned repository evidence"
-              },
-              "kind": "upstream"
-            }
-          ],
-          "remaining": "Current practical maturation; genuine cron witness and separately scoped release obligations remain.",
+          "relationships": [],
+          "remaining": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
           "source_references": [
             {
-              "path": "README.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ca842681edeeac0f24690058f47bf996ad55f4af",
-              "revision": "ca842681edeeac0f24690058f47bf996ad55f4af"
+              "path": "tools/production_v001.py",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/622f9a61a83ef2503099afc5aea8798b80070019",
+              "revision": "622f9a61a83ef2503099afc5aea8798b80070019"
             }
           ],
-          "what_happened": "Reconcile Phase V after observed .32 adoption and new review refs"
+          "what_happened": "Prior timer was disabled; this owner-authorized operation upgrades and reconciles the installation on demand."
         },
-        "event_id": "evt_908dc42f03a94e44b64fd95aeb491198",
-        "revision": "ca842681edeeac0f24690058f47bf996ad55f4af"
+        "event_id": "evt_a6b8c2d4c2424064a0dfa5f7045ac414",
+        "revision": "622f9a61a83ef2503099afc5aea8798b80070019"
       },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Incomplete",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": {
         "actor": "github-actions:arch-phase-v",
