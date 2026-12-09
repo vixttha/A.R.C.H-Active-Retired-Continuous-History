@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-09T08:31:23.725639+00:00",
+  "historical_role": "Unknown",
+  "id": "br_715c63f4cd044d2c8f6a46155f1ae652",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "last_seen": "2026-12-09T08:31:23.725639+00:00",
+  "name": "review/provenistem-catalog-reconciliation-v0.0.0.12",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "79e5347bf0210d5c62616589ed316c5220a1d497"
+}

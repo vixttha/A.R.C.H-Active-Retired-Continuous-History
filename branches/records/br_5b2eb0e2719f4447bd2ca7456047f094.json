@@ -7,8 +7,8 @@
   "id": "br_5b2eb0e2719f4447bd2ca7456047f094",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_79e309f825a045c7a12949587ad0bcd9",
-  "last_seen": "2026-12-08T22:51:11.665094+00:00",
+  "last_observation": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "last_seen": "2026-12-09T08:31:23.725639+00:00",
   "name": "Provenistem",
   "possible_predecessors": [],
   "presence": "present",
@@ -18,5 +18,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "eb954e2879a525a0e94e3cdb99bdded6b3832aba"
+  "tip": "4819f0938587245bd9d5f2ee8c45bf574885a131"
 }

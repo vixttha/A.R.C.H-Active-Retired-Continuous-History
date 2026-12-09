@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "review/provenistem-catalog-reconciliation-v0.0.0.12",
+    "presence": "present",
+    "tip": "79e5347bf0210d5c62616589ed316c5220a1d497"
+  },
+  "before": null,
+  "branch_id": "br_715c63f4cd044d2c8f6a46155f1ae652",
+  "id": "evt_c3c32579f9b749b6899da783093c5ac6",
+  "kind": "discovered",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "recorded_at": "2026-12-09T08:31:23.725639+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

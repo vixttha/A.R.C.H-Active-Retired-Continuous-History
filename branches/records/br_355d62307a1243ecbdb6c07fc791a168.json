@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-09T08:31:23.725639+00:00",
+  "historical_role": "Unknown",
+  "id": "br_355d62307a1243ecbdb6c07fc791a168",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "last_seen": "2026-12-09T08:31:23.725639+00:00",
+  "name": "review/provenistem-master-history-v0.0.0.12",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "37016d04a0e29a1b51cc8f40232cab2f166f1e66"
+}
