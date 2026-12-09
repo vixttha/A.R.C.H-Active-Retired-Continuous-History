@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 055f5de26510a583c14aabb82024090e9e19c504
+Source head: 8be4c853ce42696295b70ceadd0ee1660ff5acc7
 
-Generated: 2026&#45;12&#45;09T11&#58;02&#58;29&#46;128730&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;02&#58;39&#46;387260&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -56,8 +56,8 @@ None recorded.
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 6186762de3befba02d0cce7b796f9d4210196b0f
-  - [Branch context](../history/events/evt_a6b8c2d4c2424064a0dfa5f7045ac414.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_prior_revision)
-  - Prior-revision continuation (reconcile before use): Former cron blocker is superseded&#44; not passed&#59; earlier scopes remain outstanding until separately evidenced release or withdrawal&#46; No new ongoing assignment inferred&#46;
+  - [Branch context](../history/events/evt_2154c27547bf462cb695769641d2aa06.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Former cron blocker is superseded&#44; not passed&#59; earlier scopes remain outstanding until separately evidenced release or withdrawal&#46; No new ongoing assignment inferred&#46;
   - [Latest decision](../workspace/memberships/mem_4da9aac43bbd41ca944adb67a2ef0368.json) · basis uncertainty
   - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356

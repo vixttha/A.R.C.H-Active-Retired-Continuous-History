@@ -1,0 +1,65 @@
+{
+  "actor": "github-actions:arch-v0011-production-adoption",
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "6186762de3befba02d0cce7b796f9d4210196b0f"
+  },
+  "after_context": {
+    "description": "Self-dogfood and one-shot adoption evidence, not a recurring task or new development lane.",
+    "next_context": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+    "source_references": [
+      {
+        "path": "tools/production_v0011.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6186762de3befba02d0cce7b796f9d4210196b0f",
+        "revision": "6186762de3befba02d0cce7b796f9d4210196b0f"
+      }
+    ],
+    "what_happened": "v0.0.1 self-adoption verified; this one-time operation adopts .1.1 and reconciles current context."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351; bounded context_decision for development/self-dogfood; verified owner-triggered GitHub Actions run 48286965351/1",
+  "authorization": "Owner-approved exact v0.0.1.1 integration, live upgrade and on-demand Workspace reconciliation; no release or recurring scheduler",
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "6186762de3befba02d0cce7b796f9d4210196b0f"
+  },
+  "before_context": {
+    "description": "Self-dogfood and one-shot adoption evidence, not a recurring task or new development lane.",
+    "next_context": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
+    "source_references": [
+      {
+        "path": "tools/production_v001.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/622f9a61a83ef2503099afc5aea8798b80070019",
+        "revision": "622f9a61a83ef2503099afc5aea8798b80070019"
+      }
+    ],
+    "what_happened": "Prior timer was disabled; this owner-authorized operation upgrades and reconciles the installation on demand."
+  },
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:02:29.128730+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6186762de3befba02d0cce7b796f9d4210196b0f",
+      "revision": "6186762de3befba02d0cce7b796f9d4210196b0f",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "055f5de26510a583c14aabb82024090e9e19c504",
+  "id": "evt_2154c27547bf462cb695769641d2aa06",
+  "kind": "context",
+  "observation_id": "obs_c58f9d31e1104c2381d5961cef877ca8",
+  "occurred_at": null,
+  "previous_context_id": "evt_a6b8c2d4c2424064a0dfa5f7045ac414",
+  "reason": "Revision-bound production continuation after owner-approved Option C integration",
+  "recorded_at": "2026-12-09T11:02:29.128730+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

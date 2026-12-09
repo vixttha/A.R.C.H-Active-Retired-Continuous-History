@@ -10,15 +10,15 @@
       "remaining": "Former cron blocker is superseded, not passed; earlier scopes remain outstanding until separately evidenced release or withdrawal. No new ongoing assignment inferred.",
       "source_references": [
         {
-          "path": "tools/production_v001.py",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/622f9a61a83ef2503099afc5aea8798b80070019",
-          "revision": "622f9a61a83ef2503099afc5aea8798b80070019"
+          "path": "tools/production_v0011.py",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6186762de3befba02d0cce7b796f9d4210196b0f",
+          "revision": "6186762de3befba02d0cce7b796f9d4210196b0f"
         }
       ],
-      "what_happened": "Prior timer was disabled; this owner-authorized operation upgrades and reconciles the installation on demand."
+      "what_happened": "v0.0.1 self-adoption verified; this one-time operation adopts .1.1 and reconciles current context."
     },
-    "event_id": "evt_a6b8c2d4c2424064a0dfa5f7045ac414",
-    "revision": "622f9a61a83ef2503099afc5aea8798b80070019"
+    "event_id": "evt_2154c27547bf462cb695769641d2aa06",
+    "revision": "6186762de3befba02d0cce7b796f9d4210196b0f"
   },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
