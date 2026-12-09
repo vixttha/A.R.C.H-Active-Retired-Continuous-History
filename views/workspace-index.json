@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "f79f30fb13b19aa81cfeac611c6159f0ed531878b36e5b7fb1110d49570ee727",
+  "canonical_digest": "4c68da49d5e37d4e860774a3116492ff332d04904d323cb0f05e7ec505b7f8e6",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:31:38.109694+00:00",
+  "generated_at": "2026-12-09T08:31:40.736778+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "f11a7ad9888d0af80f3550d0879efdb009a723c1",
+  "source_head": "60d6830f80eaf202c21dda6f784f3e988e1e3773",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -708,7 +708,7 @@
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
-      "disposition": "Unknown",
+      "disposition": "Active",
       "effective_membership": "Unresolved",
       "freshness": "fresh",
       "historical_scopes": [],
@@ -716,7 +716,7 @@
       "membership_history": [],
       "name": "Provenistem",
       "observation_path": "observations/runs/obs_f34033ede01b4f76a377e41e5cc831cb.json",
-      "purpose": "Unknown",
+      "purpose": "Infrastructure",
       "record_path": "branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json",
       "recorded_membership": "Unresolved",
       "reports": [],

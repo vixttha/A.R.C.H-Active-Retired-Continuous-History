@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: f11a7ad9888d0af80f3550d0879efdb009a723c1
+Source head: 60d6830f80eaf202c21dda6f784f3e988e1e3773
 
-Generated: 2026&#45;12&#45;09T08&#58;31&#58;38&#46;109694&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;31&#58;40&#46;736778&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -69,7 +69,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d
   - Uncertainty: membership_not_evidenced
-- [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 4819f0938587245bd9d5f2ee8c45bf574885a131
+- [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 4819f0938587245bd9d5f2ee8c45bf574885a131
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
   - Uncertainty: membership_not_evidenced
