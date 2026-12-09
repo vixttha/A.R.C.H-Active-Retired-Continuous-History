@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 2fcc3b810e7583d29418609c77d5a2db3cb19f77
+Source head: 02b996ad1c96ef678be3af80189ec8b9a408e374
 
-Generated: 2026&#45;12&#45;09T10&#58;33&#58;56&#46;297536&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T10&#58;33&#58;58&#46;600179&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T10&#58;33&#58;21&#46;632885&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 1
+Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -91,7 +91,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
   - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
