@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "62ea3be3ae00ffd0e17284fad317c0b4933879525e5bacbd38698ffebf712044",
+  "canonical_digest": "ac118c74abfb106fa01a8497ac4fb21bcb5c417a49edc94d61598f1a73712818",
   "counts": {
     "not_participating": 0,
     "participating": 1,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T12:09:21.441139+00:00",
+  "generated_at": "2026-12-09T12:09:31.970105+00:00",
   "last_observed_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_at": "2026-12-09T12:06:30.892577+00:00",
   "last_successful_observation_id": "obs_dd90e778541c46aba0c7aa4b23546f14",
@@ -355,7 +355,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "f4069b4e2445997a8f61cf698c38a7dc7a05014a",
+  "source_head": "a179d3e913d65665aee72b8ede37e6b74b07358b",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -749,21 +749,38 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Preserved development checkpoint v0.0.0.11; branch label is not a release declaration.",
-          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "description": "Source version v0.0.0.11 \u2014 Authority & Operational Reliability; pinned checkpoint commit: Enable main validation for owner-approved .11 pre-release integration",
+          "next_context": "Use the pinned VERSION, commit and previous checkpoint relationship to locate relevant implementation.",
           "pull_requests": [],
-          "relationships": [],
-          "remaining": null,
+          "relationships": [
+            {
+              "branch_id": "br_2a159259faa74af5afeee9c5ceaa1ace",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-09T12:09:21.441139+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
+                "revision": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Inspect exact source and acceptance evidence when needed; no current assignment or release inferred.",
           "source_references": [
+            {
+              "path": "VERSION",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
+              "revision": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e"
+            },
             {
               "path": "DEVELOPMENT.md",
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/e2e3e49a8d69d4194dbab64f1649d8aebdc3145e",
               "revision": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e"
             }
           ],
-          "what_happened": "Enable main validation for owner-approved .11 pre-release integration"
+          "what_happened": "Documented objective: Authority & Operational Reliability. Pinned Git commit subject: Enable main validation for owner-approved .11 pre-release integration. This is a recorded source checkpoint, not release evidence."
         },
-        "event_id": "evt_7f48f02396874c96bcafbe31547fd84e",
+        "event_id": "evt_d93933730bfe47c9990928ee6f25c26c",
         "revision": "e2e3e49a8d69d4194dbab64f1649d8aebdc3145e"
       },
       "branch_id": "br_8067b4134cfe4ba9aa055e4fedd72438",
