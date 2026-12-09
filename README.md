@@ -26,3 +26,7 @@ The bounded live self-adoption workflow uses `tools/self_adoption_plan.json` for
 ## Phase V — Continuous Self-Dogfooding & Product Intelligence
 
 The owner-authorized bounded cycle uses the actual installed Library and Workspace to recover current work, locate historical source, test filtered and paginated navigation, detect revision drift, reconcile the existing Provenistem catalog from verified evidence, then refresh canonical observation and continuation context. The exact one-shot inputs are in `tools/phase_v_plan.json`. See `tools/phase_v.py` and Actions results. No release or schedule activation, no ongoing write grant. For future cycles, first read the actual canonical manifest, Library/Workspace and evidence; check current refs, select explicit scope, reconcile only changed records through the existing receipt-backed procedures. Re-pin each authorized write; never replay this plan. Unresolved prior work remains visible. The manual observation policy remains unchanged. The genuine schedule witness, live canonical migration and generalized provider-side verification remain separate release obligations.
+
+## Phase VI — First Functional Release Readiness
+
+See [Phase VI plan and acceptance boundaries](PHASE-VI.md). The previous one-shot write workflow is superseded by a read-only readiness check. No live schedule activation or release follows from this branch. A passing run establishes ordinary readiness evidence only; the deferred corrected-package schedule witness remains mandatory.

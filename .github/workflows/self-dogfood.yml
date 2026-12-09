@@ -1,22 +1,16 @@
-name: A.R.C.H Phase V bounded continuity
+name: A.R.C.H Phase VI readiness verification
 on:
   push:
     branches: ['development/self-dogfood']
 permissions:
-  contents: write
-  actions: read
-concurrency:
-  group: arch-self-adoption
-  cancel-in-progress: false
+  contents: read
 jobs:
-  continuity:
+  readiness:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify navigation, reconcile pinned catalog, refresh current work
-        env:
-          ARCH_TOKEN: ${{ github.token }}
-        run: python3 -B tools/phase_v.py
+      - name: Verify actual installation, catalog and ordinary source regressions
+        run: python3 -B tools/phase_vi.py
