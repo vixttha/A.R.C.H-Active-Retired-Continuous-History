@@ -4,8 +4,8 @@
   "title": "Branch Naming & Disposition Conventions",
   "summary": "Define optional, consistent branch naming conventions that communicate durable disposition or preservation role without confusing branch names with temporary work conditions, historical roles or operating restrictions. Pillar 1 — Repository Branch Library; stable names support workspace continuity.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -19,8 +19,42 @@
     "Proposed acceptance criterion: Workspace inclusion, exclusion, release or temporary work-state changes do not themselves require renaming; preserve stable branch names and explicit history. Historical prefixes communicate a preservation role, not necessarily a permanent disposition."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "Independent classification and transition guide documents optional retired/, legacy/, historical/ examples, separate meanings and no automatic prefixing; core rename/lifecycle transitions preserve identity.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/README.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/README.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_classification_before_and_after_rename_keeps_prior_name, test_verified_rename_retains_identity_history_and_previous_name.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_rename_protocol.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_independent_classifications_and_frozen_label, test_retirement_preserves_ref_and_withdraws_workspace.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_lifecycle.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–7: naming guidance and authorized identity-preserving rename supported. No owner-selected bulk prefix convention or automatic rename; historical native rename witness remains scoped. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

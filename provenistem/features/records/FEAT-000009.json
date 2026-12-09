@@ -4,8 +4,8 @@
   "title": "Repository Lifecycle Overview & Filtering",
   "summary": "Provide a simple, generated and navigable overview of the repository's branch lifecycle for humans and agents, derived from canonical branch records and clearly qualified repository observations. Both pillars — generated, at-a-glance navigation.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -20,8 +20,42 @@
     "Proposed acceptance criterion: An agent beginning at the normal repository entry point can use the compact overview to select relevant active or historical branches, without opening every branch or routinely ingesting retired source. Search and filtering may be implemented with repository-native views; no hosted UI is required."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "repository_library, search_library, render_repository_library, workspace_view and check_workspace_views implement canonical-derived searchable views and exact view verification.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_core.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_core.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_filters_independent_and_read_only, test_render_links_and_untrusted_names, test_corrupt_or_stale_view_detected_and_regenerated.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_library.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_workspace_saved_view_verification, test_views_reproducible_safe_and_linked, test_route_and_history_pagination.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_workspace.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–8: linked Library and Workspace, format 2 derived Workspace, old-format regeneration and coverage-aware views supported; no second canonical registry or hosted dashboard. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

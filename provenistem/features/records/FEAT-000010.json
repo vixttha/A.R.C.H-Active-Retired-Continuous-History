@@ -4,8 +4,8 @@
   "title": "Branch Attention & Dependency Signals",
   "summary": "Surface evidence-backed signals that a branch may need review, including stale or incomplete work, possible duplication or supersession, unmerged work and dependencies that could be affected by a lifecycle decision. Both pillars — branch-focused attention and dependency signals.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -20,8 +20,42 @@
     "Proposed acceptance criterion: For historical investigation, identify relevant prior branches and source references based on the recorded context and available evidence; a candidate relationship or similarity alone cannot establish a root cause."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "dependency_analysis, collect_open_pr_pages, workspace_relationship_analysis and historical_context expose bounded advisory signals and unresolved/historical claims.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_core.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_core.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_dependency_provider_identity_partial_and_no_clearance, test_isolated_report_publish_and_git_dependency_scan.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_reporting.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_relationship_cycle_and_unresolved_target_are_advisory, test_omitted_outstanding_scope_stays_visible_and_routable.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_workspace.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–8: bounded recorded and provider evidence, advisory dependency and context routing supported. No exhaustive dependency audit, automatic clearance or definitive integration order. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

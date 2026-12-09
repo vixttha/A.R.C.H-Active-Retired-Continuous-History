@@ -4,8 +4,8 @@
   "title": "Multidimensional Branch Lifecycle Classification",
   "summary": "Classify each branch using separate dimensions for its purpose, standing, historical role, work condition, completion and operating restrictions so one label does not obscure another. Both pillars — shared lifecycle vocabulary.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -21,8 +21,42 @@
     "Proposed acceptance criterion: Workspace inclusion is independent of lifecycle classification: Participating, Not Participating or Unresolved, with release condition Unreleased, Released, Mixed, Unknown or Not Applicable for the relevant work and revisions. Paused, blocked or incomplete work may still participate in current unreleased development; absence of release evidence or inactivity alone cannot establish membership. Attention signals remain advisory."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "classifications, validate_lifecycle, prepare_lifecycle_decision and validate_workspace_records separate disposition, historical role, activity, completion, integration, restrictions and work membership.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_core.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_core.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_independent_classifications_and_frozen_label, test_reinstatement_requires_retirement_and_does_not_rejoin_workspace.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_lifecycle.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_integrated_blocked_unreleased_and_routing, test_mixed_scopes_and_release_not_inferred.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_workspace.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–9: independent dimensions and explicit transitions supported. Restriction labels are not provider-enforced permissions. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

@@ -4,8 +4,8 @@
   "title": "Workspace Branch Coordination & Context Routing",
   "summary": "Pillar 2 — Workspace Branch Coordination. Maintain a coordinated view of branches participating in the repository's current unreleased development, including their work conditions, relationships, blockers and relevant source context. Reuse the canonical Repository Branch Library rather than creating a parallel registry.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -22,8 +22,42 @@
     "Proposed acceptance criterion: The workspace view is derived from the same canonical branch records and relevant observations as the Repository Branch Library. It remains independently usable in each adopting repository and does not require edits to main or mandatory VIB, Provenistem or other integrations."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "validate_workspace_records, _advance_scope_obligations, _workspace_projection, route_workspace and workspace_relationship_analysis implement current/unreleased membership, persistent obligations and historical continuation.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_core.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_core.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_omitted_outstanding_scope_stays_visible_and_routable, test_historical_scope_search_separates_release_and_withdrawal, test_release_closure_requires_all_prior_scopes_and_explicit_basis, test_route_and_history_pagination.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_workspace.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_provider_release_evidence_for_omitted_outstanding_scope.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_github_read_adapter.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–10: independent evidenced membership, preserved outstanding obligations, release/withdrawal distinction, advisory routing and uncertainty supported. No inferred membership, orchestration or release authority. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

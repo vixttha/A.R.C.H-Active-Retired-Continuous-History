@@ -4,8 +4,8 @@
   "title": "Dedicated Repository Lifecycle Branch & Agent Entry Point",
   "summary": "Provide one dedicated A.R.C.H branch in each adopting repository as the authoritative, usable entry point for the repository's branch lifecycle and its project-specific A.R.C.H agent identity. Both pillars — one discoverable entry point.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -20,8 +20,42 @@
     "Proposed acceptance criterion: The entry point provides both a compact repository-wide Branch Library overview and a current unreleased Workspace overview, with navigation to relevant branch content on demand. The exact discovery mechanism remains an architectural decision."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "discover_installation, install_consumer, upgrade_consumer, recover_views and migrate_canonical_generation implement repository-local discovery, exact pinned packages and bounded canonical migration.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_storage.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_storage.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_exact_11_upgrade_from_actual_predecessor_runtime, test_discovery_distinguishes_absence_permission_and_collision, test_recovery_repairs_views_without_changing_observations.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_adoption.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_owner_only_canonical_generation_migration, test_interrupted_migration_reconciliation_preserves_generation.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_metadata_receipts.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–8: scoped installation/upgrade/recovery/migration evidence; prior .9 pilot is historical. Actual live canonical migration NOT RUN; no general live adopter qualification. Lifecycle remains implemented pending live evidence; tested/pass refers to executed checks only. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

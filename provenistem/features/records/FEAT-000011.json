@@ -4,8 +4,8 @@
   "title": "Owner-Controlled Non-Destructive Lifecycle Operations",
   "summary": "Support explicitly authorized, non-destructive branch lifecycle actions while preserving branch refs, commit history, canonical records and owner authority; branch deletion is outside the supported A.R.C.H operation set. Pillar 1 — preservation and lifecycle operations; workspace decisions remain separate.",
   "kind": "capability",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "implemented",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -24,8 +24,42 @@
     "Proposed acceptance criterion: Use only an authorized provider-native identity-preserving rename when safe continuity can be established; verify the same exact tip and tree at the new reference, expected absence of the old name, stable record identity, retained prior name and host preservation. The old name disappearing as part of this verified transition is not standalone deletion. No create/delete substitute, force update or automatic recreation; unresolved outcomes require readback and reconciliation before any retry."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "publish_receipted_metadata, reconcile_metadata_operation, verify_metadata_receipt and guarded native dispatch implement exact-intent/readback operations, with isolated Git and host-authority boundaries.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_storage.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_storage.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_existing_unresolved_receipt_reconciles_without_reexecution, test_unplanned_actual_bytes_do_not_verify, test_lifecycle_request_result_and_actual_commit_readback.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_metadata_receipts.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_host_authority_and_exclusive_claim_denied, test_ambiguous_response_consumes_claim_without_automatic_retry, test_dispatch_and_separate_result_reconciliation.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_github_native_dispatch.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–12: isolated lifecycle, receipt recovery and guarded rename tested; prior dedicated live rename historical. Generalized provider side-effect coverage, host-wide exclusive writer guarantees and old already-pending cross-version recovery not established. Lifecycle remains implemented; passing tests scoped. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }

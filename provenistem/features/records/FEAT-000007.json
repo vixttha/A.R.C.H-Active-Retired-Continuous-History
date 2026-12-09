@@ -4,8 +4,8 @@
   "title": "Human & Agent Lifecycle Reporting",
   "summary": "Allow the project owner, authorized humans and compatible AI agents to report branch purpose, progress, pauses, blockers, completion and continuation context into the repository's shared A.R.C.H records while preserving provenance and authority boundaries. Both pillars — human and agent context reporting.",
   "kind": "workflow",
-  "lifecycle_status": "proposed",
-  "implementation_status": "not_planned",
+  "lifecycle_status": "verified",
+  "implementation_status": "implemented",
   "idea_ids": [
     "IDEA-000001"
   ],
@@ -20,8 +20,49 @@
     "Proposed acceptance criterion: Keep four authority boundaries distinct: read, submit reports, accept authoritative changes, and execute explicitly approved operations. Record applicable authority and provenance for accepted changes; competing, stale or unreported local work remains unresolved rather than silently overwritten or asserted as known."
   ],
   "testing": {
-    "status": "untested"
+    "status": "tested",
+    "outcome": "pass",
+    "refs": [
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289",
+      "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    ]
   },
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "claim": "prepare_report, prepare_report_review, require_authority and report_projection separate submitted source claims, accepted changes and exact-request authority.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "distribution/tools/arch_core.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/distribution/tools/arch_core.py"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_authority_fails_closed_and_no_role_inheritance, test_conflicting_reports_preserved_and_explicit_rejection, test_acceptance_requires_authoritative_matching_record.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_reporting.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "test",
+      "claim": "Exact main public CI run 48225393289, job 148035705328, PASS: test_workspace_context_and_report_review_have_uniform_receipts, test_historical_nonaccepting_review_uses_current_transaction_tip.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tests/test_metadata_receipts.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    },
+    {
+      "kind": "audit",
+      "claim": "v0.0.0.12 scoped engineering reconciliation (same-agent review; not independent qualification). Criteria 1–8: scoped reporting and separate grants supported; actual owner-triggered isolated workflow validation confirms Operator, Reporter, Approver and denied escalation. Host callbacks remain trusted; no generalized live credential/revocation claim. Release membership NOT_ASSERTED.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "ACCEPTANCE.md",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d/ACCEPTANCE.md"
+    },
+    {
+      "kind": "test",
+      "claim": "Actual authenticated workflow authority validation on exact main: distinct Reporter and Approver grants, Operator observation grant, denied Reporter escalation, two isolated metadata receipts, no live project metadata mutation.",
+      "source_sha": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source_path": "tools/validate_workflow_authority.py",
+      "receipt": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48225393289"
+    }
+  ],
   "release_membership": "NOT_ASSERTED"
 }
