@@ -1,0 +1,29 @@
+{
+  "actor": "github-actions:arch-v0012-production-adoption",
+  "authorization": "Owner-approved exact v0.0.1.2 integration, live upgrade and on-demand Library reconciliation; no release or recurring scheduler",
+  "basis": "current_work",
+  "branch_id": "br_bc057769caaa48d29b0c48de5ee6adbd",
+  "decision_status": "accepted",
+  "evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T12:11:38.556057+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301",
+      "revision": "06531a4ea30f5831f880a381353e7571fefeb2ba",
+      "source": "github-actions:arch-v0012-production-adoption"
+    }
+  ],
+  "expected_head": "06531a4ea30f5831f880a381353e7571fefeb2ba",
+  "expected_tip": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+  "id": "mem_1291b08cd34b4f92861cee16f288c443",
+  "previous_membership_id": null,
+  "reason": "Explicit owner-authorized v0.0.1.2 assignment; no inferred membership or changes to prior scopes",
+  "recorded_at": "2026-12-09T12:11:38.556057+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "scope_ids": [
+    "scope_528e782767ab4ff89dad417a3961e81b"
+  ],
+  "state": "Participating",
+  "workspace_id": "ws_f10e252945c044349492228e57c3066b"
+}

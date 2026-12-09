@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 06531a4ea30f5831f880a381353e7571fefeb2ba
+Source head: 501642b16d76a24b4554194c3f4746b8ba65f2be
 
-Generated: 2026&#45;12&#45;09T12&#58;11&#58;38&#46;556057&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;11&#58;47&#46;420000&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -129,10 +129,15 @@ None recorded.
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
     - Earlier or unresolved scope recorded blocker (reconcile): Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
-- [development&#47;v0&#46;0&#46;1&#46;2](../branches/records/br_bc057769caaa48d29b0c48de5ee6adbd.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
+- [development&#47;v0&#46;0&#46;1&#46;2](../branches/records/br_bc057769caaa48d29b0c48de5ee6adbd.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
   - [Branch context](../history/events/evt_7c80053fb4d646c2a03777b660f8f55b.json): Integrated v0&#46;0&#46;1&#46;2 Repository Library Intelligence checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use this exact source and read actual operational closure evidence in issue &#35;3&#46; No publication asserted&#46;
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - [Latest decision](../workspace/memberships/mem_1291b08cd34b4f92861cee16f288c443.json) · basis current&#95;work
+  - Uncertainty: metadata_operation_reconciliation_required
+  - [Scope](../workspace/scopes/scope_528e782767ab4ff89dad417a3961e81b.json): Integrated v0&#46;0&#46;1&#46;2 Library Intelligence engineering checkpoint&#59; unreleased; scope status outstanding; work Complete; integration Integrated; release Unreleased; revision f8325416758a4b7e58fd7eb670bef5b997fd7285
+    - [Scope status decision](../workspace/memberships/mem_1291b08cd34b4f92861cee16f288c443.json)
+    - Earlier or unresolved scope recorded blocker (reconcile): Separate release authorization remains pending&#46;
+    - Earlier or unresolved scope next context: Check actual one&#45;time operational closure result and issue &#35;3&#59; preserve history and manual mode&#46;
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use pinned documentation and license evidence&#59; no current assignment established&#46;

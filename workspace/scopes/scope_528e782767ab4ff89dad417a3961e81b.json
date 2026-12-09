@@ -1,0 +1,43 @@
+{
+  "base": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+  "blockers": [
+    "Separate release authorization remains pending."
+  ],
+  "branch_id": "br_bc057769caaa48d29b0c48de5ee6adbd",
+  "context_evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T12:11:38.556057+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48297185253",
+      "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T12:11:38.556057+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301",
+      "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+      "source": "github-actions:arch-v0012-production-adoption"
+    }
+  ],
+  "description": "Integrated v0.0.1.2 Library Intelligence engineering checkpoint; unreleased",
+  "head": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+  "id": "scope_528e782767ab4ff89dad417a3961e81b",
+  "integration": "Integrated",
+  "next_context": "Check actual one-time operational closure result and issue #3; preserve history and manual mode.",
+  "recorded_at": "2026-12-09T12:11:38.556057+00:00",
+  "relationships": [],
+  "release_condition": "Unreleased",
+  "release_evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-09T12:11:38.556057+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301; no release authorized",
+      "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+      "source": "github-actions:arch-v0012-production-adoption"
+    }
+  ],
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "work_condition": "Complete"
+}
