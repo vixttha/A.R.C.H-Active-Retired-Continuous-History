@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: e2a3f456069244285b8a99ec1e36797dd843df53
+Source head: 1270c575172e585e2d152aad97c3b63925f97b18
 
-Generated: 2026&#45;12&#45;09T08&#58;35&#58;57&#46;312307&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;36&#58;01&#46;118788&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -99,6 +99,7 @@ None recorded.
   - [Branch context](../history/events/evt_5888910f996e4322b26b01a5f317b2aa.json): Preserved review and validation evidence&#58; Verify master idea and historical traceability in isolated review on public runner (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;upgrade&#45;v0&#46;0&#46;2&#46;30](../branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 1b45b06f37d15b80eb47fc351cf7326a9b433366
+  - [Branch context](../history/events/evt_57ab0376989741bd95a20c70b47c2850.json): Preserved review and validation evidence&#58; Verify corrected candidate and native derived&#45;index build parity&#59; retain failed review evidence (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;provenistem&#45;v0&#46;0&#46;2&#46;31&#45;upgrade](../branches/records/br_6a982f073bba4b349ab6382b44404a9f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 7cd0316be26083d2442e88c20216f41dc91ff2d8
   - Uncertainty: membership_not_evidenced

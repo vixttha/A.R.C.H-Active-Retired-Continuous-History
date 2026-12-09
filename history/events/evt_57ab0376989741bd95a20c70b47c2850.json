@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "review/provenistem-upgrade-v0.0.2.30",
+    "presence": "present",
+    "tip": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+  },
+  "after_context": {
+    "description": "Preserved review and validation evidence: Verify corrected candidate and native derived-index build parity; retain failed review evidence",
+    "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/1b45b06f37d15b80eb47fc351cf7326a9b433366",
+        "revision": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+      }
+    ],
+    "what_happened": "Verify corrected candidate and native derived-index build parity; retain failed review evidence"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for review/provenistem-upgrade-v0.0.2.30; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "review/provenistem-upgrade-v0.0.2.30",
+    "presence": "present",
+    "tip": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+  },
+  "before_context": null,
+  "branch_id": "br_c26af6ae177a477c9719fe2ff0c0205c",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:35:57.312307+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/1b45b06f37d15b80eb47fc351cf7326a9b433366",
+      "revision": "1b45b06f37d15b80eb47fc351cf7326a9b433366",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "e2a3f456069244285b8a99ec1e36797dd843df53",
+  "id": "evt_57ab0376989741bd95a20c70b47c2850",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:35:57.312307+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

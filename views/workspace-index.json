@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "82cc0c079fc1de676caf8e706e4f78866ba05d7cde979b75771c78acfa3dae29",
+  "canonical_digest": "a642863e8565ff0206c46c99cbcd8526d3290434614264e90126b106b0f2791e",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:35:57.312307+00:00",
+  "generated_at": "2026-12-09T08:36:01.118788+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "e2a3f456069244285b8a99ec1e36797dd843df53",
+  "source_head": "1270c575172e585e2d152aad97c3b63925f97b18",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1203,10 +1203,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved review and validation evidence: Verify corrected candidate and native derived-index build parity; retain failed review evidence",
+          "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/1b45b06f37d15b80eb47fc351cf7326a9b433366",
+              "revision": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+            }
+          ],
+          "what_happened": "Verify corrected candidate and native derived-index build parity; retain failed review evidence"
+        },
+        "event_id": "evt_57ab0376989741bd95a20c70b47c2850",
+        "revision": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+      },
       "branch_id": "br_c26af6ae177a477c9719fe2ff0c0205c",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,

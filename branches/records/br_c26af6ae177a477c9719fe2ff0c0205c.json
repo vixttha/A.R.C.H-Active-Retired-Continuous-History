@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved review and validation evidence: Verify corrected candidate and native derived-index build parity; retain failed review evidence",
+      "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/1b45b06f37d15b80eb47fc351cf7326a9b433366",
+          "revision": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+        }
+      ],
+      "what_happened": "Verify corrected candidate and native derived-index build parity; retain failed review evidence"
+    },
+    "event_id": "evt_57ab0376989741bd95a20c70b47c2850",
+    "revision": "1b45b06f37d15b80eb47fc351cf7326a9b433366"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
   "historical_role": "Audit Evidence",
