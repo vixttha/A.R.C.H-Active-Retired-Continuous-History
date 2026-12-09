@@ -1,0 +1,91 @@
+name: Provenistem master idea and history verification
+on:
+  push:
+    branches: ['review/provenistem-master-history-v0.0.0.12']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check exact candidate, historical references and preservation
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = "5e0b1f3004526d20133ce96a1d0ee621fba9c47f"
+          git checkout --detach "5e0b1f3004526d20133ce96a1d0ee621fba9c47f"
+          test "$(git rev-parse HEAD)" = "5e0b1f3004526d20133ce96a1d0ee621fba9c47f"
+          test "$(git rev-parse HEAD^)" = "afee3e3a5f9a415886e92f6e97ee5540f572abce"
+          python3 -B - <<'PY'
+          import json,pathlib,subprocess
+          root=pathlib.Path("provenistem")
+          base="afee3e3a5f9a415886e92f6e97ee5540f572abce"
+          product="cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          def old(p):
+              return json.loads(git("show",base+":"+str(p)))
+          def source(sha,path):
+              git("cat-file","-e",sha+":"+path)
+          ideas=sorted((root/"ideas/records").glob("*.json"))
+          features=sorted((root/"features/records").glob("*.json"))
+          assert len(ideas)==1 and len(features)==12
+          master=json.loads(ideas[0].read_bytes())
+          prior=old(ideas[0])
+          for key in prior:
+              if key not in {"lifecycle_status","implementation_status","testing","evidence"}:
+                  assert master[key]==prior[key],key
+          assert master["lifecycle_status"]=="adopted" and master["implementation_status"]=="implemented"
+          assert master["testing"]["status"]=="tested" and master["testing"]["outcome"]=="pass"
+          assert master["decision"]["decided_by"]=="owner"
+          assert "recording time" in master["decision"]["reason"]
+          assert master["evidence"][:len(prior["evidence"])]==prior["evidence"]
+          checkpoint={}
+          for e in master["evidence"]:
+              source(e["commit"],e["path"])
+              if "historical checkpoint:" in e["claim"]:
+                  version=e["claim"].split(" historical checkpoint:")[0]
+                  assert version not in checkpoint
+                  assert git("show",e["commit"]+":VERSION").decode().strip()==version
+                  git("merge-base","--is-ancestor",e["commit"],product)
+                  checkpoint[version]=e["commit"]
+          assert set(checkpoint)=={"v0.0.0."+str(i) for i in range(1,13)}
+          total=links=verified=0
+          for p in features:
+              v=json.loads(p.read_bytes())
+              before=old(p)
+              assert set(v)==set(before)
+              assert all(v[k]==before[k] for k in before if k!="evidence"),p
+              assert v["evidence"][:len(before["evidence"])]==before["evidence"],p
+              assert v["release_membership"]=="NOT_ASSERTED"
+              assert v["idea_ids"]==["IDEA-000001"]
+              assert v["implementation_status"]=="implemented"
+              assert v["testing"]["status"]=="tested" and v["testing"]["outcome"]=="pass"
+              expected="implemented" if v["id"] in {"FEAT-000002","FEAT-000006","FEAT-000011"} else "verified"
+              assert v["lifecycle_status"]==expected
+              verified+=expected=="verified"
+              total+=len(v["acceptance_criteria"])
+              for e in v["evidence"][len(before["evidence"]):]:
+                  assert e["kind"]=="other"
+                  assert e["source_sha"] in checkpoint.values()
+                  assert e["source_path"]=="DEVELOPMENT.md"
+                  source(e["source_sha"],e["source_path"])
+                  links+=1
+              if v["id"]=="FEAT-000006":
+                  assert any("NOT RUN" in e["claim"] and ".11 AC12" in e["claim"] for e in v["evidence"])
+          assert total==102 and links==63 and verified==9
+          allowed={str(p) for p in ideas+features}|{"provenistem/ideas/INDEX.md"}
+          changed=set(git("diff","--name-only",base,"HEAD").decode().splitlines())
+          assert changed==allowed
+          print("HISTORY_RECONCILIATION PASS: 12 exact checkpoint versions and ancestors; 63 feature history links; 16 master evidence references; 13 unchanged identities; 102 unchanged criteria; prior feature evidence and statuses unchanged; deferred AC12 retained")
+          PY
+          cd provenistem
+          python3 -B tools/library.py check
+          python3 -B tools/library.py build
+          python3 -B tools/library.py check
+          git diff --exit-code
+          echo "NATIVE_CATALOG_AND_INDEX_PARITY PASS"
