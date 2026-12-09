@@ -25,12 +25,12 @@ def attest(request):
 def package_current():
     return {p: (ROOT / ("LICENSE" if p == "LICENSE" else "distribution/" + p)).read_text(encoding="utf-8") for p in core.PACKAGE_PATHS}
 
-def package_previous():
+def package_previous(revision=storage.PREDECESSOR, pins=storage.PREDECESSOR_BLOBS):
     result = {}
     for p in core.PACKAGE_PATHS:
         source = "LICENSE" if p == "LICENSE" else "distribution/" + p
-        result[p] = subprocess.check_output(["git", "show", storage.PREDECESSOR + ":" + source], cwd=ROOT).decode("utf-8")
-    assert {p: core.git_blob_sha(v) for p,v in result.items()} == storage.PREDECESSOR_BLOBS
+        result[p] = subprocess.check_output(["git", "show", revision + ":" + source], cwd=ROOT).decode("utf-8")
+    assert {p: core.git_blob_sha(v) for p,v in result.items()} == pins
     return result
 
 class AdoptionTests(unittest.TestCase):
@@ -143,9 +143,9 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(self.store.head(), self.main)
         self.preserved()
 
-    def previous_instance(self):
-        old = package_previous()
-        staged = core.prepare_installation(42, "fixture/consumer", "main", self.main, storage.PREDECESSOR,
+    def previous_instance(self, revision=storage.PREDECESSOR, pins=storage.PREDECESSOR_BLOBS):
+        old = package_previous(revision,pins)
+        staged = core.prepare_installation(42, "fixture/consumer", "main", self.main, revision,
                     snapshot(self.before["refs"]), self.package, self.blobs, T0)
         staged["files"].update(old)
         initial = self.store.create(staged["files"], self.main)
@@ -211,18 +211,16 @@ class AdoptionTests(unittest.TestCase):
         for revision,pins in ((storage.SELF_09_PREDECESSOR,storage.SELF_09_PREDECESSOR_BLOBS),
                               (storage.LIVE_09_PREDECESSOR,storage.LIVE_09_PREDECESSOR_BLOBS)):
             with self.subTest(revision=revision):
-                old={p:subprocess.check_output(["git","show",revision+":"+("LICENSE" if p=="LICENSE" else "distribution/"+p)],cwd=ROOT).decode("utf-8") for p in core.PACKAGE_PATHS}
-                self.assertEqual({p:core.git_blob_sha(v) for p,v in old.items()},pins)
-                staged=core.prepare_installation(42,"fixture/consumer","main",self.main,revision,
-                           snapshot(self.before["refs"]),self.package,self.blobs,T0)
-                staged["files"].update(old)
-                initial=self.store.create(staged["files"],self.main)
-                # Each subtest uses a separate fixture store initialized by setUp.
-                self.store.git("update-ref",storage.REF,initial,"0"*40)
+                initial,old,state=self.previous_instance(revision,pins)
                 before=self.store.tree(initial)
                 result=storage.upgrade_consumer(self.store,**self.common(expected_head=initial,source_revision=self.source,old_package=old,recorded_at=T3))
                 self.assertEqual(result["status"],"upgrade_verified")
                 self.assertEqual(self.store.tree(initial),before)
+                after=self.store.tree(result["candidate"])
+                for p in state:
+                    if p not in ("manifest.json","repository/repository.json"):
+                        self.assertEqual(after[p],before[p])
+                self.assertEqual(storage.load_tree(after)["manifest.json"]["id"],state["manifest.json"]["id"])
                 self.assertEqual(self.verify(result["candidate"],T3)["status"],"verified")
                 self.preserved()
                 # Reset fixture only; never a product operation.

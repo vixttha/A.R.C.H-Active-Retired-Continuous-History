@@ -13,6 +13,11 @@ REF = "refs/heads/A.R.C.H"
 VIEW_PATHS = frozenset(("views/branch-index.json", "views/workspace-index.json",
                         "views/REPOSITORY-OVERVIEW.md", "views/WORKSPACE.md"))
 
+def _require_recording_time(recorded_at):
+    """Bound new persisted recording times to the execution clock, not occurrence claims."""
+    core.require(core.instant(recorded_at) <= core.instant(core.now()), "future operation recording time")
+
+
 def load_tree(files):
     core.require(isinstance(files, dict) and all(isinstance(p, str) and isinstance(v, str) for p, v in files.items()), "invalid tree")
     core.require(core.PACKAGE_PATHS <= set(files), "package incomplete")
@@ -98,6 +103,7 @@ class BareGitStore:
 def refresh_observation(store, *, expected_head, provider_id, repository, snapshot,
                         recorded_at, authorization):
     core.require(isinstance(store, BareGitStore), "unsupported store")
+    _require_recording_time(recorded_at)
     core.require(isinstance(authorization, str) and bool(authorization.strip()), "explicit authorization reference required")
     core.require(core.sha(expected_head) and store.head() == expected_head, "stale canonical head")
     original = store.tree(expected_head)
@@ -136,6 +142,33 @@ def refresh_observation(store, *, expected_head, provider_id, repository, snapsh
             "previous_head": expected_head, "candidate": candidate, "authorization": authorization}
 
 
+def _publish_legacy_metadata_tree(store, original, state, updated, expected, recorded_at, target):
+    """Shared compatibility transaction for isolated, caller-authorized legacy primitives."""
+    files={**{p:original[p] for p in core.PACKAGE_PATHS},**core.prepare_files(updated,expected,recorded_at)}
+    for p,v in state.items():
+        if updated.get(p)==v:
+            files[p]=original[p]
+    load_tree(files)
+    candidate=store.create(files,expected)
+    core.require(store.tree(candidate)==files,"candidate tree mismatch")
+    if target is not None:
+        _lifecycle_ref_readback(store,*target)
+    try:
+        if target is None:
+            store.compare_and_swap(expected,candidate)
+        else:
+            _publish_lifecycle_transaction(store,expected,candidate,target[0],target[1])
+    except subprocess.CalledProcessError as error:
+        raise ValueError("publication rejected; read back and reconcile") from error
+    core.require(store.head()==candidate and store.tree(candidate)==files,"publication outcome unresolved")
+    if target is not None:
+        try:
+            _lifecycle_ref_readback(store,*target)
+        except (ValueError,subprocess.CalledProcessError) as error:
+            raise ValueError("publication outcome unresolved: target changed; reconcile without retry") from error
+    return candidate
+
+
 def _publish_workspace_decision_legacy(store, **decision):
     """Publish one independently authorized, append-only workspace decision.
 
@@ -144,7 +177,7 @@ def _publish_workspace_decision_legacy(store, **decision):
     decisions, the target project ref. This is not remote atomicity or authentication.
     """
     core.require(isinstance(store, BareGitStore), "unsupported store")
-    core.require(core.instant(decision["recorded_at"]) <= core.instant(core.now()), "future operation recording time")
+    _require_recording_time(decision["recorded_at"])
     expected_head = decision.get("expected_head")
     core.require(core.sha(expected_head) and store.head() == expected_head, "stale canonical head")
     original = store.tree(expected_head)
@@ -163,26 +196,7 @@ def _publish_workspace_decision_legacy(store, **decision):
     core.require(all(updated.get(p) == record for p, record in state.items()), "workspace decision changed existing canonical records")
     core.require(sum(p.startswith("workspace/memberships/") for p in additions) == 1 and
                  all(p.startswith(("workspace/memberships/", "workspace/scopes/")) for p in additions), "unexpected decision changes")
-    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
-             **core.prepare_files(updated, expected_head, decision["recorded_at"])}
-    for path in state:
-        files[path] = original[path]
-    load_tree(files)
-    candidate = store.create(files, expected_head)
-    core.require(store.tree(candidate) == files, "candidate tree mismatch")
-    try:
-        if target is None:
-            store.compare_and_swap(expected_head, candidate)
-        else:
-            _publish_lifecycle_transaction(store, expected_head, candidate, target[0], target[1])
-    except subprocess.CalledProcessError as error:
-        raise ValueError("publication rejected; read back and reconcile") from error
-    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
-    if target is not None:
-        try:
-            _lifecycle_ref_readback(store, *target)
-        except (ValueError, subprocess.CalledProcessError) as error:
-            raise ValueError("publication outcome unresolved: target changed; reconcile without retry") from error
+    candidate = _publish_legacy_metadata_tree(store, original, state, updated, expected_head, decision["recorded_at"], target)
     return {"status": "verified", "previous_head": expected_head, "candidate": candidate,
             "membership_path": next(p for p in additions if p.startswith("workspace/memberships/")),
             "authorization": decision["authorization"]}
@@ -222,7 +236,7 @@ def _publish_lifecycle_decision_legacy(store, **decision):
     ref change makes the outcome unresolved rather than authorizing a retry.
     """
     core.require(isinstance(store, BareGitStore), "unsupported store")
-    core.require(core.instant(decision["recorded_at"]) <= core.instant(core.now()), "future operation recording time")
+    _require_recording_time(decision["recorded_at"])
     expected = decision.get("expected_head")
     core.require(core.sha(expected) and store.head() == expected, "stale canonical head")
     original = store.tree(expected)
@@ -249,24 +263,7 @@ def _publish_lifecycle_decision_legacy(store, **decision):
                  and sum(p.startswith("workspace/memberships/") for p in additions) == (1 if decision["kind"] == "retirement" else 0)
                  and all(p.startswith(("history/events/", "workspace/memberships/")) for p in additions),
                  "unexpected lifecycle additions")
-    files = {**{p: original[p] for p in core.PACKAGE_PATHS},
-             **core.prepare_files(updated, expected, decision["recorded_at"])}
-    for p, v in state.items():
-        if updated[p] == v:
-            files[p] = original[p]
-    load_tree(files)
-    candidate = store.create(files, expected)
-    core.require(store.tree(candidate) == files, "candidate tree mismatch")
-    _lifecycle_ref_readback(store, record["name"], tip, tree)
-    try:
-        _publish_lifecycle_transaction(store, expected, candidate, record["name"], tip)
-    except subprocess.CalledProcessError as error:
-        raise ValueError("publication rejected; read back and reconcile") from error
-    core.require(store.head() == candidate and store.tree(candidate) == files, "publication outcome unresolved")
-    try:
-        _lifecycle_ref_readback(store, record["name"], tip, tree)
-    except (ValueError, subprocess.CalledProcessError) as error:
-        raise ValueError("publication outcome unresolved: target changed; reconcile without retry") from error
+    candidate = _publish_legacy_metadata_tree(store, original, state, updated, expected, decision["recorded_at"], (record["name"], tip, tree))
     return {"status": "verified", "previous_head": expected, "candidate": candidate,
             "event_path": next(p for p in additions if p.startswith("history/events/")),
             "preserved_tip": tip, "preserved_tree": tree, "authorization": decision["authorization"]}
@@ -551,7 +548,7 @@ def adoption_authority(verifier, *, operation, repository, provider_id, actor, a
     core.require(operation in ("install", "upgrade", "recover_views") and callable(verifier), "authority unavailable")
     core.require(type(provider_id) is int and provider_id > 0 and all(core._nonblank(x) for x in (repository, actor, authorization, rights_reference)), "adoption identity/rights required")
     core.require(core.sha(source_revision) and core.sha(expected_head), "exact revisions required")
-    core.instant(recorded_at)
+    _require_recording_time(recorded_at)
     request = {"operation": operation, "repository": repository, "provider_id": provider_id,
                "actor": actor, "authorization": authorization, "rights_reference": rights_reference,
                "source_repository": DISTRIBUTION_REPOSITORY, "source_revision": source_revision,
@@ -643,7 +640,7 @@ def _bind_installed(state, before, provider_id, repository):
 def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_inventory,
                      source_revision, package, blobs, old_package, actor, authorization,
                      rights_reference, recorded_at, verifier):
-    """Supported pre-release paths: exact v0.0.0.6 and v0.0.0.8 pilot source.
+    """Supported pre-release paths: exact pinned predecessor packages.
 
     No schema transformation. All canonical records except source-revision
     metadata remain byte-identical. Prior package stays in Git ancestry.
@@ -653,6 +650,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR,LIVE_09_PREDECESSOR,SELF_09_PREDECESSOR), "new source revision required")
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
+    core.require(not core.pending_metadata_requests(state), "reconcile pending metadata before upgrade; preserve intent and receipt ancestry")
     m = _bind_installed(state, before, provider_id, repository)
     # Exact pinned predecessor; additive observation contract reads old bytes unchanged.
     core.require(all(old_package[p] == package.get(p) for p in core.SCHEMA_PATHS if p not in ("schemas/v1/observation.schema.json", "schemas/v1/event.schema.json", "schemas/v1/operation.schema.json", "schemas/v1/branch-record.schema.json", "schemas/v1/policy.schema.json", "schemas/v1/repository.schema.json")), "schema migration unsupported")
@@ -686,6 +684,7 @@ def recover_views(store, *, provider_id, repository, expected_head, expected_inv
     core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
     original = store.tree(expected_head)
     state = load_tree(original)
+    core.require(not core.pending_metadata_requests(state), "reconcile pending metadata before view recovery; reconciliation regenerates views")
     m = _bind_installed(state, before, provider_id, repository)
     digest = verify_distribution(package, blobs, m["source_revision"])
     core.require(all(original[p] == package[p] for p in core.PACKAGE_PATHS), "installed package mismatch")
@@ -895,6 +894,7 @@ def publish_rename_record(store, *, result=False, verifier, **request):
     check the actual inventory/tree and preserve all unrelated canonical bytes.
     """
     core.require(isinstance(store,BareGitStore) and type(result) is bool,"invalid rename publisher")
+    _require_recording_time(request["recorded_at"])
     expected=request["expected_head"]
     core.require(store.head()==expected,"stale canonical head")
     original=store.tree(expected)
@@ -1680,7 +1680,7 @@ def _publish_operation_state(store, expected, before, state, updated, at, *, pre
 
 def _metadata_intent(store, *, operation, verifier, decision, updated, state, before, original, request_id=None, preserve_ref=None):
     m=state["manifest.json"]
-    core.require(core.instant(decision["recorded_at"]) <= core.instant(core.now()), "future operation recording time")
+    _require_recording_time(decision["recorded_at"])
     head=decision["expected_head"]
     if operation in ("canonical_migration","configure_observation"):
         row=next(r for _,r in core.entries(state,"branches/records/") if r["system_branch"] and r["presence"]=="present")

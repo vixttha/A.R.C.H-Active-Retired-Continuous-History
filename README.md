@@ -76,7 +76,7 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
 | Product implementation | v0.0.0.10 corrective checkpoint; historical v0.0.0.9 evidence and corrective status in ACCEPTANCE.md |
-| Full product acceptance | 102 PASS — ordinary scoped acceptance; release approval separate; [criterion matrix](ACCEPTANCE.md) |
+| Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; renewed full-product acceptance remains pending; [criterion matrix](ACCEPTANCE.md) |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
 | Product release | Not published |
 

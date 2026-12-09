@@ -180,6 +180,53 @@ class ReceiptTests(unittest.TestCase):
         final=storage.load_tree(self.store.tree(configured["candidate"]))
         self.assertEqual(len(core.entries(final,"operations/receipts/")),2)
 
+    def test_interrupted_migration_reconciliation_preserves_generation(self):
+        original=storage.reconcile_metadata_operation
+        changed=self.store.create({"fixture.txt":"changed"},self.tip)
+        def drift(store,**kw):
+            store.git("update-ref","refs/heads/work",changed,self.tip)
+            return original(store,**kw)
+        storage.reconcile_metadata_operation=drift
+        try:
+            first=self.migrate()
+        finally:
+            storage.reconcile_metadata_operation=original
+        self.assertEqual(first["status"],"unresolved")
+        self.assertEqual(storage.inventory_heads(self.store)["refs"]["arch-preserved/generation-1"],self.head)
+        preserved=self.store.tree(self.head)
+        self.store.git("update-ref","refs/heads/work",self.tip,changed)
+        last=original(self.store,request_id=first["request_id"],intent_head=first["intent_head"],expected_head=first["candidate"])
+        self.assertEqual(last["status"],"verified")
+        self.assertEqual(self.store.tree(self.head),preserved)
+        self.assertEqual(storage.inventory_heads(self.store)["refs"]["arch-preserved/generation-1"],self.head)
+        self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=last["candidate"],request_id=first["request_id"])["historical_commit_tree_verified"])
+        self.assert_project_refs()
+
+    def test_unplanned_actual_bytes_do_not_verify(self):
+        original=storage._execute_metadata_plan
+        def unexpected(store,q,ih,intent,staged,verifier,decision):
+            files={**store.tree(ih),**core.prepare_files(staged,ih,core.now())}
+            # Unchanged JSON value but changed actual bytes.
+            files["config/policy.json"]=files["config/policy.json"].rstrip()+"  \n"
+            candidate=store.create(files,ih)
+            store.compare_and_swap(ih,candidate)
+            return storage.reconcile_metadata_operation(store,request_id=q["id"],intent_head=ih,expected_head=candidate)
+        storage._execute_metadata_plan=unexpected
+        try:
+            result=self.publish()
+        finally:
+            storage._execute_metadata_plan=original
+        self.assertEqual(result["status"],"unresolved")
+        self.assertIn("config/policy.json",[c["path"] for c in result["record"]["changed_records"]])
+        self.assert_project_refs()
+
+    def test_future_observation_cannot_poison_recording_chronology(self):
+        with self.assertRaises(ValueError):
+            storage.refresh_observation(self.store,expected_head=self.head,provider_id=42,
+                 repository="fixture/consumer",snapshot=snap(storage.inventory_heads(self.store)["refs"]),
+                 recorded_at="2099-01-01T00:00:00Z",authorization="fixture")
+        self.assertEqual(self.store.head(),self.head)
+
     def test_future_recording_time_rejected_before_intent(self):
         with self.assertRaises(ValueError):
             self.publish(recorded_at="2099-01-01T00:00:00Z")
@@ -235,16 +282,18 @@ class ReceiptTests(unittest.TestCase):
                "blockers":[],"next_context":None,"relationships":[]}
         common={"provider_id":42,"repository":"fixture/consumer","branch_id":self.bid,"expected_tip":self.tip,
                 "authorization":"fixture","reason":"fixture"}
-        w=storage.publish_receipted_metadata(self.store,operation="workspace_decision",verifier=grant("Approver"),
+        w=storage.publish_workspace_decision(self.store,verifier=grant("Approver"),
                  **common,expected_head=self.head,expected_previous=None,membership="Participating",scopes=[scope],
                  actor="fixture owner",evidence=[{**ev,"revision":self.head}],recorded_at=core.now())
         self.assertEqual(w["status"],"verified")
+        self.assertIn("membership_path",w)
         data={"description":"fixture context","what_happened":None,"remaining":None,"next_context":"fixture next",
               "source_references":[],"relationships":[],"pull_requests":[]}
-        ctx=storage.publish_receipted_metadata(self.store,operation="context_decision",verifier=grant("Approver"),
+        ctx=storage.publish_context_decision(self.store,verifier=grant("Approver"),
                  **common,expected_head=w["candidate"],expected_previous=None,data=data,
                  actor="fixture owner",evidence=[ev],recorded_at=core.now())
         self.assertEqual(ctx["status"],"verified")
+        self.assertIn("context_path",ctx)
         prop=storage.publish_receipted_metadata(self.store,operation="submit_report",verifier=grant("Reporter"),
                  **common,expected_head=ctx["candidate"],reporter="fixture reporter",source="fixture",proposed_field="activity",
                  proposed_value="Paused",evidence=[],confidence="Unknown",limitations=["fixture"],recorded_at=core.now())
