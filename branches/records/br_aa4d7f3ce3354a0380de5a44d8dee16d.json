@@ -3,21 +3,21 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Authoritative integrated A.R.C.H v0.0.1.1 source; not a published release.",
-      "next_context": "Complete operational closure for issue #2; next version requires its approved scope.",
+      "description": "Authoritative integrated A.R.C.H v0.0.1.1 source; unreleased.",
+      "next_context": "Retain manual mode and frozen catalog; next development version requires approved scope.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "Complete operational closure for issue #2; next version requires its approved scope.",
+      "remaining": "Retain manual mode and frozen catalog; next development version requires approved scope.",
       "source_references": [
         {
           "path": "ACCEPTANCE.md",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
           "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
         }
       ],
-      "what_happened": "Owner-approved exact fast-forward and passing main CI; Option C retained."
+      "what_happened": "Exact main CI and live self-adoption passed. Issue #2 is closed as completed."
     },
-    "event_id": "evt_18f9431f356d4beda4ef8039e1404ad9",
+    "event_id": "evt_37ee152e673b4666a3015a05bc268bbd",
     "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
   },
   "disposition": "Active",

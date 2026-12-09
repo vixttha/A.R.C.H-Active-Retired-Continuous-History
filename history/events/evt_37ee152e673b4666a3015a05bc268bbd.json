@@ -1,0 +1,72 @@
+{
+  "actor": "github-actions:arch-v0011-operational-closure",
+  "after": {
+    "name": "main",
+    "presence": "present",
+    "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
+  "after_context": {
+    "description": "Authoritative integrated A.R.C.H v0.0.1.1 source; unreleased.",
+    "next_context": "Retain manual mode and frozen catalog; next development version requires approved scope.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Retain manual mode and frozen catalog; next development version requires approved scope.",
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+        "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+      }
+    ],
+    "what_happened": "Exact main CI and live self-adoption passed. Issue #2 is closed as completed."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48287997518; bounded context_decision for main; verified owner-triggered GitHub Actions run 48287997518/1",
+  "authorization": "Owner-approved v0.0.1.1 G8 operational closure and final projection; no release or recurring scheduler",
+  "before": {
+    "name": "main",
+    "presence": "present",
+    "tip": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+  },
+  "before_context": {
+    "description": "Authoritative integrated A.R.C.H v0.0.1.1 source; not a published release.",
+    "next_context": "Complete operational closure for issue #2; next version requires its approved scope.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Complete operational closure for issue #2; next version requires its approved scope.",
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+        "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2"
+      }
+    ],
+    "what_happened": "Owner-approved exact fast-forward and passing main CI; Option C retained."
+  },
+  "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:07:10.163005+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/2",
+      "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T11:07:10.163005+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351",
+      "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "ace3c4606b1375ef4034c4f86bd51b8e5322b01f",
+  "id": "evt_37ee152e673b4666a3015a05bc268bbd",
+  "kind": "context",
+  "observation_id": "obs_18c0f5e8a2e44ce48553fec2529032c1",
+  "occurred_at": null,
+  "previous_context_id": "evt_18f9431f356d4beda4ef8039e1404ad9",
+  "reason": "Reconcile actual closed issue #2 and verified live production adoption",
+  "recorded_at": "2026-12-09T11:07:10.163005+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
