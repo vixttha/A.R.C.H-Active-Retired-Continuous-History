@@ -36,5 +36,5 @@ jobs:
         run: python3 tools/verify_source_install.py
 
       - name: Verify first release against actual installed .12 package and frozen catalog
-        if: github.ref == 'refs/heads/development/v0.0.1-first-release'
+        if: github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/main'
         run: python3 -B tools/verify_first_release.py

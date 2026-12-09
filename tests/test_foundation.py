@@ -15,6 +15,10 @@ class FoundationTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text()
         self.assertIn("[PolyForm Strict 1.0.0](LICENSE)", readme)
         self.assertIn("no product release is claimed", readme)
+        self.assertNotIn("genuine schedule witness remains deferred", readme)
+        self.assertIn("Former scheduled witness is owner-superseded, not passed", readme)
+        self.assertIn("no recurring workflow is part of this candidate", readme)
+        self.assertFalse((ROOT / ".github/workflows/arch-observation.yml").exists())
         self.assertIn("General-purpose live installation and supported distribution remain gated", readme)
 
     def test_pinned_baselines(self):

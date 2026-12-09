@@ -20,7 +20,9 @@ def grant(q):
     return {"request":q,"allowed":True,"reference":"isolated first-release rehearsal only; no live grant"}
 def main():
     assert os.environ["GITHUB_REPOSITORY"]==R
-    assert os.environ["GITHUB_REF"]=="refs/heads/development/v0.0.1-first-release"
+    ref=os.environ["GITHUB_REF"]
+    branch="development/v0.0.1-first-release"
+    assert ref in ("refs/heads/"+branch,"refs/heads/main")
     sha=os.environ["GITHUB_SHA"]
     assert git("rev-parse","HEAD",cwd=ROOT).decode().strip()==sha
     assert (ROOT/"VERSION").read_text().strip()=="v0.0.1"
@@ -30,9 +32,19 @@ def main():
         git("--git-dir="+dest,"remote","remove","origin")
         store=storage.BareGitStore(dest)
         assert not store.git("remote").strip()
+        remote_before=storage.inventory_heads(store)
+        if ref=="refs/heads/main" and remote_before["refs"].get(branch)!=sha:
+            print("ARCH_FIRST_RELEASE_FINAL "+json.dumps({"status":"NOT RUN","reason":"main revision outside exact first-release lane"}))
+            return
+        assert remote_before["refs"][branch]==sha
+        assert remote_before["refs"]["main"]==(BASE if ref=="refs/heads/"+branch else sha)
+        assert store.git("merge-base","--is-ancestor",BASE,sha)==b""
+        # Fast-forward preview is confined to the disconnected clone.
+        if ref=="refs/heads/"+branch:
+            store.git("update-ref","refs/heads/main",sha,BASE)
         before=storage.inventory_heads(store)
-        assert before["refs"]["main"]==BASE and before["refs"]["development/v0.0.1-first-release"]==sha
-        assert before["refs"]["Provenistem"] in (CATALOG_BASE,CATALOG)
+        assert before["refs"]=={**remote_before["refs"],"main":sha}
+        assert before["refs"]["Provenistem"]==CATALOG
         assert before["refs"]["A.R.C.H"]==MANUAL
         store.git("fetch","--no-tags",URL,CATALOG,FROZEN)
         assert not store.git("remote").strip()
@@ -159,6 +171,6 @@ def main():
         assert len(changed)==4
         print("ARCH_FIRST_RELEASE_CATALOG "+json.dumps({"status":"PASS","features":12,"criteria":count,"catalog":CATALOG,"release_membership":"NOT_ASSERTED"},sort_keys=True))
         remote={name.removeprefix("refs/heads/"):sha for sha,name in (line.split() for line in git("ls-remote","--heads",URL).decode().splitlines())}
-        assert remote==before["refs"]
-        print("ARCH_FIRST_RELEASE_FINAL "+json.dumps({"status":"PASS","scope":"ordinary isolated candidate validation","historical_cron_witness":"NOT RUN; owner-superseded","external_invocation":"PASS","release":False,"remote_write":False},sort_keys=True))
+        assert remote==remote_before["refs"]
+        print("ARCH_FIRST_RELEASE_FINAL "+json.dumps({"status":"PASS","scope":"ordinary isolated candidate validation","main_state":"isolated fast-forward preview" if ref!="refs/heads/main" else "actual integrated main","historical_cron_witness":"NOT RUN; owner-superseded","external_invocation":"PASS","release":False,"remote_write":False},sort_keys=True))
 if __name__=="__main__":main()
