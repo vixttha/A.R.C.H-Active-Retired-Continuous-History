@@ -1098,7 +1098,7 @@
       "tip": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
     }
   ],
-  "canonical_digest": "c872e958dc9b064dcbe3b6e5ebf0f45cf6a835a01d8dd77397e9ea10dcf32cd2",
+  "canonical_digest": "54b76aaaf42cb4ae079413556d89bf93c38e3d284a145bcd3a6f5d855b2716f6",
   "counts": {
     "absent": 0,
     "present": 17,
@@ -1107,7 +1107,7 @@
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-08T22:51:12.811539+00:00",
+  "generated_at": "2026-12-09T08:31:05.958357+00:00",
   "last_observed_at": "2026-12-08T22:51:11.665094+00:00",
   "last_successful_observation_at": "2026-12-08T22:51:11.665094+00:00",
   "last_successful_observation_id": "obs_79e309f825a045c7a12949587ad0bcd9",
@@ -1133,9 +1133,15 @@
     "started_at": "2026-12-08T22:51:10.020396+00:00"
   },
   "observation_source": "github:rest",
+  "operational_status": {
+    "latest_attempt_complete": true,
+    "live_inventory": "unverified",
+    "live_schedule": "unverified",
+    "pending_operations": 0
+  },
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "9f9b02031f00678cb1cf9d6bfa2525ef3be4c148",
+  "source_head": "f81cc5eaf2b9688291c41b909ef3abb23e98029e",
   "stale_after_seconds": 604800,
   "view_version": 1
 }
