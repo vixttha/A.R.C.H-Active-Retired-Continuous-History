@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 7e95412b4a3c68b71d8efc6968043ed6a84eafca
+Source head: d4c3bc5b76c4139a5feebf00a02557c0542ae7f1
 
-Generated: 2026&#45;12&#45;09T08&#58;35&#58;16&#46;264974&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;35&#58;20&#46;028867&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -90,6 +90,7 @@ None recorded.
   - [Branch context](../history/events/evt_e146ca5d0032419a9884ca445c5c08f5.json): Permanent product knowledge catalog&#59; v0&#46;0&#46;2&#46;31 with one master idea and twelve features&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
+  - [Branch context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json): Preserved review and validation evidence&#58; Complete A&#46;R&#46;C&#46;H historical Provenistem reconciliation audit (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [review&#47;provenistem&#45;catalog&#45;reconciliation&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 79e5347bf0210d5c62616589ed316c5220a1d497
   - Uncertainty: membership_not_evidenced

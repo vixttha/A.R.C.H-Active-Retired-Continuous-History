@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "review/arch-provenistem-reconciliation",
+    "presence": "present",
+    "tip": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+  },
+  "after_context": {
+    "description": "Preserved review and validation evidence: Complete A.R.C.H historical Provenistem reconciliation audit",
+    "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/a347a93f324465879b6986a1e4d3d00287d5fcb1",
+        "revision": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+      }
+    ],
+    "what_happened": "Complete A.R.C.H historical Provenistem reconciliation audit"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for review/arch-provenistem-reconciliation; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "review/arch-provenistem-reconciliation",
+    "presence": "present",
+    "tip": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+  },
+  "before_context": null,
+  "branch_id": "br_ccb762bb9d1b43b29c52ec1d401f2e0f",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:35:16.264974+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/a347a93f324465879b6986a1e4d3d00287d5fcb1",
+      "revision": "a347a93f324465879b6986a1e4d3d00287d5fcb1",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "7e95412b4a3c68b71d8efc6968043ed6a84eafca",
+  "id": "evt_40e5abf2a6a54f6ea4d2ea4222447d3c",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:35:16.264974+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

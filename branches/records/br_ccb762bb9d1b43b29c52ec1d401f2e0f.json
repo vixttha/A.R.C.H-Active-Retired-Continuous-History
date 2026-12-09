@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Preserved review and validation evidence: Complete A.R.C.H historical Provenistem reconciliation audit",
+      "next_context": "Inspect the exact review commit and associated Actions evidence. No current work inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/a347a93f324465879b6986a1e4d3d00287d5fcb1",
+          "revision": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+        }
+      ],
+      "what_happened": "Complete A.R.C.H historical Provenistem reconciliation audit"
+    },
+    "event_id": "evt_40e5abf2a6a54f6ea4d2ea4222447d3c",
+    "revision": "a347a93f324465879b6986a1e4d3d00287d5fcb1"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Audit Evidence",
