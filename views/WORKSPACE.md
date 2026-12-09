@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: bc7d97404b0de587f40e0fcfb2735a34b95abe67
+Source head: c4f4a7aeb767e5e1d144a5c94cc772cb7d80c35f
 
-Generated: 2026&#45;12&#45;09T12&#58;06&#58;30&#46;892577&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;06&#58;36&#46;388170&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T12&#58;06&#58;30&#46;892577&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -120,7 +120,7 @@ None recorded.
 - [development&#47;v0&#46;0&#46;1](../branches/records/br_5c9c0173c3894bd6aa8c7be3a55d8c04.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip d6c2aa830ff46ab937b9555468aaaa2426950132
   - [Branch context](../history/events/evt_40e88290069e4b509f0d0b7e1d287de8.json): Preserved development checkpoint v0&#46;0&#46;0&#46;1&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
   - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
