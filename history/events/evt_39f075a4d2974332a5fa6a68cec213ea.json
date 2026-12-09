@@ -1,0 +1,60 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "review/provenistem-catalog-reconciliation-v0.0.0.12",
+    "presence": "present",
+    "tip": "79e5347bf0210d5c62616589ed316c5220a1d497"
+  },
+  "after_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Audit Evidence",
+    "integration": "Unknown",
+    "purpose": "Audit",
+    "restrictions": "Unknown"
+  },
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "review/provenistem-catalog-reconciliation-v0.0.0.12",
+    "presence": "present",
+    "tip": "79e5347bf0210d5c62616589ed316c5220a1d497"
+  },
+  "before_classification": {
+    "activity": "Unknown",
+    "completion": "Unknown",
+    "disposition": "Unknown",
+    "historical_role": "Unknown",
+    "integration": "Unknown",
+    "purpose": "Unknown",
+    "restrictions": "Unknown"
+  },
+  "branch_id": "br_715c63f4cd044d2c8f6a46155f1ae652",
+  "corrects": null,
+  "dependency_review": null,
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:35:23.266701+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/79e5347bf0210d5c62616589ed316c5220a1d497",
+      "revision": "79e5347bf0210d5c62616589ed316c5220a1d497",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "f93d02239ed67db8da65c5b6c0d4337f571acec3",
+  "id": "evt_39f075a4d2974332a5fa6a68cec213ea",
+  "kind": "classification",
+  "lessons": null,
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "preservation_plan": null,
+  "previous_lifecycle_id": null,
+  "reason": "Revision-bound practical branch classification; no retirement or release assertion",
+  "recorded_at": "2026-12-09T08:35:23.266701+00:00",
+  "replacement_branch_id": null,
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "retirement_id": null,
+  "schema_version": 1,
+  "tree": "042e142a355bc8aa22becf2c25c372c7fe2027bd",
+  "workspace_membership_id": null
+}
