@@ -124,7 +124,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 90,
+        "age_seconds": 93,
         "committed_at": "2026-12-09T10:32:57Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -384,7 +384,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 756140,
+        "age_seconds": 756143,
         "committed_at": "2026-11-30T16:32:07Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -625,7 +625,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 404580,
+        "age_seconds": 404583,
         "committed_at": "2026-12-04T18:11:27Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -653,6 +653,7 @@
     {
       "activity": "In Progress",
       "attention": [
+        "metadata_operation_reconciliation_required",
         "recorded_incomplete"
       ],
       "bound_default_name": false,
@@ -1124,13 +1125,14 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 116,
+        "age_seconds": 119,
         "committed_at": "2026-12-09T10:32:31Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
         "status": "commit_timestamp_claim",
         "tip": "622f9a61a83ef2503099afc5aea8798b80070019"
       },
+      "pending_metadata_operation_path": "operations/requests/op_226a3e00c85f4869a32304ad1793fe1a.json",
       "possible_predecessors": [],
       "presence": "present",
       "previous_names": [],
@@ -1363,7 +1365,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 37094,
+        "age_seconds": 37097,
         "committed_at": "2026-12-09T00:16:13Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -1602,7 +1604,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 26466,
+        "age_seconds": 26469,
         "committed_at": "2026-12-09T03:13:21Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -1841,7 +1843,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 24990,
+        "age_seconds": 24993,
         "committed_at": "2026-12-09T03:37:57Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -2080,7 +2082,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 51832,
+        "age_seconds": 51835,
         "committed_at": "2026-12-08T20:10:35Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -2319,7 +2321,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 51513,
+        "age_seconds": 51516,
         "committed_at": "2026-12-08T20:15:54Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -2558,7 +2560,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 50991,
+        "age_seconds": 50994,
         "committed_at": "2026-12-08T20:24:36Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -2797,7 +2799,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 50722,
+        "age_seconds": 50725,
         "committed_at": "2026-12-08T20:29:05Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -3036,7 +3038,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 50339,
+        "age_seconds": 50342,
         "committed_at": "2026-12-08T20:35:28Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -3275,7 +3277,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 50040,
+        "age_seconds": 50043,
         "committed_at": "2026-12-08T20:40:27Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -3514,7 +3516,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 49248,
+        "age_seconds": 49251,
         "committed_at": "2026-12-08T20:53:39Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -3773,7 +3775,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 41974,
+        "age_seconds": 41977,
         "committed_at": "2026-12-08T22:54:53Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -4012,7 +4014,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 56921,
+        "age_seconds": 56924,
         "committed_at": "2026-12-08T18:45:46Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -4275,7 +4277,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 528,
+        "age_seconds": 531,
         "committed_at": "2026-12-09T10:25:39Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -4514,7 +4516,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 58055,
+        "age_seconds": 58058,
         "committed_at": "2026-12-08T18:26:52Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -4753,7 +4755,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 403409,
+        "age_seconds": 403412,
         "committed_at": "2026-12-04T18:30:58Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -5117,7 +5119,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 528,
+        "age_seconds": 531,
         "committed_at": "2026-12-09T10:25:39Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -5586,7 +5588,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 1089,
+        "age_seconds": 1092,
         "committed_at": "2026-12-09T10:16:18Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -5825,7 +5827,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 402431,
+        "age_seconds": 402434,
         "committed_at": "2026-12-04T18:47:16Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -6064,7 +6066,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 6244,
+        "age_seconds": 6247,
         "committed_at": "2026-12-09T08:50:23Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -6303,7 +6305,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 6255,
+        "age_seconds": 6258,
         "committed_at": "2026-12-09T08:50:12Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -6542,7 +6544,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 22320,
+        "age_seconds": 22323,
         "committed_at": "2026-12-09T04:22:27Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -6781,7 +6783,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 21954,
+        "age_seconds": 21957,
         "committed_at": "2026-12-09T04:28:33Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -7020,7 +7022,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 22956,
+        "age_seconds": 22959,
         "committed_at": "2026-12-09T04:11:51Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -7259,7 +7261,7 @@
       "observation_recorded_at": "2026-12-09T10:33:21.632885+00:00",
       "observation_source": "github:rest",
       "observed_activity": {
-        "age_seconds": 21485,
+        "age_seconds": 21488,
         "committed_at": "2026-12-09T04:36:22Z",
         "observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
         "source": "github:rest",
@@ -7285,7 +7287,7 @@
       "tip": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
     }
   ],
-  "canonical_digest": "e91fa0b107293b1829fc1db2c1ee41147980f11a3d51fd15cfbf21108428f891",
+  "canonical_digest": "0a95f9187a49a32c2d63f96cd0e7b416ee35bd7fe09ef945b06e95db0329157d",
   "counts": {
     "absent": 0,
     "present": 28,
@@ -7294,7 +7296,7 @@
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T10:34:27.049667+00:00",
+  "generated_at": "2026-12-09T10:34:30.218876+00:00",
   "last_observed_at": "2026-12-09T10:33:21.632885+00:00",
   "last_successful_observation_at": "2026-12-09T10:33:21.632885+00:00",
   "last_successful_observation_id": "obs_d8ccda35fb944cb0bd4fc34ec6298bcd",
@@ -7437,11 +7439,11 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 0
+    "pending_operations": 1
   },
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "b65f90c78d1d1c034012992073009fa59d8cf26c",
+  "source_head": "2f0ebf3e980afbcfef548a7030c991ceab6be62a",
   "stale_after_seconds": 604800,
   "view_version": 1
 }
