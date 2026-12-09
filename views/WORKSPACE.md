@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 438fd813165ea48a47e481c4a31ac9d395c7adb5
+Source head: aa578e3dfc5e818cf90c1c0fa2c18c76114260f2
 
-Generated: 2026&#45;12&#45;09T08&#58;36&#58;07&#46;937744&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;36&#58;09&#46;581448&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T08&#58;31&#58;23&#46;725639&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory and schedule: unverified by saved view | Pending operations: 1
+Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -102,4 +102,4 @@ None recorded.
   - [Branch context](../history/events/evt_57ab0376989741bd95a20c70b47c2850.json): Preserved review and validation evidence&#58; Verify corrected candidate and native derived&#45;index build parity&#59; retain failed review evidence (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;v0&#46;0&#46;2&#46;31&#45;upgrade](../branches/records/br_6a982f073bba4b349ab6382b44404a9f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 7cd0316be26083d2442e88c20216f41dc91ff2d8
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
