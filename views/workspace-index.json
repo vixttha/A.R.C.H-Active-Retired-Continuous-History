@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "63f864b93a8245d7f2ed76d7d7e588857cab9eb55cf110c3a049a70b64276551",
+  "canonical_digest": "cf16186012fb863f745f0d6017ce21dc07530b22f4f4fcbaff71f8d7bebb6aca",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:32:43.440115+00:00",
+  "generated_at": "2026-12-09T08:32:47.262938+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "8890331b2c27048dee4d87983d1bb9b077374ade",
+  "source_head": "e2c07794c6bcafa22076fcfd8daf432b7dbb9ce6",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -421,10 +421,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.12; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+              "revision": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+            }
+          ],
+          "what_happened": "Reconcile .12 acceptance and preserve first-release integration obligations"
+        },
+        "event_id": "evt_1d8cc1dbaccf4c0eb0581fbe5eef332d",
+        "revision": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+      },
       "branch_id": "br_62a3b621409143179e567972bf6829df",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
