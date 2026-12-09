@@ -26,8 +26,8 @@
   "id": "br_e8450803e84147e2ac121c67798b7595",
   "identity_state": "observed",
   "integration": "Unintegrated",
-  "last_observation": "obs_c58f9d31e1104c2381d5961cef877ca8",
-  "last_seen": "2026-12-09T11:01:23.411215+00:00",
+  "last_observation": "obs_18c0f5e8a2e44ce48553fec2529032c1",
+  "last_seen": "2026-12-09T11:07:06.294031+00:00",
   "name": "development/self-dogfood",
   "possible_predecessors": [],
   "presence": "present",
@@ -37,5 +37,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "6186762de3befba02d0cce7b796f9d4210196b0f"
+  "tip": "aa1c4596dda3fecacfc582e1d7d534da577bcdfe"
 }

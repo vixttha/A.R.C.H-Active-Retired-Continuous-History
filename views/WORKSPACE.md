@@ -4,15 +4,15 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: c79d6530244650eed1c27336a5cd57f5e8ed8085
+Source head: d3a4c049588f07dbe32ebe6584f5e70f38a67891
 
-Generated: 2026&#45;12&#45;09T11&#58;03&#58;22&#46;326273&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;07&#58;06&#46;294031&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
-Last attempted observation: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00&#58;00
+Last attempted observation: 2026&#45;12&#45;09T11&#58;07&#58;06&#46;294031&#43;00&#58;00
 
-Last complete observation: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00&#58;00
+Last complete observation: 2026&#45;12&#45;09T11&#58;07&#58;06&#46;294031&#43;00&#58;00
 
 Observation source: github&#58;rest
 
@@ -45,7 +45,7 @@ None recorded.
 
 ## Unresolved or requiring reconciliation (28)
 
-- [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 019399331d4043bdb0b2c52242923e652cb30e7e
+- [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d3a4c049588f07dbe32ebe6584f5e70f38a67891
   - Uncertainty: membership_not_evidenced
 - [arch&#45;validation&#47;native&#45;integrated&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip c963f7633caa55d5dad068ba03fa05c1bb36e867
   - [Branch context](../history/events/evt_1ee7e3a17cb54907bab8ccb5f5c06482.json): Dedicated native rename validation ref from &#46;9&#44; preserved for evidence&#46; (recorded_current_revision)
@@ -55,10 +55,11 @@ None recorded.
   - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
-- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 6186762de3befba02d0cce7b796f9d4210196b0f
-  - [Branch context](../history/events/evt_2154c27547bf462cb695769641d2aa06.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Former cron blocker is superseded&#44; not passed&#59; earlier scopes remain outstanding until separately evidenced release or withdrawal&#46; No new ongoing assignment inferred&#46;
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip aa1c4596dda3fecacfc582e1d7d534da577bcdfe
+  - [Branch context](../history/events/evt_2154c27547bf462cb695769641d2aa06.json): Self&#45;dogfood and one&#45;shot adoption evidence&#44; not a recurring task or new development lane&#46; (recorded_prior_revision)
+  - Prior-revision continuation (reconcile before use): Former cron blocker is superseded&#44; not passed&#59; earlier scopes remain outstanding until separately evidenced release or withdrawal&#46; No new ongoing assignment inferred&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
+  - Uncertainty: decision_tip_changed
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
     - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
     - Earlier or unresolved scope recorded blocker (reconcile): Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
