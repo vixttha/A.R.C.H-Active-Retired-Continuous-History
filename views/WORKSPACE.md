@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 3ccbef244136609d6f7c85bbba0385a07680aa2d
+Source head: c40139cc0895fe4168cac2e67be990e5c58e1482
 
-Generated: 2026&#45;12&#45;09T08&#58;32&#58;17&#46;115144&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;32&#58;19&#46;977145&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -41,7 +41,7 @@ None recorded.
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 5dce57565395c5b18dc4c8fc56048f7f5091e356
   - [Branch context](../history/events/evt_a8e9a4216eb943fc9407ba2b151090c8.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 5d3061a4731a11e468e69d8708eb54df33f1a259
+- [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 5d3061a4731a11e468e69d8708eb54df33f1a259
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;0&#46;11](../branches/records/br_8067b4134cfe4ba9aa055e4fedd72438.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip e2e3e49a8d69d4194dbab64f1649d8aebdc3145e
   - Uncertainty: membership_not_evidenced
