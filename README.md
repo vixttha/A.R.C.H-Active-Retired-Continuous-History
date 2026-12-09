@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1 first-functional-release candidate (unreleased).** Both original pillars, twelve features and 102 frozen acceptance criteria are implemented with ordinary scoped evidence. The .12 self-installation and hourly observation workflow are live on the source repository. The corrected-package genuine schedule-event witness is required before release acceptance; activation alone is not that witness. See [acceptance evidence](ACCEPTANCE.md). General-purpose live installation and supported distribution remain gated; no product release is claimed.
+**Project status: v0.0.1 first-functional-release candidate (unreleased).** Both original pillars, twelve features and 102 frozen acceptance criteria are implemented with ordinary scoped evidence. A.R.C.H is a repository branch intelligence and development continuity product, not a scheduler. Its observation capability is available on demand or through an independently authorized external caller; no recurring workflow is part of this candidate. The former hourly self-observation integration was retired by the owner. See [acceptance evidence](ACCEPTANCE.md). General-purpose live installation and supported distribution remain gated; no product release is claimed.
 
 ## Two pillars, one source of branch knowledge
 
@@ -40,7 +40,7 @@ The architecture proposes this sequence:
 4. Observe visible branch references, retain evidence and initialize repository-local records.
 5. Validate the branch library and workspace views against those records.
 
-The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores. Owner-authorized pilot upgrade, initial scheduled-workflow publication and dedicated native GitHub rename are verified. General-purpose live installation and supported distribution remain gated: general adoption requires separate rights, authority and host-specific preflight. Do not copy this development repository or its project records into an adopter as an installation.
+The [candidate installation and upgrade procedure](distribution/INSTALLATION.md) supports isolated bare Git stores. Owner-authorized pilot upgrade, historical initial observation publication and dedicated native GitHub rename are verified; the former recurring observation workflow is retired from this product. General-purpose live installation and supported distribution remain gated: general adoption requires separate rights, authority and host-specific preflight. Do not copy this development repository or its project records into an adopter as an installation.
 
 ## Start here
 
@@ -65,7 +65,7 @@ A.R.C.H is designed around Git-native persistence and owner control.
 - Generated indexes help navigate canonical records but do not replace them.
 - A recorded proposal or passing documentation check does not authorize a merge, release or lifecycle operation.
 
-The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. Optional automation and its permissions require separate review. Ordinary regression, real owner/delegation checks, live upgrade/publication and dedicated native rename are verified. Canonical migration is verified in isolated Git. Actual cron invocation and generalized host coverage are not asserted.
+The baseline design requires no central database, paid hosting, mandatory AI provider or agent framework. External observation invocation and its permissions require separate review; A.R.C.H does not own timers, task schedules or unattended snapshot publication. Ordinary regression, real owner/delegation checks, live upgrade/publication and dedicated native rename are verified. Canonical migration is verified in isolated Git. Actual cron invocation and generalized host coverage are not asserted.
 
 ## Development and verification
 
