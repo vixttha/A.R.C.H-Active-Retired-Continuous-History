@@ -1,4 +1,4 @@
-# A.R.C.H — v0.0.1 consumer candidate
+# A.R.C.H — v0.0.1.1 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -7,6 +7,18 @@ The shared record foundation prepares a Repository Branch Library and Workspace 
 This candidate supports in-memory initialization, normalized paginated branch observation, evidence history, partial coverage, identity uncertainty and derived views. A caller must independently authenticate authority and verify provider identity and coverage. It must publish an entire candidate as one expected-head non-force Git update, with readback; the internal bare-Git publisher does not provide a live GitHub adapter. Workspace decisions can be staged and published to an isolated bare Git store after independent owner-authority verification; report intake and bounded dependency analysis are implemented. Isolated native Git rename execution/reconciliation, read-only GitHub REST observation and rename risk inspection, and a guarded native GitHub dispatch interface are implemented. Native provider dispatch has isolated tests and a separately authorized dedicated live GitHub witness; generalized live writes remain gated. Isolated installation, exact pinned predecessor upgrades and derived-view recovery are available; consult the helper guide for supported source revisions.
 
 An uninitialized source template is not an installation. No consumer record may be copied from a different repository. Only use reviewed files under applicable rights. Product license is PolyForm Strict 1.0.0; additional permissions may be needed for adoption. No source code backup or automatic lifecycle decision is implied.
+
+## Read first in an installed instance
+
+| Question | Start with |
+| --- | --- |
+| Which repository and source package? | [Manifest](manifest.json), then [policy](config/policy.json) at the exact installed head |
+| What branches exist and why? | [Library](views/REPOSITORY-OVERVIEW.md), then linked context at its recorded revision |
+| Where should work resume? | [Workspace](views/WORKSPACE.md), Resume work, current participating scope and latest branch context |
+| What did we try before? | Canonical branch record, linked history and recorded source revision |
+| Does recorded knowledge match today? | Compare actual authorized visible refs with the last complete observation; verify coverage and revision |
+
+These are navigation paths in the installed instance, not files of an uninitialized template. Reading requires no observation write. Prior-scope blockers and continuation remain evidence of earlier obligations, not automatically instructions for the current branch tip. Unresolved membership is not inferred active work. See [entry point](AGENTS.md) and [read helpers](tools/README.md).
 
 ## Repository Branch Library — v0.0.0.3 candidate
 
@@ -26,7 +38,7 @@ Report proposals and append-only reviews appear in the Library and Workspace vie
 
 ## Installation and recovery — v0.0.0.7
 
-Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10, integrated .11 and installed .12 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication is verified in a pilot; historical opt-in schedule shim evidence is retained but recurring scheduling is not a product capability. Canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Use the authorized observation entry point on demand or through an external host caller. Configured interval invocation remains a compatibility interface for independently managed triggers; it does not schedule or authorize any task. Default installation is manual. See [helper guide](tools/README.md).
+Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10, integrated .11 installed .12 and integrated v0.0.1 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication is verified in a pilot; historical opt-in schedule shim evidence is retained but recurring scheduling is not a product capability. Canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Use the authorized observation entry point on demand or through an external host caller. Configured interval invocation remains a compatibility interface for independently managed triggers; it does not schedule or authorize any task. Default installation is manual. See [helper guide](tools/README.md).
 
 
 ## Independent classification and transition guide

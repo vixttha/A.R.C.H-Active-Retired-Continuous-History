@@ -912,7 +912,7 @@ def render_repository_library(index):
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
     if index["observation_path"]:
         lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
-    lines += ["", "Observation configuration: " + index["observation_configuration"]["mode"] + " | Host schedule activation: unverified",
+    lines += ["", "Observation configuration: " + index["observation_configuration"]["mode"] + " | External triggering: not established by saved view",
               "", "Live inventory: unverified by saved view | Pending operations: " + str(index["operational_status"]["pending_operations"])]
     if index["observation_provenance"]:
         p = index["observation_provenance"]
@@ -951,7 +951,7 @@ def render_repository_library(index):
         if row["previous_names"]:
             evidence += " · prior names: " + ", ".join(markdown_literal(n) for n in row["previous_names"])
         if row.get("context"):
-            evidence += " · [Context](../history/events/" + row["context"]["event_id"] + ".json): " + markdown_literal(row["context"]["data"]["description"])
+            evidence += " · [Context](../history/events/" + row["context"]["event_id"] + ".json): " + markdown_literal(row["context"]["data"]["description"]) + " (" + row["context_status"] + ")"
         if row["reports"]:
             evidence += " · " + " · ".join("[report " + c["effective_status"] + "](../" + c["proposal_path"] + ")" for c in row["reports"])
         lines.append("| " + " | ".join((label, status, lifecycle, condition, evidence)) + " |")
@@ -2188,8 +2188,12 @@ def render_workspace(view):
              "", "Last attempted observation: " + markdown_literal(view["last_observed_at"] or "unavailable"),
              "", "Last complete observation: " + markdown_literal(view["last_successful_observation_at"] or "unavailable"),
              "", "Observation source: " + markdown_literal(view["observation_source"] or "unavailable"),
-             "", "Live inventory and schedule: unverified by saved view | Pending operations: " + str(view["operational_status"]["pending_operations"]),
+             "", "Live inventory: unverified by saved view | Observation mode: " + view["observation_configuration"]["mode"] + " | Pending operations: " + str(view["operational_status"]["pending_operations"]),
              "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
+    lines += ["## Resume work", "",
+              "Start with a supported participating decision and its current scope. Confirm the exact observed tip against the host before acting.",
+              "", "Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.",
+              "", "Participating: " + str(view["counts"]["participating"]) + " | Recorded exclusions: " + str(view["counts"]["not_participating"]) + " | Unresolved membership: " + str(view["counts"]["unresolved"]), ""]
     for group, title in (("participating", "Supported participating decisions"), ("not_participating", "Recorded exclusions"), ("unresolved", "Unresolved or requiring reconciliation")):
         lines += ["## " + title + " (" + str(view["counts"][group]) + ")", ""]
         for row in view[group]:
@@ -2199,6 +2203,9 @@ def render_workspace(view):
                       "; completion " + markdown_literal(row["completion"]) + "; integration " + markdown_literal(row["integration"]) + "; tip " + row["tip"]]
             if row["branch_context"]:
                 lines.append("  - [Branch context](../history/events/" + row["branch_context"]["event_id"] + ".json): " + markdown_literal(row["branch_context"]["data"]["description"]) + " (" + row["context_status"] + ")")
+            if row["branch_context"] and row["branch_context"]["data"]["next_context"]:
+                label = "Recorded continuation at current revision" if row["context_status"] == "recorded_current_revision" else "Prior-revision continuation (reconcile before use)"
+                lines.append("  - " + label + ": " + markdown_literal(row["branch_context"]["data"]["next_context"]))
             if row["decision_path"]:
                 lines.append("  - [Latest decision](../" + row["decision_path"] + ") · basis " + markdown_literal(row["decision"].get("basis", "legacy/unverified")))
             if row["uncertainty"]:
@@ -2216,9 +2223,11 @@ def render_workspace(view):
                     ev=scope["provider_evidence"]
                     lines.append("    - [Provider integration/release evidence](../observations/runs/" + ev["observation_id"] + ".json): " + scope["provider_evidence_status"] + " (ancestry and current tag targets, not a release decision)")
                 for blocker in scope.get("blockers", []):
-                    lines.append("    - Recorded blocker: " + markdown_literal(blocker))
+                    label = "Current scope recorded blocker" if scope["scope_status"] == "current" else "Earlier or unresolved scope recorded blocker (reconcile)"
+                    lines.append("    - " + label + ": " + markdown_literal(blocker))
                 if scope.get("next_context"):
-                    lines.append("    - Next context: " + markdown_literal(scope["next_context"]))
+                    label = "Current scope next context" if scope["scope_status"] == "current" else "Earlier or unresolved scope next context"
+                    lines.append("    - " + label + ": " + markdown_literal(scope["next_context"]))
                 for relation in scope.get("relationships", []):
                     lines.append("    - Recorded " + relation["kind"] + ": [branch](../branches/records/" + relation["branch_id"] + ".json)")
             if row["historical_scopes"]:
