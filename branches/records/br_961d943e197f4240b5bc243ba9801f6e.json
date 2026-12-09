@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-09T08:53:49.975468+00:00",
+  "historical_role": "Unknown",
+  "id": "br_961d943e197f4240b5bc243ba9801f6e",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_147f4df28c2044a289ce613bfd105584",
+  "last_seen": "2026-12-09T08:53:49.975468+00:00",
+  "name": "review/provenistem-032-release-adoption",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "49d1c0df0fd210eb8efe04ca2a716e7594af6d0d"
+}

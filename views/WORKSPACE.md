@@ -4,15 +4,15 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 8a5606244c270928d75152502c86a5e76b875bb7
+Source head: 8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a
 
-Generated: 2026&#45;12&#45;09T08&#58;36&#58;28&#46;421485&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;53&#58;49&#46;975468&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
-Last attempted observation: 2026&#45;12&#45;09T08&#58;31&#58;23&#46;725639&#43;00&#58;00
+Last attempted observation: 2026&#45;12&#45;09T08&#58;53&#58;49&#46;975468&#43;00&#58;00
 
-Last complete observation: 2026&#45;12&#45;09T08&#58;31&#58;23&#46;725639&#43;00&#58;00
+Last complete observation: 2026&#45;12&#45;09T08&#58;53&#58;49&#46;975468&#43;00&#58;00
 
 Observation source: github&#58;rest
 
@@ -20,24 +20,17 @@ Live inventory and schedule: unverified by saved view | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
-## Supported participating decisions (1)
+## Supported participating decisions (0)
 
-- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Participating; recorded membership Participating; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip 5dce57565395c5b18dc4c8fc56048f7f5091e356
-  - [Branch context](../history/events/evt_a8e9a4216eb943fc9407ba2b151090c8.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; (recorded_current_revision)
-  - [Latest decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json) · basis current&#95;work
-  - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status current; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
-    - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
-    - Recorded blocker: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
-    - Next context: Review actual adoption evidence&#44; continue remaining v0&#46;0&#46;1 integration work without speculative feature expansion&#46;
-    - Recorded depends_on: [branch](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json)
+None recorded.
 
 ## Recorded exclusions (0)
 
 None recorded.
 
-## Unresolved or requiring reconciliation (24)
+## Unresolved or requiring reconciliation (27)
 
-- [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip e3311ceb607f2758f592af7b49dc603a49c1f395
+- [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 8c299b3fcd119e1b0dae79ecbe8702a51dbcfa5a
   - Uncertainty: membership_not_evidenced
 - [arch&#45;validation&#47;native&#45;integrated&#45;v0&#46;0&#46;0&#46;9](../branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip c963f7633caa55d5dad068ba03fa05c1bb36e867
   - [Branch context](../history/events/evt_1ee7e3a17cb54907bab8ccb5f5c06482.json): Dedicated native rename validation ref from &#46;9&#44; preserved for evidence&#46; (recorded_current_revision)
@@ -45,6 +38,15 @@ None recorded.
 - [architecture&#47;r1](../branches/records/br_d32b1484dd494f689230955948fd3189.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip c6f57e665445f9324ffa031ac5faef495fd64816
   - [Branch context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Participating; In Progress; present; purpose Experiment; disposition Active; completion Incomplete; integration Unintegrated; tip ca842681edeeac0f24690058f47bf996ad55f4af
+  - [Branch context](../history/events/evt_a8e9a4216eb943fc9407ba2b151090c8.json): Owner&#45;authorized self&#45;dogfooding and practical product maturation&#46; (recorded_prior_revision)
+  - [Latest decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json) · basis current&#95;work
+  - Uncertainty: decision_tip_changed, no_current_evidenced_unreleased_scope
+  - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
+    - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
+    - Recorded blocker: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
+    - Next context: Review actual adoption evidence&#44; continue remaining v0&#46;0&#46;1 integration work without speculative feature expansion&#46;
+    - Recorded depends_on: [branch](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json)
 - [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 5d3061a4731a11e468e69d8708eb54df33f1a259
   - [Branch context](../history/events/evt_8fe4454c07c24cd69afba9b2d37a8c4a.json): Preserved development checkpoint v0&#46;0&#46;0&#46;10&#59; branch label is not a release declaration&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
@@ -90,11 +92,15 @@ None recorded.
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d
   - [Branch context](../history/events/evt_a46d13d5f6124e3181feb9dc771c4bf7.json): Authoritative integrated product source&#44; v0&#46;0&#46;0&#46;12 pre&#45;release&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
-- [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 4819f0938587245bd9d5f2ee8c45bf574885a131
-  - [Branch context](../history/events/evt_e146ca5d0032419a9884ca445c5c08f5.json): Permanent product knowledge catalog&#59; v0&#46;0&#46;2&#46;31 with one master idea and twelve features&#46; (recorded_current_revision)
+- [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 8612c182d26ef37d1ec63d7de8ea3bbda7eb4465
+  - [Branch context](../history/events/evt_e146ca5d0032419a9884ca445c5c08f5.json): Permanent product knowledge catalog&#59; v0&#46;0&#46;2&#46;31 with one master idea and twelve features&#46; (recorded_prior_revision)
   - Uncertainty: membership_not_evidenced
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
   - [Branch context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json): Preserved review and validation evidence&#58; Complete A&#46;R&#46;C&#46;H historical Provenistem reconciliation audit (recorded_current_revision)
+  - Uncertainty: membership_not_evidenced
+- [review&#47;provenistem&#45;032&#45;qualified](../branches/records/br_dc01053c7f9b492aa001332217f8e60f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 72df2a8b8ee743925427494c65c5064d65310a3c
+  - Uncertainty: membership_not_evidenced
+- [review&#47;provenistem&#45;032&#45;release&#45;adoption](../branches/records/br_961d943e197f4240b5bc243ba9801f6e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 49d1c0df0fd210eb8efe04ca2a716e7594af6d0d
   - Uncertainty: membership_not_evidenced
 - [review&#47;provenistem&#45;catalog&#45;reconciliation&#45;v0&#46;0&#46;0&#46;12](../branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip 79e5347bf0210d5c62616589ed316c5220a1d497
   - [Branch context](../history/events/evt_49a599058b8a42fca29599b6449e4037.json): Preserved review and validation evidence&#58; Validate exact catalog reconciliation with native Provenistem on public runner &#40;review&#45;only workflow&#41; (recorded_current_revision)
