@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 7478c516ce6e57d3c2b1a28f63194ec1662c382c
+Source head: 12eae9963dbae8b70502caf3fc9e7ccd63a7af6b
 
-Generated: 2026&#45;12&#45;09T11&#58;03&#58;06&#46;696993&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;03&#58;09&#46;086970&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T11&#58;01&#58;23&#46;411215&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -115,7 +115,6 @@ None recorded.
   - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
   - [Latest decision](../workspace/memberships/mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d.json) · basis uncertainty
-  - Uncertainty: metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json): Integrated v0&#46;0&#46;1 product&#59; pending first functional release review; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
     - Earlier or unresolved scope recorded blocker (reconcile): Separate first functional release authorization and applicable reuse rights remain pending&#46;
