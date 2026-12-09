@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "d507db081efb6c4e42937f3382231172befd4ed4823361d3ed2b1f82465bfd24",
+  "canonical_digest": "dc58663bcf6ecd0ae6a6dc97d6393f3f233e187ca42904d19e8c3d89aa10f182",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-09T08:33:06.161801+00:00",
+  "generated_at": "2026-12-09T08:33:10.121155+00:00",
   "last_observed_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_at": "2026-12-09T08:31:23.725639+00:00",
   "last_successful_observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
@@ -145,7 +145,7 @@
   "participating": [],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "af537f308f42e5012c3dfab1945b23cbeda7906f",
+  "source_head": "8c6e0fd53587a2532d3078c8c55e7f47d7a5e413",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -513,10 +513,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Preserved development checkpoint v0.0.0.3; branch label is not a release declaration.",
+          "next_context": "Inspect exact DEVELOPMENT.md and acceptance evidence; retain historical state. Current participation not inferred.",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": null,
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/08f104b5fe0f428e3fb04e2dc9643bf05fd22083",
+              "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
+            }
+          ],
+          "what_happened": "Separate saved Library integrity from observation freshness and reconcile documentation"
+        },
+        "event_id": "evt_3db1747293574ab48bc84ee09103f8d4",
+        "revision": "08f104b5fe0f428e3fb04e2dc9643bf05fd22083"
+      },
       "branch_id": "br_ff90ebc9a9a94ca4bbb143e1bf2e993f",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "decision": null,
       "decision_path": null,
