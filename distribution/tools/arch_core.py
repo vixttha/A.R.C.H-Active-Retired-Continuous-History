@@ -639,7 +639,8 @@ def _library_projection(state, source_head, generated_at, stale_after_seconds):
     require(config is None or at>=instant(config["configured_at"]), "view predates observation configuration")
     require(all(at >= instant(report_time(e)) for _, e in entries(state, "reports/proposals/")), "view predates report history")
     require(all(at >= instant(e["recorded_at"]) for _, e in entries(state, "history/events/")), "view predates recorded history")
-    require(all(at >= instant(d["recorded_at"]) for prefix in ("workspace/memberships/", "workspace/scopes/") for _, d in entries(state, prefix)), "view predates workspace history")
+    require(all(at >= instant(d["recorded_at"]) for _, d in entries(state, "workspace/memberships/")), "view predates workspace history")
+    require(all("recorded_at" not in s or at >= instant(s["recorded_at"]) for _,s in entries(state,"workspace/scopes/")), "view predates recorded scope history")
     require(all(at >= instant(d["recorded_at"]) for prefix in ("operations/requests/", "operations/receipts/") for _,d in entries(state,prefix)), "view predates operation history")
     by_branch = {}
     for path, event in entries(state, "history/events/"):
@@ -2051,7 +2052,7 @@ def _workspace_projection(state, library):
         for sid in sorted(relevant_ids):
             scope = scopes[sid]
             evidence = scope_evidence.get(sid)
-            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and instant(evidence["data"]["recorded_at"]) >= last_selected.get(sid, instant(scope["recorded_at"])) and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
+            if evidence and recorded == "Participating" and scope["release_condition"] == "Unreleased" and decision and sid in last_selected and instant(evidence["data"]["recorded_at"]) >= last_selected[sid] and any(not rel["prerelease"] and rel["relation"] == "base_ancestor_or_equal" for rel in evidence["data"]["releases"]):
                 if "release_evidence_requires_reconciliation" not in gaps:
                     gaps.append("release_evidence_requires_reconciliation")
         if row.get("pending_operation_path"):

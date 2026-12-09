@@ -289,8 +289,8 @@ class AdoptionTests(unittest.TestCase):
             self.assertEqual(json.loads(old_files["views/workspace-index.json"])["view_version"],1)
             self.assertEqual(old_storage.verify_consumer(old_store,provider_id=42,repository="fixture/consumer",expected_head=prior,
                         expected_inventory=old_storage.inventory_heads(old_store),source_revision=storage.CHECKPOINT_11_PREDECESSOR,
-                        package=old,blobs=storage.CHECKPOINT_11_PREDECESSOR_BLOBS,as_of=T2)["status"],"verified")
-            upgraded = storage.upgrade_consumer(self.store,**self.common(expected_head=prior,source_revision=self.source,old_package=old,recorded_at=T3))
+                        package=old,blobs=storage.CHECKPOINT_11_PREDECESSOR_BLOBS,as_of=old_core.now())["status"],"verified")
+            upgraded = storage.upgrade_consumer(self.store,**self.common(expected_head=prior,source_revision=self.source,old_package=old,recorded_at=core.now()))
             final = upgraded["candidate"]
             after = self.store.tree(final)
             self.assertEqual(self.store.tree(prior),old_files)
@@ -300,7 +300,7 @@ class AdoptionTests(unittest.TestCase):
                 else:
                     self.assertEqual(json.loads(after[p]),{**json.loads(old_files[p]),"source_revision":self.source})
             self.assertEqual(json.loads(after["views/workspace-index.json"])["view_version"],2)
-            self.assertEqual(self.verify(final,T3)["status"],"verified")
+            self.assertEqual(self.verify(final,core.now())["status"],"verified")
             self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=final,request_id=result["request_id"])["historical_commit_tree_verified"])
             self.assertEqual(storage.load_tree(after)["manifest.json"]["id"],old_state["manifest.json"]["id"])
             self.preserved()

@@ -136,6 +136,28 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(empty["provenance"]["work_scopes"][0]["releases"],[])
         self.assertEqual(empty["provenance"]["work_scopes"][0]["interpretation"],"current_provider_evidence_not_release_decision")
 
+    def test_provider_release_evidence_for_omitted_outstanding_scope(self):
+        from datetime import timedelta
+        first = core.prepare_workspace_decision(self.state,**membership_args(self.state,self.bid,recorded_at=T2))
+        decision = core.latest_memberships(first)[self.bid]
+        sid = decision["scope_ids"][0]
+        old_scope = first["workspace/scopes/"+sid+".json"]
+        replacement = {k:v for k,v in old_scope.items() if k not in ("id","schema_version","repository_id","branch_id","recorded_at")}
+        replacement["base"] = C if old_scope["base"] != C else A
+        replacement["description"] = "new separate work scope"
+        at = (core.instant(T2)+timedelta(seconds=1)).isoformat()
+        updated = core.prepare_workspace_decision(first,**membership_args(first,self.bid,recorded_at=at,
+                    expected_previous=decision["id"],scopes=[replacement]))
+        snapshot=self.client.collect_observation_with_scopes(updated,expected_head=A,scope_ids=[sid],integration_names=["main"])
+        now=core.now()
+        refreshed=core.prepare_observation(updated,snapshot,42,A,now)
+        row=next(x for x in core.workspace_view(refreshed,A,now)["unresolved"] if x["branch_id"]==self.bid)
+        self.assertIn("release_evidence_requires_reconciliation",row["uncertainty"])
+        retained=next(s for s in row["scopes"] if s["id"]==sid)
+        self.assertEqual(retained["scope_status"],"outstanding")
+        self.assertFalse(retained["selected"])
+        self.assertEqual(core.latest_memberships(refreshed)[self.bid],core.latest_memberships(updated)[self.bid])
+
     def test_provider_rename_preflight_discloses_pr_and_rules_effects(self):
         risk=self.client.inspect_rename_risk(expected_head=A,name="work",tip=B,tree=D,destination="retired/work")
         self.assertFalse(risk["execution_authorized"])
