@@ -34,3 +34,7 @@ jobs:
       - name: Read-only source installation and terminal native receipt readback
         if: github.ref == 'refs/heads/development/v0.0.0.9'
         run: python3 tools/verify_source_install.py
+
+      - name: Verify first release against actual installed .12 package and frozen catalog
+        if: github.ref == 'refs/heads/development/v0.0.1-first-release'
+        run: python3 -B tools/verify_first_release.py

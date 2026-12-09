@@ -11,7 +11,7 @@ class FoundationTests(unittest.TestCase):
         self.assertEqual(hashlib.sha1(blob).hexdigest(), "90abd0e6c64a135f42451762337a397bf27f4862")
 
     def test_version_and_readme(self):
-        self.assertEqual((ROOT / "VERSION").read_text().strip(), "v0.0.0.12")
+        self.assertEqual((ROOT / "VERSION").read_text().strip(), "v0.0.1")
         readme = (ROOT / "README.md").read_text()
         self.assertIn("[PolyForm Strict 1.0.0](LICENSE)", readme)
         self.assertIn("no product release is claimed", readme)

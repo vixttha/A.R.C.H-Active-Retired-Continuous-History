@@ -1,4 +1,4 @@
-# A.R.C.H — pre-release consumer candidate
+# A.R.C.H — v0.0.1 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -26,7 +26,7 @@ Report proposals and append-only reviews appear in the Library and Workspace vie
 
 ## Installation and recovery — v0.0.0.7
 
-Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10 and integrated .11 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication and an opt-in schedule shim are verified in a pilot; canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Configured manual/interval invocation is available in isolated stores. See [helper guide](tools/README.md).
+Discover the exact `A.R.C.H` ref using authorized repository branch access. A main-only checkout without ref access cannot establish absence. Read the repository-local manifest and policy, then the [Library](views/REPOSITORY-OVERVIEW.md) and [Workspace](views/WORKSPACE.md). Installed helpers require independently verified source, reuse rights and owner authority. An isolated installation creates only the canonical branch, followed by manual observation; an upgrade accepts only exact pinned .6, .8 pilot, both installed .9, .10, integrated .11 and installed .12 predecessor packages and compatible record contracts. Previous commits and canonical record bytes survive. Recovery regenerates derived views only; invalid canonical data stops writes. Owner-authorized host publication and an opt-in schedule shim are verified in a pilot; canonical generation migration is verified in isolated Git. No autonomous remote writer, arbitrary schema migration or destructive rollback is provided. Configured manual/interval invocation is available in isolated stores. See [helper guide](tools/README.md).
 
 
 ## Independent classification and transition guide
