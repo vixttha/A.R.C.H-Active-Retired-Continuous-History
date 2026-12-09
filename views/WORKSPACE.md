@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: a5c9175573bf84036f6014af04e567ac7c15351b
+Source head: ecc1e257655bfd713833dad2c66e050bac36943c
 
-Generated: 2026&#45;12&#45;09T12&#58;07&#58;24&#46;615156&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T12&#58;07&#58;34&#46;628617&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -94,8 +94,8 @@ None recorded.
   - Recorded continuation at current revision: Use the pinned VERSION&#44; commit and previous checkpoint relationship to locate relevant implementation&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;0&#46;4](../branches/records/br_0c0fbc5e22794698ae39e7ca732fca4e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip c1d6adba445dbbb2058576206e1863087dd09028
-  - [Branch context](../history/events/evt_a01d7e83729748f3925b565a4e83d258.json): Preserved development checkpoint v0&#46;0&#46;0&#46;4&#59; branch label is not a release declaration&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Inspect exact DEVELOPMENT&#46;md and acceptance evidence&#59; retain historical state&#46; Current participation not inferred&#46;
+  - [Branch context](../history/events/evt_bca2c9312a134538a365bfa76daadffb.json): Source version v0&#46;0&#46;0&#46;4 &#8212; Workspace Branch Coordination&#59; pinned checkpoint commit&#58; Retain pending scope obligations across unresolved membership decisions (recorded_current_revision)
+  - Recorded continuation at current revision: Use the pinned VERSION&#44; commit and previous checkpoint relationship to locate relevant implementation&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [development&#47;v0&#46;0&#46;0&#46;5](../branches/records/br_83bd4ffb2acd4279b0562f48c94f7b2f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Feature; disposition Unknown; completion Unknown; integration Integrated; tip 64061f471d69a25c8b459f49651731e4bf36e613
   - [Branch context](../history/events/evt_8021a7f41e0c4561af49d11fe210f567.json): Preserved development checkpoint v0&#46;0&#46;0&#46;5&#59; branch label is not a release declaration&#46; (recorded_current_revision)
