@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 33fb8a6a19ae0442a733793e6d3b6d3a36da63c3
+Source head: 0ed39b28abae1f5c6914cde44334812aaf7ae5f4
 
-Generated: 2026&#45;12&#45;09T11&#58;07&#58;41&#46;341527&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;07&#58;43&#46;284465&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;09T11&#58;07&#58;06&#46;294031&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -26,24 +26,17 @@ Start with a supported participating decision and its current scope. Confirm the
 
 Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.
 
-Participating: 1 | Recorded exclusions: 0 | Unresolved membership: 28
+Participating: 0 | Recorded exclusions: 0 | Unresolved membership: 29
 
-## Supported participating decisions (1)
+## Supported participating decisions (0)
 
-- [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
-  - [Branch context](../history/events/evt_88aaf0fffcde4b12abb0f50e34fbb454.json): Completed integrated v0&#46;0&#46;1&#46;1 practical adoption checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded continuation at current revision: Engineering and operational work complete&#59; separate release authorization remains pending&#46; Use this exact revision as the next approved development baseline&#46;
-  - [Latest decision](../workspace/memberships/mem_5a60c5edf74d4212bbce53e8dd241475.json) · basis current&#95;work
-  - [Scope](../workspace/scopes/scope_c87836028afe4f31b30f1b5e2b9902ec.json): Integrated v0&#46;0&#46;1&#46;1 practical adoption baseline&#59; pending operational closure; scope status current; work Awaiting Review; integration Integrated; release Unreleased; revision ab3a32080b1f15bcebc48cc90cd534299c04caf2
-    - [Scope status decision](../workspace/memberships/mem_5a60c5edf74d4212bbce53e8dd241475.json)
-    - Current scope recorded blocker: Operational closure and separate release authorization remain pending&#46;
-    - Current scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
+None recorded.
 
 ## Recorded exclusions (0)
 
 None recorded.
 
-## Unresolved or requiring reconciliation (28)
+## Unresolved or requiring reconciliation (29)
 
 - [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d3a4c049588f07dbe32ebe6584f5e70f38a67891
   - Uncertainty: membership_not_evidenced
@@ -126,6 +119,15 @@ None recorded.
   - [Scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json): Integrated v0&#46;0&#46;1 product&#59; pending first functional release review; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
     - Earlier or unresolved scope recorded blocker (reconcile): Separate first functional release authorization and applicable reuse rights remain pending&#46;
+    - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
+- [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
+  - [Branch context](../history/events/evt_88aaf0fffcde4b12abb0f50e34fbb454.json): Completed integrated v0&#46;0&#46;1&#46;1 practical adoption checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded continuation at current revision: Engineering and operational work complete&#59; separate release authorization remains pending&#46; Use this exact revision as the next approved development baseline&#46;
+  - [Latest decision](../workspace/memberships/mem_5a60c5edf74d4212bbce53e8dd241475.json) · basis current&#95;work
+  - Uncertainty: metadata_operation_reconciliation_required
+  - [Scope](../workspace/scopes/scope_c87836028afe4f31b30f1b5e2b9902ec.json): Integrated v0&#46;0&#46;1&#46;1 practical adoption baseline&#59; pending operational closure; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision ab3a32080b1f15bcebc48cc90cd534299c04caf2
+    - [Scope status decision](../workspace/memberships/mem_5a60c5edf74d4212bbce53e8dd241475.json)
+    - Earlier or unresolved scope recorded blocker (reconcile): Operational closure and separate release authorization remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
