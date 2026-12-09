@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Authoritative integrated product source, v0.0.0.12 pre-release.",
+      "next_context": "Review ACCEPTANCE.md; first functional release remains pending.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": null,
+      "source_references": [
+        {
+          "path": "ACCEPTANCE.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+          "revision": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+        }
+      ],
+      "what_happened": "Reconcile .12 acceptance and preserve first-release integration obligations"
+    },
+    "event_id": "evt_a46d13d5f6124e3181feb9dc771c4bf7",
+    "revision": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+  },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
   "historical_role": "Unknown",

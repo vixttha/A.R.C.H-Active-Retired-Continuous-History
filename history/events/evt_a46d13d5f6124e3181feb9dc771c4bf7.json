@@ -1,0 +1,51 @@
+{
+  "actor": "github-actions:arch-self-adoption",
+  "after": {
+    "name": "main",
+    "presence": "present",
+    "tip": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+  },
+  "after_context": {
+    "description": "Authoritative integrated product source, v0.0.0.12 pre-release.",
+    "next_context": "Review ACCEPTANCE.md; first functional release remains pending.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": null,
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+        "revision": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+      }
+    ],
+    "what_happened": "Reconcile .12 acceptance and preserve first-release integration obligations"
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48261566310; bounded self-dogfood context_decision for main; verified owner-triggered GitHub Actions run 48261566310/1",
+  "authorization": "Owner-authorized self-dogfood phases II-IV; canonical metadata only",
+  "before": {
+    "name": "main",
+    "presence": "present",
+    "tip": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d"
+  },
+  "before_context": null,
+  "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-09T08:35:02.895988+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "revision": "cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "130ca67e9a9d5e3895f2af07eca3c0f1ecf22e22",
+  "id": "evt_a46d13d5f6124e3181feb9dc771c4bf7",
+  "kind": "context",
+  "observation_id": "obs_f34033ede01b4f76a377e41e5cc831cb",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Record concise pinned branch purpose and continuation context",
+  "recorded_at": "2026-12-09T08:35:02.895988+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

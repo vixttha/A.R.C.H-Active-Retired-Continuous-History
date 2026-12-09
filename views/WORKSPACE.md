@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 130ca67e9a9d5e3895f2af07eca3c0f1ecf22e22
+Source head: be5114cdc610960bb87a0c795b322edb33b6818b
 
-Generated: 2026&#45;12&#45;09T08&#58;35&#58;02&#46;895988&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T08&#58;35&#58;06&#46;771268&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -84,6 +84,7 @@ None recorded.
   - [Branch context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json): Permanent Instructions HQ package and A&#46;R&#46;C&#46;H project profile&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d
+  - [Branch context](../history/events/evt_a46d13d5f6124e3181feb9dc771c4bf7.json): Authoritative integrated product source&#44; v0&#46;0&#46;0&#46;12 pre&#45;release&#46; (recorded_current_revision)
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 4819f0938587245bd9d5f2ee8c45bf574885a131
   - [Branch context](../history/events/evt_e146ca5d0032419a9884ca445c5c08f5.json): Permanent product knowledge catalog&#59; v0&#46;0&#46;2&#46;31 with one master idea and twelve features&#46; (recorded_current_revision)
