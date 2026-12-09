@@ -292,5 +292,32 @@ class WorkspacePersistenceTests(unittest.TestCase):
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/work").decode().strip(), main)
 
+class ProjectionEfficiencyTests(unittest.TestCase):
+    def test_growth_reuses_single_library_and_preserves_results(self):
+        import time
+        from unittest.mock import patch
+        from datetime import datetime,timezone,timedelta
+        start=datetime(2026,12,8,tzinfo=timezone.utc)
+        state=core.initial_state(42,"fixture/consumer","main","a"*40,start.isoformat())
+        refs={"main":"a"*40,"A.R.C.H":"a"*40,**{"work/"+str(i):format(i+1,"040x") for i in range(40)}}
+        for i in range(1,7):
+            state=core.prepare_observation(state,{"refs":refs,"pages":1,"coverage":"complete","limitations":[]},42,"a"*40,(start+timedelta(minutes=i)).isoformat())
+        at=(start+timedelta(minutes=7)).isoformat()
+        before=core.library_digest(state)
+        begin=time.perf_counter()
+        expected=core.search_library(state,"a"*40,at,query="work",limit=100)
+        core.workspace_view(state,"a"*40,at)
+        old_elapsed=time.perf_counter()-begin
+        begin=time.perf_counter()
+        with patch.object(core,"repository_library",wraps=core.repository_library) as measured:
+            routed=core.route_workspace(state,"a"*40,at,query="work",include_unresolved=True)
+            self.assertEqual(measured.call_count,1)
+        elapsed=time.perf_counter()-begin
+        self.assertEqual(routed["library_matches"],expected["branches"])
+        self.assertEqual(routed["library_match_count"],expected["match_count"])
+        self.assertEqual(core.library_digest(state),before)
+        print("ARCH_PROJECTION_BENCHMARK branches=42 observations=6 separate_reads_seconds=%.6f shared_route_seconds=%.6f"%(old_elapsed,elapsed))
+
+
 if __name__ == "__main__":
     unittest.main()

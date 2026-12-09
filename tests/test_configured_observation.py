@@ -46,6 +46,47 @@ class ConfiguredObservationTests(unittest.TestCase):
     def trigger(self,head,**kw):
         return storage.refresh_configured_observation(self.store,**({"provider_id":42,"repository":"fixture/consumer",
             "expected_head":head,"actor":"fixture operator","authorization":"fixture","verifier":grant("Operator")} | kw))
+    def test_manual_authority_and_durable_provenance(self):
+        head=self.head
+        common=dict(expected_head=head,provider_id=42,repository="fixture/consumer",
+                    snapshot=snap(storage.inventory_heads(self.store)["refs"]),recorded_at=core.now(),authorization="fixture")
+        for verifier in (None,grant("Reader"),lambda q:{"request":q,"allowed":True,"reference":"expired","expires_at":T0,"revoked":False},
+                         lambda q:{"request":q,"allowed":True,"reference":"revoked","expires_at":"2099-01-01T00:00:00Z","revoked":True}):
+            with self.assertRaises(ValueError):
+                storage.refresh_observation(self.store,actor="fixture operator",verifier=verifier,**common)
+            self.assertEqual(self.store.head(),head)
+        result=storage.refresh_observation(self.store,actor="fixture operator",verifier=grant("Operator"),**common)
+        state=storage.load_tree(self.store.tree(result["candidate"]))
+        reference=state[result["observation_path"]]["provenance"]["reference"]
+        self.assertIn("authority: synthetic Operator",reference)
+        self.assertIn("actor: fixture operator",reference)
+        self.assertIn("request digest:",reference)
+        self.assertEqual(state["config/policy.json"]["observation_mode"],"manual")
+
+    def test_authority_revoked_during_collection_prevents_publication(self):
+        head=self.configure(self.head)["candidate"]
+        calls=[]
+        def revoked(q):
+            calls.append(q)
+            return {"request":q,"allowed":len(calls)==1,"reference":"fixture revocation"}
+        with self.assertRaises(ValueError):
+            self.trigger(head,verifier=revoked)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(self.store.head(),head)
+
+    def test_live_inventory_drift_and_default_change_are_read_only(self):
+        head=self.head
+        before=storage.inspect_observation_health(self.store,provider_id=42,repository="fixture/consumer",expected_head=head,as_of=core.now())
+        self.assertEqual(before["inventory_drift"]["status"],"matches_last_complete")
+        self.store.git("update-ref","refs/heads/extra",self.main)
+        self.store.git("symbolic-ref","HEAD","refs/heads/work")
+        after=storage.inspect_observation_health(self.store,provider_id=42,repository="fixture/consumer",expected_head=head,as_of=core.now())
+        self.assertEqual(after["inventory_drift"]["added"],["extra"])
+        self.assertEqual(after["default_branch_status"],"changed")
+        self.assertTrue(after["publication_restrictions"])
+        self.assertEqual(after["package_integrity"],"not_independently_checked")
+        self.assertEqual(self.store.head(),head)
+
     def test_opt_in_due_refresh_manual_and_not_due(self):
         self.assertEqual(self.trigger(self.head)["status"],"manual_mode")
         with self.assertRaises(ValueError):

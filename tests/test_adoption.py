@@ -231,6 +231,20 @@ class AdoptionTests(unittest.TestCase):
                 # Reset fixture only; never a product operation.
                 self.store.git("update-ref","-d",storage.REF,result["candidate"])
 
+    def test_checkpoint_upgrade_requires_coordinated_workflow_repin(self):
+        prior,old,state=self.previous_instance(storage.CHECKPOINT_10_PREDECESSOR,storage.CHECKPOINT_10_PREDECESSOR_BLOBS)
+        original=self.store.tree(prior)
+        result=storage.upgrade_consumer(self.store,**self.common(expected_head=prior,source_revision=self.source,old_package=old,recorded_at=T3))
+        head=result["candidate"]
+        req=dict(expected_head=head,source_revision=self.source,package=self.package,blobs=self.blobs)
+        stale=storage.verify_observation_workflow_pin(self.store,**req,workflow_source_revision=storage.CHECKPOINT_10_PREDECESSOR,workflow_blobs=storage.CHECKPOINT_10_PREDECESSOR_BLOBS)
+        self.assertEqual(stale["status"],"repin_required")
+        aligned=storage.verify_observation_workflow_pin(self.store,**req,workflow_source_revision=self.source,workflow_blobs=self.blobs)
+        self.assertEqual(aligned["status"],"matches")
+        self.assertFalse(aligned["schedule_authorized"])
+        self.assertEqual(self.store.tree(prior),original)
+        self.preserved()
+
     def test_upgrade_rejects_unsupported_or_modified_source_and_drift(self):
         prior, old, state = self.previous_instance()
         for kw in ({"old_package": {**old, "README.md":"modified"}}, {"source_revision": storage.PREDECESSOR},

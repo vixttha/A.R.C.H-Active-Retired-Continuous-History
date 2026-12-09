@@ -75,6 +75,22 @@ class ProvenanceTests(unittest.TestCase):
         changed = core.prepare_observation(state,snap({**self.refs,"work":A}),42,A,T2)
         self.assertIsNone(core.inspect_library_record(changed,A,T2,row["id"])["observed_activity"])
 
+    def test_scheduling_windows_handle_jitter_duplicates_and_misses(self):
+        state=core.initial_state(42,"fixture/consumer","main",A,"2026-12-08T10:00:00Z")
+        state=core.prepare_observation(state,snap(self.refs),42,A,"2026-12-08T10:19:00Z")
+        def due(at):
+            return core.observation_due(state,at,interval_seconds=3600,automatic_enabled=True,window_offset_seconds=17*60)
+        self.assertFalse(due("2026-12-08T11:16:59Z")["due"])
+        self.assertTrue(due("2026-12-08T11:17:00Z")["due"])
+        self.assertEqual(due("2026-12-08T13:17:00Z")["missed_windows_since_attempt"],2)
+        self.assertFalse(core.observation_due(state,"2026-12-08T11:17:00Z",interval_seconds=3600,automatic_enabled=True)["due"])
+        state=core.prepare_observation(state,core.observation_provenance(source="git:bare",refs={},pages=0,
+            coverage="failed",limitations=["fixture"],started_at="2026-12-08T11:17:00Z",
+            completed_at="2026-12-08T11:18:00Z",permission_scope="unavailable",reference="fixture"),42,A,"2026-12-08T11:18:00Z")
+        self.assertFalse(due("2026-12-08T11:19:00Z")["due"])
+        self.assertTrue(due("2026-12-08T12:17:00Z")["due"])
+        self.assertEqual(due("2026-12-08T12:17:00Z")["last_success"],"2026-12-08T10:19:00Z")
+
     def test_due_is_opt_in_and_uses_last_attempt_not_last_success(self):
         self.assertFalse(core.observation_due(self.first,T3,interval_seconds=60)["due"])
         failed = core.prepare_observation(self.first,receipt({},pages=0,coverage="failed",

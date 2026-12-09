@@ -209,5 +209,28 @@ class PersistenceTests(unittest.TestCase):
                 refresh(main, T3)
             self.assertEqual(store.git("show-ref", "--hash", "refs/heads/main").decode().strip(), main)
 
+class ResourceBoundsTests(unittest.TestCase):
+    def test_timeout_and_tree_bounds_do_not_advance_refs(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(["git","init","--bare","--initial-branch=main",directory],check=True,capture_output=True)
+            store=storage.BareGitStore(directory)
+            tree=store.git("mktree",data=b"").decode().strip()
+            tip=store.git("commit-tree",tree,"-m","fixture").decode().strip()
+            store.git("update-ref","refs/heads/main",tip)
+            store.git("update-ref",storage.REF,tip)
+            with patch.object(subprocess,"run",side_effect=subprocess.TimeoutExpired("git",1)):
+                with self.assertRaisesRegex(ValueError,"timed out"):
+                    store.git("status")
+            self.assertEqual(store.head(),tip)
+            candidate=store.create({"a":"x"*128},tip)
+            store.max_tree_bytes=64
+            with self.assertRaisesRegex(ValueError,"resource bound"):
+                store.tree(candidate)
+            with self.assertRaisesRegex(ValueError,"resource bound"):
+                store.create({"a":"x"*128},tip)
+            self.assertEqual(store.head(),tip)
+
+
 if __name__ == "__main__":
     unittest.main()

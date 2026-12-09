@@ -1,4 +1,4 @@
-# Installation, upgrade and recovery — v0.0.0.10 candidate
+# Installation, upgrade and recovery — v0.0.0.11 candidate
 
 This is an agent-driven pre-release procedure, not a public release or live adoption receipt. Only use with explicit target authorization and verified reuse rights. PolyForm Strict does not grant general redistribution or modification rights. No paid hosting or local computer is required; development execution uses public GitHub-hosted runners.
 
@@ -35,3 +35,7 @@ Use reconcile_metadata_operation with the original intent SHA, request ID and cu
 Do not advance the canonical ref with an upgrade or independent view recovery while a metadata request remains pending: this would break the intent/effect/receipt ancestry used to establish the outcome. Reconciliation regenerates views itself. If an older installed implementation cannot reconcile, preserve its exact state and use an explicitly authorized recovery procedure; a general pending-operation cross-version migration is not asserted. New isolated persisted recording times must not be in the future; historical occurrence claims are separate.
 
 The supported lifecycle/workspace publication wrappers require the existing trusted exact-request verifier; old no-verifier calls are no longer a supported public write path. Use the receipt-backed API or named wrappers with that verifier. Prior internal transaction primitives are retained for historical compatibility tests only.
+
+### .11 observation shim compatibility
+
+The exact .10 closure package `5d3061a4731a11e468e69d8708eb54df33f1a259` is an additional supported predecessor. After authorized package upgrade, verify_observation_workflow_pin compares the installed source/package to caller-read pinned workflow revision/blob configuration. A mismatch is repin_required, not permission to activate or publish. Coordinate a separately authorized shim repin before its next write; keep manual fallback available. For hourly UTC cron minute 17, use window_offset_seconds=1020 with the 3600-second interval; no duplicate attempt within an actual start window. GitHub schedule delivery is best effort. Actual cron execution requires an authorized enabled default-branch workflow; isolated push tests are not cron evidence. Do not modify an external installation or default branch under this checkpoint. Existing pre-.11 shims must also pass actor and a trusted manual_observation Operator verifier to the new manual publisher. Default-branch drift is observable without silently changing canonical identity.
