@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: 1cc1012268e1b702d03b3a745125c8c04f01637f
+Source head: 80e949d4375726e8e368c68e21eff3884c0778a0
 
-Generated: 2026&#45;12&#45;09T11&#58;03&#58;11&#46;936346&#43;00&#58;00
+Generated: 2026&#45;12&#45;09T11&#58;03&#58;19&#46;843870&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
