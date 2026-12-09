@@ -92,6 +92,47 @@ class ReceiptTests(unittest.TestCase):
         result=storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=ih)
         self.assertEqual(result["status"],"failed")
         self.assert_project_refs()
+    def test_existing_unresolved_receipt_reconciles_without_reexecution(self):
+        original=storage._execute_metadata_plan
+        def stop(*args,**kw):
+            raise RuntimeError("fixture interrupted")
+        storage._execute_metadata_plan=stop
+        try:
+            with self.assertRaises(RuntimeError):
+                self.publish()
+        finally:
+            storage._execute_metadata_plan=original
+        ih=self.store.head()
+        q=core.pending_metadata_requests(storage.load_tree(self.store.tree(ih)))[0]
+        changed=self.store.create({"fixture.txt":"changed"},self.tip)
+        self.store.git("update-ref","refs/heads/work",changed,self.tip)
+        first=storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=ih)
+        self.assertEqual(first["status"],"unresolved")
+        first_bytes=self.store.tree(first["candidate"])[first["receipt_path"]]
+        self.store.git("update-ref","refs/heads/work",self.tip,changed)
+        last=storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=first["candidate"])
+        self.assertEqual(last["status"],"failed")
+        self.assertEqual(last["record"]["previous_receipt_id"],first["record"]["id"])
+        self.assertEqual(self.store.tree(last["candidate"])[first["receipt_path"]],first_bytes)
+        self.assertEqual(core.pending_metadata_requests(storage.load_tree(self.store.tree(last["candidate"]))),[])
+        self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=last["candidate"],request_id=q["id"])["historical_commit_tree_verified"])
+        with self.assertRaises(ValueError):
+            storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=last["candidate"])
+        self.assert_project_refs()
+
+    def test_future_recording_time_rejected_before_intent(self):
+        with self.assertRaises(ValueError):
+            self.publish(recorded_at="2099-01-01T00:00:00Z")
+        self.assertEqual(self.store.head(),self.head)
+
+    def test_actual_delta_includes_formatting_and_unexpected_paths(self):
+        before={"config/policy.json":"{}"}
+        after={"config/policy.json":"{ }","repository/repository.json":"{}"}
+        changes=storage._actual_metadata_delta(before,after)
+        self.assertEqual([x["path"] for x in changes],sorted(after))
+        with self.assertRaises(ValueError):
+            storage._actual_metadata_delta(before,{})
+
     def test_owner_only_canonical_generation_migration(self):
         with self.assertRaises(ValueError):
             self.migrate(verifier=grant("Approver"))

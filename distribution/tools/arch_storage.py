@@ -439,6 +439,26 @@ LIVE_09_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "00f1a8514f0ea216b215fbec446eaab1920669f1"
 }
 
+SELF_09_PREDECESSOR = "0af1359131119b16bd2ddfc1a486fdf48efb2f41"
+SELF_09_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "cc72fd7534087b6e8749bd2ee9df9905fd2ead65",
+    "README.md": "162df9fb59ebb0609598d69f7a4eb9ff8e407ff6",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "d9994321df97d2ec6755ec281ca24758db01ca24",
+    "tools/arch_core.py": "19d03dc1037023b6449878d11fa7ed654d4dda27",
+    "tools/arch_storage.py": "2dbd718a377c2532dfa9c860401ea60e74964db6"
+}
+
+
 def inventory_heads(store):
     core.require(isinstance(store, BareGitStore), "unsupported store")
     refs = {}
@@ -583,7 +603,7 @@ def _read_predecessor(files, old_package):
         canonical[p] = core.strict_json(v)
     core.validate(canonical)
     prior=canonical["manifest.json"]["source_revision"]
-    supported={PREDECESSOR:PREDECESSOR_BLOBS,PILOT_PREDECESSOR:PILOT_PREDECESSOR_BLOBS,LIVE_09_PREDECESSOR:LIVE_09_PREDECESSOR_BLOBS}
+    supported={PREDECESSOR:PREDECESSOR_BLOBS,PILOT_PREDECESSOR:PILOT_PREDECESSOR_BLOBS,LIVE_09_PREDECESSOR:LIVE_09_PREDECESSOR_BLOBS,SELF_09_PREDECESSOR:SELF_09_PREDECESSOR_BLOBS}
     core.require(prior in supported,"unsupported predecessor")
     core.require(all(core.git_blob_sha(v)==supported[prior][p] for p,v in old_package.items()),"previous source mismatch")
     return canonical
@@ -605,7 +625,7 @@ def upgrade_consumer(store, *, provider_id, repository, expected_head, expected_
     """
     before = inventory_heads(store)
     core.require(before == expected_inventory and before["refs"].get("A.R.C.H") == expected_head and store.head() == expected_head, "host or canonical drift")
-    core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR,LIVE_09_PREDECESSOR), "new source revision required")
+    core.require(source_revision not in (PREDECESSOR,PILOT_PREDECESSOR,LIVE_09_PREDECESSOR,SELF_09_PREDECESSOR), "new source revision required")
     original = store.tree(expected_head)
     state = _read_predecessor(original, old_package)
     m = _bind_installed(state, before, provider_id, repository)
@@ -1672,6 +1692,7 @@ def _publish_operation_state(store, expected, before, state, updated, at, *, pre
 
 def _metadata_intent(store, *, operation, verifier, decision, updated, state, before, original, request_id=None, preserve_ref=None):
     m=state["manifest.json"]
+    core.require(core.instant(decision["recorded_at"]) <= core.instant(core.now()), "future operation recording time")
     head=decision["expected_head"]
     if operation in ("canonical_migration","configure_observation"):
         row=next(r for _,r in core.entries(state,"branches/records/") if r["system_branch"] and r["presence"]=="present")
@@ -1680,7 +1701,9 @@ def _metadata_intent(store, *, operation, verifier, decision, updated, state, be
     name=row["name"]
     presence="present" if name in before["refs"] else "absent"
     tip=before["refs"].get(name,row["tip"])
-    core.require(row["presence"]==presence and (row["system_branch"] or tip==row["tip"]==decision["expected_tip"]),
+    historical_review = operation == "review_report" and decision["review_status"] != "accepted"
+    core.require(row["presence"]==presence and (row["system_branch"] or
+                 (tip==row["tip"] and (historical_review or tip==decision["expected_tip"]))),
                  "metadata target ref changed")
     tree=store.git("rev-parse",tip+"^{tree}").decode().strip()
     if "expected_tree" in decision:
@@ -1706,55 +1729,101 @@ def _metadata_intent(store, *, operation, verifier, decision, updated, state, be
     ih=_publish_operation_state(store,head,before,state,intent,at)
     return q,ih,intent,staged
 
-def reconcile_metadata_operation(store, *, request_id, intent_head, expected_head):
-    """Read actual Git state and append a result; never dispatch/retry an operation.
+def _actual_metadata_delta(before, after, *, exclude=()):
+    """Use actual Git bytes, not parsed JSON equality."""
+    ignored = set(exclude) | VIEW_PATHS
+    core.require(set(before) - ignored <= set(after) - ignored, "operation removed existing paths")
+    changes = []
+    for path in sorted(set(after) - ignored):
+        if before.get(path) == after[path]:
+            continue
+        core.require(path not in core.PACKAGE_PATHS and not path.startswith(("operations/requests/", "operations/receipts/")),
+                     "unexpected operation envelope or package change")
+        core.schema_name(path)
+        changes.append({"path":path,"before":core.git_blob_sha(before[path]) if path in before else None,
+                        "after":core.git_blob_sha(after[path])})
+    return changes
 
-    Only the exact request commit or its exact planned one-parent result is
-    eligible. Unknown ancestry remains unresolved with the durable request intact.
-    """
+
+def _metadata_effect(store, q, intent_head, effect_head):
+    """Verify exact durable intent and direct result, excluding derived views."""
+    original=store.tree(q["expected_head"])
+    intent=store.tree(intent_head)
+    path="operations/requests/"+q["id"]+".json"
+    core.require(store.git("rev-list","--parents","-n","1",intent_head).decode().split()==[intent_head,q["expected_head"]]
+                 and core.strict_json(intent[path])==q
+                 and set(intent)-VIEW_PATHS==set(original)-VIEW_PATHS|{path}
+                 and all(intent[p]==v for p,v in original.items() if p not in VIEW_PATHS),
+                 "intent ancestry or bytes mismatch")
+    observed=store.tree(effect_head)
+    if effect_head==intent_head:
+        return []
+    core.require(store.git("rev-list","--parents","-n","1",effect_head).decode().split()==[effect_head,intent_head],
+                 "unexpected operation ancestry; no result fabricated")
+    load_tree(observed)
+    return _actual_metadata_delta(intent,observed)
+
+
+def reconcile_metadata_operation(store, *, request_id, intent_head, expected_head):
+    """Append readback evidence only; never dispatch or repeat an operation."""
     core.require(isinstance(store,BareGitStore) and store.head()==expected_head,"reconciliation head changed")
-    current=load_tree(store.tree(expected_head))
+    current_files=store.tree(expected_head)
+    current=load_tree(current_files)
     q=current.get("operations/requests/"+str(request_id)+".json")
     core.require(q is not None and q["kind"] in ("metadata","canonical_migration"),"unknown metadata request")
-    core.require(request_id not in core.latest_operation_receipts(current),"metadata result already recorded; no replay")
-    intent_files=store.tree(intent_head)
-    intent=load_tree(intent_files)
-    old=load_tree(store.tree(q["expected_head"]))
-    path="operations/requests/"+request_id+".json"
-    core.require(store.git("rev-list","--parents","-n","1",intent_head).decode().split()==[intent_head,q["expected_head"]]
-                 and intent.get(path)==q and {p:v for p,v in intent.items() if p!=path}==old,"intent ancestry or bytes mismatch")
+    prior=core.latest_operation_receipts(current).get(request_id)
+    core.require(prior is None or prior["outcome"]=="unresolved","metadata result already terminal; no replay")
+    effect_head=expected_head
+    if prior is not None:
+        core.require(prior["intent_head"]==intent_head,"reconciliation intent mismatch")
+        effect_head=prior["observed_head"]
+        # Only receipt-only descendants of the original effect are eligible.
+        cursor=expected_head
+        while cursor!=effect_head:
+            parents=store.git("rev-list","--parents","-n","1",cursor).decode().split()
+            core.require(len(parents)==2,"unexpected reconciliation ancestry")
+            parent=parents[1]
+            old=store.tree(parent);new=store.tree(cursor)
+            added=set(new)-set(old)-VIEW_PATHS
+            core.require(len(added)==1 and all(new.get(p)==v for p,v in old.items() if p not in VIEW_PATHS),
+                         "non-receipt changes after operation")
+            receipt_path=next(iter(added))
+            record=core.strict_json(new[receipt_path])
+            core.require(receipt_path=="operations/receipts/"+record.get("id","")+".json"
+                         and record.get("request_id")==request_id and record.get("outcome")=="unresolved"
+                         and record.get("intent_head")==intent_head and record.get("observed_head")==effect_head,
+                         "unrelated receipt after operation")
+            cursor=parent
+    changes=_metadata_effect(store,q,intent_head,effect_head)
     actual=inventory_heads(store)
-    wanted={**q["expected_refs"],"A.R.C.H":expected_head}
-    current_files=store.tree(expected_head)
-    core.require(all(current_files[p]==intent_files[p] for p in core.PACKAGE_PATHS),"package changed during operation")
-    if expected_head==intent_head:
-        changes=[]
-        outcome="failed" if actual["refs"]==wanted else "unresolved"
+    # Receipt schema binds the historical effect head; the current canonical head
+    # is separately lease-checked. Other refs are actual current readback.
+    core.require(actual["refs"].get("A.R.C.H")==expected_head,"reconciliation inventory drift")
+    observed_refs={**actual["refs"],"A.R.C.H":effect_head}
+    wanted={**q["expected_refs"],"A.R.C.H":effect_head}
+    if effect_head==intent_head:
+        outcome="failed" if observed_refs==wanted else "unresolved"
     else:
-        core.require(store.git("rev-list","--parents","-n","1",expected_head).decode().split()==[expected_head,intent_head],
-                     "unexpected operation ancestry; no result fabricated")
-        changes=_record_delta(intent_files,intent,current,exclude=(path,))
-        # Require actual blob hashes, not simply equality of parsed records.
-        core.require(all(core.git_blob_sha(current_files[x["path"]])==x["after"] for x in changes),"actual result bytes mismatch")
         if q["kind"]=="canonical_migration":
             wanted[q["preservation_ref"]]=q["expected_head"]
-        outcome="verified" if changes==q["planned_changes"] and actual["refs"]==wanted else "unresolved"
+        outcome="verified" if changes==q["planned_changes"] and observed_refs==wanted else "unresolved"
     at=core.now()
-    core.require(core.instant(at)>core.instant(q["recorded_at"]),"receipt time must advance")
+    core.require(core.instant(at)>core.instant(prior["recorded_at"] if prior else q["recorded_at"]),"receipt time must advance")
     rid=core.allocate("op",current)
     receipt={"schema_version":1,"repository_id":q["repository_id"],"branch_id":q["branch_id"],"id":rid,
              "kind":q["kind"],"operation":q["operation"],"record_type":"receipt","request_id":request_id,
-             "previous_receipt_id":None,"intent_head":intent_head,"expected_head":expected_head,"observed_head":expected_head,
-             "observed_tree":store.git("rev-parse",expected_head+"^{tree}").decode().strip(),
-             "observed_refs":actual["refs"],"changed_records":changes,"outcome":outcome,
-             "readback_reference":"actual isolated Git commit/tree and full visible head readback",
+             "previous_receipt_id":prior["id"] if prior else None,"intent_head":intent_head,
+             "expected_head":expected_head,"observed_head":effect_head,
+             "observed_tree":store.git("rev-parse",effect_head+"^{tree}").decode().strip(),
+             "observed_refs":observed_refs,"changed_records":changes,"outcome":outcome,
+             "readback_reference":"historical isolated Git effect tree and current unrelated ref readback",
              "limitations":[] if outcome!="unresolved" else ["planned changes or unrelated refs differ; reconcile without retry"],
              "recorded_at":at}
     path="operations/receipts/"+rid+".json"
     result={**current,path:receipt}
     core.validate(result)
     head=_publish_operation_state(store,expected_head,actual,current,result,at)
-    return {"status":outcome,"candidate":head,"operation_head":expected_head,"intent_head":intent_head,
+    return {"status":outcome,"candidate":head,"operation_head":effect_head,"intent_head":intent_head,
             "request_id":request_id,"receipt_path":path,"record":receipt}
 
 def _execute_metadata_plan(store,q,ih,intent,staged,verifier,decision):
@@ -1844,6 +1913,8 @@ def verify_metadata_receipt(store, *, expected_head, request_id):
                  "receipt intent ancestry mismatch")
     core.require(store.git("rev-parse",p["observed_head"]+"^{tree}").decode().strip()==p["observed_tree"],"receipt tree mismatch")
     core.require(store.git("merge-base","--is-ancestor",p["observed_head"],expected_head)==b"","observed result not in canonical ancestry")
+    core.require(_metadata_effect(store,q,p["intent_head"],p["observed_head"])==p["changed_records"],
+                 "receipt does not account for exact operation paths and bytes")
     for change in p["changed_records"]:
         path=change["path"]
         core.require((core.git_blob_sha(original[path]) if path in original else None)==change["before"] and

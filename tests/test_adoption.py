@@ -207,6 +207,27 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(self.verify(result["candidate"], T3)["status"], "verified")
         self.preserved()
 
+    def test_actual_installed_predecessor_packages_upgrade(self):
+        for revision,pins in ((storage.SELF_09_PREDECESSOR,storage.SELF_09_PREDECESSOR_BLOBS),
+                              (storage.LIVE_09_PREDECESSOR,storage.LIVE_09_PREDECESSOR_BLOBS)):
+            with self.subTest(revision=revision):
+                old={p:subprocess.check_output(["git","show",revision+":"+("LICENSE" if p=="LICENSE" else "distribution/"+p)],cwd=ROOT).decode("utf-8") for p in core.PACKAGE_PATHS}
+                self.assertEqual({p:core.git_blob_sha(v) for p,v in old.items()},pins)
+                staged=core.prepare_installation(42,"fixture/consumer","main",self.main,revision,
+                           snapshot(self.before["refs"]),self.package,self.blobs,T0)
+                staged["files"].update(old)
+                initial=self.store.create(staged["files"],self.main)
+                # Each subtest uses a separate fixture store initialized by setUp.
+                self.store.git("update-ref",storage.REF,initial,"0"*40)
+                before=self.store.tree(initial)
+                result=storage.upgrade_consumer(self.store,**self.common(expected_head=initial,source_revision=self.source,old_package=old,recorded_at=T3))
+                self.assertEqual(result["status"],"upgrade_verified")
+                self.assertEqual(self.store.tree(initial),before)
+                self.assertEqual(self.verify(result["candidate"],T3)["status"],"verified")
+                self.preserved()
+                # Reset fixture only; never a product operation.
+                self.store.git("update-ref","-d",storage.REF,result["candidate"])
+
     def test_upgrade_rejects_unsupported_or_modified_source_and_drift(self):
         prior, old, state = self.previous_instance()
         for kw in ({"old_package": {**old, "README.md":"modified"}}, {"source_revision": storage.PREDECESSOR},
