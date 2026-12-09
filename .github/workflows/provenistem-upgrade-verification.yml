@@ -1,0 +1,72 @@
+name: Provenistem exact upgrade verification
+on:
+  push:
+    branches: ['review/provenistem-upgrade-v0.0.2.30']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify pinned candidate and source
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = "c19429f4dbd867c0d4dfe9deefdaab33d21a15cf"
+          git checkout --detach "c19429f4dbd867c0d4dfe9deefdaab33d21a15cf"
+          test "$(git rev-parse HEAD)" = "c19429f4dbd867c0d4dfe9deefdaab33d21a15cf"
+          test "$(git rev-parse HEAD^)" = "eb954e2879a525a0e94e3cdb99bdded6b3832aba"
+          git init "$RUNNER_TEMP/provenistem-source"
+          git -C "$RUNNER_TEMP/provenistem-source" fetch --depth=1 https://github.com/vixttha/Provenistem.git "5648ecf1581e5257f5dd862cd54b582239cea64e"
+          git -C "$RUNNER_TEMP/provenistem-source" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/provenistem-source" rev-parse HEAD)" = "5648ecf1581e5257f5dd862cd54b582239cea64e"
+      - name: Verify exact package and host record preservation
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          source=pathlib.Path(os.environ["RUNNER_TEMP"])/"provenistem-source/packages/provenistem"
+          host=pathlib.Path("provenistem")
+          base="eb954e2879a525a0e94e3cdb99bdded6b3832aba"
+          manifest=(source/"DISTRIBUTION-MANIFEST.json").read_bytes()
+          assert hashlib.sha256(manifest).hexdigest()=="d1e780795e98b70f6cca2bc07363160053b719a13b1b15a05d3061a40c909229"
+          assert (host/"DISTRIBUTION-MANIFEST.json").read_bytes()==manifest
+          m=json.loads(manifest)
+          assert m["version"]=="v0.0.2.30"
+          entries=[e for e in m["files"] if e["group"] in ("basic","tools")]
+          assert len(entries)==27
+          preserve={"ideas/INDEX.md","features/INDEX.md"}
+          for e in entries:
+              p=e["path"]
+              raw=(source/p).read_bytes()
+              assert len(raw)==e["size_bytes"] and hashlib.sha256(raw).hexdigest()==e["sha256"],p
+              if p not in preserve:
+                  assert (host/p).read_bytes()==raw,p
+          def old(p):
+              return subprocess.check_output(["git","show",base+":"+p])
+          paths=subprocess.check_output(["git","ls-tree","-r","--name-only",base],text=True).splitlines()
+          records=[p for p in paths if (p.startswith("provenistem/ideas/records/") or p.startswith("provenistem/features/records/")) and p.endswith(".json")]
+          assert len(records)==13
+          assert sum(len(json.loads(old(p))["acceptance_criteria"]) for p in records if "/features/" in p)==102
+          for p in records+["provenistem/"+p for p in sorted(preserve)]+["README.md"]:
+              assert pathlib.Path(p).read_bytes()==old(p),p
+          assert (host/"MIT-LICENSE.md").read_bytes()==old("provenistem/LICENSE")
+          allowed={"provenistem/"+p for p in {e["path"] for e in entries}|{"DISTRIBUTION-MANIFEST.json"} if p not in preserve}
+          changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
+          assert changed<=allowed
+          assert not subprocess.check_output(["git","diff","--diff-filter=D","--name-only",base,"HEAD"],text=True).strip()
+          assert not (host/"tests").exists()
+          print("UPGRADE_INTEGRITY PASS 28 profile paths; 26 exact upstream paths; 2 preserved indexes; 13 canonical records; 102 criteria; MIT notice exact")
+          PY
+      - name: Run matching adopter preflight and populated catalog check
+        shell: bash
+        run: |
+          src="$RUNNER_TEMP/provenistem-source/packages/provenistem"
+          python3 -B "$src/tools/adopter.py" "$GITHUB_WORKSPACE/provenistem" --source "$src" --profile tools --expect-manifest-sha256 "d1e780795e98b70f6cca2bc07363160053b719a13b1b15a05d3061a40c909229"
+          cd provenistem
+          python3 -B tools/library.py check
+          echo "POPULATED_CATALOG_CHECK PASS"
