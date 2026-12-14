@@ -2137,8 +2137,12 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
                 "before":deepcopy(record.get("before")),"after":deepcopy(record.get("after")),
                 "recorded_revision":(record.get("after") or {}).get("tip") or record.get("expected_tip") or record.get("head"),
                 "source_reachability":"unverified","execution_authorized":False}
+        if "before_classification" in record:
+            item["classification_before"] = deepcopy(record["before_classification"])
+            item["classification_after"] = deepcopy(record["after_classification"])
         if scope:
             item["scope_status"] = scope["scope_status"]
+            item["scope_status_as_of"] = generated_at
         if kind=="operation_receipt":
             item["recorded_outcome"] = record.get("outcome")
         if not compact:

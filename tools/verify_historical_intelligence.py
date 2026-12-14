@@ -41,7 +41,7 @@ def historical_replay(parent,directory,prior_runtime,refs,at):
     assert real
     wrapper.write_text("#!/bin/bash\nreal="+shlex.quote(real)+"\nurl="+shlex.quote(URL)
         +"\nfixture="+shlex.quote(str(fixture.directory))
-        +'\nargs=()\nfor a in "$@"; do if [[ "$a" == "$url" ]]; then args+=("$fixture"); else args+=("$a"); fi; done\nexec "$real" "\${args[@]}"\n'.replace("\\$","$"))
+        +'\nargs=()\nfor a in "$@"; do if [[ "$a" == "$url" ]]; then args+=("$fixture"); else args+=("$a"); fi; done\nexec "$real" "${args[@]}"\n')
     wrapper.chmod(0o755)
     original=prior_runtime.parent.parent/"tools/verify_workspace_intelligence.py"
     assert original.read_bytes()==parent.git("show",BASE+":tools/verify_workspace_intelligence.py")
@@ -58,7 +58,9 @@ def fixture_now():
  stamp+=datetime.timedelta(seconds=1)
  return stamp.isoformat()
 c.now=fixture_now
-runpy.run_path(sys.argv[3],run_name='__main__')"""
+script=sys.argv[3]
+sys.argv=[script]
+runpy.run_path(script,run_name='__main__')"""
     subprocess.run([sys.executable,"-B","-c",bootstrap,str(prior_runtime),at,str(original)],
                    cwd=original.parent.parent,env=env,check=True,timeout=900)
     assert storage.inventory_heads(fixture)["refs"]==refs
@@ -138,6 +140,7 @@ def candidate(parent,directory,sha,refs,at):
     explanation=search("48279212634",branch_id=dog["id"],kinds=["context"])
     assert explanation and any(e["path"]=="history/events/"+dog["context"]["event_id"]+".json" for e in explanation)
     assert search("49302740703",kinds=["scope","context"])
+    assert any(e["branch_id"]==rows[PRIOR_LANE]["id"] for e in search("Workspace Coordination Intelligence",kinds=["context","scope"]))
     assert any(e["kind"]=="operation_receipt" for e in timeline["events"])
     assert any(l["relation"]=="recorded_effect_receipt" for e in timeline["events"] for l in e["links"])
     current=rows[PRIOR_LANE]

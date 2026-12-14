@@ -171,6 +171,8 @@ class LifecycleTests(unittest.TestCase):
                                             kinds=["retirement","reinstatement","correction"],compact=False)
         self.assertEqual([e["kind"] for e in timeline["events"]],["retirement","reinstatement","correction"])
         self.assertEqual(timeline["events"][0]["record"],first)
+        self.assertEqual(timeline["events"][0]["classification_before"],first["before_classification"])
+        self.assertEqual(timeline["events"][0]["classification_after"],first["after_classification"])
         self.assertIn({"relation":"prior_retirement","path":"history/events/"+first["id"]+".json"},timeline["events"][1]["links"])
         self.assertIn({"relation":"corrects","path":"history/events/"+second["id"]+".json"},timeline["events"][2]["links"])
         match = core.historical_context(corrected,A,T5,query="parser compatibility experiment",
