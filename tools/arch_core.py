@@ -2052,6 +2052,35 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
         require(any(r["branch_id"] == branch_id for r in projected["participating"]), "participation unresolved or ineligible")
     return result
 
+def _scope_continuation(row, scope, coverage):
+    """Derived navigation, not an assignment, permission or inferred decision."""
+    condition = scope.get("work_condition", "Unknown")
+    if scope["scope_status"] in ("historical", "released", "withdrawn"):
+        status = "historical_only"
+    elif coverage != "complete" or row["effective_membership"] != "Participating" or scope["scope_status"] != "current":
+        status = "reconcile_prior_or_unresolved"
+    elif condition == "Complete":
+        status = "completed_checkpoint"
+    elif condition == "Blocked":
+        status = "review_recorded_blockers"
+    elif condition == "Paused":
+        status = "paused_review_resume_conditions"
+    elif condition == "Awaiting Review":
+        status = "review_required"
+    elif scope.get("blockers"):
+        status = "review_recorded_blockers"
+    elif condition in ("In Progress", "Incomplete") and scope.get("next_context"):
+        status = "recorded_continuation"
+    else:
+        status = "no_actionable_context_established"
+    return {"status": status, "branch_id": row["branch_id"], "revision": scope["head"],
+            "scope_path": scope["path"], "decision_path": scope["scope_status_decision_path"],
+            "observation_path": row["observation_path"], "work_condition": condition,
+            "next_context": scope.get("next_context"), "blockers": deepcopy(scope.get("blockers", [])),
+            "evidence": deepcopy(scope.get("context_evidence", [])),
+            "authorization_required": True, "execution_authorized": False}
+
+
 def _workspace_projection(state, library):
     scopes = {r["id"]: r for _, r in entries(state, "workspace/scopes/")}
     outstanding, dispositions, members, last_selected, last_participating, history = _workspace_scope_history(state, scopes)
@@ -2145,6 +2174,7 @@ def _workspace_projection(state, library):
                 "membership_history": list(history.get(bid, [])),
                 "authority_status": "external_verification_required", "reports": deepcopy(row["reports"]),
                 "branch_context": deepcopy(row.get("context")), "context_status": row["context_status"]}
+        item["continuation"] = [_scope_continuation(item, s, library["coverage"]) for s in item["scopes"]]
         groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
@@ -2193,7 +2223,12 @@ def workspace_relationship_analysis(state, source_head, generated_at):
     targets and historical scopes remain visible, not silently promoted.
     """
     view = workspace_view(state, source_head, generated_at)
+    return _workspace_relationships(view)
+
+
+def _workspace_relationships(view):
     current = {r["branch_id"]: r for r in view["participating"]}
+    by_id = {r["branch_id"]: r for group in ("participating", "unresolved", "not_participating") for r in view[group]}
     edges = []
     adjacency = {bid: set() for bid in current}
     for row in view["participating"] + view["unresolved"] + view["not_participating"]:
@@ -2204,6 +2239,8 @@ def workspace_relationship_analysis(state, source_head, generated_at):
                 supported = active and target in current
                 edge = {"from": row["branch_id"], "to": target, "kind": relation["kind"],
                         "scope_path": scope["path"], "scope_status": scope["scope_status"], "evidence": deepcopy(relation["evidence"]),
+                        "target_name": by_id[target]["name"], "target_membership": by_id[target]["effective_membership"],
+                        "target_record_path": by_id[target]["record_path"], "source_revision": scope["head"],
                         "status": "current_recorded_claim" if supported else "requires_reconciliation"}
                 edges.append(edge)
                 if supported and relation["kind"] == "depends_on":
@@ -2221,7 +2258,7 @@ def workspace_relationship_analysis(state, source_head, generated_at):
             todo.extend(adjacency[node] - seen)
         if start in seen:
             cycles.append(start)
-    return {"source_head": source_head, "generated_at": generated_at, "coverage": "recorded_claims_only",
+    return {"source_head": view["source_head"], "generated_at": view["generated_at"], "coverage": "recorded_claims_only",
             "edges": sorted(edges, key=lambda e: (e["from"], e["to"], e["kind"], e["scope_path"])),
             "possible_cycle_branch_ids": cycles, "advisory_only": True,
             "integration_order": "not_established", "execution_authorized": False}
@@ -2240,6 +2277,33 @@ def render_workspace(view):
               "Start with a supported participating decision and its current scope. Confirm the exact observed tip against the host before acting.",
               "", "Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.",
               "", "Participating: " + str(view["counts"]["participating"]) + " | Recorded exclusions: " + str(view["counts"]["not_participating"]) + " | Unresolved membership: " + str(view["counts"]["unresolved"]), ""]
+    actionable = [(row, entry) for row in view["participating"] for entry in row.get("continuation", [])
+                  if entry["status"] == "recorded_continuation"]
+    if not actionable:
+        lines += ["No actionable implementation continuation is established by current recorded scopes.", ""]
+    for row in view["participating"]:
+        for entry in row.get("continuation", []):
+            if entry["status"] in ("reconcile_prior_or_unresolved", "historical_only"):
+                continue
+            lines.append("- [" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ") — " +
+                         markdown_literal(entry["status"].replace("_", " ")) + "; [scope](../" + entry["scope_path"] +
+                         "); exact recorded revision " + entry["revision"] + "; verify current host state and authority before acting.")
+            if entry["next_context"]:
+                lines.append("  - Recorded context (not permission): " + markdown_literal(entry["next_context"]))
+    lines += ["", "## Recorded relationships", "", "Current and historical claims only; no execution order or clearance.", ""]
+    graph = _workspace_relationships(view)
+    by_id = {r["branch_id"]: r for group in ("participating", "unresolved", "not_participating") for r in view[group]}
+    for edge in graph["edges"]:
+        lines.append("- [" + markdown_literal(by_id[edge["from"]]["name"]) + "](../" + by_id[edge["from"]]["record_path"] +
+                     ") — " + markdown_literal(edge["kind"]) + " — [" + markdown_literal(edge["target_name"]) +
+                     "](../" + edge["target_record_path"] + "); " + markdown_literal(edge["status"].replace("_", " ")) +
+                     "; target " + markdown_literal(edge["target_membership"]) + "; [source scope and evidence](../" + edge["scope_path"] + ")")
+    if not graph["edges"]:
+        lines.append("None recorded.")
+    if graph["possible_cycle_branch_ids"]:
+        lines.append("Possible recorded dependency cycles (not proven blockers): " +
+                     ", ".join(markdown_literal(by_id[bid]["name"]) for bid in graph["possible_cycle_branch_ids"]))
+    lines += [""]
     for group, title in (("participating", "Supported participating decisions"), ("not_participating", "Recorded exclusions"), ("unresolved", "Unresolved or requiring reconciliation")):
         lines += ["## " + title + " (" + str(view["counts"][group]) + ")", ""]
         for row in view[group]:
@@ -2249,6 +2313,9 @@ def render_workspace(view):
                       "; completion " + markdown_literal(row["completion"]) + "; integration " + markdown_literal(row["integration"]) + "; tip " + row["tip"]]
             if row["branch_context"]:
                 lines.append("  - [Branch context](../history/events/" + row["branch_context"]["event_id"] + ".json): " + markdown_literal(row["branch_context"]["data"]["description"]) + " (" + row["context_status"] + ")")
+            if row["branch_context"] and row["branch_context"]["data"].get("remaining"):
+                lines.append("  - Recorded remaining context (does not discharge scope obligations): " +
+                             markdown_literal(row["branch_context"]["data"]["remaining"]))
             if row["branch_context"] and row["branch_context"]["data"]["next_context"]:
                 label = "Recorded continuation at current revision" if row["context_status"] == "recorded_current_revision" else "Prior-revision continuation (reconcile before use)"
                 lines.append("  - " + label + ": " + markdown_literal(row["branch_context"]["data"]["next_context"]))
@@ -2270,6 +2337,8 @@ def render_workspace(view):
                     lines.append("    - [Provider integration/release evidence](../observations/runs/" + ev["observation_id"] + ".json): " + scope["provider_evidence_status"] + " (ancestry and current tag targets, not a release decision)")
                 for blocker in scope.get("blockers", []):
                     label = "Current scope recorded blocker" if scope["scope_status"] == "current" else "Earlier or unresolved scope recorded blocker (reconcile)"
+                    if scope["scope_status"] != "current":
+                        label += " — not a current assignment; consult evidence and later authorized context"
                     lines.append("    - " + label + ": " + markdown_literal(blocker))
                 if scope.get("next_context"):
                     label = "Current scope next context" if scope["scope_status"] == "current" else "Earlier or unresolved scope next context"
