@@ -260,13 +260,14 @@ def candidate_rehearsal(parent, directory, refs, sha, baseline_runtime):
     assert {x["name"] for x in view["participating"]} == {"development/v0.0.1.1","development/v0.0.1.2"}
     old_row = next(x for x in view["unresolved"] if x["branch_id"]==dog["id"])
     assert len([s for s in old_row["scopes"] if s["scope_status"]=="outstanding"]) == 2
-    markdown = store.tree(final)["views/WORKSPACE.md"]
+    final_tree = store.tree(final)
+    markdown = final_tree["views/WORKSPACE.md"]
     assert "No actionable implementation continuation" in markdown
     assert "superseded by owner" in markdown
     assert "generalized" in markdown
     assert "## Recorded relationships" in markdown
     assert all(st[p] == v for p,v in core.entries(prior,"workspace/"))
-    assert all(store.tree(final)[p] == old_tree[p] for p in old_tree if p.startswith(("history/","operations/","observations/","workspace/","reports/")))
+    assert all(final_tree[p] == old_tree[p] for p in old_tree if p.startswith(("history/","operations/","observations/","workspace/","reports/")))
     assert storage.verify_metadata_receipt(store,expected_head=final,request_id=context["request_id"])["historical_commit_tree_verified"]
     assert storage.inventory_heads(store)["refs"] == {**before["refs"],"A.R.C.H":final}
     assert st["config/policy.json"] == prior["config/policy.json"]
