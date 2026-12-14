@@ -26,8 +26,8 @@
   "id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
   "identity_state": "observed",
   "integration": "Unknown",
-  "last_observation": "obs_dd90e778541c46aba0c7aa4b23546f14",
-  "last_seen": "2026-12-09T12:06:30.892577+00:00",
+  "last_observation": "obs_347f5dc8b97c4dc2910a2a507607ca25",
+  "last_seen": "2026-12-14T14:05:06.033673+00:00",
   "name": "main",
   "possible_predecessors": [],
   "presence": "present",
@@ -37,5 +37,5 @@
   "restrictions": "Unknown",
   "schema_version": 1,
   "system_branch": false,
-  "tip": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+  "tip": "65cc1633844b2ce98b6308d41a3623e4935e5893"
 }
