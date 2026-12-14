@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "99ef0631655d236b6484ac4caa6485f8c75275f8542ff130f6dc828ed91a20e8",
+  "canonical_digest": "66047d3659fdd158604a6399f376501fc36494d9ee7ed95a97e7731570c54072",
   "counts": {
     "not_participating": 0,
     "participating": 2,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-14T14:05:49.299206+00:00",
+  "generated_at": "2026-12-14T14:05:59.265556+00:00",
   "last_observed_at": "2026-12-14T14:05:06.033673+00:00",
   "last_successful_observation_at": "2026-12-14T14:05:06.033673+00:00",
   "last_successful_observation_id": "obs_347f5dc8b97c4dc2910a2a507607ca25",
@@ -562,7 +562,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "65ae265bc27c14c9fd1555e8fdc7cbd8a4306543",
+  "source_head": "7aff3858a8597118e4b0c9acaa197519d8999894",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1884,10 +1884,45 @@
     {
       "activity": "Idle",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Integrated v0.0.1.3 Workspace Coordination Intelligence & Reliability checkpoint; unreleased.",
+          "next_context": "Read actual issue #4 production closure; no further implementation assignment or publication inferred.",
+          "pull_requests": [],
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-14T14:05:49.299206+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49302740703",
+                "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Read actual issue #4 production closure; no further implementation assignment or publication inferred.",
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/65cc1633844b2ce98b6308d41a3623e4935e5893",
+              "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
+            },
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4",
+              "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
+            }
+          ],
+          "what_happened": "Ordinary engineering acceptance, actual main CI and permanent package upgrade verified."
+        },
+        "event_id": "evt_526a74f6af6e4fa8b0fb84fe44337dfe",
+        "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
+      },
       "branch_id": "br_3c45fcd656cd43e68730605c96b7af2e",
       "completion": "Complete",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,
