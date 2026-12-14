@@ -1,0 +1,43 @@
+{
+  "base": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
+  "blockers": [
+    "Separate release authorization remains pending."
+  ],
+  "branch_id": "br_3c45fcd656cd43e68730605c96b7af2e",
+  "context_evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-14T14:06:26.460803+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49302740703",
+      "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-14T14:06:26.460803+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4",
+      "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893",
+      "source": "github-actions:arch-v0013-production-adoption"
+    }
+  ],
+  "description": "Integrated v0.0.1.3 Workspace Coordination Intelligence & Reliability engineering checkpoint; unreleased",
+  "head": "65cc1633844b2ce98b6308d41a3623e4935e5893",
+  "id": "scope_845764430d4a4093b79443e86bfd6e6b",
+  "integration": "Integrated",
+  "next_context": "Read actual one-time operational closure evidence in issue #4; preserve history and manual mode.",
+  "recorded_at": "2026-12-14T14:06:26.460803+00:00",
+  "relationships": [],
+  "release_condition": "Unreleased",
+  "release_evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-14T14:06:26.460803+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4; no release authorized",
+      "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893",
+      "source": "github-actions:arch-v0013-production-adoption"
+    }
+  ],
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "work_condition": "Complete"
+}

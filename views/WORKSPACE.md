@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 97cf44a000cb9d7aa2eb70dc4daf8e212efb0e03
+Source head: c8ad3109f9379a70d79f75112adfec6792942b42
 
-Generated: 2026&#45;12&#45;14T14&#58;06&#58;26&#46;460803&#43;00&#58;00
+Generated: 2026&#45;12&#45;14T14&#58;06&#58;34&#46;970560&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -167,11 +167,16 @@ None recorded.
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
     - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
-- [development&#47;v0&#46;0&#46;1&#46;3](../branches/records/br_3c45fcd656cd43e68730605c96b7af2e.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 65cc1633844b2ce98b6308d41a3623e4935e5893
+- [development&#47;v0&#46;0&#46;1&#46;3](../branches/records/br_3c45fcd656cd43e68730605c96b7af2e.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 65cc1633844b2ce98b6308d41a3623e4935e5893
   - [Branch context](../history/events/evt_526a74f6af6e4fa8b0fb84fe44337dfe.json): Integrated v0&#46;0&#46;1&#46;3 Workspace Coordination Intelligence &#38; Reliability checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
   - Recorded continuation at current revision: Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - [Latest decision](../workspace/memberships/mem_eb730d6562be48eb8562f618261618e6.json) · basis current&#95;work
+  - Uncertainty: metadata_operation_reconciliation_required
+  - [Scope](../workspace/scopes/scope_845764430d4a4093b79443e86bfd6e6b.json): Integrated v0&#46;0&#46;1&#46;3 Workspace Coordination Intelligence &#38; Reliability engineering checkpoint&#59; unreleased; scope status outstanding; work Complete; integration Integrated; release Unreleased; revision 65cc1633844b2ce98b6308d41a3623e4935e5893
+    - [Scope status decision](../workspace/memberships/mem_eb730d6562be48eb8562f618261618e6.json)
+    - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Separate release authorization remains pending&#46;
+    - Earlier or unresolved scope next context: Read actual one&#45;time operational closure evidence in issue &#35;4&#59; preserve history and manual mode&#46;
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use pinned documentation and license evidence&#59; no current assignment established&#46;
