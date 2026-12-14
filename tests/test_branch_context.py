@@ -69,6 +69,13 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(event["occurred_at"],T0)
         self.assertEqual(event["recorded_at"],T2)
         self.assertEqual(event["chronology"],"occurrence_recorded_separately")
+        history=core.historical_timeline(second,A,T3,branch_id=self.bid,kinds=["context"],query="fixture source",explain=True)
+        self.assertEqual(history["match_count"],2)
+        first_event=history["events"][0]
+        self.assertEqual((first_event["occurred_at"],first_event["recorded_at"],first_event["observed_at"]),(T0,T2,T1))
+        self.assertIn({"relation":"after_context.upstream","path":"branches/records/"+self.oid+".json"},first_event["links"])
+        self.assertIn({"relation":"previous_context","path":"history/events/"+eid+".json"},history["events"][1]["links"])
+        self.assertEqual(core.historical_timeline(second,A,T3,kinds=["context"],query="fixture source nonexistent")["match_count"],0)
         changed=core.prepare_observation(second,snap({"main":A,"work":C,"other":C,"A.R.C.H":A}),42,A,T4)
         self.assertEqual(core.inspect_library_record(changed,A,T4,self.bid)["context_status"],"recorded_prior_revision")
 

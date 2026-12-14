@@ -153,6 +153,13 @@ class ReportingTests(unittest.TestCase):
             core.prepare_report_review(decided, **report_review(decided, self.bid, rid, review_status="accepted", decision_path=ep, verifier=grant("Reporter")))
         reviewed = core.prepare_report_review(decided, **report_review(decided, self.bid, rid, review_status="accepted", decision_path=ep))
         self.assertEqual(reviewed[self.path]["activity"], "Paused")
+        history=core.historical_timeline(reviewed,A,T4,branch_id=self.bid,kinds=["report_proposal","report_review"],compact=False)
+        self.assertEqual([e["kind"] for e in history["events"]],["report_proposal","report_review"])
+        self.assertEqual(history["events"][0]["time_basis"],"submitted_at")
+        self.assertEqual(history["events"][1]["time_basis"],"reviewed_at")
+        self.assertIn({"relation":"report_proposal","path":"reports/proposals/"+rid+".json"},history["events"][1]["links"])
+        self.assertIn({"relation":"accepted_decision","path":ep},history["events"][1]["links"])
+        self.assertFalse(history["events"][1]["execution_authorized"])
         self.assertEqual(core.inspect_library_record(reviewed, A, T4, self.bid)["reports"][0]["effective_status"], "accepted")
         for p,v in decided.items():
             self.assertEqual(reviewed[p], v)

@@ -8,7 +8,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -27,7 +27,7 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.0.9'
         run: python3 tools/verify_live_pilot.py
       - name: Actual authenticated workflow role delegation in isolated store
-        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/development/v0.0.1.1' || github.ref == 'refs/heads/development/v0.0.1.2' || github.ref == 'refs/heads/development/v0.0.1.3'
+        if: github.ref == 'refs/heads/development/v0.0.0.11' || github.ref == 'refs/heads/development/v0.0.0.12' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development/v0.0.1-first-release' || github.ref == 'refs/heads/development/v0.0.1.1' || github.ref == 'refs/heads/development/v0.0.1.2' || github.ref == 'refs/heads/development/v0.0.1.3' || github.ref == 'refs/heads/development/v0.0.1.4'
         env:
           ARCH_TOKEN: ${{ github.token }}
         run: python3 tools/validate_workflow_authority.py
@@ -54,3 +54,8 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.1.3' || github.ref == 'refs/heads/main'
         run: |
           if [ "$(cat VERSION)" = v0.0.1.3 ]; then python3 -B tools/verify_workspace_intelligence.py; else echo 'Workspace intelligence check NOT RUN for this version'; fi
+
+      - name: Verify Historical Intelligence, pinned prior rehearsal and isolated integration preview
+        if: github.ref == 'refs/heads/development/v0.0.1.4' || github.ref == 'refs/heads/main'
+        run: |
+          if [ "$(cat VERSION)" = v0.0.1.4 ]; then python3 -B tools/verify_historical_intelligence.py; else echo 'Historical intelligence check NOT RUN for this version'; fi

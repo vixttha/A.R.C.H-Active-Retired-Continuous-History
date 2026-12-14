@@ -2088,7 +2088,8 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
                 ("previous_receipt_id","operations/receipts/","previous_receipt"),
                 ("operation_receipt_id","operations/receipts/","rename_receipt"),
                 ("report_id","reports/proposals/","report_proposal"),
-                ("previous_review_id","reports/proposals/","previous_review")):
+                ("previous_review_id","reports/proposals/","previous_review"),
+                ("superseded_by","reports/proposals/","superseded_by")):
             if record.get(key):
                 link(rel,prefix+record[key]+".json")
         for sid in record.get("scope_ids",[]):
@@ -2126,13 +2127,13 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
         observed_at = record["recorded_at"] if kind=="observation" else observation["recorded_at"] if observation else None
         item = {"path":path,"id":record["id"],"kind":kind,"branch_id":bid,
                 "current_recorded_name":branch["name"] if branch else None,
-                "recorded_at":record.get("recorded_at") if time_basis=="recorded_at" else None,
+                "recorded_at":record.get("recorded_at"),
                 "sort_time":stamp,"time_basis":time_basis,"observed_at":observed_at,
                 "occurred_at":record.get("occurred_at"),
                 "chronology":"occurrence_unavailable" if not record.get("occurred_at") else "occurrence_recorded_separately",
                 "provenance":"observed_record" if kind in ("observation","discovered","tip_changed","absent","renamed") else "recorded_claim_or_decision",
                 "links":sorted(links,key=lambda x:(x["relation"],x["path"])),
-                "reason":record.get("reason"),"actor":record.get("actor"),
+                "reason":record.get("reason"),"actor":record.get("actor") or record.get("reporter") or record.get("reviewer"),
                 "before":deepcopy(record.get("before")),"after":deepcopy(record.get("after")),
                 "recorded_revision":(record.get("after") or {}).get("tip") or record.get("expected_tip") or record.get("head"),
                 "source_reachability":"unverified","execution_authorized":False}
@@ -2159,8 +2160,8 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
         basis = "recorded_at"
         if stamp is None:
             selections = [m["recorded_at"] for _,m in entries(state,"workspace/memberships/") if scope["id"] in m["scope_ids"]]
-            stamp = min(selections,key=instant) if selections else state["manifest.json"]["installed_at"]
-            basis = "first_recorded_selection" if selections else "installation_ordering_fallback"
+            stamp = min(selections,key=instant) if selections else None
+            basis = "first_recorded_selection" if selections else "unavailable"
         add(path,scope,"scope",stamp,scope["branch_id"],basis)
     for path, report in entries(state,"reports/proposals/"):
         bid = report.get("branch_id") or proposals[report["report_id"]]["branch_id"]
@@ -2169,12 +2170,12 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
     for prefix, kind in (("operations/requests/","operation_request"),("operations/receipts/","operation_receipt")):
         for path, record in entries(state,prefix):
             add(path,record,kind,record["recorded_at"],record.get("branch_id"))
-    rows.sort(key=lambda x:(instant(x["sort_time"]),x["path"]))
+    rows.sort(key=lambda x:(x["sort_time"] is None, instant(x["sort_time"]) if x["sort_time"] else instant(index["generated_at"]),x["path"]))
     return {"repository":index["repository"],"source_head":source_head,"generated_at":generated_at,
             "canonical_digest":index["canonical_digest"],"branch_id":branch_id,
             "observation_coverage":index["coverage"],"observation_limitations":deepcopy(index["limitations"]),
             "history_coverage":"recorded_metadata_only","source_reachability":"unverified",
-            "ordering":"recorded_time_then_path_not_occurrence_order",
+            "ordering":"recorded_or_explicit_selection_time_then_path_unknown_last_not_occurrence_order",
             "match_count":len(rows),"offset":offset,"limit":limit,
             "next_offset":offset+limit if offset+limit<len(rows) else None,
             "events":rows[offset:offset+limit],"advisory_only":True,"execution_authorized":False}
