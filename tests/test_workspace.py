@@ -320,6 +320,17 @@ class WorkspaceTests(unittest.TestCase):
             self.assertEqual(unresolved["continuation"][0]["status"], "reconcile_prior_or_unresolved")
             self.assertEqual(state,original)
 
+    def test_partial_coverage_even_with_visible_tip_is_not_actionable(self):
+        state = self.decide(scopes=[scope(work_condition="In Progress", blockers=[])])
+        partial = core.prepare_observation(state,snap({"A.R.C.H":A,"main":A,"work":B},True),42,A,T3)
+        view = core.workspace_view(partial,A,T3)
+        row = next(r for group in ("participating","unresolved") for r in view[group] if r["branch_id"]==self.bid)
+        self.assertEqual(row["continuation"][0]["status"],"reconcile_prior_or_unresolved")
+        self.assertIn("No actionable implementation continuation",core.render_workspace(view))
+        missing = self.decide(scopes=[scope(work_condition="In Progress", blockers=[], next_context=None)])
+        self.assertEqual(core.workspace_view(missing,A,T2)["participating"][0]["continuation"][0]["status"],
+                         "no_actionable_context_established")
+
     def test_relationship_navigation_and_multiple_continuations(self):
         state = self.decide(scopes=[scope(work_condition="In Progress", blockers=[],
                      relationships=[{"branch_id":self.oid,"kind":"possible_overlap","evidence":evidence(B)}])])

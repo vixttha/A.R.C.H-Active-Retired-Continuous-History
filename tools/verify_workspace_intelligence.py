@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 
@@ -95,40 +96,44 @@ def historical_replay(parent, directory):
     assert saved["observation_path"] == OLD_OBSERVATION
     prior = installed_check(hist, OLD_CANONICAL, OLD_SOURCE, old_runtime, saved["generated_at"])
     assert prior["workspace"]["freshness"] == "fresh"
-    # Exact old package upgrade with original .1.2 runtime, using a disconnected
-    # proposed fast-forward. The old run's ephemeral generated commits are
-    # not reproduced byte-for-byte: new fixture timestamps and receipts differ.
-    hist.git("update-ref", "refs/heads/main", BASE, OLD_SOURCE)
-    cmd = """import json,sys
+    # Run the complete, original .1.2 verifier unchanged from its pinned
+    # worktree. All Git URL reads are mapped to this disconnected historical
+    # store; the original verifier clones it again before any writes.
+    # Retain the original run's exact evidence; this is a new fixture replay.
+    wrapper_dir = directory/"historical-bin"
+    wrapper_dir.mkdir()
+    real_git = shutil.which("git")
+    assert real_git
+    wrapper = wrapper_dir/"git"
+    wrapper.write_text("#!"+sys.executable+"\nimport os,sys\n"
+        +"real="+repr(real_git)+"\nurl="+repr(URL)+"\nfixture="+repr(str(hist.directory))+"\n"
+        +"os.execv(real,[real]+[fixture if a==url else a for a in sys.argv[1:]])\n")
+    wrapper.chmod(0o755)
+    env = {**os.environ, "PATH":str(wrapper_dir)+os.pathsep+os.environ["PATH"],
+           "GITHUB_SHA":BASE, "GITHUB_REF":"refs/heads/"+OLD_LANE,
+           "GITHUB_REF_NAME":OLD_LANE, "GITHUB_REPOSITORY":R}
+    # Fixed observation-relative evaluation instead of today's wall clock.
+    # Start after the exact integrated .1.2 source commit and saved view time;
+    # monotonically advance synthetic recording times for the isolated writes.
+    stamp = parent.git("show","-s","--format=%cI",BASE).decode().strip()
+    at = max(core.instant(stamp),core.instant(saved["generated_at"])).isoformat()
+    bootstrap = """import datetime,runpy,sys
 sys.path.insert(0,sys.argv[1])
-import arch_core as c,arch_storage as s
-store=s.BareGitStore(sys.argv[2]);head,source,old_source,at=sys.argv[3:]
-original=store.tree(head)
-old={n:original[n] for n in c.PACKAGE_PATHS}
-p={n:store.git('show',source+':'+(n if n=='LICENSE' else 'distribution/'+n)).decode() for n in c.PACKAGE_PATHS}
-blobs={n:c.git_blob_sha(v) for n,v in p.items()}
-before=s.inventory_heads(store)
-digest=s.verify_distribution(p,blobs,source)
-def grant(q):
- return {'request':q,'allowed':q['operation']=='upgrade' and q['expected_head']==head and q['source_revision']==source and q['previous_source']==old_source and q['package_digest']==digest,'reference':'isolated historical rehearsal only'}
-res=s.upgrade_consumer(store,provider_id=1478127836,repository='vixttha/A.R.C.H-Active-Retired-Continuous-History',expected_head=head,expected_inventory=before,source_revision=source,package=p,blobs=blobs,old_package=old,actor='isolated fixture',authorization='historical replay only',rights_reference='same repository fixture',recorded_at=at,verifier=grant)
-after=store.tree(res['candidate'])
-state=s.load_tree(after)
-for n in original:
- if n in c.PACKAGE_PATHS or n in s.VIEW_PATHS: continue
- if n in ('manifest.json','repository/repository.json'):
-  assert json.loads(after[n])=={**json.loads(original[n]),'source_revision':source},n
- else: assert after[n]==original[n],n
-assert s.verify_consumer(store,provider_id=1478127836,repository='vixttha/A.R.C.H-Active-Retired-Continuous-History',expected_head=res['candidate'],expected_inventory=s.inventory_heads(store),source_revision=source,package=p,blobs=blobs,as_of=at)['status']=='verified'
-assert s.inventory_heads(store)['refs']=={**before['refs'],'A.R.C.H':res['candidate']}
-print(json.dumps({'preserved':len(state)-2,'historical_source':source}))"""
-    # Use a pinned time no earlier than the historical canonical state. This
-    # replay does not assert a newly executed historical owner authorization.
-    result = json.loads(subprocess.check_output([sys.executable, "-B", "-c", cmd, str(baseline_runtime),
-        str(hist.directory), OLD_CANONICAL, BASE, OLD_SOURCE, saved["generated_at"]], timeout=180))
-    emit("historical_replay", status="PASS", **result, input=OLD_CANONICAL, observation=OLD_OBSERVATION,
-         evaluation_time=saved["generated_at"], prior_run_full_operation_sequence="NOT RUN; original logs retained",
-         fixture_only=True)
+import arch_core as c
+stamp=datetime.datetime.fromisoformat(sys.argv[2])
+def fixture_now():
+ global stamp
+ stamp+=datetime.timedelta(seconds=1)
+ return stamp.isoformat()
+c.now=fixture_now
+runpy.run_path(sys.argv[3],run_name='__main__')"""
+    original_script = baseline_runtime.parent.parent/"tools/verify_library_intelligence.py"
+    assert original_script.read_bytes() == parent.git("show",BASE+":tools/verify_library_intelligence.py")
+    subprocess.run([sys.executable,"-B","-c",bootstrap,str(baseline_runtime),at,str(original_script)],
+                   cwd=baseline_runtime.parent.parent,env=env,check=True,timeout=360)
+    assert storage.inventory_heads(hist)["refs"] == refs
+    emit("historical_replay", status="PASS", historical_source=BASE,input=OLD_CANONICAL,
+         observation=OLD_OBSERVATION,evaluation_time=at,original_verifier_replayed=True,fixture_only=True)
     return baseline_runtime
 
 def validate_catalog(parent, directory):
@@ -154,7 +159,7 @@ def validate_catalog(parent, directory):
     assert parent.git("cat-file", "-t", DOSSIER+":provenistem/context/ideas/IDEA-000001.md").strip() == b"blob"
     emit("catalog", status="PASS", ideas=1, features=12, criteria=count, frozen=FROZEN, catalog=CATALOG, historical_dossier=DOSSIER)
 
-def candidate_rehearsal(parent, directory, refs, sha, baseline_runtime):
+def candidate_rehearsal(parent, directory, refs, sha):
     # Replay always uses the pinned pre-.1.3 installation, even if the live
     # canonical ref later advances through a separately authorized adoption.
     fixture_refs = {**refs, "main": BASE, "A.R.C.H": CANONICAL, LANE: sha}
@@ -312,7 +317,7 @@ def main():
             current = installed_check(parent,live_head,live_source,current_runtime,core.now())
             emit("current_readback",status="PASS",head=live_head,source=live_source,
                  health=current["operational_health"],observation_required=current["observation_required"])
-            candidate_rehearsal(parent,directory,refs,sha,baseline_runtime)
+            candidate_rehearsal(parent,directory,refs,sha)
             validate_catalog(parent,directory)
             assert all("schedule:" not in p.read_text() for p in (ROOT/".github/workflows").glob("*.yml"))
         assert remote_refs() == refs, "provider inventory changed during verification"

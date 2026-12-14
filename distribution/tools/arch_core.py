@@ -2052,19 +2052,21 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
         require(any(r["branch_id"] == branch_id for r in projected["participating"]), "participation unresolved or ineligible")
     return result
 
-def _scope_continuation(row, scope):
+def _scope_continuation(row, scope, coverage):
     """Derived navigation, not an assignment, permission or inferred decision."""
     condition = scope.get("work_condition", "Unknown")
-    if row["effective_membership"] != "Participating" or scope["scope_status"] != "current":
+    if coverage != "complete" or row["effective_membership"] != "Participating" or scope["scope_status"] != "current":
         status = "reconcile_prior_or_unresolved"
     elif condition == "Complete":
         status = "completed_checkpoint"
-    elif condition == "Blocked" or scope.get("blockers"):
+    elif condition == "Blocked":
         status = "review_recorded_blockers"
     elif condition == "Paused":
         status = "paused_review_resume_conditions"
     elif condition == "Awaiting Review":
         status = "review_required"
+    elif scope.get("blockers"):
+        status = "review_recorded_blockers"
     elif condition in ("In Progress", "Incomplete") and scope.get("next_context"):
         status = "recorded_continuation"
     else:
@@ -2170,7 +2172,7 @@ def _workspace_projection(state, library):
                 "membership_history": list(history.get(bid, [])),
                 "authority_status": "external_verification_required", "reports": deepcopy(row["reports"]),
                 "branch_context": deepcopy(row.get("context")), "context_status": row["context_status"]}
-        item["continuation"] = [_scope_continuation(item, s) for s in item["scopes"]]
+        item["continuation"] = [_scope_continuation(item, s, library["coverage"]) for s in item["scopes"]]
         groups[{"Participating": "participating", "Not Participating": "not_participating", "Unresolved": "unresolved"}[effective]].append(item)
     return {**{k: deepcopy(library[k]) for k in ("repository", "repository_id", "source_head", "generated_at",
                      "canonical_digest", "coverage", "freshness", "stale_after_seconds", "observation_id",
