@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 5d689553b55479716fa07052a372c705bac210b5
+Source head: 97cf44a000cb9d7aa2eb70dc4daf8e212efb0e03
 
-Generated: 2026&#45;12&#45;14T14&#58;06&#58;22&#46;519632&#43;00&#58;00
+Generated: 2026&#45;12&#45;14T14&#58;06&#58;26&#46;460803&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;14T14&#58;05&#58;06&#46;033673&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -171,7 +171,7 @@ None recorded.
   - [Branch context](../history/events/evt_526a74f6af6e4fa8b0fb84fe44337dfe.json): Integrated v0&#46;0&#46;1&#46;3 Workspace Coordination Intelligence &#38; Reliability checkpoint&#59; unreleased&#46; (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
   - Recorded continuation at current revision: Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use pinned documentation and license evidence&#59; no current assignment established&#46;
