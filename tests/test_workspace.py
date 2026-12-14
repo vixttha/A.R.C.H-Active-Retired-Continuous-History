@@ -295,6 +295,47 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual({e["status"] for e in analysis["edges"]},{"current_recorded_claim"})
         self.assertEqual(core.workspace_view(state,A,T2)["counts"]["participating"],1)
 
+    def test_continuation_never_confuses_completion_or_uncertainty_with_assignment(self):
+        for condition, blockers, expected in (
+                ("In Progress", [], "recorded_continuation"),
+                ("Incomplete", [], "recorded_continuation"),
+                ("Complete", ["release pending"], "completed_checkpoint"),
+                ("Blocked", [], "review_recorded_blockers"),
+                ("Paused", [], "paused_review_resume_conditions"),
+                ("Awaiting Review", [], "review_required"),
+                ("Unknown", [], "no_actionable_context_established")):
+            state = self.decide(scopes=[scope(work_condition=condition, blockers=blockers)])
+            original = copy.deepcopy(state)
+            row = core.workspace_view(state,A,T2)["participating"][0]
+            entry = row["continuation"][0]
+            self.assertEqual(entry["status"], expected)
+            self.assertEqual(entry["revision"], B)
+            self.assertIn(entry["scope_path"], state)
+            self.assertIn(entry["decision_path"], state)
+            self.assertFalse(entry["execution_authorized"])
+            self.assertTrue(entry["authorization_required"])
+            self.assertEqual(core.route_workspace(state,A,T2)["branches"][0]["continuation"], row["continuation"])
+            stale = core.workspace_view(state,A,T3,1)
+            unresolved = next(r for r in stale["unresolved"] if r["branch_id"]==self.bid)
+            self.assertEqual(unresolved["continuation"][0]["status"], "reconcile_prior_or_unresolved")
+            self.assertEqual(state,original)
+
+    def test_relationship_navigation_and_multiple_continuations(self):
+        state = self.decide(scopes=[scope(work_condition="In Progress", blockers=[],
+                     relationships=[{"branch_id":self.oid,"kind":"possible_overlap","evidence":evidence(B)}])])
+        state = core.prepare_workspace_decision(state, **args(state,self.oid,
+                     scopes=[scope(head=C,work_condition="Incomplete",blockers=[])],recorded_at=T3))
+        graph = core.workspace_relationship_analysis(state,A,T3)
+        self.assertEqual(graph["edges"][0]["target_name"],"other")
+        self.assertEqual(graph["edges"][0]["target_membership"],"Participating")
+        self.assertEqual(graph["edges"][0]["source_revision"], B)
+        self.assertIn(graph["edges"][0]["target_record_path"],state)
+        self.assertFalse(graph["execution_authorized"])
+        rendered = core.render_workspace(core.workspace_view(state,A,T3))
+        self.assertIn("## Recorded relationships",rendered)
+        self.assertIn("recorded continuation",rendered)
+        self.assertNotIn("No actionable implementation continuation",rendered)
+
     def test_workspace_saved_view_verification(self):
         state = self.decide()
         files = core.prepare_files(state, A, T2)

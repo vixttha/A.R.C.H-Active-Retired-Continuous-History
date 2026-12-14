@@ -339,3 +339,11 @@ Prior v0.0.1.1 operational acceptance established by actual main CI 48286684304,
 ### Ordinary implementation evidence
 
 Run 48292203597 / 148262300351 at `e5b178f4c465a6bfb979d486be50f415c51348be` passed 162 tests, actual identity audit and isolated upgrade/context/lifecycle/search/continuity checks, 322 preserved canonical records, 77 historical receipts, 13 new isolated receipts, 12 contexts, 11 ancestry-backed relationships, 30 refs, five preserved scopes, nine schemas, 15 package files, manual policy and native frozen 12/102. No unauthorized classification, source/branch ref effects or release. Catalog evidence candidate `389eb46c34a2705b4bef6e798796118291664611` contains six append-only entries; final exact-source CI verifies this delta and original frozen criteria. Final objective-heading refinement and actual-main compatibility require exact candidate rerun. Same-agent Internal Auditor; no formal qualification claim. G6–G8 pending separate approval.
+
+### v0.0.1.2 production closure (historical append)
+
+Integrated source f8325416758a4b7e58fd7eb670bef5b997fd7285, [main run 48297185253](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48297185253): 163/163 ordinary tests, exact source and catalog verification. [Live adoption run 48298044301](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301): permanent A.R.C.H head e30488bfe3094e871df4e3bb8ffe0d7d9d7f7cf6, 292 immutable paths retained, 96 historical receipts verified, 29 unrelated refs preserved, manual mode. [Issue #3 closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/3#issuecomment-7550620433). Historical G7–G8 complete; release NOT_ASSERTED. Re-running the original Library rehearsal on the advanced live installation is not a valid replay. The .1.3 candidate separates historical input from current health. No new tests or release evidence asserted by this append.
+
+### v0.0.1.3 candidate
+
+Approved [issue #4](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4), WP01–08 and AC01–16. Validation pending; no G5 acceptance yet.
