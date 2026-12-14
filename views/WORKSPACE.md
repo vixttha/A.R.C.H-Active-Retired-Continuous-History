@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 07e9103d79573fe6ceeffbb5605b700dda45648f
+Source head: 6d3093ab8a0c1042da46430ece83a8890a5c0fd6
 
-Generated: 2026&#45;12&#45;14T14&#58;05&#58;26&#46;455879&#43;00&#58;00
+Generated: 2026&#45;12&#45;14T14&#58;05&#58;29&#46;962704&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;14T14&#58;05&#58;06&#46;033673&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -181,7 +181,7 @@ None recorded.
   - [Branch context](../history/events/evt_bd5939b4856d4816b4409f21a860169b.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;2 source&#59; unreleased&#46; (recorded_prior_revision)
   - Recorded remaining context (does not discharge scope obligations): Retain manual observation and frozen catalog&#59; separate release authority required&#46;
   - Prior-revision continuation (reconcile before use): Retain manual observation and frozen catalog&#59; separate release authority required&#46;
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 389eb46c34a2705b4bef6e798796118291664611
   - [Branch context](../history/events/evt_268848c3577b45fa979b6124226d70ec.json): Permanent Provenistem &#46;32 catalog&#59; twelve features and 102 frozen criteria&#46; (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): Retain frozen requirements and reconcile demonstrated future adoption findings only&#46;
