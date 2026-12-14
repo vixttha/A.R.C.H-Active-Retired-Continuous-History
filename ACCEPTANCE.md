@@ -347,3 +347,11 @@ Integrated source f8325416758a4b7e58fd7eb670bef5b997fd7285, [main run 4829718525
 ### v0.0.1.3 candidate
 
 Approved [issue #4](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4), WP01–08 and AC01–16. Validation pending; no G5 acceptance yet.
+
+### v0.0.1.3 production closure (historical append)
+
+Exact main 65cc1633844b2ce98b6308d41a3623e4935e5893; [main CI 49302740703](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49302740703) 166/166 ordinary and 166/166 isolated preview tests. [Production run 49304259798](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49304259798) final canonical 68bea83ec91424647d9ea1bbe6517d70676879d2, 387 records retained during upgrade, 356 immutable history paths, 101 metadata receipts (96 prior + 5 new), 31 observed refs, 6 prior scopes retained, 3 completed integrated unreleased scopes, manual Option C. [Issue #4 closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4#issuecomment-7701657215). G1–G8 historical PASS; release NOT_ASSERTED.
+
+### v0.0.1.4 candidate
+
+[Approved issue #5](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5), WP01–08 and AC01–18. Validation pending; no G5 acceptance yet.

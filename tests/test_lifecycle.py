@@ -159,6 +159,24 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             core.validate(bad)
 
+    def test_historical_retirement_reinstatement_correction_links(self):
+        retired = self.retire(replacement_branch_id=self.replacement)
+        first = core.lifecycle_events(retired,self.bid)[0]
+        resumed = self.decide(retired,kind="reinstatement",changes={"disposition":"Active"},
+                              retirement_id=first["id"],expected_previous=first["id"],recorded_at=T3)
+        second = core.lifecycle_events(resumed,self.bid)[-1]
+        corrected = self.decide(resumed,kind="correction",corrects=second["id"],
+                                expected_previous=second["id"],recorded_at=T4,changes={"purpose":"Fix"})
+        timeline = core.historical_timeline(corrected,A,T5,branch_id=self.bid,
+                                            kinds=["retirement","reinstatement","correction"],compact=False)
+        self.assertEqual([e["kind"] for e in timeline["events"]],["retirement","reinstatement","correction"])
+        self.assertEqual(timeline["events"][0]["record"],first)
+        self.assertIn({"relation":"prior_retirement","path":"history/events/"+first["id"]+".json"},timeline["events"][1]["links"])
+        self.assertIn({"relation":"corrects","path":"history/events/"+second["id"]+".json"},timeline["events"][2]["links"])
+        match = core.historical_context(corrected,A,T5,query="parser compatibility experiment",
+                                        evidence=True,explain=True,compact=True)
+        self.assertTrue(any(e["id"]==first["id"] for e in match["events"]))
+
     def test_reused_name_cannot_supply_evidence_to_absent_lineage(self):
         first = self.decide()
         original = core.lifecycle_events(first, self.bid)[0]

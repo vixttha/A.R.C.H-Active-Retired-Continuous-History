@@ -656,7 +656,27 @@ LIBRARY_INTELLIGENCE_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "b67fd437755719c2dae4ea00d78903db5924e3d0",
 }
 
+WORKSPACE_INTELLIGENCE_PREDECESSOR = "65cc1633844b2ce98b6308d41a3623e4935e5893"
+WORKSPACE_INTELLIGENCE_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "ec9869471b30df882a687a2a9870ed42bee2ea9a",
+    "README.md": "767d8f25affd48efe091146e895326c9754fc429",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "90fd584ec7f1fcb8987ea5930ec182e82b8d4b25",
+    "tools/arch_core.py": "f45341f5ea3ffd21ea364c8bb3a24a4d0d217d76",
+    "tools/arch_storage.py": "3d0663c1baa4e9de66332a5838897e6f924345f3",
+}
+
 SUPPORTED_PREDECESSOR_BLOBS = {
+    WORKSPACE_INTELLIGENCE_PREDECESSOR: WORKSPACE_INTELLIGENCE_PREDECESSOR_BLOBS,
     LIBRARY_INTELLIGENCE_PREDECESSOR: LIBRARY_INTELLIGENCE_PREDECESSOR_BLOBS,
     PRACTICAL_ADOPTION_PREDECESSOR: PRACTICAL_ADOPTION_PREDECESSOR_BLOBS,
     FIRST_FUNCTIONAL_PREDECESSOR: FIRST_FUNCTIONAL_PREDECESSOR_BLOBS,
@@ -978,11 +998,7 @@ def _historical_input(store, source_head, branch_id, revision, recorded_at):
     core.require(store.head() == source_head, "canonical revision drift")
     state = load_tree(store.tree(source_head))
     row = core.inspect_library_record(state, source_head, recorded_at, branch_id)
-    known = {row["tip"]}
-    for event in row["history"]:
-        for fact in (event["before"], event["after"]):
-            if fact:
-                known.add(fact["tip"])
+    known = core._historical_revision_paths(row)
     core.require(revision in known, "revision not recorded for selected identity")
     return state, row
 
@@ -1028,7 +1044,8 @@ def inspect_historical_source(store, *, source_head, branch_id, revision, record
     result = {"repository": state["manifest.json"]["repository"], "source_head": source_head,
               "branch_id": branch_id, "record_path": row["record_path"], "revision": revision,
               "recorded_at": recorded_at, "availability": _historical_commit(store, revision),
-              "provider_reachability": "unverified", "advisory_only": True, "file": None}
+              "provider_reachability": "unverified", "advisory_only": True, "file": None,
+              "revision_evidence_paths": core._historical_revision_paths(row)[revision], "execution_authorized": False}
     if result["availability"]["status"] != "unavailable" and path is not None:
         try:
             entries, complete = _historical_entries(store, revision, max_entries)

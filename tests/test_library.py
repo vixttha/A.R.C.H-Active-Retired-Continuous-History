@@ -60,6 +60,40 @@ class LibraryTests(unittest.TestCase):
         self.assertIn(row["record_path"], self.third)
         self.assertIn(row["observation_path"], self.third)
 
+    def test_historical_timeline_record_pagination_identity_and_coverage(self):
+        before = copy.deepcopy(self.third)
+        whole = core.historical_timeline(self.third,A,T4,limit=1000)
+        pages = [core.historical_timeline(self.third,A,T4,offset=i,limit=2)
+                 for i in range(0,whole["match_count"],2)]
+        self.assertEqual([e for p in pages for e in p["events"]],whole["events"])
+        self.assertEqual(len({e["path"] for e in whole["events"]}),whole["match_count"])
+        self.assertTrue(all(e["path"] in self.third for e in whole["events"]))
+        self.assertTrue(all(e["occurred_at"] is None for e in whole["events"]))
+        self.assertTrue(all(not e["execution_authorized"] for e in whole["events"]))
+        old,new = sorted([r for r in core.search_library(self.third,A,T4,query="old/work")["branches"] if r["name"]=="old/work"],key=lambda r:r["first_seen"])
+        for row in (old,new):
+            result = core.historical_timeline(self.third,A,T4,branch_id=row["id"],kinds=["discovered","absent"],explain=True,query="old/work")
+            self.assertTrue(result["events"])
+            self.assertTrue(all(e["branch_id"]==row["id"] and e["match_explanation"]["same_record"] for e in result["events"]))
+        self.assertEqual(self.third,before)
+        partial = observe(self.third,{"feature/Alpha":C},T4,"partial")
+        self.assertEqual(core.historical_timeline(partial,A,T4)["observation_coverage"],"partial")
+        for kw in ({"limit":True},{"kinds":["bogus"]},{"branch_id":"missing"},{"query":[]},{"offset":-1}):
+            with self.assertRaises(ValueError):
+                core.historical_timeline(self.third,A,T4,**kw)
+
+    def test_historical_revision_discovery_and_legacy_search(self):
+        row = core.search_library(self.third,A,T4,query="feature/alpha")["branches"][0]
+        result = core.historical_revisions(self.third,A,T4,row["id"])
+        self.assertEqual({x["revision"] for x in result["revisions"]},{B,C})
+        self.assertTrue(all(p in self.third for x in result["revisions"] for p in x["evidence_paths"]))
+        self.assertEqual(core.historical_context(self.third,A,T4,query="feature/alpha")["branches"],
+                         core.search_library(self.third,A,T4,query="feature/alpha")["branches"])
+        evidence = core.historical_context(self.third,A,T4,query="feature/alpha",evidence=True,
+                                           kinds=["tip_changed"],explain=True,compact=True)
+        self.assertEqual(evidence["match_count"],1)
+        self.assertNotIn("record",evidence["events"][0])
+
     def test_filters_independent_and_read_only(self):
         state = copy.deepcopy(self.first)
         row = next(v for p, v in state.items() if p.startswith("branches/") and v["name"] == "feature/Alpha")

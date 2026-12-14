@@ -58,6 +58,8 @@ class HistoricalSourceTests(unittest.TestCase):
     def test_exact_previous_source_read_and_no_mutation(self):
         result = self.read(path="app.py")
         self.assertEqual(result["file"]["content"],"old source\n")
+        self.assertTrue(result["revision_evidence_paths"])
+        self.assertFalse(result["execution_authorized"])
         self.assertEqual(result["provider_reachability"],"unverified")
         self.assertTrue(result["advisory_only"])
         self.assertEqual(storage.inventory_heads(self.store),self.refs)

@@ -1,4 +1,4 @@
-# A.R.C.H — v0.0.1.3 consumer candidate
+# A.R.C.H — v0.0.1.4 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -58,3 +58,5 @@ Use the receipted metadata entry point for new authorized operations. Requests b
 ## Observation boundary
 
 A.R.C.H records and reconciles authorized observations of branch facts and meaningful development context. It owns no recurring timer, task scheduler, orchestration service or periodic snapshot workflow. An independently authorized host can call the observation entry point when needed; no peer product is required and an external trigger grants no authority. The existing manual/interval policy and due-check interface are retained for compatibility with previously installed data and caller-managed configurations, not a background service. Keep manual mode unless the owner independently configures an external caller. Prior observation and configuration receipts remain history.
+
+Historical investigation uses existing canonical records and bounded exact-source reads. Record-level timeline and evidence search, revision discovery and explicit decision/receipt links are advisory; no new canonical contract, full Git history index or source backup is supplied.
