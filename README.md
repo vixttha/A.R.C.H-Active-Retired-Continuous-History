@@ -49,7 +49,8 @@ For this repository's installed instance, open the [canonical manifest](https://
 | Reader task | Reference |
 | --- | --- |
 | Understand the system design | [Product Architecture — Revision 1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/ARCHITECTURE-R1.md) |
-| Review requirements | [Provenistem feature records](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/7a00c625386f68b79ae0f4fa4d63cd34b19ca741/provenistem/features/records) |
+| Review requirements | [Provenistem feature records](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/tree/389eb46c34a2705b4bef6e798796118291664611/provenistem/features/records) |
+| Recover original purpose and decision history | [Historical master idea dossier](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/a347a93f324465879b6986a1e4d3d00287d5fcb1/provenistem/context/ideas/IDEA-000001.md) — historical, not the current catalog |
 | Inspect acceptance-criterion design coverage | [Traceability matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Understand the current project operating contract | [A.R.C.H project instructions](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/cecf7b1751e044a498661575334f11a48f32d67b/projects/a-r-c-h/v0.0.1/CHATGPT_PROJECT_INSTRUCTIONS.md) |
 | Check distribution availability | [Releases](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/releases) |

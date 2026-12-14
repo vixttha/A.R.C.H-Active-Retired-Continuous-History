@@ -2055,7 +2055,9 @@ def prepare_workspace_decision(state, *, provider_id, repository, expected_head,
 def _scope_continuation(row, scope, coverage):
     """Derived navigation, not an assignment, permission or inferred decision."""
     condition = scope.get("work_condition", "Unknown")
-    if coverage != "complete" or row["effective_membership"] != "Participating" or scope["scope_status"] != "current":
+    if scope["scope_status"] in ("historical", "released", "withdrawn"):
+        status = "historical_only"
+    elif coverage != "complete" or row["effective_membership"] != "Participating" or scope["scope_status"] != "current":
         status = "reconcile_prior_or_unresolved"
     elif condition == "Complete":
         status = "completed_checkpoint"
@@ -2281,7 +2283,7 @@ def render_workspace(view):
         lines += ["No actionable implementation continuation is established by current recorded scopes.", ""]
     for row in view["participating"]:
         for entry in row.get("continuation", []):
-            if entry["status"] == "reconcile_prior_or_unresolved":
+            if entry["status"] in ("reconcile_prior_or_unresolved", "historical_only"):
                 continue
             lines.append("- [" + markdown_literal(row["name"]) + "](../" + row["record_path"] + ") — " +
                          markdown_literal(entry["status"].replace("_", " ")) + "; [scope](../" + entry["scope_path"] +

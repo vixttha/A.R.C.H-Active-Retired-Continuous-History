@@ -234,6 +234,7 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(row["historical_scopes"][0]["scope_status"],"released")
         self.assertEqual(row["historical_scopes"][0]["scope_status_decision_path"],row["decision_path"])
         self.assertEqual(row["historical_scopes"][0]["release_condition"],"Unreleased")
+        self.assertEqual(row["continuation"][0]["status"],"historical_only")
         found = core.historical_context(released,A,T3,query="archived parser context")
         self.assertEqual(found["branches"][0]["scope_matches"][0]["scope_status"],"released")
         self.assertTrue(found["historical_evidence_is_not_current_authority"])

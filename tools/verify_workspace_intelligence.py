@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import subprocess
 import shutil
+import shlex
 import sys
 import tempfile
 
@@ -105,9 +106,9 @@ def historical_replay(parent, directory):
     real_git = shutil.which("git")
     assert real_git
     wrapper = wrapper_dir/"git"
-    wrapper.write_text("#!"+sys.executable+"\nimport os,sys\n"
-        +"real="+repr(real_git)+"\nurl="+repr(URL)+"\nfixture="+repr(str(hist.directory))+"\n"
-        +"os.execv(real,[real]+[fixture if a==url else a for a in sys.argv[1:]])\n")
+    wrapper.write_text("#!/bin/bash\nreal="+shlex.quote(real_git)+"\nurl="+shlex.quote(URL)
+        +"\nfixture="+shlex.quote(str(hist.directory))
+        +'\nargs=()\nfor a in "$@"; do if [[ "$a" == "$url" ]]; then args+=("$fixture"); else args+=("$a"); fi; done\nexec "$real" "\${args[@]}"\n'.replace("\\$", "$"))
     wrapper.chmod(0o755)
     env = {**os.environ, "PATH":str(wrapper_dir)+os.pathsep+os.environ["PATH"],
            "GITHUB_SHA":BASE, "GITHUB_REF":"refs/heads/"+OLD_LANE,
@@ -136,10 +137,11 @@ runpy.run_path(sys.argv[3],run_name='__main__')"""
          observation=OLD_OBSERVATION,evaluation_time=at,original_verifier_replayed=True,fixture_only=True)
     return baseline_runtime
 
-def validate_catalog(parent, directory):
+def validate_catalog(parent, directory, revision):
     parent.git("fetch", "--no-tags", URL, FROZEN, CATALOG, DOSSIER)
+    parent.git("merge-base", "--is-ancestor", CATALOG, revision)
     cat = directory/"catalog"
-    parent.git("worktree", "add", "--detach", str(cat), CATALOG)
+    parent.git("worktree", "add", "--detach", str(cat), revision)
     lib = cat/"provenistem"
     assert json.loads((lib/"DISTRIBUTION-MANIFEST.json").read_text())["version"] == "v0.0.2.32"
     features = sorted((lib/"features/records").glob("*.json"))
@@ -157,12 +159,18 @@ def validate_catalog(parent, directory):
         subprocess.run([sys.executable, "-B", "tools/library.py", command], cwd=lib, check=True, timeout=120)
     assert not git("status", "--porcelain", cwd=cat).strip()
     assert parent.git("cat-file", "-t", DOSSIER+":provenistem/context/ideas/IDEA-000001.md").strip() == b"blob"
-    emit("catalog", status="PASS", ideas=1, features=12, criteria=count, frozen=FROZEN, catalog=CATALOG, historical_dossier=DOSSIER)
+    emit("catalog", status="PASS", ideas=1, features=12, criteria=count, frozen=FROZEN, catalog=revision, historical_dossier=DOSSIER)
 
-def candidate_rehearsal(parent, directory, refs, sha):
+def candidate_rehearsal(parent, directory, sha):
     # Replay always uses the pinned pre-.1.3 installation, even if the live
     # canonical ref later advances through a separately authorized adoption.
-    fixture_refs = {**refs, "main": BASE, "A.R.C.H": CANONICAL, LANE: sha}
+    pinned = parent.tree(CANONICAL)
+    observation_path = json.loads(pinned["views/workspace-index.json"])["observation_path"]
+    assert observation_path == "observations/runs/obs_dd90e778541c46aba0c7aa4b23546f14.json"
+    observed = json.loads(pinned[observation_path])
+    assert observed["coverage"] == "complete" and len(observed["refs"]) == 30
+    assert observed["refs"]["main"] == BASE and observed["refs"]["Provenistem"] == CATALOG
+    fixture_refs = {**observed["refs"], "main": BASE, "A.R.C.H": CANONICAL, LANE: sha}
     store = disconnected(parent, directory/"candidate.git", fixture_refs)
     old_tree = store.tree(CANONICAL)
     old = {p:old_tree[p] for p in core.PACKAGE_PATHS}
@@ -309,7 +317,9 @@ def main():
         if not args.historical_only:
             assert os.environ["GITHUB_REF"] in ("refs/heads/"+LANE,"refs/heads/main")
             assert refs[LANE] == sha and refs["main"] in (BASE,sha)
-            assert refs["Provenistem"] == CATALOG
+            if os.environ["GITHUB_REF"] != "refs/heads/main":
+                assert refs["Provenistem"] == CATALOG and refs["A.R.C.H"] == CANONICAL
+            parent.git("merge-base", "--is-ancestor", CATALOG, refs["Provenistem"])
             live_head = refs["A.R.C.H"]
             live_source = json.loads(parent.tree(live_head)["manifest.json"])["source_revision"]
             assert live_source in (BASE,sha), "unsupported current installed source; reconcile"
@@ -317,8 +327,8 @@ def main():
             current = installed_check(parent,live_head,live_source,current_runtime,core.now())
             emit("current_readback",status="PASS",head=live_head,source=live_source,
                  health=current["operational_health"],observation_required=current["observation_required"])
-            candidate_rehearsal(parent,directory,refs,sha)
-            validate_catalog(parent,directory)
+            candidate_rehearsal(parent,directory,sha)
+            validate_catalog(parent,directory,refs["Provenistem"])
             assert all("schedule:" not in p.read_text() for p in (ROOT/".github/workflows").glob("*.yml"))
         assert remote_refs() == refs, "provider inventory changed during verification"
         emit("FINAL",status="PASS",candidate=sha,remote_write=False,release=False,historical_only=args.historical_only)
