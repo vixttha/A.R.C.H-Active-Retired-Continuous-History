@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: db239a31fd52f7cf5fd634c0ffed571629aca79a
+Source head: 04b4b41685cebbc4de17cca2b030c68b2b8bbacf
 
-Generated: 2026&#45;12&#45;14T14&#58;06&#58;06&#46;418580&#43;00&#58;00
+Generated: 2026&#45;12&#45;14T14&#58;06&#58;18&#46;222041&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -82,9 +82,9 @@ None recorded.
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Experiment; disposition Active; completion Unknown; integration Unintegrated; tip 941088a63c251da19d67aff2903a1689cc1729ec
-  - [Branch context](../history/events/evt_261af243bc234e9d8bb2b7ffed41f6f5.json): Historical one&#45;time self&#45;adoption evidence&#59; not a recurring development task&#46; (recorded_prior_revision)
-  - Recorded remaining context (does not discharge scope obligations): Earlier scopes remain historical obligations unless explicitly reconciled&#46; See actual workflow result for completion&#46;
-  - Prior-revision continuation (reconcile before use): Earlier scopes remain historical obligations unless explicitly reconciled&#46; See actual workflow result for completion&#46;
+  - [Branch context](../history/events/evt_ea903cc919e7416ea64aa460136ad22b.json): Historical one&#45;time self&#45;adoption evidence&#59; not a recurring development task&#46; (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Historical &#46;11 AC12 scheduled witness NOT RUN and superseded by owner&#45;approved Option C&#59; live canonical migration and generalized provider&#45;side coverage remain unverified&#46; Earlier scope obligations remain recorded&#59; no whole&#45;scope withdrawal&#44; release or new assignment&#46;
+  - Recorded continuation at current revision: Read preserved prior scopes and actual issue &#35;4 closure&#59; no recurring task is assigned&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
   - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356

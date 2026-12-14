@@ -4,21 +4,31 @@
   "context": {
     "data": {
       "description": "Historical one-time self-adoption evidence; not a recurring development task.",
-      "next_context": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
+      "next_context": "Read preserved prior scopes and actual issue #4 closure; no recurring task is assigned.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "Earlier scopes remain historical obligations unless explicitly reconciled. See actual workflow result for completion.",
+      "remaining": "Historical .11 AC12 scheduled witness NOT RUN and superseded by owner-approved Option C; live canonical migration and generalized provider-side coverage remain unverified. Earlier scope obligations remain recorded; no whole-scope withdrawal, release or new assignment.",
       "source_references": [
         {
-          "path": "tools/production_v0012.py",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/344f0155e290d8eae54c36fdf1139ac206bfff5e",
-          "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+          "path": "tools/production_v0013.py",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/941088a63c251da19d67aff2903a1689cc1729ec",
+          "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4",
+          "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634",
+          "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
         }
       ],
-      "what_happened": "Prior .1.1 closure verified; this one-time operation reconciles .1.2 Library intelligence."
+      "what_happened": "Previous v0.0.1.2 closure verified; this authorized one-time operation reconciles v0.0.1.3."
     },
-    "event_id": "evt_261af243bc234e9d8bb2b7ffed41f6f5",
-    "revision": "344f0155e290d8eae54c36fdf1139ac206bfff5e"
+    "event_id": "evt_ea903cc919e7416ea64aa460136ad22b",
+    "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
   },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
