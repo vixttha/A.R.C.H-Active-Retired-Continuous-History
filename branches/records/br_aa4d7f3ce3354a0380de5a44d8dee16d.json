@@ -3,22 +3,27 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Authoritative integrated A.R.C.H v0.0.1.2 source; unreleased.",
-      "next_context": "Retain manual observation and frozen catalog; separate release authority required.",
+      "description": "Authoritative integrated A.R.C.H v0.0.1.3 source; unreleased.",
+      "next_context": "Retain manual observation and frozen catalog. Read issue #4 for production closure and separate release authority.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "Retain manual observation and frozen catalog; separate release authority required.",
+      "remaining": "Retain manual observation and frozen catalog. Read issue #4 for production closure and separate release authority.",
       "source_references": [
         {
           "path": "ACCEPTANCE.md",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f8325416758a4b7e58fd7eb670bef5b997fd7285",
-          "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/65cc1633844b2ce98b6308d41a3623e4935e5893",
+          "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4",
+          "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
         }
       ],
-      "what_happened": "Exact main CI passed and the permanent package upgrade was verified."
+      "what_happened": "Exact main CI passed and permanent package upgrade verified."
     },
-    "event_id": "evt_bd5939b4856d4816b4409f21a860169b",
-    "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+    "event_id": "evt_9b92f9893d4c4e548c3ae54b5a082acc",
+    "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
   },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",

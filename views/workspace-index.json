@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "286765c2a8f33f9232b1312fc693bf141da0ebc14052773897bd434262689981",
+  "canonical_digest": "b95248a85aa8be61e11233f732c6f80fd20e00c679a50ba08e982fba7a1c2c81",
   "counts": {
     "not_participating": 0,
     "participating": 2,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-14T14:05:29.962704+00:00",
+  "generated_at": "2026-12-14T14:05:41.871620+00:00",
   "last_observed_at": "2026-12-14T14:05:06.033673+00:00",
   "last_successful_observation_at": "2026-12-14T14:05:06.033673+00:00",
   "last_successful_observation_id": "obs_347f5dc8b97c4dc2910a2a507607ca25",
@@ -562,7 +562,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "6d3093ab8a0c1042da46430ece83a8890a5c0fd6",
+  "source_head": "f65b7cd9d2ec71513cbd1ff98fc65d302b1c05c4",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -2009,26 +2009,31 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Authoritative integrated A.R.C.H v0.0.1.2 source; unreleased.",
-          "next_context": "Retain manual observation and frozen catalog; separate release authority required.",
+          "description": "Authoritative integrated A.R.C.H v0.0.1.3 source; unreleased.",
+          "next_context": "Retain manual observation and frozen catalog. Read issue #4 for production closure and separate release authority.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": "Retain manual observation and frozen catalog; separate release authority required.",
+          "remaining": "Retain manual observation and frozen catalog. Read issue #4 for production closure and separate release authority.",
           "source_references": [
             {
               "path": "ACCEPTANCE.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f8325416758a4b7e58fd7eb670bef5b997fd7285",
-              "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/65cc1633844b2ce98b6308d41a3623e4935e5893",
+              "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
+            },
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4",
+              "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
             }
           ],
-          "what_happened": "Exact main CI passed and the permanent package upgrade was verified."
+          "what_happened": "Exact main CI passed and permanent package upgrade verified."
         },
-        "event_id": "evt_bd5939b4856d4816b4409f21a860169b",
-        "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285"
+        "event_id": "evt_9b92f9893d4c4e548c3ae54b5a082acc",
+        "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893"
       },
       "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,
