@@ -2122,13 +2122,18 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
                 for field,value in fields if any(t in value.casefold() for t in terms)]
         if not all(any(t in hit["terms"] for hit in hits) for t in terms):
             return
-        observation = state.get("observations/runs/"+str(record.get("observation_id"))+".json")
-        # A recorded observation time is not the occurrence time of a decision.
-        observed_at = record["recorded_at"] if kind=="observation" else observation["recorded_at"] if observation else None
+        observation_id = record.get("observation_id") or record.get("result_observation_id")
+        observation_path = path if kind=="observation" else "observations/runs/"+str(observation_id)+".json" if observation_id else None
+        observation = state.get(observation_path)
+        # Explicit result observation, not a preflight timestamp or guessed occurrence.
+        observed_at = observation["recorded_at"] if observation else None
         item = {"path":path,"id":record["id"],"kind":kind,"branch_id":bid,
                 "current_recorded_name":branch["name"] if branch else None,
                 "recorded_at":record.get("recorded_at"),
                 "sort_time":stamp,"time_basis":time_basis,"observed_at":observed_at,
+                "observation_path":observation_path if observation else None,
+                "observation_source":observation["source"] if observation else None,
+                "recorded_source":record.get("source"),
                 "occurred_at":record.get("occurred_at"),
                 "chronology":"occurrence_unavailable" if not record.get("occurred_at") else "occurrence_recorded_separately",
                 "provenance":"observed_record" if kind in ("observation","discovered","tip_changed","absent","renamed") else "recorded_claim_or_decision",
@@ -2145,6 +2150,10 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
             item["scope_status_as_of"] = generated_at
         if kind=="operation_receipt":
             item["recorded_outcome"] = record.get("outcome")
+            request_path = "operations/requests/"+record["request_id"]+".json"
+            request = state[request_path]
+            item["request_expected_tip"] = request.get("expected_tip")
+            item["request_path"] = request_path
         if not compact:
             item["record"] = deepcopy(record)
         if explain:

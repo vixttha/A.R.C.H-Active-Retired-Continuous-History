@@ -134,6 +134,10 @@ def candidate(parent,directory,sha,refs,at):
     renamed=search("arch-validation/native-after-v0.0.0.9",branch_id=rename["id"],kinds=["renamed"])
     assert len(renamed)==1 and any(l["relation"]=="rename_receipt" for l in renamed[0]["links"])
     assert renamed[0]["before"]["tip"]==renamed[0]["after"]["tip"]
+    rename_receipt_path=next(l["path"] for l in renamed[0]["links"] if l["relation"]=="rename_receipt")
+    receipt=next(e for e in timeline["events"] if e["path"]==rename_receipt_path)
+    assert receipt["request_expected_tip"]==renamed[0]["after"]["tip"]
+    assert receipt["observation_path"]==renamed[0]["observation_path"] and receipt["observed_at"]==renamed[0]["observed_at"]
     dog=rows["development/self-dogfood"]
     obligations=search("scheduled observation",branch_id=dog["id"],kinds=["scope"])
     assert len([e for e in obligations if e["scope_status"]=="outstanding"])==2

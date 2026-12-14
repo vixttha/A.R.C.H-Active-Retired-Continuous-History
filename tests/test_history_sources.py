@@ -94,6 +94,10 @@ class HistoricalSourceTests(unittest.TestCase):
         result = self.read(source_head=child,revision=A)
         self.assertEqual(result["availability"]["status"],"unavailable")
         self.assertEqual(result["provider_reachability"],"unverified")
+        comparison = self.compare(source_head=child,left_revision=A)
+        self.assertEqual(comparison["coverage"],"unavailable")
+        self.assertEqual(comparison["changes"],[])
+        self.assertEqual(comparison["root_cause"],"not_established")
 
 if __name__ == "__main__":
     unittest.main()
