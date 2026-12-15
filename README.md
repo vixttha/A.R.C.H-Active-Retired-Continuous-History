@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1.4 Historical Intelligence development candidate (unreleased).** v0.0.1.3 is integrated, self-adopted and operationally closed. This candidate improves selective historical evidence navigation and exact recorded revision discovery. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. Generalized live adoption remains gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
+**Project status: v0.0.1.5 Lifecycle Operations Maturity development candidate (unreleased).** v0.0.1.4 is integrated, self-adopted and operationally closed. This candidate improves lifecycle preflight, dependency evidence and operation history navigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. Generalized live adoption remains gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
 
 ## Two pillars, one source of branch knowledge
 

@@ -62,6 +62,48 @@ class LifecycleTests(unittest.TestCase):
     def retire(self, state=None, **kw):
         return self.decide(state, **retirement_args(**kw))
 
+
+    def test_read_only_preflight_reuses_staging_prerequisites(self):
+        before = copy.deepcopy(self.state)
+        proposal = args(self.state, self.bid, **retirement_args())
+        kind = proposal.pop("kind")
+        first = core.lifecycle_preflight(self.state, operation=kind, **proposal)
+        self.assertEqual(first, core.lifecycle_preflight(self.state, operation=kind, **proposal))
+        self.assertEqual(first["status"], "recorded_prerequisites_satisfied")
+        self.assertFalse(first["execution_authorized"])
+        self.assertEqual(first["host_readback"], "not_established")
+        for update in ({"dependency_review": None}, {"expected_tip": C},
+                       {"recorded_at": "2026-12-16T00:00:00Z"}, {"preservation_plan": ""}):
+            blocked = core.lifecycle_preflight(self.state, operation=kind, **{**proposal, **update})
+            self.assertEqual(blocked["status"], "blocked")
+            self.assertTrue(blocked["blockers"])
+        self.assertEqual(self.state, before)
+
+    def test_dependency_review_context_does_not_promote_claim(self):
+        result = core.dependency_review_context(self.state, A, T2, self.bid, tree=C, review=review())
+        self.assertEqual(set(result["checks"]), set(core.DEPENDENCY_CHECKS))
+        self.assertEqual(result["formal_review_status"], "recorded_complete_claim")
+        self.assertFalse(result["retirement_clearance"])
+        self.assertTrue(all(v["clearance"] == "not_established" for v in result["checks"].values()))
+        bad = core.dependency_review_context(self.state, A, T2, self.bid, tree=C, review=review(tree=A))
+        self.assertEqual(bad["formal_review_status"], "blocked")
+
+    def test_rename_preflight_never_calls_authority_or_creates_request(self):
+        proposal = dict(provider_id=42, repository="fixture/consumer", expected_head=A,
+                        branch_id=self.bid, expected_tip=B, expected_tree=C, destination="new/work",
+                        actor="fixture", authorization="fixture declaration", reason="fixture",
+                        review=review(), preservation_plan="retain exact ref", expected_side_effects=[],
+                        recorded_at=T2)
+        before = copy.deepcopy(self.state)
+        result = core.lifecycle_preflight(self.state, operation="rename", **proposal)
+        self.assertEqual(result["status"], "recorded_prerequisites_satisfied")
+        self.assertFalse(result["execution_authorized"])
+        for dest in ("main", "replacement", "work"):
+            blocked = core.lifecycle_preflight(self.state, operation="rename", **{**proposal, "destination": dest})
+            self.assertEqual(blocked["status"], "blocked")
+        self.assertEqual(self.state, before)
+        self.assertEqual(core.operation_history(self.state, A, T2)["match_count"], 0)
+
     def test_independent_classifications_and_frozen_label(self):
         before = copy.deepcopy(self.state)
         changed = self.decide(changes={"purpose": "Fix", "disposition": "Legacy", "historical_role": "Snapshot",
@@ -171,6 +213,7 @@ class LifecycleTests(unittest.TestCase):
                                             kinds=["retirement","reinstatement","correction"],compact=False)
         self.assertEqual([e["kind"] for e in timeline["events"]],["retirement","reinstatement","correction"])
         self.assertEqual(timeline["events"][0]["record"],first)
+        self.assertIn({"relation":"retirement_withdrawal","path":"workspace/memberships/"+first["workspace_membership_id"]+".json"},timeline["events"][0]["links"])
         self.assertEqual(timeline["events"][0]["classification_before"],first["before_classification"])
         self.assertEqual(timeline["events"][0]["classification_after"],first["after_classification"])
         self.assertIn({"relation":"prior_retirement","path":"history/events/"+first["id"]+".json"},timeline["events"][1]["links"])

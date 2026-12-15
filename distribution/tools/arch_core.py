@@ -946,6 +946,7 @@ def render_repository_library(index):
              "Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.",
              "", "Known identities: " + str(index["counts"]["total"]) + " | Present: " + str(index["counts"]["present"]) +
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
+    lines += ["## Lifecycle investigation", "", "Use lifecycle_preflight to explain recorded prerequisites, dependency_review_context for nine-category evidence and operation_history for request/receipt chains. No read-side result grants authority or provider clearance.", ""]
     lines += ["## Historical investigation", "", "Recorded branch events: " + str(sum(len(row["history"]) for row in index["branches"])) + ". Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.", ""]
     if index["observation_path"]:
         lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
@@ -1903,9 +1904,9 @@ def validate_metadata_operations(state, records):
         require(p is not None and p["outcome"]!="unresolved" and instant(p["recorded_at"])<=instant(new["recorded_at"]),
                 "overlapping metadata operations")
 
-def prepare_rename_request(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
-                           expected_tree, destination, actor, authorization, reason, review,
-                           preservation_plan, expected_side_effects, recorded_at, verifier):
+def _rename_proposal(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
+                     expected_tree, destination, actor, authorization, reason, review,
+                     preservation_plan, expected_side_effects, recorded_at):
     m,row = _report_target(state,provider_id,repository,expected_head,branch_id,expected_tip,recorded_at)
     require(row["tip"]==expected_tip and sha(expected_tree), "rename target drift")
     lib = repository_library(state,expected_head,recorded_at)
@@ -1917,14 +1918,26 @@ def prepare_rename_request(state, *, provider_id, repository, expected_head, bra
     _rename_names(m,row["name"],destination,before["refs"])
     _check_review(review,expected_tip,expected_tree,instant(recorded_at))
     require(instant(review["recorded_at"])>=instant(before["recorded_at"]), "stale dependency review")
-    result = deepcopy(state)
-    oid = allocate("op",result)
+    oid = allocate("op",state)
     q = {"schema_version":1,"id":oid,"repository_id":m["id"],"branch_id":branch_id,"record_type":"request",
          "name":row["name"],"expected_tip":expected_tip,"expected_tree":expected_tree,"kind":"rename","destination":destination,
          "dependency_review":[{"reference":review["checks"][k]["reference"],"revision":expected_tip} for k in sorted(DEPENDENCY_CHECKS)],
          "coverage":"complete","preservation_plan":preservation_plan,"expected_side_effects":deepcopy(expected_side_effects),
          "authorization":authorization,"recorded_at":recorded_at,"preflight":"passed","actor":actor,"expected_head":expected_head,
          "preflight_observation_id":before["id"],"reason":reason,"review":deepcopy(review)}
+    require(all(_nonblank(v) for v in (actor, authorization, reason, preservation_plan)), "rename proposal provenance and preservation required")
+    require(type(expected_side_effects) is list and all(_nonblank(v) for v in expected_side_effects)
+            and len(set(expected_side_effects)) == len(expected_side_effects), "invalid expected side effects")
+    return q
+
+
+def prepare_rename_request(state, *, verifier, **proposal):
+    q = _rename_proposal(state, **proposal)
+    m = state["manifest.json"]
+    result = deepcopy(state)
+    oid = q["id"]
+    actor, authorization, expected_head, branch_id, expected_tip, recorded_at = (
+        q[k] for k in ("actor", "authorization", "expected_head", "branch_id", "expected_tip", "recorded_at"))
     q["authority_reference"] = require_authority(verifier,operation="rename_request",manifest=m,actor=actor,
         authorization=authorization,expected_head=expected_head,branch_id=branch_id,expected_tip=expected_tip,
         recorded_at=recorded_at,payload={k:v for k,v in q.items() if k!="id"})
@@ -2029,6 +2042,127 @@ def _history_fields(value, prefix=""):
         yield prefix, str(value)
 
 
+
+def lifecycle_preflight(state, *, operation, **proposal):
+    """Explain recorded prerequisites only; neither stage nor publish a durable request.
+
+    Metadata preview uses the same staging validator on a private copy; rename
+    uses the same proposal builder as authorized staging, without a verifier.
+    Actual host state, authority and provider exclusivity are separate checks.
+    """
+    require(operation in ("classification", "retirement", "reinstatement", "correction", "rename"),
+            "unsupported lifecycle operation")
+    validate(state)
+    require(type(proposal) is dict and "verifier" not in proposal and "kind" not in proposal,
+            "preflight does not accept authority callbacks or a second operation")
+    m = state["manifest.json"]
+    target = {k: deepcopy(proposal.get(k)) for k in
+              ("provider_id", "repository", "expected_head", "branch_id", "expected_tip",
+               "expected_tree", "recorded_at", "destination", "changes")}
+    require(sha(target["expected_head"]) and sha(target["expected_tip"]) and sha(target["expected_tree"])
+            and ident(target["branch_id"], "br"), "exact lifecycle target required")
+    instant(target["recorded_at"])
+    row = state.get("branches/records/" + target["branch_id"] + ".json")
+    blockers = []
+    if target["repository"] != m["repository"] or type(target["provider_id"]) is not int or target["provider_id"] != m["provider_id"]:
+        blockers.append("repository identity mismatch")
+    if row is None:
+        blockers.append("unknown stable branch ID")
+    if not blockers:
+        try:
+            if operation == "rename":
+                _rename_proposal(state, **proposal)
+            else:
+                prepare_lifecycle_decision(state, kind=operation, **proposal)
+        except ValueError as error:
+            blockers.append(str(error))
+        except (KeyError, TypeError):
+            blockers.append("malformed or missing proposal fields")
+    return {"operation": operation, "target": target,
+            "recorded_name": row["name"] if row else None,
+            "recorded_restrictions": row["restrictions"] if row else None,
+            "canonical_digest": library_digest(state), "proposal_digest": library_digest(proposal),
+            "status": "blocked" if blockers else "recorded_prerequisites_satisfied",
+            "blockers": blockers, "blocker_coverage": "first_validator_failure_not_exhaustive",
+            "host_readback": "not_established", "trusted_authority": "not_established",
+            "provider_safety": "not_established", "execution_authorized": False,
+            "advisory_only": True, "publication_performed": False}
+
+
+def dependency_review_context(state, source_head, generated_at, branch_id, *, tree,
+                              review=None, pull_requests=None, git_evidence=None):
+    """Compare collected evidence and recorded formal review; never infer clearance."""
+    require(sha(tree), "exact target tree required")
+    analysis = dependency_analysis(state, source_head, generated_at, branch_id,
+                                   pull_requests=pull_requests, git_evidence=git_evidence)
+    row = inspect_library_record(state, source_head, generated_at, branch_id)
+    review_status = "not_supplied"
+    review_blockers = []
+    if review is not None:
+        try:
+            _check_review(review, analysis["tip"], tree, instant(generated_at))
+            require(row["observation_recorded_at"] is not None and
+                    instant(review["recorded_at"]) >= instant(row["observation_recorded_at"]),
+                    "dependency review predates observation")
+            review_status = "recorded_complete_claim"
+        except ValueError as error:
+            review_status = "blocked"
+            review_blockers.append(str(error))
+        except (KeyError, TypeError):
+            review_status = "blocked"
+            review_blockers.append("malformed dependency review")
+    for name, check in analysis["checks"].items():
+        item = review.get("checks", {}).get(name) if type(review) is dict and type(review.get("checks")) is dict else None
+        check["formal_review_claim"] = deepcopy(item) if type(item) is dict else None
+        check["clearance"] = "not_established"
+    analysis.update({"tree": tree, "formal_review_status": review_status,
+                     "formal_review_blockers": review_blockers,
+                     "formal_review_is_claim": True, "execution_authorized": False})
+    return analysis
+
+
+def operation_history(state, source_head, generated_at, *, branch_id=None, request_id=None,
+                      outcomes=None, offset=0, limit=100):
+    """Read-only, bounded navigation of durable requests and recorded receipt chains."""
+    _history_window(offset, limit)
+    index = repository_library(state, source_head, generated_at)
+    require(branch_id is None or any(row["id"] == branch_id for row in index["branches"]),
+            "unknown stable branch ID")
+    require(request_id is None or ident(request_id, "op"), "invalid request ID")
+    require(outcomes is None or (type(outcomes) in (list, tuple) and
+            all(v in ("pending", "unresolved", "failed", "verified") for v in outcomes)),
+            "unsupported operation outcome")
+    requests = list(entries(state, "operations/requests/"))
+    require(request_id is None or any(q["id"] == request_id for _, q in requests),
+            "unknown operation request")
+    receipts = {}
+    for path, receipt in entries(state, "operations/receipts/"):
+        receipts.setdefault(receipt["request_id"], []).append((path, receipt))
+    rows = []
+    for path, q in sorted(requests, key=lambda pair: (instant(pair[1]["recorded_at"]), pair[0])):
+        if (branch_id is not None and q["branch_id"] != branch_id) or (request_id is not None and q["id"] != request_id):
+            continue
+        chain = sorted(receipts.get(q["id"], []), key=lambda pair: (instant(pair[1]["recorded_at"]), pair[0]))
+        outcome = chain[-1][1]["outcome"] if chain else "pending"
+        if outcomes is not None and outcome not in outcomes:
+            continue
+        rows.append({"request_id": q["id"], "request_path": path, "branch_id": q["branch_id"],
+                     "kind": q["kind"], "operation": q.get("operation", q["kind"]),
+                     "name": q["name"], "destination": q.get("destination"),
+                     "expected_head": q["expected_head"], "expected_tip": q["expected_tip"],
+                     "expected_tree": q["expected_tree"], "recorded_at": q["recorded_at"],
+                     "outcome": outcome, "reconciliation_required": outcome in ("pending", "unresolved"),
+                     "next_context": ("Inspect durable intent and actual readback; reconcile through the existing guarded operation protocol, never redispatch."
+                                      if outcome in ("pending", "unresolved") else "Terminal recorded outcome; current host state not established."),
+                     "receipts": [{"path": rp, "record": deepcopy(r)} for rp, r in chain],
+                     "execution_authorized": False, "automatic_retry": False})
+    return {"repository": index["repository"], "source_head": source_head, "generated_at": generated_at,
+            "canonical_digest": index["canonical_digest"], "match_count": len(rows),
+            "offset": offset, "limit": limit, "next_offset": offset + limit if offset + limit < len(rows) else None,
+            "operations": rows[offset:offset+limit], "advisory_only": True,
+            "execution_authorized": False, "automatic_retry": False}
+
+
 def historical_timeline(state, source_head, generated_at, *, branch_id=None, kinds=None,
                         query="", offset=0, limit=100, explain=False, compact=True):
     """Read-only event/evidence timeline ordered by recording time, then path.
@@ -2084,6 +2218,7 @@ def historical_timeline(state, source_head, generated_at, *, branch_id=None, kin
                 ("retirement_id","history/events/","prior_retirement"),
                 ("replacement_branch_id","branches/records/","replacement"),
                 ("previous_membership_id","workspace/memberships/","previous_membership"),
+                ("workspace_membership_id","workspace/memberships/","retirement_withdrawal"),
                 ("request_id","operations/requests/","request"),
                 ("previous_receipt_id","operations/receipts/","previous_receipt"),
                 ("operation_receipt_id","operations/receipts/","rename_receipt"),
@@ -2493,6 +2628,7 @@ def render_workspace(view):
              "", "Observation source: " + markdown_literal(view["observation_source"] or "unavailable"),
              "", "Live inventory: unverified by saved view | Observation mode: " + view["observation_configuration"]["mode"] + " | Pending operations: " + str(view["operational_status"]["pending_operations"]),
              "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
+    lines += ["## Lifecycle investigation", "", "Follow retirement_withdrawal links in historical_timeline to the explicit membership decision; reinstatement does not restore participation. Use operation_history for recorded outcomes, never automatic retries.", ""]
     lines += ["## Historical investigation", "", "Follow canonical scope/decision and prior context links. Use historical_timeline for recorded events and historical_revisions for exact selectable source revisions; historical evidence is not a current assignment.", "", "## Resume work", "",
               "Start with a supported participating decision and its current scope. Confirm the exact observed tip against the host before acting.",
               "", "Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.",
