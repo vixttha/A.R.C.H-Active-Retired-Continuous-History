@@ -188,7 +188,7 @@ def candidate(parent, directory, sha, refs):
          full_route_bytes=len(core.json_text(full).encode()),compact_route_bytes=len(core.json_text(compact).encode()),
          exact_links=True,independent_pagination=True,authority=False,prior_scopes=2,no_mutation=True)
     assert storage.inspect_observation_health(store,provider_id=PID,repository=R,expected_head=head,as_of=stamp)["pending_operation_paths"]==[]
-    last=next(r["id"] for _,r in core.entries(state,"operations/requests/") if r["kind"]=="metadata")
+    last=next(r["id"] for _,r in core.entries(state,"operations/requests/") if r["kind"]=="metadata" and core.latest_operation_receipts(state)[r["id"]]["outcome"]=="verified")
     terminal=storage.inspect_metadata_reconciliation(store,request_id=last,expected_head=head)
     assert terminal["status"]=="terminal" and terminal["recorded_outcome"]=="verified" and not terminal["automatic_retry"]
     assert storage.inventory_heads(store)["refs"]=={**before["refs"],"A.R.C.H":head}
@@ -217,7 +217,7 @@ row=next(v for _,v in c.entries(state,'branches/records/') if v['name']=='develo
 tip=row['tip'];tree=store.git('rev-parse',tip+'^{tree}').decode().strip()
 def grant(q):return {'request':q,'allowed':True,'reference':'isolated reproduction only'}
 review={'tip':tip,'tree':tree,'recorded_at':stamp(1),'coverage':'complete','limitations':[],
- 'checks':{k:{'outcome':'clear','reference':'isolated fixture'} for k in c.DEPENDENCY_CHECKS}}
+ 'checks':{k:{'outcome':'clear','reference':'isolated fixture '+k} for k in c.DEPENDENCY_CHECKS}}
 q=s.publish_rename_record(store,provider_id=1478127836,repository='vixttha/A.R.C.H-Active-Retired-Continuous-History',
  expected_head=head,branch_id=row['id'],expected_tip=tip,expected_tree=tree,destination='reliability-fixture/rename',
  actor='fixture operator',authorization='isolated reproduction only',reason='pending rename reproduction',
