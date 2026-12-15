@@ -1,17 +1,17 @@
 {
-  "canonical_digest": "6fae17a4fa7722dc5be7aa5620eea86d6770babea2fc06a196efb669428079bf",
+  "canonical_digest": "7f38abd13bb7963c5f98c2572197250194cb7bd5a0816cd18b21bb1297b1ada0",
   "counts": {
     "not_participating": 0,
     "participating": 4,
-    "unresolved": 28
+    "unresolved": 29
   },
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T07:03:27.379696+00:00",
-  "last_observed_at": "2026-12-15T04:37:34.576399+00:00",
-  "last_successful_observation_at": "2026-12-15T04:37:34.576399+00:00",
-  "last_successful_observation_id": "obs_4c77189144c143aba6343e9a79593ade",
+  "generated_at": "2026-12-15T07:04:14.780100+00:00",
+  "last_observed_at": "2026-12-15T07:04:14.780100+00:00",
+  "last_successful_observation_at": "2026-12-15T07:04:14.780100+00:00",
+  "last_successful_observation_id": "obs_cca9845f194c4b60a1eb5b5b081ed302",
   "limitations": [],
   "not_participating": [],
   "observation_configuration": {
@@ -19,13 +19,13 @@
     "interval_seconds": null,
     "mode": "manual"
   },
-  "observation_id": "obs_4c77189144c143aba6343e9a79593ade",
-  "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+  "observation_id": "obs_cca9845f194c4b60a1eb5b5b081ed302",
+  "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
   "observation_provenance": {
     "activity": {
       "A.R.C.H": {
-        "committed_at": "2026-12-15T04:36:58Z",
-        "tip": "162c7056a8bf7522e6889d7f340ba10789280f88"
+        "committed_at": "2026-12-15T07:03:31Z",
+        "tip": "517505578d8b7a9978719935f8a483a87c1131f5"
       },
       "Instructions-HQ": {
         "committed_at": "2026-12-04T18:30:58Z",
@@ -44,8 +44,8 @@
         "tip": "c6f57e665445f9324ffa031ac5faef495fd64816"
       },
       "development/self-dogfood": {
-        "committed_at": "2026-12-15T04:29:52Z",
-        "tip": "0a541d90ed4c471fe89457b4223392b90c377d85"
+        "committed_at": "2026-12-15T06:48:12Z",
+        "tip": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
       },
       "development/v0.0.0.10": {
         "committed_at": "2026-12-09T00:16:13Z",
@@ -115,13 +115,17 @@
         "committed_at": "2026-12-15T01:24:39Z",
         "tip": "6bb1751735a116a28b05ff08e76f691974eb199a"
       },
+      "development/v0.0.1.5": {
+        "committed_at": "2026-12-15T06:29:08Z",
+        "tip": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+      },
       "docs/readme-adoption": {
         "committed_at": "2026-12-08T18:26:52Z",
         "tip": "74ecbd36b9cab8ed827de2168a3962c42643e21c"
       },
       "main": {
-        "committed_at": "2026-12-15T01:24:39Z",
-        "tip": "6bb1751735a116a28b05ff08e76f691974eb199a"
+        "committed_at": "2026-12-15T06:29:08Z",
+        "tip": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
       },
       "review/arch-provenistem-reconciliation": {
         "committed_at": "2026-12-04T18:47:16Z",
@@ -152,16 +156,16 @@
         "tip": "7cd0316be26083d2442e88c20216f41dc91ff2d8"
       }
     },
-    "completed_at": "2026-12-15T04:37:34.576276+00:00",
+    "completed_at": "2026-12-15T07:04:14.779980+00:00",
     "metadata": {
       "activity": "complete",
       "integration": "not_requested",
       "release": "not_requested"
     },
     "permission_scope": "authorized_visible",
-    "reference": "GitHub REST visible repository branches; authority: https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49464409071; bounded manual_observation for A.R.C.H; verified owner-triggered GitHub Actions run 49464409071/1; actor: github-actions:arch-v0014-production-adoption; request digest: 2cd4374aaaa5ce863f7dc5a89bedf6886ecb76c4e56ed156ab1a20ed790522d7",
+    "reference": "GitHub REST visible repository branches; authority: https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49484545154; bounded manual_observation for A.R.C.H; verified owner-triggered GitHub Actions run 49484545154/1; actor: github-actions:arch-v0015-production-adoption; request digest: f46e953335235b81a738236bca7d1e38585985e8e9ef50bdf6395242583aba5a",
     "scope": "visible_repository_heads",
-    "started_at": "2026-12-15T04:37:23.997913+00:00"
+    "started_at": "2026-12-15T07:04:04.912816+00:00"
   },
   "observation_source": "github:rest",
   "operational_status": {
@@ -234,7 +238,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Issue #2 closed and production verified. Retain this integrated checkpoint; begin the next version only within approved scope.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "ab3a32080b1f15bcebc48cc90cd534299c04caf2",
           "scope_path": "workspace/scopes/scope_9a17aeeb918c4a7594fbb7ac0b5339e8.json",
           "status": "completed_checkpoint",
@@ -333,7 +337,7 @@
         "workspace/memberships/mem_6b319c2c444d46e19fa665cc5a7cc810.json"
       ],
       "name": "development/v0.0.1.1",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json",
       "recorded_membership": "Participating",
@@ -456,7 +460,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Check actual one-time operational closure result and issue #3; preserve history and manual mode.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "f8325416758a4b7e58fd7eb670bef5b997fd7285",
           "scope_path": "workspace/scopes/scope_528e782767ab4ff89dad417a3961e81b.json",
           "status": "completed_checkpoint",
@@ -503,7 +507,7 @@
         "workspace/memberships/mem_1291b08cd34b4f92861cee16f288c443.json"
       ],
       "name": "development/v0.0.1.2",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_bc057769caaa48d29b0c48de5ee6adbd.json",
       "recorded_membership": "Participating",
@@ -631,7 +635,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Read actual one-time operational closure evidence in issue #4; preserve history and manual mode.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "65cc1633844b2ce98b6308d41a3623e4935e5893",
           "scope_path": "workspace/scopes/scope_845764430d4a4093b79443e86bfd6e6b.json",
           "status": "completed_checkpoint",
@@ -678,7 +682,7 @@
         "workspace/memberships/mem_eb730d6562be48eb8562f618261618e6.json"
       ],
       "name": "development/v0.0.1.3",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_3c45fcd656cd43e68730605c96b7af2e.json",
       "recorded_membership": "Participating",
@@ -811,7 +815,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Read actual one-time operational closure evidence in issue #5; preserve history and manual mode.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "6bb1751735a116a28b05ff08e76f691974eb199a",
           "scope_path": "workspace/scopes/scope_321b8c3fd0e94193b28bc4da624fc60d.json",
           "status": "completed_checkpoint",
@@ -858,7 +862,7 @@
         "workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json"
       ],
       "name": "development/v0.0.1.4",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json",
       "recorded_membership": "Participating",
@@ -921,7 +925,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "a3076c941ed1870fe3e09effeabc85328733d3f5",
+  "source_head": "517505578d8b7a9978719935f8a483a87c1131f5",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -942,13 +946,13 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "A.R.C.H",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Unknown",
       "record_path": "branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json",
       "recorded_membership": "Unresolved",
       "reports": [],
       "scopes": [],
-      "tip": "162c7056a8bf7522e6889d7f340ba10789280f88",
+      "tip": "517505578d8b7a9978719935f8a483a87c1131f5",
       "uncertainty": [
         "membership_not_evidenced"
       ]
@@ -989,7 +993,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "arch-validation/native-integrated-v0.0.0.9",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_d92c45d7496f45cbbffd9e5382b7bdd2.json",
       "recorded_membership": "Unresolved",
@@ -1036,7 +1040,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "architecture/r1",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Documentation",
       "record_path": "branches/records/br_d32b1484dd494f689230955948fd3189.json",
       "recorded_membership": "Unresolved",
@@ -1081,7 +1085,7 @@
       },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Unknown",
-      "context_status": "recorded_current_revision",
+      "context_status": "recorded_prior_revision",
       "continuation": [
         {
           "authorization_required": true,
@@ -1108,7 +1112,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Review actual adoption evidence, continue remaining v0.0.1 integration work without speculative feature expansion.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "5dce57565395c5b18dc4c8fc56048f7f5091e356",
           "scope_path": "workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json",
           "status": "reconcile_prior_or_unresolved",
@@ -1140,7 +1144,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Continue practical agent use and reconcile new evidence; do not promote to release or create new features without demonstrated need.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "ca842681edeeac0f24690058f47bf996ad55f4af",
           "scope_path": "workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json",
           "status": "reconcile_prior_or_unresolved",
@@ -1188,7 +1192,7 @@
         "workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json"
       ],
       "name": "development/self-dogfood",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Experiment",
       "record_path": "branches/records/br_e8450803e84147e2ac121c67798b7595.json",
       "recorded_membership": "Unresolved",
@@ -1320,7 +1324,7 @@
           "work_condition": "In Progress"
         }
       ],
-      "tip": "0a541d90ed4c471fe89457b4223392b90c377d85",
+      "tip": "c8122666b9ed6c727df31c592bdb6f55ad74d01c",
       "uncertainty": [
         "decision_tip_changed"
       ]
@@ -1378,7 +1382,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.10",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json",
       "recorded_membership": "Unresolved",
@@ -1442,7 +1446,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.11",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_8067b4134cfe4ba9aa055e4fedd72438.json",
       "recorded_membership": "Unresolved",
@@ -1506,7 +1510,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.12",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_62a3b621409143179e567972bf6829df.json",
       "recorded_membership": "Unresolved",
@@ -1570,7 +1574,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.2",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_80efc0c96bb444f29ff02a5519f7949a.json",
       "recorded_membership": "Unresolved",
@@ -1634,7 +1638,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.3",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_ff90ebc9a9a94ca4bbb143e1bf2e993f.json",
       "recorded_membership": "Unresolved",
@@ -1698,7 +1702,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.4",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_0c0fbc5e22794698ae39e7ca732fca4e.json",
       "recorded_membership": "Unresolved",
@@ -1762,7 +1766,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.5",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_83bd4ffb2acd4279b0562f48c94f7b2f.json",
       "recorded_membership": "Unresolved",
@@ -1826,7 +1830,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.6",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_1a821f37cfed47ce8fc757e5b31b933e.json",
       "recorded_membership": "Unresolved",
@@ -1890,7 +1894,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.7",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_754bc9c360334dd98a83252d5eca224b.json",
       "recorded_membership": "Unresolved",
@@ -1954,7 +1958,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.8",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_4d1eb58121554bd68a7356284a24df77.json",
       "recorded_membership": "Unresolved",
@@ -2018,7 +2022,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.0.9",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_9f90638ed1e64963a042636f6dee5a9e.json",
       "recorded_membership": "Unresolved",
@@ -2070,7 +2074,7 @@
       "integration": "Integrated",
       "membership_history": [],
       "name": "development/v0.0.1",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_5c9c0173c3894bd6aa8c7be3a55d8c04.json",
       "recorded_membership": "Unresolved",
@@ -2144,7 +2148,7 @@
           ],
           "execution_authorized": false,
           "next_context": "Review actual permanent installation and Workspace readback; retain manual observation and frozen feature catalog.",
-          "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+          "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
           "revision": "b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa",
           "scope_path": "workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json",
           "status": "reconcile_prior_or_unresolved",
@@ -2190,7 +2194,7 @@
         "workspace/memberships/mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d.json"
       ],
       "name": "development/v0.0.1-first-release",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Feature",
       "record_path": "branches/records/br_01fa11fe96df4eab9512a42267f1c417.json",
       "recorded_membership": "Unresolved",
@@ -2253,6 +2257,35 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
+      "branch_context": null,
+      "branch_id": "br_7d4e9bcdf8c3455183efab01a7c4e79f",
+      "completion": "Unknown",
+      "context_status": "not_recorded",
+      "continuation": [],
+      "current_presence": "present",
+      "decision": null,
+      "decision_path": null,
+      "disposition": "Unknown",
+      "effective_membership": "Unresolved",
+      "freshness": "fresh",
+      "historical_scopes": [],
+      "integration": "Unknown",
+      "membership_history": [],
+      "name": "development/v0.0.1.5",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
+      "purpose": "Unknown",
+      "record_path": "branches/records/br_7d4e9bcdf8c3455183efab01a7c4e79f.json",
+      "recorded_membership": "Unresolved",
+      "reports": [],
+      "scopes": [],
+      "tip": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+      "uncertainty": [
+        "membership_not_evidenced"
+      ]
+    },
+    {
+      "activity": "Unknown",
+      "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
           "description": "README adoption and owner-selected license history.",
@@ -2286,7 +2319,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "docs/readme-adoption",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Documentation",
       "record_path": "branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json",
       "recorded_membership": "Unresolved",
@@ -2333,7 +2366,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "Instructions-HQ",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Infrastructure",
       "record_path": "branches/records/br_260d38aa4ae54d359fa0bd980a9dce61.json",
       "recorded_membership": "Unresolved",
@@ -2378,7 +2411,7 @@
       },
       "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
       "completion": "Unknown",
-      "context_status": "recorded_current_revision",
+      "context_status": "recorded_prior_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,
@@ -2390,13 +2423,13 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "main",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Unknown",
       "record_path": "branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json",
       "recorded_membership": "Unresolved",
       "reports": [],
       "scopes": [],
-      "tip": "6bb1751735a116a28b05ff08e76f691974eb199a",
+      "tip": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
       "uncertainty": [
         "membership_not_evidenced"
       ]
@@ -2437,7 +2470,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "Provenistem",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Infrastructure",
       "record_path": "branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json",
       "recorded_membership": "Unresolved",
@@ -2484,7 +2517,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/arch-provenistem-reconciliation",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json",
       "recorded_membership": "Unresolved",
@@ -2531,7 +2564,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/provenistem-032-qualified",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_dc01053c7f9b492aa001332217f8e60f.json",
       "recorded_membership": "Unresolved",
@@ -2578,7 +2611,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/provenistem-032-release-adoption",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_961d943e197f4240b5bc243ba9801f6e.json",
       "recorded_membership": "Unresolved",
@@ -2625,7 +2658,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/provenistem-catalog-reconciliation-v0.0.0.12",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_715c63f4cd044d2c8f6a46155f1ae652.json",
       "recorded_membership": "Unresolved",
@@ -2672,7 +2705,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/provenistem-master-history-v0.0.0.12",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_355d62307a1243ecbdb6c07fc791a168.json",
       "recorded_membership": "Unresolved",
@@ -2719,7 +2752,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/provenistem-upgrade-v0.0.2.30",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_c26af6ae177a477c9719fe2ff0c0205c.json",
       "recorded_membership": "Unresolved",
@@ -2766,7 +2799,7 @@
       "integration": "Unknown",
       "membership_history": [],
       "name": "review/provenistem-v0.0.2.31-upgrade",
-      "observation_path": "observations/runs/obs_4c77189144c143aba6343e9a79593ade.json",
+      "observation_path": "observations/runs/obs_cca9845f194c4b60a1eb5b5b081ed302.json",
       "purpose": "Audit",
       "record_path": "branches/records/br_6a982f073bba4b349ab6382b44404a9f.json",
       "recorded_membership": "Unresolved",
