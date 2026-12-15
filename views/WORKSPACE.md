@@ -4,11 +4,11 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Projection input head: 1a394e6f43e2e09576e3b2341982c136685f55ef
+Projection input head: 9c0fc7b36ed5a14ff581bdb0c0f4767d661d1b0a
 
 Installed source revision: d0db55309d899c062eabe78b4e20bd6f1c1d0b83
 
-Generated: 2026&#45;12&#45;15T08&#58;37&#58;32&#46;645703&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T08&#58;37&#58;44&#46;348142&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -30,7 +30,7 @@ Recorded acceptance references are not independently authenticated. Integration 
 - Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
-- [Latest recorded event](../history/events/evt_1e5dab54c1a243978d972757b6f7cea0.json) — use the branch record and machine-readable index to select other events.
+- [Latest recorded event](../history/events/evt_3bf761769b8641a58ce95e5c409b37fd.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_6e850cdfb3cb46e7ab5186c7ff3c5920.json) — 112 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 112 · [Latest recorded receipt](../operations/receipts/op_e75837ee0c3a41bb8f21bab701553293.json); historical outcomes are not current host proof.
 - [Request requiring reconciliation](../operations/requests/op_6e850cdfb3cb46e7ab5186c7ff3c5920.json) — pending; inspect actual readback; never redispatch automatically.
@@ -217,6 +217,8 @@ None recorded.
   - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read issue &#35;6&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;1&#46;6](../branches/records/br_8a6df1bbd3114371bea4ae4f2448537e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d0db55309d899c062eabe78b4e20bd6f1c1d0b83
+  - [Branch context](../history/events/evt_3bf761769b8641a58ce95e5c409b37fd.json): Integrated v0&#46;0&#46;1&#46;6 Human &#38; Agent Usability checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read issue &#35;7&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)

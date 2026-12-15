@@ -1,6 +1,47 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Integrated v0.0.1.6 Human & Agent Usability checkpoint; unreleased.",
+      "next_context": "Read issue #7; no new assignment, classification, participation or release inferred.",
+      "pull_requests": [],
+      "relationships": [
+        {
+          "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+          "evidence": {
+            "kind": "host_evidence",
+            "recorded_at": "2026-12-15T08:37:32.645703+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49492553866",
+            "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83",
+            "source": "GitHub pinned repository evidence"
+          },
+          "kind": "related"
+        }
+      ],
+      "remaining": "Read issue #7; no new assignment, classification, participation or release inferred.",
+      "source_references": [
+        {
+          "path": "DEVELOPMENT.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/d0db55309d899c062eabe78b4e20bd6f1c1d0b83",
+          "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7",
+          "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49492553866",
+          "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
+        }
+      ],
+      "what_happened": "Exact engineering acceptance and main CI verified. No lifecycle classification or membership decision authorized."
+    },
+    "event_id": "evt_3bf761769b8641a58ce95e5c409b37fd",
+    "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-15T08:37:05.763249+00:00",
   "historical_role": "Unknown",
