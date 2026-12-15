@@ -62,25 +62,35 @@ def fixture_now():
  return stamp.isoformat()
 c.now=fixture_now
 # The pinned .1.3 verifier starts a separate unittest process. Its original
-# tests also use fixed-date observations; evaluate that isolated test process
-# at the same recorded historical time. Run the complete unchanged suite.
+# affected tests use fixed-date observations. Scope the historical clock to
+# those two fixture classes only; cross-runtime adoption keeps its real clock.
+# Run the complete unchanged original suite.
 real_run=subprocess.run
 historical_at=sys.argv[2]
 def run_exact_historical_suite(args,*pos,**kw):
  if args==[sys.executable,"-m","unittest","discover","-s","tests","-v"]:
-  child='''import datetime,runpy,sys
+  child='''import datetime,runpy,sys,unittest
 from pathlib import Path
+from unittest.mock import patch
 sys.path.insert(0,str(Path.cwd()/"distribution/tools"))
 import arch_core as c
-stamp=datetime.datetime.fromisoformat(sys.argv[1])
-def fixture_now():
- global stamp
- stamp+=datetime.timedelta(milliseconds=1)
- return stamp.isoformat()
-c.now=fixture_now
+anchor=datetime.datetime.fromisoformat(sys.argv[1])
+original_run=unittest.TestCase.run
+def scoped_run(case,*args,**kw):
+ identity=(case.__class__.__module__,case.__class__.__name__)
+ if identity in {("test_metadata_receipts","ReceiptTests"),("test_reporting","ReportingPersistenceTests")}:
+  stamp=anchor
+  def fixture_now():
+   nonlocal stamp
+   stamp+=datetime.timedelta(milliseconds=1)
+   return stamp.isoformat()
+  with patch.object(c,"now",fixture_now):
+   return original_run(case,*args,**kw)
+ return original_run(case,*args,**kw)
+unittest.TestCase.run=scoped_run
 sys.argv=["unittest","discover","-s","tests","-v"]
 runpy.run_module("unittest",run_name="__main__")'''
-  print("Historical exact preview suite at "+historical_at+"; fixture clock only",flush=True)
+  print("Historical exact preview suite: all tests; only ReceiptTests and ReportingPersistenceTests use the recorded fixture time "+historical_at,flush=True)
   return real_run([sys.executable,"-B","-c",child,historical_at],*pos,**kw)
  return real_run(args,*pos,**kw)
 subprocess.run=run_exact_historical_suite
