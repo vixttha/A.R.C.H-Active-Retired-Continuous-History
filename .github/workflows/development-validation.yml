@@ -8,7 +8,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -59,3 +59,8 @@ jobs:
         if: github.ref == 'refs/heads/development/v0.0.1.4' || github.ref == 'refs/heads/main'
         run: |
           if [ "$(cat VERSION)" = v0.0.1.4 ]; then python3 -B tools/verify_historical_intelligence.py; else echo 'Historical intelligence check NOT RUN for this version'; fi
+
+      - name: Verify Lifecycle Operations Maturity, pinned replay and isolated integration preview
+        if: github.ref == 'refs/heads/development/v0.0.1.5' || github.ref == 'refs/heads/main'
+        run: |
+          if [ "$(cat VERSION)" = v0.0.1.5 ]; then python3 -B tools/verify_lifecycle_maturity.py; else echo 'Lifecycle Operations Maturity check NOT RUN for this version'; fi

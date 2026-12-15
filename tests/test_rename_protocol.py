@@ -55,7 +55,13 @@ class RenameProtocolTests(unittest.TestCase):
         self.after={"main":A,"retired/work":B,"A.R.C.H":A}
 
     def test_verified_rename_retains_identity_history_and_previous_name(self):
+        pending=core.operation_history(self.requested,A,T2,request_id=self.rid)["operations"][0]
+        self.assertEqual(pending["outcome"],"pending")
+        self.assertTrue(pending["reconciliation_required"])
         updated=core.prepare_rename_result(self.requested,**result(self.rid,self.after))
+        verified=core.operation_history(updated,A,T3,request_id=self.rid)["operations"][0]
+        self.assertEqual(verified["outcome"],"verified")
+        self.assertFalse(verified["execution_authorized"])
         self.assertEqual(updated[self.path]["name"],"retired/work")
         self.assertEqual(updated[self.path]["previous_names"],["work"])
         self.assertEqual(updated[self.path]["id"],self.bid)

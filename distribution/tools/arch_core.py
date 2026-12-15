@@ -1926,13 +1926,20 @@ def _rename_proposal(state, *, provider_id, repository, expected_head, branch_id
          "authorization":authorization,"recorded_at":recorded_at,"preflight":"passed","actor":actor,"expected_head":expected_head,
          "preflight_observation_id":before["id"],"reason":reason,"review":deepcopy(review)}
     require(all(_nonblank(v) for v in (actor, authorization, reason, preservation_plan)), "rename proposal provenance and preservation required")
+    check_schema(review, strict_json(schema_documents()["schemas/v1/operation.schema.json"])["anyOf"][0]["properties"]["review"])
     require(type(expected_side_effects) is list and all(_nonblank(v) for v in expected_side_effects)
             and len(set(expected_side_effects)) == len(expected_side_effects), "invalid expected side effects")
     return q
 
 
-def prepare_rename_request(state, *, verifier, **proposal):
-    q = _rename_proposal(state, **proposal)
+def prepare_rename_request(state, *, provider_id, repository, expected_head, branch_id, expected_tip,
+                           expected_tree, destination, actor, authorization, reason, review,
+                           preservation_plan, expected_side_effects, recorded_at, verifier):
+    q = _rename_proposal(state, provider_id=provider_id, repository=repository, expected_head=expected_head,
+                         branch_id=branch_id, expected_tip=expected_tip, expected_tree=expected_tree,
+                         destination=destination, actor=actor, authorization=authorization, reason=reason,
+                         review=review, preservation_plan=preservation_plan,
+                         expected_side_effects=expected_side_effects, recorded_at=recorded_at)
     m = state["manifest.json"]
     result = deepcopy(state)
     oid = q["id"]
@@ -2100,6 +2107,7 @@ def dependency_review_context(state, source_head, generated_at, branch_id, *, tr
     review_blockers = []
     if review is not None:
         try:
+            check_schema(review, strict_json(schema_documents()["schemas/v1/operation.schema.json"])["anyOf"][0]["properties"]["review"])
             _check_review(review, analysis["tip"], tree, instant(generated_at))
             require(row["observation_recorded_at"] is not None and
                     instant(review["recorded_at"]) >= instant(row["observation_recorded_at"]),
@@ -2115,6 +2123,9 @@ def dependency_review_context(state, source_head, generated_at, branch_id, *, tr
         item = review.get("checks", {}).get(name) if type(review) is dict and type(review.get("checks")) is dict else None
         check["formal_review_claim"] = deepcopy(item) if type(item) is dict else None
         check["clearance"] = "not_established"
+        check["requires_evidence_reconciliation"] = bool(
+            type(item) is dict and item.get("outcome") == "clear" and
+            (check["coverage"] != "complete" or check["findings"]))
     analysis.update({"tree": tree, "formal_review_status": review_status,
                      "formal_review_blockers": review_blockers,
                      "formal_review_is_claim": True, "execution_authorized": False})
