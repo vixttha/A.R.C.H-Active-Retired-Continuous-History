@@ -212,6 +212,50 @@ class AdoptionTests(unittest.TestCase):
         self.assertEqual(self.verify(result["candidate"], T3)["status"], "verified")
         self.preserved()
 
+    def test_pending_native_rename_blocks_upgrade_and_view_recovery(self):
+        from test_rename_protocol import request, review
+        prior,old,state=self.previous_instance(storage.USABILITY_PREDECESSOR,storage.USABILITY_PREDECESSOR_BLOBS)
+        bid=next(v["id"] for _,v in core.entries(state,"branches/records/") if v["name"]=="work")
+        tree=self.store.git("rev-parse",self.main+"^{tree}").decode().strip()
+        q=storage.publish_rename_record(self.store,**request(state,bid,expected_head=prior,expected_tip=self.main,
+                expected_tree=tree,review=review(self.main,tree),recorded_at=T3))
+        pending=q["candidate"]
+        snapshot=self.store.tree(pending)
+        inventory=storage.inventory_heads(self.store)
+        # Exact previous package: compare the old helper's behavior separately
+        # in the production-data rehearsal. New guard must run before authority.
+        with self.assertRaisesRegex(ValueError,"pending native rename before upgrade"):
+            storage.upgrade_consumer(self.store,**self.common(expected_head=pending,source_revision=self.source,old_package=old,recorded_at=T4))
+        with self.assertRaisesRegex(ValueError,"pending native rename before view recovery"):
+            storage.recover_views(self.store,**self.common(expected_head=pending,package=old,
+                blobs=storage.USABILITY_PREDECESSOR_BLOBS,recorded_at=T4))
+        self.assertEqual(self.store.tree(pending),snapshot)
+        self.assertEqual(storage.inventory_heads(self.store),inventory)
+
+    def test_adoption_interruption_diagnostics_are_read_only(self):
+        prior,old,state=self.previous_instance(storage.USABILITY_PREDECESSOR,storage.USABILITY_PREDECESSOR_BLOBS)
+        expected=storage.inventory_heads(self.store)
+        def inspect(h):
+            before=storage.inventory_heads(self.store)
+            data=storage.inspect_adoption_progress(self.store,provider_id=42,repository="fixture/consumer",
+                previous_head=prior,expected_head=h,expected_inventory=expected,source_revision=self.source,
+                package=self.package,blobs=self.blobs,as_of=T5)
+            self.assertFalse(data["execution_authorized"])
+            self.assertFalse(data["closure_verified"])
+            self.assertEqual(storage.inventory_heads(self.store),before)
+            return data
+        self.assertEqual(inspect(prior)["status"],"previous_package")
+        h=storage.upgrade_consumer(self.store,**self.common(expected_head=prior,source_revision=self.source,
+            old_package=old,recorded_at=T3))["candidate"]
+        self.assertEqual(inspect(h)["status"],"package_installed_observation_required")
+        h=self.refresh(h,T4)
+        self.assertEqual(inspect(h)["status"],"observation_recorded_readback_required")
+        changed=self.store.create({"fixture.txt":"changed"},self.main)
+        self.store.git("update-ref","refs/heads/work",changed,self.main)
+        self.assertEqual(inspect(h)["status"],"unexpected_state")
+        self.store.git("update-ref","refs/heads/work",self.main,changed)
+        self.preserved()
+
     def test_actual_installed_predecessor_packages_upgrade(self):
         for revision,pins in ((storage.SELF_09_PREDECESSOR,storage.SELF_09_PREDECESSOR_BLOBS),
                               (storage.LIVE_09_PREDECESSOR,storage.LIVE_09_PREDECESSOR_BLOBS)):

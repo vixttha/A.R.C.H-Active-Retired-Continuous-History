@@ -109,8 +109,15 @@ class ReceiptTests(unittest.TestCase):
         q=core.pending_metadata_requests(state)[0]
         with self.assertRaises(ValueError):
             core.prepare_observation(state,snap(storage.inventory_heads(self.store)["refs"]),42,ih,core.now())
-        result=storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=ih,expected_head=ih)
+        before=storage.inventory_heads(self.store)
+        inspection=storage.inspect_metadata_reconciliation(self.store,request_id=q["id"],expected_head=ih)
+        self.assertEqual((inspection["status"],inspection["intent_head"],inspection["effect_state"]),("intent_verified",ih,"intent_only"))
+        self.assertFalse(inspection["execution_authorized"])
+        self.assertEqual(storage.inventory_heads(self.store),before)
+        result=storage.reconcile_metadata_operation(self.store,request_id=q["id"],intent_head=inspection["intent_head"],expected_head=ih)
         self.assertEqual(result["status"],"failed")
+        terminal=storage.inspect_metadata_reconciliation(self.store,request_id=q["id"],expected_head=result["candidate"])
+        self.assertEqual((terminal["status"],terminal["recorded_outcome"]),("terminal","failed"))
         self.assert_project_refs()
     def test_existing_unresolved_receipt_reconciles_without_reexecution(self):
         original=storage._execute_metadata_plan
@@ -162,13 +169,43 @@ class ReceiptTests(unittest.TestCase):
             storage.reconcile_metadata_operation=original
         self.assertEqual(first["status"],"unresolved")
         self.store.git("update-ref","refs/heads/work",self.tip,changed)
-        last=original(self.store,request_id=first["request_id"],intent_head=first["intent_head"],expected_head=first["candidate"])
+        inspected=storage.inspect_metadata_reconciliation(self.store,request_id=first["request_id"],expected_head=first["candidate"])
+        self.assertEqual(inspected["effect_state"],"planned_effect")
+        self.assertEqual(inspected["intent_head"],first["intent_head"])
+        self.assertTrue(inspected["current_refs_match"])
+        last=original(self.store,request_id=first["request_id"],intent_head=inspected["intent_head"],expected_head=first["candidate"])
         self.assertEqual(last["status"],"verified")
         self.assertEqual(last["operation_head"],first["operation_head"])
         self.assertEqual(last["record"]["previous_receipt_id"],first["record"]["id"])
         self.assertEqual(storage.load_tree(self.store.tree(last["candidate"]))["branches/records/"+self.bid+".json"]["activity"],"Paused")
         self.assertTrue(storage.verify_metadata_receipt(self.store,expected_head=last["candidate"],request_id=first["request_id"])["historical_commit_tree_verified"])
         self.assert_project_refs()
+
+    def test_interrupted_effect_before_receipt_is_located_without_dispatch(self):
+        original=storage.reconcile_metadata_operation
+        def stop(*args,**kwargs):
+            raise RuntimeError("fixture interrupted before receipt")
+        storage.reconcile_metadata_operation=stop
+        try:
+            with self.assertRaises(RuntimeError):
+                self.publish()
+        finally:
+            storage.reconcile_metadata_operation=original
+        h=self.store.head()
+        q=core.pending_metadata_requests(storage.load_tree(self.store.tree(h)))[0]
+        info=storage.inspect_metadata_reconciliation(self.store,request_id=q["id"],expected_head=h)
+        self.assertEqual(info["effect_state"],"planned_effect")
+        self.assertEqual(info["effect_head"],h)
+        self.assertEqual(info["changed_records"],q["planned_changes"])
+        self.assertFalse(info["automatic_retry"])
+        self.assertEqual(self.store.head(),h)
+        # A further unrelated descendant is not a supported effect.
+        extra=self.store.create(self.store.tree(h),h)
+        self.store.compare_and_swap(h,extra)
+        bad=storage.inspect_metadata_reconciliation(self.store,request_id=q["id"],expected_head=extra)
+        self.assertEqual(bad["status"],"unresolved")
+        self.assertIsNone(bad["intent_head"])
+        self.assertEqual(self.store.head(),extra)
 
     def test_historical_nonaccepting_review_uses_current_transaction_tip(self):
         proposal=storage.publish_report_record(self.store,provider_id=42,repository="fixture/consumer",

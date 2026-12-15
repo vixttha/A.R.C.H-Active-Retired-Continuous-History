@@ -1,4 +1,4 @@
-# A.R.C.H — v0.0.1.6 consumer candidate
+# A.R.C.H — v0.0.1.7 consumer candidate
 
 This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
@@ -79,3 +79,8 @@ Use `arch_core.lifecycle_preflight(state, operation=..., **proposal)` with the s
 Use `dependency_review_context(state, source_head, generated_at, branch_id, tree=..., review=..., pull_requests=..., git_evidence=...)` to compare the nine existing evidence categories with formal review claims. Collected observations, declarations and coverage limitations remain distinct; no result establishes clearance. A malformed, incomplete or revision-mismatched review is blocked.
 
 Use `operation_history(state, source_head, generated_at, branch_id=..., request_id=..., outcomes=[...], offset=0, limit=100)` to navigate existing requests and receipt chains. Pending or unresolved outcomes require readback and reconciliation, not automatic retry. Terminal outcomes are historical, not current provider state. The timeline exposes retirement withdrawal membership links. Provider risk explanations explicitly identify unavailable required checks; native dispatch authority and one-use claim remain unchanged.
+
+
+## Operational investigation
+
+Use the existing optional storage helpers for exact pinned, read-only diagnosis: `inspect_metadata_reconciliation` locates an exact metadata intent/effect in available Git ancestry; `inspect_adoption_progress` distinguishes the previous package, installed package requiring observation, recorded observation requiring further readback, and unresolved state. None grants authority, proves live provider state or authorizes a retry. Reconcile pending operations before upgrade or view recovery. See tools/README.md.
