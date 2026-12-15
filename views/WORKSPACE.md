@@ -4,9 +4,11 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 2cc2a5b727798842d9a19b244c800d7e1221fbda
+Projection input head: 2c9b8d48a5cbf189f99d921d9418c703518cf1ef
 
-Generated: 2026&#45;12&#45;15T07&#58;05&#58;01&#46;183461&#43;00&#58;00
+Installed source revision: d0db55309d899c062eabe78b4e20bd6f1c1d0b83
+
+Generated: 2026&#45;12&#45;15T08&#58;36&#58;04&#46;404915&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -19,6 +21,18 @@ Observation source: github&#58;rest
 Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
+
+
+## Start here
+
+- [Installed package and repository identity](../manifest.json) · [Observation policy](../config/policy.json)
+- In a full installation, the README and tools/README.md explain evidence and optional helpers.
+- Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
+- Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
+
+- [Latest recorded event](../history/events/evt_46ccbcabff7542b6a4a6adbae3d3a34c.json) — use the branch record and machine-readable index to select other events.
+- [Latest operation request](../operations/requests/op_3a510a03f0464f5ca5da4f738002e72d.json) — 110 recorded requests; use operations/requests/ or operation_history for others.
+- Operation receipts: 111 · [Latest recorded receipt](../operations/receipts/op_a4d2aacd6af149698c96eb2271019c57.json); historical outcomes are not current host proof.
 
 ## Lifecycle investigation
 
@@ -47,6 +61,12 @@ No actionable implementation continuation is established by current recorded sco
 - [development&#47;v0&#46;0&#46;1&#46;4](../branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json) — completed checkpoint; [scope](../workspace/scopes/scope_321b8c3fd0e94193b28bc4da624fc60d.json); exact recorded revision 6bb1751735a116a28b05ff08e76f691974eb199a; verify current host state and authority before acting.
   - Recorded context (not permission): Read actual one&#45;time operational closure evidence in issue &#35;5&#59; preserve history and manual mode&#46;
 
+### Earlier obligations requiring reconciliation
+
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) · [Earlier scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json) · revision 5dce57565395c5b18dc4c8fc56048f7f5091e356 — not a current assignment.
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) · [Earlier scope](../workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json) · revision ca842681edeeac0f24690058f47bf996ad55f4af — not a current assignment.
+- [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) · [Earlier scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json) · revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa — not a current assignment.
+
 ## Recorded relationships
 
 Current and historical claims only; no execution order or clearance.
@@ -58,8 +78,7 @@ Current and historical claims only; no execution order or clearance.
 
 - [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
   - [Branch context](../history/events/evt_88aaf0fffcde4b12abb0f50e34fbb454.json): Completed integrated v0&#46;0&#46;1&#46;1 practical adoption checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Engineering and operational work complete&#59; separate release authorization remains pending&#46; Use this exact revision as the next approved development baseline&#46;
-  - Recorded continuation at current revision: Engineering and operational work complete&#59; separate release authorization remains pending&#46; Use this exact revision as the next approved development baseline&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Engineering and operational work complete&#59; separate release authorization remains pending&#46; Use this exact revision as the next approved development baseline&#46;
   - [Latest decision](../workspace/memberships/mem_6b319c2c444d46e19fa665cc5a7cc810.json) · basis current&#95;work
   - [Scope](../workspace/scopes/scope_9a17aeeb918c4a7594fbb7ac0b5339e8.json): Integrated v0&#46;0&#46;1&#46;1 practical adoption baseline&#59; development and operational closure complete&#59; unreleased; scope status current; work Complete; integration Integrated; release Unreleased; revision ab3a32080b1f15bcebc48cc90cd534299c04caf2
     - [Scope status decision](../workspace/memberships/mem_6b319c2c444d46e19fa665cc5a7cc810.json)
@@ -69,8 +88,7 @@ Current and historical claims only; no execution order or clearance.
     - [Scope](../workspace/scopes/scope_c87836028afe4f31b30f1b5e2b9902ec.json): Integrated v0&#46;0&#46;1&#46;1 practical adoption baseline&#59; pending operational closure; historical; revision ab3a32080b1f15bcebc48cc90cd534299c04caf2 · [Status decision](../workspace/memberships/mem_6b319c2c444d46e19fa665cc5a7cc810.json)
 - [development&#47;v0&#46;0&#46;1&#46;2](../branches/records/br_bc057769caaa48d29b0c48de5ee6adbd.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip f8325416758a4b7e58fd7eb670bef5b997fd7285
   - [Branch context](../history/events/evt_7c80053fb4d646c2a03777b660f8f55b.json): Integrated v0&#46;0&#46;1&#46;2 Repository Library Intelligence checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Use this exact source and read actual operational closure evidence in issue &#35;3&#46; No publication asserted&#46;
-  - Recorded continuation at current revision: Use this exact source and read actual operational closure evidence in issue &#35;3&#46; No publication asserted&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Use this exact source and read actual operational closure evidence in issue &#35;3&#46; No publication asserted&#46;
   - [Latest decision](../workspace/memberships/mem_1291b08cd34b4f92861cee16f288c443.json) · basis current&#95;work
   - [Scope](../workspace/scopes/scope_528e782767ab4ff89dad417a3961e81b.json): Integrated v0&#46;0&#46;1&#46;2 Library Intelligence engineering checkpoint&#59; unreleased; scope status current; work Complete; integration Integrated; release Unreleased; revision f8325416758a4b7e58fd7eb670bef5b997fd7285
     - [Scope status decision](../workspace/memberships/mem_1291b08cd34b4f92861cee16f288c443.json)
@@ -78,8 +96,7 @@ Current and historical claims only; no execution order or clearance.
     - Current scope next context: Check actual one&#45;time operational closure result and issue &#35;3&#59; preserve history and manual mode&#46;
 - [development&#47;v0&#46;0&#46;1&#46;3](../branches/records/br_3c45fcd656cd43e68730605c96b7af2e.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 65cc1633844b2ce98b6308d41a3623e4935e5893
   - [Branch context](../history/events/evt_526a74f6af6e4fa8b0fb84fe44337dfe.json): Integrated v0&#46;0&#46;1&#46;3 Workspace Coordination Intelligence &#38; Reliability checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
-  - Recorded continuation at current revision: Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read actual issue &#35;4 production closure&#59; no further implementation assignment or publication inferred&#46;
   - [Latest decision](../workspace/memberships/mem_eb730d6562be48eb8562f618261618e6.json) · basis current&#95;work
   - [Scope](../workspace/scopes/scope_845764430d4a4093b79443e86bfd6e6b.json): Integrated v0&#46;0&#46;1&#46;3 Workspace Coordination Intelligence &#38; Reliability engineering checkpoint&#59; unreleased; scope status current; work Complete; integration Integrated; release Unreleased; revision 65cc1633844b2ce98b6308d41a3623e4935e5893
     - [Scope status decision](../workspace/memberships/mem_eb730d6562be48eb8562f618261618e6.json)
@@ -87,8 +104,7 @@ Current and historical claims only; no execution order or clearance.
     - Current scope next context: Read actual one&#45;time operational closure evidence in issue &#35;4&#59; preserve history and manual mode&#46;
 - [development&#47;v0&#46;0&#46;1&#46;4](../branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 6bb1751735a116a28b05ff08e76f691974eb199a
   - [Branch context](../history/events/evt_f5a643ec27d248418f948915bd43249d.json): Integrated v0&#46;0&#46;1&#46;4 Historical Intelligence checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
-  - Recorded continuation at current revision: Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
   - [Latest decision](../workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json) · basis current&#95;work
   - [Scope](../workspace/scopes/scope_321b8c3fd0e94193b28bc4da624fc60d.json): Integrated v0&#46;0&#46;1&#46;4 Historical Intelligence engineering checkpoint&#59; unreleased; scope status current; work Complete; integration Integrated; release Unreleased; revision 6bb1751735a116a28b05ff08e76f691974eb199a
     - [Scope status decision](../workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json)
@@ -113,8 +129,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Experiment; disposition Active; completion Unknown; integration Unintegrated; tip c8122666b9ed6c727df31c592bdb6f55ad74d01c
   - [Branch context](../history/events/evt_46ccbcabff7542b6a4a6adbae3d3a34c.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
-  - Recorded continuation at current revision: Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
   - Uncertainty: decision_tip_changed
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
@@ -190,8 +205,7 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;1&#45;first&#45;release](../branches/records/br_01fa11fe96df4eab9512a42267f1c417.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
   - [Branch context](../history/events/evt_0ce6e0b6eef94eee9b43d28404988800.json): Exact integrated v0&#46;0&#46;1 development checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
-  - Recorded continuation at current revision: Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Review live adoption and continuity evidence&#59; publication requires separate approval&#46;
   - [Latest decision](../workspace/memberships/mem_9e1d5b11c35c44ff9eb0fea7d0a65d4d.json) · basis uncertainty
   - [Scope](../workspace/scopes/scope_b239dd03b09d4d88b9cc6f1c6e6dcd48.json): Integrated v0&#46;0&#46;1 product&#59; pending first functional release review; scope status outstanding; work Awaiting Review; integration Integrated; release Unreleased; revision b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
@@ -199,8 +213,7 @@ None recorded.
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
 - [development&#47;v0&#46;0&#46;1&#46;5](../branches/records/br_7d4e9bcdf8c3455183efab01a7c4e79f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 078c1d74e4d9a4ca225a83d175fa3f725b57eaaf
   - [Branch context](../history/events/evt_2b325084e2dd4544929900344a72f574.json): Integrated v0&#46;0&#46;1&#46;5 Lifecycle Operations Maturity checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Read issue &#35;6&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
-  - Recorded continuation at current revision: Read issue &#35;6&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read issue &#35;6&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
   - Uncertainty: membership_not_evidenced
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
@@ -212,13 +225,11 @@ None recorded.
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip 078c1d74e4d9a4ca225a83d175fa3f725b57eaaf
   - [Branch context](../history/events/evt_85b40ade5688441dbb773bdcb1eb18a4.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;5 source&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Read issue &#35;6 production closure&#59; retain manual observation and separate release authority&#46;
-  - Recorded continuation at current revision: Read issue &#35;6 production closure&#59; retain manual observation and separate release authority&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read issue &#35;6 production closure&#59; retain manual observation and separate release authority&#46;
   - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 389eb46c34a2705b4bef6e798796118291664611
   - [Branch context](../history/events/evt_268848c3577b45fa979b6124226d70ec.json): Permanent Provenistem &#46;32 catalog&#59; twelve features and 102 frozen criteria&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Retain frozen requirements and reconcile demonstrated future adoption findings only&#46;
-  - Recorded continuation at current revision: Retain frozen requirements and reconcile demonstrated future adoption findings only&#46;
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Retain frozen requirements and reconcile demonstrated future adoption findings only&#46;
   - Uncertainty: membership_not_evidenced
 - [review&#47;arch&#45;provenistem&#45;reconciliation](../branches/records/br_ccb762bb9d1b43b29c52ec1d401f2e0f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Audit; disposition Unknown; completion Unknown; integration Unknown; tip a347a93f324465879b6986a1e4d3d00287d5fcb1
   - [Branch context](../history/events/evt_40e5abf2a6a54f6ea4d2ea4222447d3c.json): Preserved review and validation evidence&#58; Complete A&#46;R&#46;C&#46;H historical Provenistem reconciliation audit (recorded_current_revision)
