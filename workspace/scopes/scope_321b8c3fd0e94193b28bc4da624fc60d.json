@@ -1,0 +1,43 @@
+{
+  "base": "65cc1633844b2ce98b6308d41a3623e4935e5893",
+  "blockers": [
+    "Separate release authorization remains pending."
+  ],
+  "branch_id": "br_46e6a25e442a4a2ca6e49073ded8785d",
+  "context_evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-15T04:38:24.559539+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49463427596",
+      "revision": "6bb1751735a116a28b05ff08e76f691974eb199a",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-15T04:38:24.559539+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5",
+      "revision": "6bb1751735a116a28b05ff08e76f691974eb199a",
+      "source": "github-actions:arch-v0014-production-adoption"
+    }
+  ],
+  "description": "Integrated v0.0.1.4 Historical Intelligence engineering checkpoint; unreleased",
+  "head": "6bb1751735a116a28b05ff08e76f691974eb199a",
+  "id": "scope_321b8c3fd0e94193b28bc4da624fc60d",
+  "integration": "Integrated",
+  "next_context": "Read actual one-time operational closure evidence in issue #5; preserve history and manual mode.",
+  "recorded_at": "2026-12-15T04:38:24.559539+00:00",
+  "relationships": [],
+  "release_condition": "Unreleased",
+  "release_evidence": [
+    {
+      "kind": "owner_declaration",
+      "recorded_at": "2026-12-15T04:38:24.559539+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5; no release authorized",
+      "revision": "6bb1751735a116a28b05ff08e76f691974eb199a",
+      "source": "github-actions:arch-v0014-production-adoption"
+    }
+  ],
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1,
+  "work_condition": "Complete"
+}
