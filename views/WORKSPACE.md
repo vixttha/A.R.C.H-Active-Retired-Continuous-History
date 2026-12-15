@@ -4,11 +4,11 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Projection input head: a7191754ff5b63493a607deb026f4e3de69df0a7
+Projection input head: 2964a52c08d7811b7432bf3ad0f752f9b67f7abe
 
 Installed source revision: d0db55309d899c062eabe78b4e20bd6f1c1d0b83
 
-Generated: 2026&#45;12&#45;15T08&#58;37&#58;53&#46;150946&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T08&#58;38&#58;04&#46;207693&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -30,7 +30,7 @@ Recorded acceptance references are not independently authenticated. Integration 
 - Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
-- [Latest recorded event](../history/events/evt_3bf761769b8641a58ce95e5c409b37fd.json) — use the branch record and machine-readable index to select other events.
+- [Latest recorded event](../history/events/evt_15566c07eca646308f6cf9329b7344b9.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json) — 113 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 113 · [Latest recorded receipt](../operations/receipts/op_5f4d5e1720be4ac9bded2394738dd07f.json); historical outcomes are not current host proof.
 - [Request requiring reconciliation](../operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json) — pending; inspect actual readback; never redispatch automatically.
@@ -129,8 +129,8 @@ None recorded.
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Experiment; disposition Active; completion Unknown; integration Unintegrated; tip 5f6a74870b63b8286644c29da41a62e4d382a663
-  - [Branch context](../history/events/evt_46ccbcabff7542b6a4a6adbae3d3a34c.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_prior_revision)
-  - Prior-revision continuation (reconcile before use) / recorded remaining context (does not discharge scope obligations): Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
+  - [Branch context](../history/events/evt_15566c07eca646308f6cf9329b7344b9.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
+  - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
   - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356

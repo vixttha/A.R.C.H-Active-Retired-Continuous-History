@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: a7191754ff5b63493a607deb026f4e3de69df0a7
+Projection input head: 2964a52c08d7811b7432bf3ad0f752f9b67f7abe
 
 Installed source revision: d0db55309d899c062eabe78b4e20bd6f1c1d0b83
 
-Generated: 2026&#45;12&#45;15T08&#58;37&#58;53&#46;150946&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T08&#58;38&#58;04&#46;207693&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -32,7 +32,7 @@ Known identities: 34 | Present: 34 | Absent: 0 | Unresolved: 0
 - Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
-- [Latest recorded event](../history/events/evt_3bf761769b8641a58ce95e5c409b37fd.json) — use the branch record and machine-readable index to select other events.
+- [Latest recorded event](../history/events/evt_15566c07eca646308f6cf9329b7344b9.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json) — 113 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 113 · [Latest recorded receipt](../operations/receipts/op_5f4d5e1720be4ac9bded2394738dd07f.json); historical outcomes are not current host proof.
 - [Request requiring reconciliation](../operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json) — pending; inspect actual readback; never redispatch automatically.
@@ -43,7 +43,7 @@ Use lifecycle_preflight to explain recorded prerequisites, dependency_review_con
 
 ## Historical investigation
 
-Recorded branch events: 167. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
+Recorded branch events: 168. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
 
 [Latest observation receipt](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json)
 
@@ -91,7 +91,7 @@ Each identity appears once below. Open its record or context for detail; exact o
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — present / fresh / identity observed / metadata_operation_reconciliation_required
   - Purpose / disposition / historical role: Experiment / Active / Audit Evidence
   - Activity / completion / integration / restrictions: Idle / Unknown / Unintegrated / Unknown
-  - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip 5f6a74870b63b8286644c29da41a62e4d382a663 · [tip_changed](../history/events/evt_3930c8d666394755b36953c2dab56747.json) · 21 event(s) · [Unresolved metadata operation](../operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json) · [Context](../history/events/evt_46ccbcabff7542b6a4a6adbae3d3a34c.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_prior_revision)
+  - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip 5f6a74870b63b8286644c29da41a62e4d382a663 · [context](../history/events/evt_15566c07eca646308f6cf9329b7344b9.json) · 22 event(s) · [Unresolved metadata operation](../operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json) · [Context](../history/events/evt_15566c07eca646308f6cf9329b7344b9.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
 - [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Feature / Unknown / Snapshot
   - Activity / completion / integration / restrictions: Unknown / Unknown / Integrated / Unknown

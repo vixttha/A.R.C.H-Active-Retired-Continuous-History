@@ -1,0 +1,75 @@
+{
+  "actor": "github-actions:arch-v0016-production-adoption",
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "5f6a74870b63b8286644c29da41a62e4d382a663"
+  },
+  "after_context": {
+    "description": "One-time production adoption evidence; not recurring development.",
+    "next_context": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
+    "source_references": [
+      {
+        "path": "tools/production_v0016.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5f6a74870b63b8286644c29da41a62e4d382a663",
+        "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7",
+        "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
+      }
+    ],
+    "what_happened": "Prior v0.0.1.5 production closure preserved; v0.0.1.6 upgrade and manual readback authorized."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49498938883; bounded context_decision for development/self-dogfood; verified owner-triggered GitHub Actions run 49498938883/1",
+  "authorization": "Owner-approved exact v0.0.1.6 integration, live upgrade and on-demand observation and revision-bound context reconciliation; no classification, lifecycle operation, membership decision, release or recurring scheduler",
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "5f6a74870b63b8286644c29da41a62e4d382a663"
+  },
+  "before_context": {
+    "description": "One-time production adoption evidence; not recurring development.",
+    "next_context": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
+    "source_references": [
+      {
+        "path": "tools/production_v0015.py",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c8122666b9ed6c727df31c592bdb6f55ad74d01c",
+        "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+        "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+      }
+    ],
+    "what_happened": "Prior v0.0.1.4 production closure preserved; v0.0.1.5 upgrade and manual readback authorized."
+  },
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-15T08:37:53.150946+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7",
+      "revision": "5f6a74870b63b8286644c29da41a62e4d382a663",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "a7191754ff5b63493a607deb026f4e3de69df0a7",
+  "id": "evt_15566c07eca646308f6cf9329b7344b9",
+  "kind": "context",
+  "observation_id": "obs_05d15d2deff04bc8b7ca1210b8052d2b",
+  "occurred_at": null,
+  "previous_context_id": "evt_46ccbcabff7542b6a4a6adbae3d3a34c",
+  "reason": "Revision-bound descriptive context for exact owner-approved production closure only",
+  "recorded_at": "2026-12-15T08:37:53.150946+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

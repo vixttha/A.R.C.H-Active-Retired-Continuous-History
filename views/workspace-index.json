@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "18771a66eca2251dd944014c3f0692056654d89adf7023bb6e94d74d4845a4db",
+  "canonical_digest": "b3c6d37d3ab626e05a5b180c087dbec62dc05d3ea74c08d9ae365435b9f65912",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,11 +8,11 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T08:37:53.150946+00:00",
+  "generated_at": "2026-12-15T08:38:04.207693+00:00",
   "installed_source_revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83",
   "investigation": {
-    "history_count": 167,
-    "latest_event_path": "history/events/evt_3bf761769b8641a58ce95e5c409b37fd.json",
+    "history_count": 168,
+    "latest_event_path": "history/events/evt_15566c07eca646308f6cf9329b7344b9.json",
     "latest_receipt_path": "operations/receipts/op_5f4d5e1720be4ac9bded2394738dd07f.json",
     "latest_request_path": "operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json",
     "pending": [
@@ -945,7 +945,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "a7191754ff5b63493a607deb026f4e3de69df0a7",
+  "source_head": "2964a52c08d7811b7432bf3ad0f752f9b67f7abe",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1083,24 +1083,24 @@
           "remaining": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
           "source_references": [
             {
-              "path": "tools/production_v0015.py",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c8122666b9ed6c727df31c592bdb6f55ad74d01c",
-              "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+              "path": "tools/production_v0016.py",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5f6a74870b63b8286644c29da41a62e4d382a663",
+              "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
-              "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7",
+              "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
             }
           ],
-          "what_happened": "Prior v0.0.1.4 production closure preserved; v0.0.1.5 upgrade and manual readback authorized."
+          "what_happened": "Prior v0.0.1.5 production closure preserved; v0.0.1.6 upgrade and manual readback authorized."
         },
-        "event_id": "evt_46ccbcabff7542b6a4a6adbae3d3a34c",
-        "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+        "event_id": "evt_15566c07eca646308f6cf9329b7344b9",
+        "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
       },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "continuation": [
         {
           "authorization_required": true,

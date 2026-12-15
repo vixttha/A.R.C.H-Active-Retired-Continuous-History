@@ -10,20 +10,20 @@
       "remaining": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
       "source_references": [
         {
-          "path": "tools/production_v0015.py",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c8122666b9ed6c727df31c592bdb6f55ad74d01c",
-          "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+          "path": "tools/production_v0016.py",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/5f6a74870b63b8286644c29da41a62e4d382a663",
+          "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
         },
         {
           "path": null,
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
-          "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7",
+          "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
         }
       ],
-      "what_happened": "Prior v0.0.1.4 production closure preserved; v0.0.1.5 upgrade and manual readback authorized."
+      "what_happened": "Prior v0.0.1.5 production closure preserved; v0.0.1.6 upgrade and manual readback authorized."
     },
-    "event_id": "evt_46ccbcabff7542b6a4a6adbae3d3a34c",
-    "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
+    "event_id": "evt_15566c07eca646308f6cf9329b7344b9",
+    "revision": "5f6a74870b63b8286644c29da41a62e4d382a663"
   },
   "disposition": "Active",
   "first_seen": "2026-12-09T08:31:23.725639+00:00",
