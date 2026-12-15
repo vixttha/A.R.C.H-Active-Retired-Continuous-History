@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: e489af8cb65567f71674695781259066fd12f962
+Source head: a0a682b06315e152b617cadc529827ef89507ea7
 
-Generated: 2026&#45;12&#45;15T04&#58;38&#58;30&#46;792704&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T04&#58;38&#58;32&#46;565254&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T04&#58;37&#58;34&#46;576399&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -30,7 +30,7 @@ Start with a supported participating decision and its current scope. Confirm the
 
 Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.
 
-Participating: 3 | Recorded exclusions: 0 | Unresolved membership: 29
+Participating: 4 | Recorded exclusions: 0 | Unresolved membership: 28
 
 No actionable implementation continuation is established by current recorded scopes.
 
@@ -40,6 +40,8 @@ No actionable implementation continuation is established by current recorded sco
   - Recorded context (not permission): Check actual one&#45;time operational closure result and issue &#35;3&#59; preserve history and manual mode&#46;
 - [development&#47;v0&#46;0&#46;1&#46;3](../branches/records/br_3c45fcd656cd43e68730605c96b7af2e.json) — completed checkpoint; [scope](../workspace/scopes/scope_845764430d4a4093b79443e86bfd6e6b.json); exact recorded revision 65cc1633844b2ce98b6308d41a3623e4935e5893; verify current host state and authority before acting.
   - Recorded context (not permission): Read actual one&#45;time operational closure evidence in issue &#35;4&#59; preserve history and manual mode&#46;
+- [development&#47;v0&#46;0&#46;1&#46;4](../branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json) — completed checkpoint; [scope](../workspace/scopes/scope_321b8c3fd0e94193b28bc4da624fc60d.json); exact recorded revision 6bb1751735a116a28b05ff08e76f691974eb199a; verify current host state and authority before acting.
+  - Recorded context (not permission): Read actual one&#45;time operational closure evidence in issue &#35;5&#59; preserve history and manual mode&#46;
 
 ## Recorded relationships
 
@@ -48,7 +50,7 @@ Current and historical claims only; no execution order or clearance.
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — depends&#95;on — [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json); requires reconciliation; target Unresolved; [source scope and evidence](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json)
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — depends&#95;on — [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json); requires reconciliation; target Unresolved; [source scope and evidence](../workspace/scopes/scope_ff693ee4ce554c0a8f51ada02708d2f7.json)
 
-## Supported participating decisions (3)
+## Supported participating decisions (4)
 
 - [development&#47;v0&#46;0&#46;1&#46;1](../branches/records/br_faaeb9f836ab4a5ea9ae6b5f7c71a525.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip ab3a32080b1f15bcebc48cc90cd534299c04caf2
   - [Branch context](../history/events/evt_88aaf0fffcde4b12abb0f50e34fbb454.json): Completed integrated v0&#46;0&#46;1&#46;1 practical adoption checkpoint&#59; unreleased&#46; (recorded_current_revision)
@@ -79,12 +81,21 @@ Current and historical claims only; no execution order or clearance.
     - [Scope status decision](../workspace/memberships/mem_eb730d6562be48eb8562f618261618e6.json)
     - Current scope recorded blocker: Separate release authorization remains pending&#46;
     - Current scope next context: Read actual one&#45;time operational closure evidence in issue &#35;4&#59; preserve history and manual mode&#46;
+- [development&#47;v0&#46;0&#46;1&#46;4](../branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json) — Participating; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 6bb1751735a116a28b05ff08e76f691974eb199a
+  - [Branch context](../history/events/evt_f5a643ec27d248418f948915bd43249d.json): Integrated v0&#46;0&#46;1&#46;4 Historical Intelligence checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
+  - Recorded continuation at current revision: Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
+  - [Latest decision](../workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json) · basis current&#95;work
+  - [Scope](../workspace/scopes/scope_321b8c3fd0e94193b28bc4da624fc60d.json): Integrated v0&#46;0&#46;1&#46;4 Historical Intelligence engineering checkpoint&#59; unreleased; scope status current; work Complete; integration Integrated; release Unreleased; revision 6bb1751735a116a28b05ff08e76f691974eb199a
+    - [Scope status decision](../workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json)
+    - Current scope recorded blocker: Separate release authorization remains pending&#46;
+    - Current scope next context: Read actual one&#45;time operational closure evidence in issue &#35;5&#59; preserve history and manual mode&#46;
 
 ## Recorded exclusions (0)
 
 None recorded.
 
-## Unresolved or requiring reconciliation (29)
+## Unresolved or requiring reconciliation (28)
 
 - [A&#46;R&#46;C&#46;H](../branches/records/br_886b79eb200f4a61b39fbec1f621aa92.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 162c7056a8bf7522e6889d7f340ba10789280f88
   - Uncertainty: membership_not_evidenced
@@ -182,16 +193,6 @@ None recorded.
     - [Scope status decision](../workspace/memberships/mem_c44310321ff7493b8ed6f484f559e52a.json)
     - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
-- [development&#47;v0&#46;0&#46;1&#46;4](../branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json) — Unresolved; recorded membership Participating; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 6bb1751735a116a28b05ff08e76f691974eb199a
-  - [Branch context](../history/events/evt_f5a643ec27d248418f948915bd43249d.json): Integrated v0&#46;0&#46;1&#46;4 Historical Intelligence checkpoint&#59; unreleased&#46; (recorded_current_revision)
-  - Recorded remaining context (does not discharge scope obligations): Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
-  - Recorded continuation at current revision: Read actual issue &#35;5 production closure&#59; no further implementation assignment or publication inferred&#46;
-  - [Latest decision](../workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json) · basis current&#95;work
-  - Uncertainty: metadata_operation_reconciliation_required
-  - [Scope](../workspace/scopes/scope_321b8c3fd0e94193b28bc4da624fc60d.json): Integrated v0&#46;0&#46;1&#46;4 Historical Intelligence engineering checkpoint&#59; unreleased; scope status outstanding; work Complete; integration Integrated; release Unreleased; revision 6bb1751735a116a28b05ff08e76f691974eb199a
-    - [Scope status decision](../workspace/memberships/mem_049ec9ac82b449e7a0deb6fc5431b9cf.json)
-    - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Separate release authorization remains pending&#46;
-    - Earlier or unresolved scope next context: Read actual one&#45;time operational closure evidence in issue &#35;5&#59; preserve history and manual mode&#46;
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use pinned documentation and license evidence&#59; no current assignment established&#46;
