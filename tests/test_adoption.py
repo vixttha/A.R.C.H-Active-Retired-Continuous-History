@@ -217,18 +217,36 @@ class AdoptionTests(unittest.TestCase):
         prior,old,state=self.previous_instance(storage.USABILITY_PREDECESSOR,storage.USABILITY_PREDECESSOR_BLOBS)
         bid=next(v["id"] for _,v in core.entries(state,"branches/records/") if v["name"]=="work")
         tree=self.store.git("rev-parse",self.main+"^{tree}").decode().strip()
-        q=storage.publish_rename_record(self.store,**request(state,bid,expected_head=prior,expected_tip=self.main,
+        # Construct a valid pending predecessor request without running the
+        # successor publisher against a different installed runtime.
+        req=request(state,bid,expected_head=prior,expected_tip=self.main,expected_tree=tree,
+                    review=review(self.main,tree),recorded_at=T3)
+        staged=core.prepare_rename_request(state,**req)
+        files={**old,**core.prepare_files(staged,prior,T3)}
+        original=self.store.tree(prior)
+        for p in state:
+            if staged[p]==state[p]:
+                files[p]=original[p]
+        pending=self.store.create(files,prior)
+        self.store.compare_and_swap(prior,pending)
+        inventory=storage.inventory_heads(self.store)
+        with self.assertRaisesRegex(ValueError,"pending native rename before upgrade"):
+            storage.upgrade_consumer(self.store,**self.common(expected_head=pending,source_revision=self.source,old_package=old,recorded_at=T4))
+        self.assertEqual(self.store.tree(pending),files)
+        self.assertEqual(storage.inventory_heads(self.store),inventory)
+        # View recovery is a same-runtime operation. Use a separate current
+        # fixture installation rather than bypass the installed-source check.
+        self.store.git("update-ref","-d",storage.REF,pending)
+        h=self.refresh(self.install()["candidate"])
+        state=storage.load_tree(self.store.tree(h))
+        bid=next(v["id"] for _,v in core.entries(state,"branches/records/") if v["name"]=="work")
+        q=storage.publish_rename_record(self.store,**request(state,bid,expected_head=h,expected_tip=self.main,
                 expected_tree=tree,review=review(self.main,tree),recorded_at=T3))
         pending=q["candidate"]
         snapshot=self.store.tree(pending)
         inventory=storage.inventory_heads(self.store)
-        # Exact previous package: compare the old helper's behavior separately
-        # in the production-data rehearsal. New guard must run before authority.
-        with self.assertRaisesRegex(ValueError,"pending native rename before upgrade"):
-            storage.upgrade_consumer(self.store,**self.common(expected_head=pending,source_revision=self.source,old_package=old,recorded_at=T4))
         with self.assertRaisesRegex(ValueError,"pending native rename before view recovery"):
-            storage.recover_views(self.store,**self.common(expected_head=pending,package=old,
-                blobs=storage.USABILITY_PREDECESSOR_BLOBS,recorded_at=T4))
+            storage.recover_views(self.store,**self.common(expected_head=pending,recorded_at=T4))
         self.assertEqual(self.store.tree(pending),snapshot)
         self.assertEqual(storage.inventory_heads(self.store),inventory)
 

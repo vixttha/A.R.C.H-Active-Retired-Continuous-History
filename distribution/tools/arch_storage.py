@@ -1114,10 +1114,13 @@ def inspect_adoption_progress(store, *, provider_id, repository, previous_head, 
         prior=_read_predecessor(original,{p:original[p] for p in core.PACKAGE_PATHS})
         core.require(prior["manifest.json"]["provider_id"]==provider_id and prior["manifest.json"]["repository"]==repository,
                      "previous repository identity mismatch")
-        files=store.tree(expected_head);state=load_tree(files)
+        _bind_installed(prior,before,provider_id,repository)
         if expected_head==previous_head:
+            # The exact predecessor is validated by its pinned package map, not
+            # by pretending it is the running successor runtime.
             result["status"]="previous_package"
         else:
+            files=store.tree(expected_head);state=load_tree(files)
             store.git("merge-base","--is-ancestor",previous_head,expected_head)
             core.require(state["manifest.json"]["source_revision"]==source_revision,"installed source mismatch")
             verified=verify_consumer(store,provider_id=provider_id,repository=repository,expected_head=expected_head,
