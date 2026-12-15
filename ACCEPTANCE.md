@@ -355,3 +355,7 @@ Exact main 65cc1633844b2ce98b6308d41a3623e4935e5893; [main CI 49302740703](https
 ### v0.0.1.4 candidate
 
 [Approved issue #5](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5), WP01–08 and AC01–18. Validation pending; no G5 acceptance yet.
+
+### v0.0.1.4 main-validation correction (December 15 UTC / December 14 EST)
+
+Exact initially integrated candidate aee3461c87016cbb3d70733f17ea4f6a40e06586 remains in main ancestry. [Actual main run 49436098540](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49436098540) failed 9 of 169 ordinary tests when fixed December 8 observation fixtures crossed the seven-day freshness threshold. G7 validation failed; G8 not run. Correction is restricted to fixture time, explicit seven-day stale denial regression and historical replay harness. No runtime package, policy, source eligibility or freshness threshold change. New exact candidate requires separate owner authorization before advancing main. Final evidence recorded in issue #5 after execution.

@@ -15,6 +15,9 @@ BASE = "65cc1633844b2ce98b6308d41a3623e4935e5893"
 CANONICAL = "68bea83ec91424647d9ea1bbe6517d70676879d2"
 OBS = "observations/runs/obs_347f5dc8b97c4dc2910a2a507607ca25.json"
 LANE = "development/v0.0.1.4"
+# The original accepted candidate was integrated but its main CI failed after
+# the fixed-date test fixtures aged. Retain that exact ancestor, never reset main.
+FAILED_MAIN = "aee3461c87016cbb3d70733f17ea4f6a40e06586"
 PRIOR_LANE = "development/v0.0.1.3"
 
 def emit(stage, **fields):
@@ -49,7 +52,7 @@ def historical_replay(parent,directory,prior_runtime,refs,at):
          "GITHUB_SHA":BASE,"GITHUB_REF":"refs/heads/main","GITHUB_REF_NAME":"main","GITHUB_REPOSITORY":R}
     # Advance fixture time monotonically from actual saved .1.3 production
     # time. Nested .1.2 replay establishes its own earlier pinned clock.
-    bootstrap="""import datetime,runpy,sys
+    bootstrap="""import datetime,runpy,sys,subprocess
 sys.path.insert(0,sys.argv[1])
 import arch_core as c
 stamp=datetime.datetime.fromisoformat(sys.argv[2])
@@ -58,6 +61,29 @@ def fixture_now():
  stamp+=datetime.timedelta(seconds=1)
  return stamp.isoformat()
 c.now=fixture_now
+# The pinned .1.3 verifier starts a separate unittest process. Its original
+# tests also use fixed-date observations; evaluate that isolated test process
+# at the same recorded historical time. Run the complete unchanged suite.
+real_run=subprocess.run
+historical_at=sys.argv[2]
+def run_exact_historical_suite(args,*pos,**kw):
+ if args==[sys.executable,"-m","unittest","discover","-s","tests","-v"]:
+  child='''import datetime,runpy,sys
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()/"distribution/tools"))
+import arch_core as c
+stamp=datetime.datetime.fromisoformat(sys.argv[1])
+def fixture_now():
+ global stamp
+ stamp+=datetime.timedelta(milliseconds=1)
+ return stamp.isoformat()
+c.now=fixture_now
+sys.argv=["unittest","discover","-s","tests","-v"]
+runpy.run_module("unittest",run_name="__main__")'''
+  print("Historical exact preview suite at "+historical_at+"; fixture clock only",flush=True)
+  return real_run([sys.executable,"-B","-c",child,historical_at],*pos,**kw)
+ return real_run(args,*pos,**kw)
+subprocess.run=run_exact_historical_suite
 script=sys.argv[3]
 sys.argv=[script]
 runpy.run_path(script,run_name='__main__')"""
@@ -189,12 +215,13 @@ def main():
         git("--git-dir="+str(path),"remote","remove","origin")
         parent=storage.BareGitStore(path)
         refs=storage.inventory_heads(parent)["refs"]
-        assert refs==remote_refs() and refs[LANE]==sha and refs["main"] in (BASE,sha)
+        assert refs==remote_refs() and refs[LANE]==sha and refs["main"] in (BASE,FAILED_MAIN,sha)
+        parent.git("merge-base","--is-ancestor",FAILED_MAIN,sha)
         assert not parent.git("remote").strip()
         old_refs,at=pinned_refs(parent)
         prior_runtime=runtime(parent,BASE,directory/"prior-runtime")
         if os.environ["GITHUB_REF"]!="refs/heads/main":
-            assert refs=={**old_refs,LANE:sha}
+            assert refs=={**old_refs,"main":FAILED_MAIN,LANE:sha}
         live_head=refs["A.R.C.H"]
         live_source=json.loads(parent.tree(live_head)["manifest.json"])["source_revision"]
         assert live_source in (BASE,sha)

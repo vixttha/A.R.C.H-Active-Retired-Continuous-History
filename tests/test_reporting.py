@@ -3,6 +3,7 @@ import copy
 import json
 import os
 from pathlib import Path
+from datetime import timedelta
 import re
 import subprocess
 import sys
@@ -286,6 +287,8 @@ class ReportingTests(unittest.TestCase):
 
 class ReportingPersistenceTests(unittest.TestCase):
     def test_isolated_report_publish_and_git_dependency_scan(self):
+        anchor=core.instant(core.now())
+        t0,t1,t2=[(anchor-timedelta(minutes=n)).isoformat() for n in (3,2,1)]
         with tempfile.TemporaryDirectory() as directory:
             subprocess.run(["git", "init", "--bare", "--initial-branch=main", directory], check=True, capture_output=True)
             store = storage.BareGitStore(directory)
@@ -298,23 +301,23 @@ class ReportingPersistenceTests(unittest.TestCase):
             store.git("update-ref", "refs/heads/feature/work", work)
             package = {p: (ROOT / ("LICENSE" if p == "LICENSE" else "distribution/" + p)).read_text(encoding="utf-8") for p in core.PACKAGE_PATHS}
             staged = core.prepare_installation(42, "fixture/consumer", "main", main, os.environ.get("GITHUB_SHA", A),
-                        snap({"main": main, "feature/work": work}), package, {p: core.git_blob_sha(v) for p,v in package.items()}, T0)
+                        snap({"main": main, "feature/work": work}), package, {p: core.git_blob_sha(v) for p,v in package.items()}, t0)
             first = store.create(staged["files"], main)
             store.git("update-ref", storage.REF, first, "0" * 40)
             observed = fixture_refresh(store, expected_head=first, provider_id=42, repository="fixture/consumer",
-                       snapshot=snap({"main": main, "feature/work": work, "A.R.C.H": first}), recorded_at=T1,
+                       snapshot=snap({"main": main, "feature/work": work, "A.R.C.H": first}), recorded_at=t1,
                        authorization="fixture")["candidate"]
             state = storage.load_tree(store.tree(observed))
             bid = next(v["id"] for p,v in state.items() if p.startswith("branches/") and v["name"] == "feature/work")
-            git = storage.collect_git_dependencies(store, state, source_head=observed, branch_id=bid, comparison_head=main, recorded_at=T2)
+            git = storage.collect_git_dependencies(store, state, source_head=observed, branch_id=bid, comparison_head=main, recorded_at=t2)
             self.assertEqual(git["unmerged_count"], 1)
             self.assertEqual({m["category"] for m in git["matches"]}, {"documentation", "scripts", "workflow_automation"})
-            analysis = core.dependency_analysis(state, observed, T2, bid, git_evidence=git)
+            analysis = core.dependency_analysis(state, observed, t2, bid, git_evidence=git)
             self.assertFalse(analysis["retirement_clearance"])
             self.assertEqual(analysis["checks"]["scripts"]["findings"][0]["confidence"], "possible")
-            bounded = storage.collect_git_dependencies(store, state, source_head=observed, branch_id=bid, comparison_head=main, recorded_at=T2, max_files=1)
+            bounded = storage.collect_git_dependencies(store, state, source_head=observed, branch_id=bid, comparison_head=main, recorded_at=t2, max_files=1)
             self.assertIn("scan bound reached", bounded["limitations"])
-            request = proposal(state, bid, expected_head=observed)
+            request = proposal(state, bid, expected_head=observed, recorded_at=t2)
             original = store.tree(observed)
             with self.assertRaises(ValueError):
                 storage.publish_report_record(store, **{**request, "verifier": grant("Reader")})
@@ -327,6 +330,7 @@ class ReportingPersistenceTests(unittest.TestCase):
                 storage.publish_report_record(store, **request)
             current_state = storage.load_tree(store.tree(current))
             d = lifecycle(current_state, bid, expected_head=current, expected_tree=tree, recorded_at=core.now())
+            d["evidence"]=[{**e,"recorded_at":t2} for e in d["evidence"]]
             with self.assertRaises(ValueError):
                 storage.publish_authorized_decision(store, operation="lifecycle_decision", verifier=grant("Reporter"), **d)
             approved = storage.publish_authorized_decision(store, operation="lifecycle_decision", verifier=grant("Approver"), **d)

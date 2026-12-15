@@ -1,6 +1,7 @@
 """Ordinary receipt/migration tests in isolated Git. No live canonical migration."""
 import copy,os,subprocess,sys,tempfile,unittest
 from pathlib import Path
+from datetime import timedelta
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"distribution/tools"))
 import arch_core as core
@@ -11,13 +12,16 @@ def fixture_refresh(store, **kwargs):
     return storage.refresh_observation(store,actor="fixture operator",verifier=lambda q:{"request":q,"allowed":q["required_role"]=="Operator","reference":"synthetic fixture grant"},**kwargs)
 
 A="a"*40
-T0,T1="2026-12-08T00:00:00Z","2026-12-08T00:01:00Z"
 def snap(refs):
     return {"refs":refs,"pages":1,"coverage":"complete","limitations":[]}
 def grant(role):
     return lambda q:{"request":q,"allowed":q["required_role"]==role,"reference":"synthetic "+role+" fixture"}
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
+        # Freshness is measured against actual recording time, not a calendar deadline.
+        anchor=core.instant(core.now())
+        self.t0=(anchor-timedelta(minutes=2)).isoformat()
+        self.t1=(anchor-timedelta(minutes=1)).isoformat()
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
         subprocess.run(["git","init","--bare","--initial-branch=main",self.tmp.name],check=True,capture_output=True)
         self.store=storage.BareGitStore(self.tmp.name)
@@ -27,11 +31,11 @@ class ReceiptTests(unittest.TestCase):
         self.store.git("update-ref","refs/heads/work",self.tip)
         package={p:(ROOT/("LICENSE" if p=="LICENSE" else "distribution/"+p)).read_text() for p in core.PACKAGE_PATHS}
         staged=core.prepare_installation(42,"fixture/consumer","main",self.tip,os.environ.get("GITHUB_SHA",A),
-                   snap({"main":self.tip,"work":self.tip}),package,{p:core.git_blob_sha(v) for p,v in package.items()},T0)
+                   snap({"main":self.tip,"work":self.tip}),package,{p:core.git_blob_sha(v) for p,v in package.items()},self.t0)
         h=self.store.create(staged["files"],self.tip)
         self.store.git("update-ref",storage.REF,h,"0"*40)
         self.head=fixture_refresh(self.store,expected_head=h,provider_id=42,repository="fixture/consumer",
-                 snapshot=snap({"main":self.tip,"work":self.tip,"A.R.C.H":h}),recorded_at=T1,authorization="fixture")["candidate"]
+                 snapshot=snap({"main":self.tip,"work":self.tip,"A.R.C.H":h}),recorded_at=self.t1,authorization="fixture")["candidate"]
         self.state=storage.load_tree(self.store.tree(self.head))
         self.bid=next(v["id"] for _,v in core.entries(self.state,"branches/records/") if v["name"]=="work")
     def decision(self,head=None,**kw):
@@ -39,7 +43,7 @@ class ReceiptTests(unittest.TestCase):
                 "expected_tip":self.tip,"expected_tree":self.tree,"expected_previous":None,"kind":"classification",
                 "changes":{"activity":"Paused"},"actor":"fixture owner","authorization":"fixture",
                 "reason":"fixture metadata","evidence":[{"source":"fixture","reference":"fixture","revision":self.tip,
-                   "kind":"owner_declaration","recorded_at":T1}],"recorded_at":core.now()} | kw
+                   "kind":"owner_declaration","recorded_at":self.t1}],"recorded_at":core.now()} | kw
     def publish(self,**kw):
         return storage.publish_receipted_metadata(self.store,operation="lifecycle_decision",verifier=grant("Approver"),**self.decision(**kw))
     def migrate(self,head=None,**kw):
@@ -73,6 +77,17 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(state["branches/records/"+self.bid+".json"],self.state["branches/records/"+self.bid+".json"])
         self.assertEqual(core.pending_metadata_requests(state),[])
         self.assert_project_refs()
+    def test_fresh_fixture_and_seven_day_staleness_boundary(self):
+        fresh=core.inspect_library_record(self.state,self.head,core.now(),self.bid)
+        boundary=(core.instant(self.t1)+timedelta(days=7)).isoformat()
+        stale=core.inspect_library_record(self.state,self.head,boundary,self.bid)
+        self.assertEqual(fresh["freshness"],"fresh")
+        self.assertEqual(stale["freshness"],"stale")
+        # A stale observation must not authorize a lifecycle effect.
+        with self.assertRaisesRegex(ValueError,"lifecycle target unresolved or stale"):
+            core.prepare_lifecycle_decision(self.state,**self.decision(recorded_at=boundary))
+        self.assertEqual(self.store.head(),self.head)
+
     def test_initial_denial_and_ref_mismatch_write_nothing(self):
         with self.assertRaises(ValueError):
             storage.publish_receipted_metadata(self.store,operation="lifecycle_decision",verifier=grant("Reader"),**self.decision())
@@ -315,7 +330,7 @@ class ReceiptTests(unittest.TestCase):
         self.assertNotIn("canonical_generation",storage.load_tree(self.store.tree(result["candidate"]))["manifest.json"])
         self.assert_project_refs()
     def test_workspace_context_and_report_review_have_uniform_receipts(self):
-        ev={"source":"fixture","reference":"fixture","revision":self.tip,"kind":"owner_declaration","recorded_at":T1}
+        ev={"source":"fixture","reference":"fixture","revision":self.tip,"kind":"owner_declaration","recorded_at":self.t1}
         scope={"base":self.tip,"head":self.tip,"description":"fixture work","release_condition":"Unreleased",
                "integration":"Unknown","work_condition":"In Progress","release_evidence":[ev],"context_evidence":[ev],
                "blockers":[],"next_context":None,"relationships":[]}
