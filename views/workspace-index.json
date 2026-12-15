@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "fdfd7f69f1082495c27ce426a58561671e96c2875984f1878a3c7067ffdee527",
+  "canonical_digest": "bc8416eb3533ec7b4303979ef915880842b82da3bff1ae48688b1e62db13f687",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T07:04:49.647969+00:00",
+  "generated_at": "2026-12-15T07:04:58.249264+00:00",
   "last_observed_at": "2026-12-15T07:04:14.780100+00:00",
   "last_successful_observation_at": "2026-12-15T07:04:14.780100+00:00",
   "last_successful_observation_id": "obs_cca9845f194c4b60a1eb5b5b081ed302",
@@ -925,7 +925,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "9dc0d4609283f46381ad9034d9890978ac0bf394",
+  "source_head": "4fefbad751b62c59dd927488dfb0644c47684c2f",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1056,36 +1056,31 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Historical one-time self-adoption evidence; not a recurring development task.",
-          "next_context": "Read preserved prior scopes and actual issue #5 closure; no recurring task is assigned.",
+          "description": "One-time production adoption evidence; not recurring development.",
+          "next_context": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": "Historical .11 AC12 scheduled witness NOT RUN and superseded by owner-approved Option C; live canonical migration and generalized provider-side coverage remain unverified. Earlier scope obligations remain recorded; no whole-scope withdrawal, release or new assignment.",
+          "remaining": "Historical .11 scheduled witness NOT RUN, superseded by Option C; live canonical migration and generalized provider coverage unverified. Preserve all earlier scope obligations.",
           "source_references": [
             {
-              "path": "tools/production_v0014.py",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/0a541d90ed4c471fe89457b4223392b90c377d85",
-              "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
+              "path": "tools/production_v0015.py",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/c8122666b9ed6c727df31c592bdb6f55ad74d01c",
+              "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5",
-              "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
-            },
-            {
-              "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634",
-              "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+              "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
             }
           ],
-          "what_happened": "Previous v0.0.1.3 closure verified; this authorized one-time operation reconciles v0.0.1.4."
+          "what_happened": "Prior v0.0.1.4 production closure preserved; v0.0.1.5 upgrade and manual readback authorized."
         },
-        "event_id": "evt_bcb7faf5e30c4814acbf292ea623d48f",
-        "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
+        "event_id": "evt_46ccbcabff7542b6a4a6adbae3d3a34c",
+        "revision": "c8122666b9ed6c727df31c592bdb6f55ad74d01c"
       },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "continuation": [
         {
           "authorization_required": true,

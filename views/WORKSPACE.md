@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 9dc0d4609283f46381ad9034d9890978ac0bf394
+Source head: 4fefbad751b62c59dd927488dfb0644c47684c2f
 
-Generated: 2026&#45;12&#45;15T07&#58;04&#58;49&#46;647969&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T07&#58;04&#58;58&#46;249264&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -112,9 +112,9 @@ None recorded.
   - Recorded continuation at current revision: Use as design reference&#59; do not infer implementation or release from architecture&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Experiment; disposition Active; completion Unknown; integration Unintegrated; tip c8122666b9ed6c727df31c592bdb6f55ad74d01c
-  - [Branch context](../history/events/evt_bcb7faf5e30c4814acbf292ea623d48f.json): Historical one&#45;time self&#45;adoption evidence&#59; not a recurring development task&#46; (recorded_prior_revision)
-  - Recorded remaining context (does not discharge scope obligations): Historical &#46;11 AC12 scheduled witness NOT RUN and superseded by owner&#45;approved Option C&#59; live canonical migration and generalized provider&#45;side coverage remain unverified&#46; Earlier scope obligations remain recorded&#59; no whole&#45;scope withdrawal&#44; release or new assignment&#46;
-  - Prior-revision continuation (reconcile before use): Read preserved prior scopes and actual issue &#35;5 closure&#59; no recurring task is assigned&#46;
+  - [Branch context](../history/events/evt_46ccbcabff7542b6a4a6adbae3d3a34c.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
+  - Recorded continuation at current revision: Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
   - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
