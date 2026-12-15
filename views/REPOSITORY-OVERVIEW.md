@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: 61618f0f0df013606be5eaf25237745dce4bd799
+Projection input head: db8d2e5bb7f4ee541e4877a8d06977024aced924
 
 Installed source revision: d0db55309d899c062eabe78b4e20bd6f1c1d0b83
 
-Generated: 2026&#45;12&#45;15T08&#58;37&#58;13&#46;086132&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T08&#58;37&#58;23&#46;886954&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -32,7 +32,7 @@ Known identities: 34 | Present: 34 | Absent: 0 | Unresolved: 0
 - Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
-- [Latest recorded event](../history/events/evt_3930c8d666394755b36953c2dab56747.json) — use the branch record and machine-readable index to select other events.
+- [Latest recorded event](../history/events/evt_1e5dab54c1a243978d972757b6f7cea0.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_f5fb78cfad67436088373879e8c2b6ae.json) — 111 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 111 · [Latest recorded receipt](../operations/receipts/op_a4d2aacd6af149698c96eb2271019c57.json); historical outcomes are not current host proof.
 - [Request requiring reconciliation](../operations/requests/op_f5fb78cfad67436088373879e8c2b6ae.json) — pending; inspect actual readback; never redispatch automatically.
@@ -43,7 +43,7 @@ Use lifecycle_preflight to explain recorded prerequisites, dependency_review_con
 
 ## Historical investigation
 
-Recorded branch events: 165. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
+Recorded branch events: 166. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
 
 [Latest observation receipt](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json)
 
@@ -179,7 +179,7 @@ Each identity appears once below. Open its record or context for detail; exact o
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) — present / fresh / identity observed / metadata_operation_reconciliation_required
   - Purpose / disposition / historical role: Unknown / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
-  - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip d0db55309d899c062eabe78b4e20bd6f1c1d0b83 · [tip_changed](../history/events/evt_376b99f7a8dd467a8a829c3cc0817a84.json) · 18 event(s) · [Unresolved metadata operation](../operations/requests/op_f5fb78cfad67436088373879e8c2b6ae.json) · [Context](../history/events/evt_85b40ade5688441dbb773bdcb1eb18a4.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;5 source&#59; unreleased&#46; (recorded_prior_revision)
+  - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip d0db55309d899c062eabe78b4e20bd6f1c1d0b83 · [context](../history/events/evt_1e5dab54c1a243978d972757b6f7cea0.json) · 19 event(s) · [Unresolved metadata operation](../operations/requests/op_f5fb78cfad67436088373879e8c2b6ae.json) · [Context](../history/events/evt_1e5dab54c1a243978d972757b6f7cea0.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;6 source&#59; unreleased&#46; (recorded_current_revision)
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Infrastructure / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown

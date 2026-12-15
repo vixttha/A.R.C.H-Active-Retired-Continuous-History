@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "91f39219bb616f0502b65c17553c4eeefa16cfcfd43f31bed02c8041d248179a",
+  "canonical_digest": "fe1ab72b40349128ce72715c1bff962409053d5f8416cec4c1cd35915a015889",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,11 +8,11 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T08:37:13.086132+00:00",
+  "generated_at": "2026-12-15T08:37:23.886954+00:00",
   "installed_source_revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83",
   "investigation": {
-    "history_count": 165,
-    "latest_event_path": "history/events/evt_3930c8d666394755b36953c2dab56747.json",
+    "history_count": 166,
+    "latest_event_path": "history/events/evt_1e5dab54c1a243978d972757b6f7cea0.json",
     "latest_receipt_path": "operations/receipts/op_a4d2aacd6af149698c96eb2271019c57.json",
     "latest_request_path": "operations/requests/op_f5fb78cfad67436088373879e8c2b6ae.json",
     "pending": [
@@ -945,7 +945,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "61618f0f0df013606be5eaf25237745dce4bd799",
+  "source_head": "db8d2e5bb7f4ee541e4877a8d06977024aced924",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -2466,36 +2466,36 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Authoritative integrated A.R.C.H v0.0.1.5 source; unreleased.",
-          "next_context": "Read issue #6 production closure; retain manual observation and separate release authority.",
+          "description": "Authoritative integrated A.R.C.H v0.0.1.6 source; unreleased.",
+          "next_context": "Read issue #7 production closure; retain manual observation and separate release authority.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": "Read issue #6 production closure; retain manual observation and separate release authority.",
+          "remaining": "Read issue #7 production closure; retain manual observation and separate release authority.",
           "source_references": [
             {
               "path": "ACCEPTANCE.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
-              "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/d0db55309d899c062eabe78b4e20bd6f1c1d0b83",
+              "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
-              "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7",
+              "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
-              "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49492553866",
+              "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
             }
           ],
           "what_happened": "Exact main CI passed and permanent package upgrade verified."
         },
-        "event_id": "evt_85b40ade5688441dbb773bdcb1eb18a4",
-        "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+        "event_id": "evt_1e5dab54c1a243978d972757b6f7cea0",
+        "revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83"
       },
       "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,
