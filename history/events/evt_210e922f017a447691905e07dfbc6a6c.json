@@ -1,0 +1,19 @@
+{
+  "after": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "d0b83f0c36f65863208ac4d11c171507e2d58501"
+  },
+  "before": {
+    "name": "development/self-dogfood",
+    "presence": "present",
+    "tip": "5f6a74870b63b8286644c29da41a62e4d382a663"
+  },
+  "branch_id": "br_e8450803e84147e2ac121c67798b7595",
+  "id": "evt_210e922f017a447691905e07dfbc6a6c",
+  "kind": "tip_changed",
+  "observation_id": "obs_9d98f197499b422398cbb126855fb48a",
+  "recorded_at": "2026-12-15T21:20:58.869649+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
