@@ -1,4 +1,4 @@
-# Installation, upgrade and recovery — v0.0.1.4 candidate
+# Installation, upgrade and recovery — v0.0.1.6 candidate
 
 This is an agent-driven pre-release procedure, not a public release or live adoption receipt. Only use with explicit target authorization and verified reuse rights. PolyForm Strict does not grant general redistribution or modification rights. No paid hosting or local computer is required; development execution uses public GitHub-hosted runners.
 
@@ -65,3 +65,8 @@ Exact integrated v0.0.1.3 65cc1633844b2ce98b6308d41a3623e4935e5893 is also a sup
 ### v0.0.1.5 candidate predecessor
 
 Exact corrected v0.0.1.4 source `6bb1751735a116a28b05ff08e76f691974eb199a` is registered with all 15 package blob pins. Upgrade remains separately authorized and preserves all nine schemas, existing records and receipts; no new production installation is implied. See the existing upgrade contract.
+
+
+### v0.0.1.6 candidate predecessor
+
+Exact integrated v0.0.1.5 source `078c1d74e4d9a4ca225a83d175fa3f725b57eaaf` is the thirteenth supported predecessor. All 15 original package blobs are pinned, nine schemas unchanged, canonical records and policy retained except the two permitted source-revision updates. Old derived views remain in ancestry; use the original runtime to verify them. No live adoption implied.

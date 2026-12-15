@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1.5 Lifecycle Operations Maturity development candidate (unreleased).** v0.0.1.4 is integrated, self-adopted and operationally closed. This candidate improves lifecycle preflight, dependency evidence and operation history navigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. Generalized live adoption remains gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
+**Project status: v0.0.1.6 Human & Agent Usability development candidate (unreleased).** v0.0.1.5 is integrated, installed and operationally closed. This candidate improves repository-native discovery and selective evidence navigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. Generalized live adoption remains gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
 
 ## Two pillars, one source of branch knowledge
 
@@ -78,7 +78,7 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
-| Product implementation | v0.0.1.3 integrated and installed; v0.0.1.4 candidate in development |
+| Product implementation | v0.0.1.5 integrated and installed; v0.0.1.6 candidate in development |
 | Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; [criterion matrix](ACCEPTANCE.md) |
 | .12 corrective acceptance | Historical: 102 criteria reconciled and 20 scoped checks supported. Former scheduled witness is owner-superseded, not passed. |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
@@ -86,7 +86,9 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | v0.0.1.1 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286684304), [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48286965351) and [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48287997518) PASS; publication separate. |
 | v0.0.1.2 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48297185253), [live adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48298044301), [closure issue #3](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/3); publication separate. |
 | v0.0.1.3 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49302740703), [production adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49304259798), [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4#issuecomment-7701657215); unreleased. |
-| v0.0.1.4 development | [Approved issue #5](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5); candidate acceptance pending. |
+| v0.0.1.4 production | [Closed issue #5](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5); unreleased. |
+| v0.0.1.5 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201), [adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49484545154), [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6#issuecomment-7726795604); unreleased. |
+| v0.0.1.6 development | [Issue #7](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7); acceptance pending. |
 | Product release | Not published |
 
 The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote or merge a new candidate without exact owner approval; publication remains separate.

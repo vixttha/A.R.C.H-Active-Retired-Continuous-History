@@ -369,3 +369,12 @@ Owner-approved WP01–08 / AC01–18; G1–G5 only, baseline `6bb1751735a116a28b
 See [Issue #6](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6) for the approved milestone criteria. Candidate verification must include historical replay, current readback, exact isolated predecessor upgrade, focused lifecycle regressions, preview regression, receipt verification and native frozen catalog validation. All new acceptance results remain NOT RUN until actual exact-candidate evidence.
 
 Candidate audit correction: the prior historical driver imports sibling verifier modules, so the replay bootstrap explicitly adds the pinned prior script directory. Current installation readback remains separate from the pinned rehearsal; future post-adoption main verification may read the candidate installation without substituting it for the historical predecessor fixture. Exact-candidate CI still required.
+
+
+## v0.0.1.5 production closure (historical append)
+
+Exact main 078c1d74e4d9a4ca225a83d175fa3f725b57eaaf; [main CI 49482125201](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201) 173/173 ordinary and 173/173 preview. [Production 49484545154](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49484545154) final canonical 2c9b8d48a5cbf189f99d921d9418c703518cf1ef; 431 records preserved at upgrade, 398 immutable history paths, 109 verified metadata receipts, 110 requests/111 receipt records, 33 observed refs, eight prior scopes unchanged, manual Option C, zero pending or new lifecycle/membership decisions. [Closed issue #6](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6#issuecomment-7726795604). G1–G8 historical PASS, release NOT_ASSERTED.
+
+## v0.0.1.6 — Human & Agent Usability
+
+Owner-approved [issue #7](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7), WP01–08/AC01–18, G1–G5 only; exact base 078c1d74e4d9a4ca225a83d175fa3f725b57eaaf, installation 2c9b8d48a5cbf189f99d921d9418c703518cf1ef, catalog 389eb46c34a2705b4bef6e798796118291664611. Improve existing human and agent navigation, preserve all schemas, APIs, records, Option C and R1. No merge, production adoption, classification, live lifecycle operation, new canonical schema, mandatory CLI/MCP, hosted dashboard, external write or release. Execution checks NOT RUN until exact candidate evidence.

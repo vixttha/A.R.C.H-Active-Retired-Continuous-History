@@ -56,6 +56,39 @@ class WorkspaceTests(unittest.TestCase):
         state = self.state if state is None else state
         return core.prepare_workspace_decision(state, **args(state, self.bid, **kw))
 
+    def test_compact_explained_route_preserves_selection_and_authority(self):
+        state = self.decide()
+        original = copy.deepcopy(state)
+        full = core.route_workspace(state,A,T2,query="parser",include_unresolved=True)
+        compact = core.route_workspace(state,A,T2,query="parser",include_unresolved=True,compact=True,explain=True)
+        self.assertEqual([r["branch_id"] for r in full["branches"]],[r["branch_id"] for r in compact["branches"]])
+        self.assertEqual(full["match_count"],compact["match_count"])
+        self.assertEqual(full["library_match_count"],compact["library_match_count"])
+        row=compact["branches"][0]
+        self.assertFalse(row["execution_authorized"])
+        self.assertTrue(all(e["path"] in state for e in row["match_explanation"]["evidence"]))
+        self.assertEqual(row["continuation"][0]["status"],"review_recorded_blockers")
+        self.assertLess(len(core.json_text(compact)),len(core.json_text(full)))
+        page=core.route_workspace(state,A,T2,query="",include_unresolved=True,compact=True,explain=True,limit=1,offset=1,library_offset=0)
+        all_rows=core.route_workspace(state,A,T2,query="",include_unresolved=True,compact=True,explain=True)
+        self.assertEqual(page["branches"],all_rows["branches"][1:2])
+        self.assertEqual(page["library_matches"],all_rows["library_matches"][:1])
+        self.assertEqual(state,original)
+        with self.assertRaises(ValueError):
+            core.route_workspace(state,A,T2,compact="yes")
+
+    def test_reader_navigation_retains_exact_paths(self):
+        state=self.decide()
+        library=core.repository_library(state,A,T2)
+        view=core.workspace_view(state,A,T2)
+        self.assertEqual(library["installed_source_revision"],state["manifest.json"]["source_revision"])
+        for markdown in (core.render_repository_library(library),core.render_workspace(view)):
+            self.assertIn("Projection input head: "+A,markdown)
+            self.assertIn("../manifest.json",markdown)
+            self.assertIn("Reading grants no write authority",markdown)
+            self.assertIn("not the containing output commit",markdown)
+        self.assertEqual(core.generate_views(state,A,T2),core.generate_views(state,A,T2))
+
     def test_no_inferred_membership(self):
         view = core.workspace_view(self.state, A, T2)
         self.assertEqual(view["counts"], {"participating": 0, "not_participating": 0, "unresolved": 4})

@@ -2762,10 +2762,10 @@ def render_workspace(view):
                       "; completion " + markdown_literal(row["completion"]) + "; integration " + markdown_literal(row["integration"]) + "; tip " + row["tip"]]
             if row["branch_context"]:
                 lines.append("  - [Branch context](../history/events/" + row["branch_context"]["event_id"] + ".json): " + markdown_literal(row["branch_context"]["data"]["description"]) + " (" + row["context_status"] + ")")
-            if row["branch_context"] and row["branch_context"]["data"].get("remaining"):
+            if row["branch_context"] and row["branch_context"]["data"].get("remaining") and (row["scopes"] or row["effective_membership"] == "Participating"):
                 lines.append("  - Recorded remaining context (does not discharge scope obligations): " +
                              markdown_literal(row["branch_context"]["data"]["remaining"]))
-            if row["branch_context"] and row["branch_context"]["data"]["next_context"]:
+            if row["branch_context"] and row["branch_context"]["data"]["next_context"] and (row["scopes"] or row["effective_membership"] == "Participating"):
                 label = "Recorded continuation at current revision" if row["context_status"] == "recorded_current_revision" else "Prior-revision continuation (reconcile before use)"
                 lines.append("  - " + label + ": " + markdown_literal(row["branch_context"]["data"]["next_context"]))
             if row["decision_path"]:
