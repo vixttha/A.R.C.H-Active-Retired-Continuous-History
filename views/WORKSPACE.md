@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: b42ec2044bec90011a7dd66a6f3356377728c9ca
+Source head: 494e33b902c13db4ca59333d9030e053e7bc9445
 
-Generated: 2026&#45;12&#45;15T04&#58;37&#58;58&#46;712564&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T04&#58;38&#58;00&#46;678307&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T04&#58;37&#58;34&#46;576399&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -183,7 +183,7 @@ None recorded.
     - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
 - [development&#47;v0&#46;0&#46;1&#46;4](../branches/records/br_46e6a25e442a4a2ca6e49073ded8785d.json) — Unresolved; recorded membership Unresolved; Idle; present; purpose Feature; disposition Active; completion Complete; integration Integrated; tip 6bb1751735a116a28b05ff08e76f691974eb199a
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use pinned documentation and license evidence&#59; no current assignment established&#46;
