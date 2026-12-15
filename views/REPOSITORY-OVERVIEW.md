@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: d105911569dfa11c42e29527d6e1fba034cbf63a
+Projection input head: 576c698ace4a4fb11222d3f18b6e869e08ffaf73
 
 Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
 
-Generated: 2026&#45;12&#45;15T21&#58;21&#58;25&#46;491223&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T21&#58;21&#58;38&#46;165645&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -32,7 +32,7 @@ Known identities: 35 | Present: 35 | Absent: 0 | Unresolved: 0
 - Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
-- [Latest recorded event](../history/events/evt_20b1920c53764d3a85454629c04f1621.json) — use the branch record and machine-readable index to select other events.
+- [Latest recorded event](../history/events/evt_91e1b7b29f40483ba694fb90b3261517.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_6812e5ba4959489ca08af9009f86fc15.json) — 115 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 115 · [Latest recorded receipt](../operations/receipts/op_94cfc5669a4d4f9592f4abaf45fbac91.json); historical outcomes are not current host proof.
 - [Request requiring reconciliation](../operations/requests/op_6812e5ba4959489ca08af9009f86fc15.json) — pending; inspect actual readback; never redispatch automatically.
@@ -43,7 +43,7 @@ Use lifecycle_preflight to explain recorded prerequisites, dependency_review_con
 
 ## Historical investigation
 
-Recorded branch events: 173. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
+Recorded branch events: 174. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
 
 [Latest observation receipt](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json)
 
@@ -171,7 +171,7 @@ Each identity appears once below. Open its record or context for detail; exact o
 - [development&#47;v0&#46;0&#46;1&#46;7](../branches/records/br_9bb75b2bbc03499797d7146b5f695540.json) — present / fresh / identity observed / metadata_operation_reconciliation_required
   - Purpose / disposition / historical role: Unknown / Unknown / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
-  - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip bb83501c4519a69084a02c4f88edb57e5949c197 · [discovered](../history/events/evt_afcf181710a04b27a3ea5675ff265199.json) · 1 event(s) · [Unresolved metadata operation](../operations/requests/op_6812e5ba4959489ca08af9009f86fc15.json)
+  - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip bb83501c4519a69084a02c4f88edb57e5949c197 · [context](../history/events/evt_91e1b7b29f40483ba694fb90b3261517.json) · 2 event(s) · [Unresolved metadata operation](../operations/requests/op_6812e5ba4959489ca08af9009f86fc15.json) · [Context](../history/events/evt_91e1b7b29f40483ba694fb90b3261517.json): Integrated v0&#46;0&#46;1&#46;7 Operational Reliability checkpoint&#59; unreleased&#46; (recorded_current_revision)
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Documentation / Unknown / Previous Implementation
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
