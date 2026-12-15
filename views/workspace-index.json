@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "61ada30c26479187eb069b16c01fb7696b0bcb4d6974f24f771fed47ee7811e2",
+  "canonical_digest": "592f11df334a46e17c03b905e34177d7eca2764453c889cc40e320af1e8162f7",
   "counts": {
     "not_participating": 0,
     "participating": 3,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T04:38:12.535410+00:00",
+  "generated_at": "2026-12-15T04:38:20.794579+00:00",
   "last_observed_at": "2026-12-15T04:37:34.576399+00:00",
   "last_successful_observation_at": "2026-12-15T04:37:34.576399+00:00",
   "last_successful_observation_id": "obs_4c77189144c143aba6343e9a79593ade",
@@ -741,7 +741,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "af8aeb0270afe9ca608167c30823ed55009e1357",
+  "source_head": "a6605d9383873210ab08d239be0b618c468ce245",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -873,35 +873,35 @@
       "branch_context": {
         "data": {
           "description": "Historical one-time self-adoption evidence; not a recurring development task.",
-          "next_context": "Read preserved prior scopes and actual issue #4 closure; no recurring task is assigned.",
+          "next_context": "Read preserved prior scopes and actual issue #5 closure; no recurring task is assigned.",
           "pull_requests": [],
           "relationships": [],
           "remaining": "Historical .11 AC12 scheduled witness NOT RUN and superseded by owner-approved Option C; live canonical migration and generalized provider-side coverage remain unverified. Earlier scope obligations remain recorded; no whole-scope withdrawal, release or new assignment.",
           "source_references": [
             {
-              "path": "tools/production_v0013.py",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/941088a63c251da19d67aff2903a1689cc1729ec",
-              "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
+              "path": "tools/production_v0014.py",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/0a541d90ed4c471fe89457b4223392b90c377d85",
+              "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/4",
-              "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5",
+              "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
             },
             {
               "path": null,
               "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/48279212634",
-              "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
+              "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
             }
           ],
-          "what_happened": "Previous v0.0.1.2 closure verified; this authorized one-time operation reconciles v0.0.1.3."
+          "what_happened": "Previous v0.0.1.3 closure verified; this authorized one-time operation reconciles v0.0.1.4."
         },
-        "event_id": "evt_ea903cc919e7416ea64aa460136ad22b",
-        "revision": "941088a63c251da19d67aff2903a1689cc1729ec"
+        "event_id": "evt_bcb7faf5e30c4814acbf292ea623d48f",
+        "revision": "0a541d90ed4c471fe89457b4223392b90c377d85"
       },
       "branch_id": "br_e8450803e84147e2ac121c67798b7595",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "continuation": [
         {
           "authorization_required": true,
