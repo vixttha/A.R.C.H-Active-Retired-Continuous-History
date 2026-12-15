@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 47f9d56d73a55ecdb3b4dda9c5c8c5e4436a9718
+Source head: b268236d2fba3f38d7c132c6417297dd5a32ce88
 
-Generated: 2026&#45;12&#45;15T04&#58;37&#58;48&#46;988795&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T04&#58;37&#58;56&#46;969679&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -193,9 +193,9 @@ None recorded.
   - Recorded continuation at current revision: Consult the pinned project instructions&#59; do not infer an engineering assignment&#46;
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Active; completion Unknown; integration Unknown; tip 6bb1751735a116a28b05ff08e76f691974eb199a
-  - [Branch context](../history/events/evt_9b92f9893d4c4e548c3ae54b5a082acc.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;3 source&#59; unreleased&#46; (recorded_prior_revision)
-  - Recorded remaining context (does not discharge scope obligations): Retain manual observation and frozen catalog&#46; Read issue &#35;4 for production closure and separate release authority&#46;
-  - Prior-revision continuation (reconcile before use): Retain manual observation and frozen catalog&#46; Read issue &#35;4 for production closure and separate release authority&#46;
+  - [Branch context](../history/events/evt_7bf52159a4724be4b0f6c6bfb623e87c.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;4 source&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Retain manual observation and frozen catalog&#46; Read issue &#35;5 for production closure and separate release authority&#46;
+  - Recorded continuation at current revision: Retain manual observation and frozen catalog&#46; Read issue &#35;5 for production closure and separate release authority&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 389eb46c34a2705b4bef6e798796118291664611
   - [Branch context](../history/events/evt_268848c3577b45fa979b6124226d70ec.json): Permanent Provenistem &#46;32 catalog&#59; twelve features and 102 frozen criteria&#46; (recorded_current_revision)
