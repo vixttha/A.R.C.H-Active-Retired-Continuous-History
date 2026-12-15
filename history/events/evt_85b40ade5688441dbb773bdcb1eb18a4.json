@@ -1,0 +1,92 @@
+{
+  "actor": "github-actions:arch-v0015-production-adoption",
+  "after": {
+    "name": "main",
+    "presence": "present",
+    "tip": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+  },
+  "after_context": {
+    "description": "Authoritative integrated A.R.C.H v0.0.1.5 source; unreleased.",
+    "next_context": "Read issue #6 production closure; retain manual observation and separate release authority.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Read issue #6 production closure; retain manual observation and separate release authority.",
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+        "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+        "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+        "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+      }
+    ],
+    "what_happened": "Exact main CI passed and permanent package upgrade verified."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49484545154; bounded context_decision for main; verified owner-triggered GitHub Actions run 49484545154/1",
+  "authorization": "Owner-approved exact v0.0.1.5 integration, live upgrade and on-demand observation and revision-bound context reconciliation; no classification, lifecycle operation, membership decision, release or recurring scheduler",
+  "before": {
+    "name": "main",
+    "presence": "present",
+    "tip": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+  },
+  "before_context": {
+    "description": "Authoritative integrated A.R.C.H v0.0.1.4 source; unreleased.",
+    "next_context": "Retain manual observation and frozen catalog. Read issue #5 for production closure and separate release authority.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Retain manual observation and frozen catalog. Read issue #5 for production closure and separate release authority.",
+    "source_references": [
+      {
+        "path": "ACCEPTANCE.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6bb1751735a116a28b05ff08e76f691974eb199a",
+        "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5",
+        "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49463427596",
+        "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+      }
+    ],
+    "what_happened": "Exact main CI passed and permanent package upgrade verified."
+  },
+  "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-15T07:04:20.234491+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+      "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-15T07:04:20.234491+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+      "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "04529c1c5390f3d23bcba89e78deac9790c63035",
+  "id": "evt_85b40ade5688441dbb773bdcb1eb18a4",
+  "kind": "context",
+  "observation_id": "obs_cca9845f194c4b60a1eb5b5b081ed302",
+  "occurred_at": null,
+  "previous_context_id": "evt_7bf52159a4724be4b0f6c6bfb623e87c",
+  "reason": "Revision-bound descriptive context for exact owner-approved production closure only",
+  "recorded_at": "2026-12-15T07:04:20.234491+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

@@ -3,32 +3,32 @@
   "completion": "Unknown",
   "context": {
     "data": {
-      "description": "Authoritative integrated A.R.C.H v0.0.1.4 source; unreleased.",
-      "next_context": "Retain manual observation and frozen catalog. Read issue #5 for production closure and separate release authority.",
+      "description": "Authoritative integrated A.R.C.H v0.0.1.5 source; unreleased.",
+      "next_context": "Read issue #6 production closure; retain manual observation and separate release authority.",
       "pull_requests": [],
       "relationships": [],
-      "remaining": "Retain manual observation and frozen catalog. Read issue #5 for production closure and separate release authority.",
+      "remaining": "Read issue #6 production closure; retain manual observation and separate release authority.",
       "source_references": [
         {
           "path": "ACCEPTANCE.md",
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/6bb1751735a116a28b05ff08e76f691974eb199a",
-          "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+          "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
         },
         {
           "path": null,
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5",
-          "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+          "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
         },
         {
           "path": null,
-          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49463427596",
-          "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+          "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
         }
       ],
       "what_happened": "Exact main CI passed and permanent package upgrade verified."
     },
-    "event_id": "evt_7bf52159a4724be4b0f6c6bfb623e87c",
-    "revision": "6bb1751735a116a28b05ff08e76f691974eb199a"
+    "event_id": "evt_85b40ade5688441dbb773bdcb1eb18a4",
+    "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
   },
   "disposition": "Active",
   "first_seen": "2026-12-08T22:49:48.145770+00:00",
