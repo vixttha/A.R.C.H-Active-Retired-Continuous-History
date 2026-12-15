@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: 06796de93e6f4be2d5e8d79186cb23f88216380b
+Projection input head: 0e93d615a3c7a2bbc6b693672fda359e4533ad3a
 
 Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
 
-Generated: 2026&#45;12&#45;15T21&#58;21&#58;19&#46;098390&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T21&#58;21&#58;22&#46;267236&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -34,8 +34,7 @@ Known identities: 35 | Present: 35 | Absent: 0 | Unresolved: 0
 
 - [Latest recorded event](../history/events/evt_20b1920c53764d3a85454629c04f1621.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_a6a9c81b0c92424e9ddf71cdc1342e12.json) — 114 recorded requests; use operations/requests/ or operation_history for others.
-- Operation receipts: 114 · [Latest recorded receipt](../operations/receipts/op_bcfc2b1c9fea4c18afc69186d0a2f80f.json); historical outcomes are not current host proof.
-- [Request requiring reconciliation](../operations/requests/op_a6a9c81b0c92424e9ddf71cdc1342e12.json) — pending; inspect actual readback; never redispatch automatically.
+- Operation receipts: 115 · [Latest recorded receipt](../operations/receipts/op_94cfc5669a4d4f9592f4abaf45fbac91.json); historical outcomes are not current host proof.
 
 ## Lifecycle investigation
 
@@ -50,7 +49,7 @@ Recorded branch events: 173. Use the machine-readable index, historical_timeline
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 1
+Live inventory: unverified by saved view | Pending operations: 0
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -180,10 +179,10 @@ Each identity appears once below. Open its record or context for detail; exact o
   - Purpose / disposition / historical role: Infrastructure / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
   - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip cecf7b1751e044a498661575334f11a48f32d67b · [context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json) · 3 event(s) · [Context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json): Permanent Instructions HQ package and A&#46;R&#46;C&#46;H project profile&#46; (recorded_current_revision)
-- [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) — present / fresh / identity observed / metadata_operation_reconciliation_required
+- [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) — present / fresh / identity observed
   - Purpose / disposition / historical role: Unknown / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
-  - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip bb83501c4519a69084a02c4f88edb57e5949c197 · [context](../history/events/evt_20b1920c53764d3a85454629c04f1621.json) · 21 event(s) · [Unresolved metadata operation](../operations/requests/op_a6a9c81b0c92424e9ddf71cdc1342e12.json) · [Context](../history/events/evt_20b1920c53764d3a85454629c04f1621.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;7 source&#59; unreleased&#46; (recorded_current_revision)
+  - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip bb83501c4519a69084a02c4f88edb57e5949c197 · [context](../history/events/evt_20b1920c53764d3a85454629c04f1621.json) · 21 event(s) · [Context](../history/events/evt_20b1920c53764d3a85454629c04f1621.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;7 source&#59; unreleased&#46; (recorded_current_revision)
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Infrastructure / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
