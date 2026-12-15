@@ -174,7 +174,7 @@ def candidate(parent, directory, sha, refs):
     assert rename["destination"]=="arch-validation/native-integrated-v0.0.0.9"
     assert rename["receipts"][-1]["record"]["new_tip"]==rename["expected_tip"]
     timeline=core.historical_timeline(state,head,stamp,limit=1000)
-    assert timeline["match_count"]==412
+    assert timeline["match_count"]==sum(len(list(core.entries(state,p))) for p in ("history/events/","observations/runs/","workspace/memberships/","workspace/scopes/","reports/proposals/","operations/requests/","operations/receipts/"))
     assert all(e["path"] in state and all(l["path"] in state for l in e["links"]) for e in timeline["events"])
     source=storage.inspect_historical_source(store,source_head=head,branch_id=lane["branch_id"],revision=BASE,recorded_at=stamp,path="VERSION")
     assert source["file"]["content"].strip()=="v0.0.1.5" and not source["execution_authorized"]

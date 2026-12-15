@@ -14,7 +14,7 @@ Use the host's branch selector or authorized branch listing to locate the exact 
 
 - **Understand a branch:** [Branch Library](views/REPOSITORY-OVERVIEW.md) → branch identity → context, observation and history.
 - **Resume work:** [Workspace](views/WORKSPACE.md) → Resume work → exact scope and evidence. Completed checkpoints are not new assignments; reconcile earlier obligations separately.
-- **Investigate history or operations:** open the relevant linked event, request or receipt; both views link the record directories when populated. The [optional helper guide](tools/README.md) provides selective searches.
+- **Investigate history or operations:** open the relevant linked event, request or receipt; both views link the latest records and pending chains when populated. The [optional helper guide](tools/README.md) provides selective searches.
 - **Check reliability:** the manifest source revision is the package identity; projection input head is the generation input (normally the containing commit's parent); the actual canonical head is resolved independently through the host. Observation coverage and freshness at generation time do not establish live inventory.
 
 Reading, reporting, accepting decisions and executing operations are separate authority boundaries. Unknown, unresolved and unavailable are not negative proof. No search, report or view authorizes execution. Integration is not release. No tool or provider is required to browse the saved views.

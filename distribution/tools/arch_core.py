@@ -782,7 +782,10 @@ def _investigation_navigation(state):
                             "receipt_paths": [p for p, _ in chain]})
     return {"request_count": len(requests), "receipt_count": sum(map(len, receipts.values())),
             "pending": sorted(pending, key=lambda r: r["request_path"]),
-            "history_count": len(list(entries(state, "history/events/")))}
+            "history_count": len(list(entries(state, "history/events/"))),
+            "latest_event_path": max(entries(state, "history/events/"), key=lambda p: (instant(p[1]["recorded_at"]), p[0]), default=(None, None))[0],
+            "latest_request_path": max(requests, key=lambda p: (instant(p[1]["recorded_at"]), p[0]), default=(None, None))[0],
+            "latest_receipt_path": max((pair for chain in receipts.values() for pair in chain), key=lambda p: (instant(p[1]["recorded_at"]), p[0]), default=(None, None))[0]}
 
 
 def repository_library(state, source_head, generated_at, stale_after_seconds=604800):
@@ -956,17 +959,17 @@ def _reader_navigation(view):
     """Safe relative links to existing validated paths; no runtime dependency."""
     lines = ["", "## Start here", "",
              "- [Installed package and repository identity](../manifest.json) · [Observation policy](../config/policy.json)",
-             "- [How to read evidence and use optional helpers](../tools/README.md)",
+             "- In a full installation, the README and tools/README.md explain evidence and optional helpers.",
              "- Read, report, accept decisions and execute are separate authority boundaries. Reading grants no write authority.",
              "- Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.",
              ""]
     nav = view.get("investigation", {})
-    if nav.get("history_count"):
-        lines.append("- [Recorded events](../history/events/) — use the branch record and machine-readable index to select the exact event.")
-    if nav.get("request_count"):
-        lines.append("- [Operation requests](../operations/requests/) — " + str(nav["request_count"]) + " recorded requests.")
-    if nav.get("receipt_count"):
-        lines.append("- [Operation receipts](../operations/receipts/) — " + str(nav["receipt_count"]) + " recorded receipts; historical outcomes are not current host proof.")
+    if nav.get("latest_event_path"):
+        lines.append("- [Latest recorded event](../" + nav["latest_event_path"] + ") — use the branch record and machine-readable index to select other events.")
+    if nav.get("latest_request_path"):
+        lines.append("- [Latest operation request](../" + nav["latest_request_path"] + ") — " + str(nav["request_count"]) + " recorded requests; use operations/requests/ or operation_history for others.")
+    if nav.get("latest_receipt_path"):
+        lines.append("- Operation receipts: " + str(nav["receipt_count"]) + " · [Latest recorded receipt](../" + nav["latest_receipt_path"] + "); historical outcomes are not current host proof.")
     for row in nav.get("pending", []):
         lines.append("- [Request requiring reconciliation](../" + row["request_path"] + ") — " + row["outcome"] +
                      "; inspect actual readback; never redispatch automatically." +
@@ -2762,12 +2765,17 @@ def render_workspace(view):
                       "; completion " + markdown_literal(row["completion"]) + "; integration " + markdown_literal(row["integration"]) + "; tip " + row["tip"]]
             if row["branch_context"]:
                 lines.append("  - [Branch context](../history/events/" + row["branch_context"]["event_id"] + ".json): " + markdown_literal(row["branch_context"]["data"]["description"]) + " (" + row["context_status"] + ")")
-            if row["branch_context"] and row["branch_context"]["data"].get("remaining") and (row["scopes"] or row["effective_membership"] == "Participating"):
-                lines.append("  - Recorded remaining context (does not discharge scope obligations): " +
-                             markdown_literal(row["branch_context"]["data"]["remaining"]))
-            if row["branch_context"] and row["branch_context"]["data"]["next_context"] and (row["scopes"] or row["effective_membership"] == "Participating"):
+            if row["branch_context"]:
+                data = row["branch_context"]["data"]
+                remaining, continuation = data.get("remaining"), data.get("next_context")
                 label = "Recorded continuation at current revision" if row["context_status"] == "recorded_current_revision" else "Prior-revision continuation (reconcile before use)"
-                lines.append("  - " + label + ": " + markdown_literal(row["branch_context"]["data"]["next_context"]))
+                if remaining and remaining == continuation:
+                    lines.append("  - " + label + " / recorded remaining context (does not discharge scope obligations): " + markdown_literal(remaining))
+                else:
+                    if remaining:
+                        lines.append("  - Recorded remaining context (does not discharge scope obligations): " + markdown_literal(remaining))
+                    if continuation:
+                        lines.append("  - " + label + ": " + markdown_literal(continuation))
             if row["decision_path"]:
                 lines.append("  - [Latest decision](../" + row["decision_path"] + ") · basis " + markdown_literal(row["decision"].get("basis", "legacy/unverified")))
             if row["uncertainty"]:
