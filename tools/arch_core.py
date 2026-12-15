@@ -946,6 +946,7 @@ def render_repository_library(index):
              "Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.",
              "", "Known identities: " + str(index["counts"]["total"]) + " | Present: " + str(index["counts"]["present"]) +
              " | Absent: " + str(index["counts"]["absent"]) + " | Unresolved: " + str(index["counts"]["unresolved"]), ""]
+    lines += ["## Historical investigation", "", "Recorded branch events: " + str(sum(len(row["history"]) for row in index["branches"])) + ". Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.", ""]
     if index["observation_path"]:
         lines += ["[Latest observation receipt](../" + index["observation_path"] + ")", ""]
     lines += ["", "Observation configuration: " + index["observation_configuration"]["mode"] + " | External triggering: not established by saved view",
@@ -1982,9 +1983,228 @@ def prepare_rename_result(state, *, provider_id, repository, expected_head, requ
     validate(result)
     return result
 
-def historical_context(state, source_head, generated_at, *, query="", offset=0, limit=100):
-    """Find recorded history without fetching, restoring or executing old code."""
-    result = search_library(state, source_head, generated_at, query=query, offset=offset, limit=limit)
+def _historical_revision_paths(row):
+    """Only identity-bound observed facts establish selectable source revisions."""
+    revisions = {row["tip"]: {row["record_path"]}}
+    for event in row["history"]:
+        for fact in (event["before"], event["after"]):
+            if fact:
+                revisions.setdefault(fact["tip"], set()).add(event["path"])
+    return {revision: sorted(paths) for revision, paths in sorted(revisions.items())}
+
+
+def historical_revisions(state, source_head, generated_at, branch_id, *, offset=0, limit=100):
+    """Discover exact recorded revisions, not arbitrary referenced SHAs."""
+    _history_window(offset, limit)
+    row = inspect_library_record(state, source_head, generated_at, branch_id)
+    values = [{"revision": revision, "evidence_paths": paths,
+               "current_recorded_tip": revision == row["tip"],
+               "source_availability": "unverified"}
+              for revision, paths in _historical_revision_paths(row).items()]
+    return {"source_head": source_head, "generated_at": generated_at, "branch_id": branch_id,
+            "record_path": row["record_path"], "name": row["name"],
+            "previous_names": deepcopy(row["previous_names"]),
+            "match_count": len(values), "offset": offset, "limit": limit,
+            "next_offset": offset+limit if offset+limit < len(values) else None,
+            "revisions": values[offset:offset+limit], "advisory_only": True,
+            "execution_authorized": False}
+
+
+def _history_window(offset, limit):
+    require(type(offset) is int and offset >= 0 and type(limit) is int and 1 <= limit <= 1000,
+            "invalid historical result window")
+
+
+def _history_fields(value, prefix=""):
+    """Search recorded leaf values, not unrelated inventory or payload maps."""
+    if isinstance(value, dict):
+        for key, child in sorted(value.items()):
+            if key in ("refs", "expected_refs", "observed_refs", "activity") and isinstance(child, dict):
+                continue
+            yield from _history_fields(child, prefix+"."+key if prefix else key)
+    elif isinstance(value, list):
+        for i, child in enumerate(value):
+            yield from _history_fields(child, prefix+"["+str(i)+"]")
+    elif isinstance(value, (str, int, bool)):
+        yield prefix, str(value)
+
+
+def historical_timeline(state, source_head, generated_at, *, branch_id=None, kinds=None,
+                        query="", offset=0, limit=100, explain=False, compact=True):
+    """Read-only event/evidence timeline ordered by recording time, then path.
+
+    Each match is one canonical record, not a cross-record inference. Repository
+    observations are global; branch filtering includes only observations linked
+    by recorded branch events. The timeline is not a complete Git commit log.
+    """
+    _history_window(offset, limit)
+    require(type(query) is str and type(explain) is bool and type(compact) is bool, "invalid history presentation")
+    index = repository_library(state, source_head, generated_at)
+    by_id = {r["id"]:r for r in index["branches"]}
+    require(branch_id is None or (type(branch_id) is str and branch_id in by_id), "unknown historical identity")
+    supported = set(("discovered","tip_changed","absent","renamed","classification","retirement",
+                     "reinstatement","correction","context","observation","membership","scope",
+                     "report_proposal","report_review","operation_request","operation_receipt"))
+    require(kinds is None or (type(kinds) in (list,tuple) and all(type(k) is str and k in supported for k in kinds)),
+            "unsupported historical kind")
+    terms = list(dict.fromkeys(query.casefold().split()))
+    scope_rows = {s["id"]:s for rows in _scope_rows(_workspace_projection(state,index)).values() for s in rows}
+    proposals, _ = _report_records(state)
+    observations_by_branch = {}
+    receipts_by_request = {}
+    effects = {}
+    for path, event in entries(state,"history/events/"):
+        observations_by_branch.setdefault(event["branch_id"],set()).add(event["observation_id"])
+    for path, receipt in entries(state,"operations/receipts/"):
+        receipts_by_request.setdefault(receipt["request_id"],[]).append(path)
+        for change in receipt.get("changed_records",[]):
+            if change["path"] in state and not change["path"].startswith("branches/records/"):
+                effects.setdefault(change["path"],[]).append(path)
+    rows = []
+    def add(path, record, kind, stamp, bid=None, time_basis="recorded_at"):
+        if kinds is not None and kind not in kinds:
+            return
+        if branch_id is not None and bid != branch_id:
+            if kind != "observation" or record["id"] not in observations_by_branch.get(branch_id,set()):
+                return
+        branch = by_id.get(bid)
+        links = []
+        def link(relation, target):
+            if target in state and {"relation":relation,"path":target} not in links:
+                links.append({"relation":relation,"path":target})
+        if branch:
+            link("stable_identity",branch["record_path"])
+        for key, prefix, rel in (
+                ("observation_id","observations/runs/","observation"),
+                ("preflight_observation_id","observations/runs/","preflight_observation"),
+                ("result_observation_id","observations/runs/","result_observation"),
+                ("previous_context_id","history/events/","previous_context"),
+                ("previous_lifecycle_id","history/events/","previous_lifecycle"),
+                ("corrects","history/events/","corrects"),
+                ("retirement_id","history/events/","prior_retirement"),
+                ("replacement_branch_id","branches/records/","replacement"),
+                ("previous_membership_id","workspace/memberships/","previous_membership"),
+                ("request_id","operations/requests/","request"),
+                ("previous_receipt_id","operations/receipts/","previous_receipt"),
+                ("operation_receipt_id","operations/receipts/","rename_receipt"),
+                ("report_id","reports/proposals/","report_proposal"),
+                ("previous_review_id","reports/proposals/","previous_review"),
+                ("superseded_by","reports/proposals/","superseded_by")):
+            if record.get(key):
+                link(rel,prefix+record[key]+".json")
+        for sid in record.get("scope_ids",[]):
+            link("selected_scope","workspace/scopes/"+sid+".json")
+        for field in ("after_context","before_context"):
+            context = record.get(field) or {}
+            for relation in context.get("relationships",[]):
+                link(field+"."+relation["kind"],"branches/records/"+relation["branch_id"]+".json")
+        for relation in record.get("relationships",[]):
+            link(relation["kind"],"branches/records/"+relation["branch_id"]+".json")
+        if record.get("decision_path"):
+            link("accepted_decision",record["decision_path"])
+        for target in sorted(receipts_by_request.get(record["id"],[])):
+            link("recorded_receipt",target)
+        for target in sorted(effects.get(path,[])):
+            link("recorded_effect_receipt",target)
+        for change in record.get("changed_records",[]):
+            link("recorded_changed_path",change["path"])
+        scope = scope_rows.get(record["id"]) if kind=="scope" else None
+        if scope and scope.get("scope_status_decision_path"):
+            link("scope_status_basis",scope["scope_status_decision_path"])
+        # The stable ID/current name are navigation, not claims about event time.
+        fields = list(_history_fields(record))
+        fields += [("record_path",path),("event_kind",kind)]
+        if branch:
+            fields += [("identity.current_name",branch["name"]),("identity.id",bid)]
+        if scope:
+            fields.append(("derived.scope_status",scope["scope_status"]))
+        hits = [{"field":field,"terms":[t for t in terms if t in value.casefold()]}
+                for field,value in fields if any(t in value.casefold() for t in terms)]
+        if not all(any(t in hit["terms"] for hit in hits) for t in terms):
+            return
+        observation_id = record.get("observation_id") or record.get("result_observation_id")
+        observation_path = path if kind=="observation" else "observations/runs/"+str(observation_id)+".json" if observation_id else None
+        observation = state.get(observation_path)
+        # Explicit result observation, not a preflight timestamp or guessed occurrence.
+        observed_at = observation["recorded_at"] if observation else None
+        item = {"path":path,"id":record["id"],"kind":kind,"branch_id":bid,
+                "current_recorded_name":branch["name"] if branch else None,
+                "recorded_at":record.get("recorded_at"),
+                "sort_time":stamp,"time_basis":time_basis,"observed_at":observed_at,
+                "observation_path":observation_path if observation else None,
+                "observation_source":observation["source"] if observation else None,
+                "recorded_source":record.get("source"),
+                "occurred_at":record.get("occurred_at"),
+                "chronology":"occurrence_unavailable" if not record.get("occurred_at") else "occurrence_recorded_separately",
+                "provenance":"observed_record" if kind in ("observation","discovered","tip_changed","absent","renamed") else "recorded_claim_or_decision",
+                "links":sorted(links,key=lambda x:(x["relation"],x["path"])),
+                "reason":record.get("reason"),"actor":record.get("actor") or record.get("reporter") or record.get("reviewer"),
+                "before":deepcopy(record.get("before")),"after":deepcopy(record.get("after")),
+                "recorded_revision":(record.get("after") or {}).get("tip") or record.get("expected_tip") or record.get("head"),
+                "source_reachability":"unverified","execution_authorized":False}
+        if "before_classification" in record:
+            item["classification_before"] = deepcopy(record["before_classification"])
+            item["classification_after"] = deepcopy(record["after_classification"])
+        if scope:
+            item["scope_status"] = scope["scope_status"]
+            item["scope_status_as_of"] = generated_at
+        if kind=="operation_receipt":
+            item["recorded_outcome"] = record.get("outcome")
+            request_path = "operations/requests/"+record["request_id"]+".json"
+            request = state[request_path]
+            item["request_expected_tip"] = request.get("expected_tip")
+            item["request_path"] = request_path
+        if not compact:
+            item["record"] = deepcopy(record)
+        if explain:
+            item["match_explanation"] = {"terms":terms,"evidence":hits[:20],"evidence_count":len(hits),
+                                         "truncated":len(hits)>20,"same_record":True}
+        rows.append(item)
+    for path, event in entries(state,"history/events/"):
+        add(path,event,event["kind"],event["recorded_at"],event["branch_id"])
+    for path, observation in entries(state,"observations/runs/"):
+        add(path,observation,"observation",observation["recorded_at"])
+    for path, member in entries(state,"workspace/memberships/"):
+        add(path,member,"membership",member["recorded_at"],member["branch_id"])
+    for path, scope in entries(state,"workspace/scopes/"):
+        # Legacy scopes may omit their own recorded time. Use only an actual
+        # selecting membership as an ordering basis; never invent an occurrence.
+        stamp = scope.get("recorded_at")
+        basis = "recorded_at"
+        if stamp is None:
+            selections = [m["recorded_at"] for _,m in entries(state,"workspace/memberships/") if scope["id"] in m["scope_ids"]]
+            stamp = min(selections,key=instant) if selections else None
+            basis = "first_recorded_selection" if selections else "unavailable"
+        add(path,scope,"scope",stamp,scope["branch_id"],basis)
+    for path, report in entries(state,"reports/proposals/"):
+        bid = report.get("branch_id") or proposals[report["report_id"]]["branch_id"]
+        add(path,report,"report_"+report["record_type"],report_time(report),bid,
+            "submitted_at" if report["record_type"]=="proposal" else "reviewed_at")
+    for prefix, kind in (("operations/requests/","operation_request"),("operations/receipts/","operation_receipt")):
+        for path, record in entries(state,prefix):
+            add(path,record,kind,record["recorded_at"],record.get("branch_id"))
+    rows.sort(key=lambda x:(x["sort_time"] is None, instant(x["sort_time"]) if x["sort_time"] else instant(index["generated_at"]),x["path"]))
+    return {"repository":index["repository"],"source_head":source_head,"generated_at":generated_at,
+            "canonical_digest":index["canonical_digest"],"branch_id":branch_id,
+            "observation_coverage":index["coverage"],"observation_limitations":deepcopy(index["limitations"]),
+            "history_coverage":"recorded_metadata_only","source_reachability":"unverified",
+            "ordering":"recorded_or_explicit_selection_time_then_path_unknown_last_not_occurrence_order",
+            "match_count":len(rows),"offset":offset,"limit":limit,
+            "next_offset":offset+limit if offset+limit<len(rows) else None,
+            "events":rows[offset:offset+limit],"advisory_only":True,"execution_authorized":False}
+
+
+def historical_context(state, source_head, generated_at, *, query="", offset=0, limit=100,
+                       filters=None, explain=False, compact=False, evidence=False, branch_id=None, kinds=None):
+    """Legacy branch search by default; opt into selective record-level evidence."""
+    require(type(evidence) is bool,"invalid evidence mode")
+    if evidence:
+        require(filters is None,"branch dimension filters belong to branch search")
+        return historical_timeline(state,source_head,generated_at,branch_id=branch_id,kinds=kinds,
+                                   query=query,offset=offset,limit=limit,explain=explain,compact=compact)
+    require(branch_id is None and kinds is None,"record filters require evidence mode")
+    result = search_library(state, source_head, generated_at, query=query, offset=offset, limit=limit,
+                            filters=filters,explain=explain,compact=compact)
     return {**result, "advisory_only": True, "source_reachability": "unverified",
             "historical_evidence_is_not_current_authority": True}
 
@@ -2273,7 +2493,7 @@ def render_workspace(view):
              "", "Observation source: " + markdown_literal(view["observation_source"] or "unavailable"),
              "", "Live inventory: unverified by saved view | Observation mode: " + view["observation_configuration"]["mode"] + " | Pending operations: " + str(view["operational_status"]["pending_operations"]),
              "", "Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.", ""]
-    lines += ["## Resume work", "",
+    lines += ["## Historical investigation", "", "Follow canonical scope/decision and prior context links. Use historical_timeline for recorded events and historical_revisions for exact selectable source revisions; historical evidence is not a current assignment.", "", "## Resume work", "",
               "Start with a supported participating decision and its current scope. Confirm the exact observed tip against the host before acting.",
               "", "Earlier outstanding scopes retain obligations at their recorded revision. Their blockers are not automatically current blockers; consult the latest branch context and authorized scope evidence. Unknown membership does not mean active work, retirement or exclusion.",
               "", "Participating: " + str(view["counts"]["participating"]) + " | Recorded exclusions: " + str(view["counts"]["not_participating"]) + " | Unresolved membership: " + str(view["counts"]["unresolved"]), ""]

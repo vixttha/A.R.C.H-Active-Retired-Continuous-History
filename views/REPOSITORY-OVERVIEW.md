@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: e9f48b7dd19b00ae7b48f4fba6dc2302f6347b39
+Source head: 68bea83ec91424647d9ea1bbe6517d70676879d2
 
-Generated: 2026&#45;12&#45;14T14&#58;06&#58;38&#46;184706&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T04&#58;36&#58;55&#46;478912&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -21,6 +21,10 @@ Last complete observation: 2026&#45;12&#45;14T14&#58;05&#58;06&#46;033673&#43;00
 Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.
 
 Known identities: 31 | Present: 31 | Absent: 0 | Unresolved: 0
+
+## Historical investigation
+
+Recorded branch events: 146. Use the machine-readable index, historical_timeline (record-level search) and historical_revisions (exact observed revisions). Recorded time is not occurrence time; source availability remains unverified.
 
 [Latest observation receipt](../observations/runs/obs_347f5dc8b97c4dc2910a2a507607ca25.json)
 
