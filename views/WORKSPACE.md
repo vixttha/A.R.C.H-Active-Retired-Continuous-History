@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: d9c17fe8220a5986c53fcfab5d934fb59838e893
+Source head: d5b558471e1c8a9b55faa76c59d918f23d764efe
 
-Generated: 2026&#45;12&#45;15T07&#58;04&#58;29&#46;200720&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T07&#58;04&#58;31&#46;961139&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T07&#58;04&#58;14&#46;780100&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -211,7 +211,7 @@ None recorded.
   - [Branch context](../history/events/evt_85b40ade5688441dbb773bdcb1eb18a4.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;5 source&#59; unreleased&#46; (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): Read issue &#35;6 production closure&#59; retain manual observation and separate release authority&#46;
   - Recorded continuation at current revision: Read issue &#35;6 production closure&#59; retain manual observation and separate release authority&#46;
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Infrastructure; disposition Active; completion Unknown; integration Unknown; tip 389eb46c34a2705b4bef6e798796118291664611
   - [Branch context](../history/events/evt_268848c3577b45fa979b6124226d70ec.json): Permanent Provenistem &#46;32 catalog&#59; twelve features and 102 frozen criteria&#46; (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): Retain frozen requirements and reconcile demonstrated future adoption findings only&#46;
