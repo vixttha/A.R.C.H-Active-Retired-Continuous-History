@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: a6605d9383873210ab08d239be0b618c468ce245
+Source head: 9d2e14aae4cd07e437d9abe6ef08d19cc02aee53
 
-Generated: 2026&#45;12&#45;15T04&#58;38&#58;20&#46;794579&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T04&#58;38&#58;22&#46;561402&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T04&#58;37&#58;34&#46;576399&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -101,7 +101,7 @@ None recorded.
   - Recorded remaining context (does not discharge scope obligations): Historical &#46;11 AC12 scheduled witness NOT RUN and superseded by owner&#45;approved Option C&#59; live canonical migration and generalized provider&#45;side coverage remain unverified&#46; Earlier scope obligations remain recorded&#59; no whole&#45;scope withdrawal&#44; release or new assignment&#46;
   - Recorded continuation at current revision: Read preserved prior scopes and actual issue &#35;5 closure&#59; no recurring task is assigned&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
-  - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
+  - Uncertainty: decision_tip_changed
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
     - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
     - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;
