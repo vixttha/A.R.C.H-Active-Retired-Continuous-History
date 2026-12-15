@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: dbf060bb11211f11cde374e7878da594679e7aab
+Projection input head: 1a394e6f43e2e09576e3b2341982c136685f55ef
 
 Installed source revision: d0db55309d899c062eabe78b4e20bd6f1c1d0b83
 
-Generated: 2026&#45;12&#45;15T08&#58;37&#58;28&#46;287190&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T08&#58;37&#58;32&#46;645703&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -33,8 +33,9 @@ Known identities: 34 | Present: 34 | Absent: 0 | Unresolved: 0
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
 - [Latest recorded event](../history/events/evt_1e5dab54c1a243978d972757b6f7cea0.json) — use the branch record and machine-readable index to select other events.
-- [Latest operation request](../operations/requests/op_f5fb78cfad67436088373879e8c2b6ae.json) — 111 recorded requests; use operations/requests/ or operation_history for others.
+- [Latest operation request](../operations/requests/op_6e850cdfb3cb46e7ab5186c7ff3c5920.json) — 112 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 112 · [Latest recorded receipt](../operations/receipts/op_e75837ee0c3a41bb8f21bab701553293.json); historical outcomes are not current host proof.
+- [Request requiring reconciliation](../operations/requests/op_6e850cdfb3cb46e7ab5186c7ff3c5920.json) — pending; inspect actual readback; never redispatch automatically.
 
 ## Lifecycle investigation
 
@@ -49,7 +50,7 @@ Recorded branch events: 166. Use the machine-readable index, historical_timeline
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -163,10 +164,10 @@ Each identity appears once below. Open its record or context for detail; exact o
   - Purpose / disposition / historical role: Unknown / Unknown / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
   - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip 078c1d74e4d9a4ca225a83d175fa3f725b57eaaf · [context](../history/events/evt_2b325084e2dd4544929900344a72f574.json) · 2 event(s) · [Context](../history/events/evt_2b325084e2dd4544929900344a72f574.json): Integrated v0&#46;0&#46;1&#46;5 Lifecycle Operations Maturity checkpoint&#59; unreleased&#46; (recorded_current_revision)
-- [development&#47;v0&#46;0&#46;1&#46;6](../branches/records/br_8a6df1bbd3114371bea4ae4f2448537e.json) — present / fresh / identity observed
+- [development&#47;v0&#46;0&#46;1&#46;6](../branches/records/br_8a6df1bbd3114371bea4ae4f2448537e.json) — present / fresh / identity observed / metadata_operation_reconciliation_required
   - Purpose / disposition / historical role: Unknown / Unknown / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
-  - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip d0db55309d899c062eabe78b4e20bd6f1c1d0b83 · [discovered](../history/events/evt_0e90b067a2874eefb565fa215cf90c7b.json) · 1 event(s)
+  - [Observation](../observations/runs/obs_05d15d2deff04bc8b7ca1210b8052d2b.json) · tip d0db55309d899c062eabe78b4e20bd6f1c1d0b83 · [discovered](../history/events/evt_0e90b067a2874eefb565fa215cf90c7b.json) · 1 event(s) · [Unresolved metadata operation](../operations/requests/op_6e850cdfb3cb46e7ab5186c7ff3c5920.json)
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Documentation / Unknown / Previous Implementation
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
