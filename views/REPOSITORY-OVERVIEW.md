@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Source head: a0a682b06315e152b617cadc529827ef89507ea7
+Source head: a3076c941ed1870fe3e09effeabc85328733d3f5
 
-Generated: 2026&#45;12&#45;15T04&#58;38&#58;32&#46;565254&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T07&#58;03&#58;27&#46;379696&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -21,6 +21,10 @@ Last complete observation: 2026&#45;12&#45;15T04&#58;37&#58;34&#46;576399&#43;00
 Recorded SHAs are references, not backups. Source reachability, dependencies and classification authority are not verified by this view.
 
 Known identities: 32 | Present: 32 | Absent: 0 | Unresolved: 0
+
+## Lifecycle investigation
+
+Use lifecycle_preflight to explain recorded prerequisites, dependency_review_context for nine-category evidence and operation_history for request/receipt chains. No read-side result grants authority or provider clearance.
 
 ## Historical investigation
 

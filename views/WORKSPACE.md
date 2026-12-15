@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: a0a682b06315e152b617cadc529827ef89507ea7
+Source head: a3076c941ed1870fe3e09effeabc85328733d3f5
 
-Generated: 2026&#45;12&#45;15T04&#58;38&#58;32&#46;565254&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T07&#58;03&#58;27&#46;379696&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -19,6 +19,10 @@ Observation source: github&#58;rest
 Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
+
+## Lifecycle investigation
+
+Follow retirement_withdrawal links in historical_timeline to the explicit membership decision; reinstatement does not restore participation. Use operation_history for recorded outcomes, never automatic retries.
 
 ## Historical investigation
 

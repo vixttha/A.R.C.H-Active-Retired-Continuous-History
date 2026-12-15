@@ -282,6 +282,36 @@ def _lifecycle_ref_readback(store, name, tip, tree):
     core.require(store.git("rev-parse", tip + "^{tree}").decode("ascii").strip() == tree,
                  "target tree mismatch")
 
+
+def inspect_lifecycle_preflight(store, *, operation, **proposal):
+    """Read exact local Git facts separately from recorded prerequisites; no writes."""
+    core.require(isinstance(store, BareGitStore), "unsupported store")
+    expected = proposal.get("expected_head")
+    core.require(core.sha(expected) and store.head() == expected, "canonical revision drift")
+    state = load_tree(store.tree(expected))
+    result = core.lifecycle_preflight(state, operation=operation, **proposal)
+    before = inventory_heads(store)
+    m = state["manifest.json"]
+    _bind_installed(state, before, m["provider_id"], m["repository"])
+    result["host_readback"] = "blocked" if result["recorded_name"] is None else "not_established"
+    if result["recorded_name"] is not None:
+        try:
+            _lifecycle_ref_readback(store, result["recorded_name"], proposal["expected_tip"], proposal["expected_tree"])
+            if operation == "rename":
+                core._rename_names(m, result["recorded_name"], proposal["destination"], before["refs"])
+                lib = core.repository_library(state, expected, proposal["recorded_at"])
+                obs = state[lib["observation_path"]]
+                core.require(before["refs"] == {**obs["refs"], "A.R.C.H": expected}, "preflight inventory drift")
+            core.require(store.head() == expected and inventory_heads(store) == before, "preflight inventory changed")
+            result["host_readback"] = "local_ref_and_tree_verified"
+        except (ValueError, subprocess.CalledProcessError, KeyError, TypeError):
+            result["host_readback"] = "blocked"
+            result["blockers"].append("exact local ref/tree or required inventory not established")
+    if result["host_readback"] == "blocked":
+        result["status"] = "blocked"
+    return result
+
+
 def _publish_lifecycle_transaction(store, expected, candidate, name, tip):
     """Lock/verify the project ref and compare-and-swap only the canonical ref."""
     core.branch_name(name)
@@ -675,7 +705,27 @@ WORKSPACE_INTELLIGENCE_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "3d0663c1baa4e9de66332a5838897e6f924345f3",
 }
 
+HISTORICAL_INTELLIGENCE_PREDECESSOR = "6bb1751735a116a28b05ff08e76f691974eb199a"
+HISTORICAL_INTELLIGENCE_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "ec9869471b30df882a687a2a9870ed42bee2ea9a",
+    "README.md": "8353f58bbdc0d5a713912f0388130f2891b5c1ef",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "6ff3518a47bb6b6001411e175675325192bf3394",
+    "tools/arch_core.py": "aed741fe5baa75ffb51992ef2ea7897d9ea43c73",
+    "tools/arch_storage.py": "12410d90f9a3cc3653c43a3ee680afaf62d522e1"
+}
+
 SUPPORTED_PREDECESSOR_BLOBS = {
+    HISTORICAL_INTELLIGENCE_PREDECESSOR: HISTORICAL_INTELLIGENCE_PREDECESSOR_BLOBS,
     WORKSPACE_INTELLIGENCE_PREDECESSOR: WORKSPACE_INTELLIGENCE_PREDECESSOR_BLOBS,
     LIBRARY_INTELLIGENCE_PREDECESSOR: LIBRARY_INTELLIGENCE_PREDECESSOR_BLOBS,
     PRACTICAL_ADOPTION_PREDECESSOR: PRACTICAL_ADOPTION_PREDECESSOR_BLOBS,
@@ -1484,6 +1534,7 @@ class GitHubReadClient:
             if branch["protected"]:
                 blockers.append("source branch protected")
         except (ValueError,TypeError,KeyError):
+            blockers.append("required source protection unavailable")
             limitations.append("source protection unavailable")
         try:
             commit,_=self._get("/git/commits/"+tip)
@@ -1501,6 +1552,7 @@ class GitHubReadClient:
                     blockers.append("active rules apply to "+("source" if n==name else "destination"))
             except (ValueError,TypeError,KeyError):
                 rules[n]=None
+                blockers.append("required active branch rules unavailable for "+("source" if n==name else "destination"))
                 limitations.append("active branch rules unavailable for "+("source" if n==name else "destination"))
         prs=self.collect_open_prs(source_head=expected_head,tip=tip,branch_name=name)
         affected=[]
@@ -1512,11 +1564,13 @@ class GitHubReadClient:
         if affected:
             blockers.append("open pull request references source")
         if prs["coverage"]!="complete":
+            blockers.append("required open PR coverage incomplete")
             limitations.append("open PR coverage incomplete")
         try:
             cmp=self.compare_exact(tip,refs[repo["default_branch"]])
         except (ValueError,TypeError,KeyError):
             cmp=None
+            blockers.append("required default branch ancestry comparison unavailable")
             limitations.append("default branch ancestry comparison unavailable")
         if cmp is not None and cmp["relation"]!="base_ancestor_or_equal":
             blockers.append("source ancestry in default branch not established")
@@ -1527,6 +1581,7 @@ class GitHubReadClient:
         if deployments:
             blockers.append("deployment references source")
         if limits:
+            blockers.append("required deployment coverage incomplete")
             limitations.append("deployment coverage incomplete")
         after=self.collect_observation(expected_head=expected_head)
         core.require(after["coverage"]=="complete" and after["refs"]==refs and
