@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "0be978fd066841c54ad485a31ed0b545a8c45569f558f83cfcd06621d0999f75",
+  "canonical_digest": "295e378a710ced123a53cabd2e312387df5d01ac44fc5b138cf5d7834a30c588",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,21 +8,15 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T21:21:56.459402+00:00",
+  "generated_at": "2026-12-15T21:21:59.584743+00:00",
   "installed_source_revision": "bb83501c4519a69084a02c4f88edb57e5949c197",
   "investigation": {
     "history_count": 175,
     "latest_event_path": "history/events/evt_b62faaafd22f465481e278a7f4dccf07.json",
-    "latest_receipt_path": "operations/receipts/op_533d90a4c2924e618993d9232fd38fbb.json",
+    "latest_receipt_path": "operations/receipts/op_440a1588e51b41308cd99018177c49bd.json",
     "latest_request_path": "operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json",
-    "pending": [
-      {
-        "outcome": "pending",
-        "receipt_paths": [],
-        "request_path": "operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json"
-      }
-    ],
-    "receipt_count": 116,
+    "pending": [],
+    "receipt_count": 117,
     "request_count": 116
   },
   "last_observed_at": "2026-12-15T21:20:58.869649+00:00",
@@ -196,7 +190,7 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 1
+    "pending_operations": 0
   },
   "participating": [
     {
@@ -949,7 +943,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "02f1ae40f6c582d83a413f400dac181a2bc9c0d3",
+  "source_head": "6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1345,8 +1339,7 @@
       ],
       "tip": "d0b83f0c36f65863208ac4d11c171507e2d58501",
       "uncertainty": [
-        "decision_tip_changed",
-        "metadata_operation_reconciliation_required"
+        "decision_tip_changed"
       ]
     },
     {

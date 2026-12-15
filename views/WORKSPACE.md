@@ -4,11 +4,11 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Projection input head: 02f1ae40f6c582d83a413f400dac181a2bc9c0d3
+Projection input head: 6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c
 
 Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
 
-Generated: 2026&#45;12&#45;15T21&#58;21&#58;56&#46;459402&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T21&#58;21&#58;59&#46;584743&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -18,7 +18,7 @@ Last complete observation: 2026&#45;12&#45;15T21&#58;20&#58;58&#46;869649&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -32,8 +32,7 @@ Recorded acceptance references are not independently authenticated. Integration 
 
 - [Latest recorded event](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json) — 116 recorded requests; use operations/requests/ or operation_history for others.
-- Operation receipts: 116 · [Latest recorded receipt](../operations/receipts/op_533d90a4c2924e618993d9232fd38fbb.json); historical outcomes are not current host proof.
-- [Request requiring reconciliation](../operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json) — pending; inspect actual readback; never redispatch automatically.
+- Operation receipts: 117 · [Latest recorded receipt](../operations/receipts/op_440a1588e51b41308cd99018177c49bd.json); historical outcomes are not current host proof.
 
 ## Lifecycle investigation
 
@@ -132,7 +131,7 @@ None recorded.
   - [Branch context](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
   - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Historical &#46;11 scheduled witness NOT RUN&#44; superseded by Option C&#59; live canonical migration and generalized provider coverage unverified&#46; Preserve all earlier scope obligations&#46;
   - [Latest decision](../workspace/memberships/mem_7a3fb2e993df46b4a8cfe64398ed8d79.json) · basis uncertainty
-  - Uncertainty: decision_tip_changed, metadata_operation_reconciliation_required
+  - Uncertainty: decision_tip_changed
   - [Scope](../workspace/scopes/scope_febdf1ceaccd4e53a9290ba9825b06b0.json): Self&#45;dogfooding and practical product maturation &#40;current unreleased assignment&#41;; scope status outstanding; work In Progress; integration Unintegrated; release Unreleased; revision 5dce57565395c5b18dc4c8fc56048f7f5091e356
     - [Scope status decision](../workspace/memberships/mem_3fcfd8bc0db94c9a938c0d46fca0fe4e.json)
     - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Genuine scheduled observation witness remains outstanding under &#46;11 AC12&#59; no activation in this assignment&#46;

@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: 02f1ae40f6c582d83a413f400dac181a2bc9c0d3
+Projection input head: 6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c
 
 Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
 
-Generated: 2026&#45;12&#45;15T21&#58;21&#58;56&#46;459402&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T21&#58;21&#58;59&#46;584743&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -34,8 +34,7 @@ Known identities: 35 | Present: 35 | Absent: 0 | Unresolved: 0
 
 - [Latest recorded event](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json) — 116 recorded requests; use operations/requests/ or operation_history for others.
-- Operation receipts: 116 · [Latest recorded receipt](../operations/receipts/op_533d90a4c2924e618993d9232fd38fbb.json); historical outcomes are not current host proof.
-- [Request requiring reconciliation](../operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json) — pending; inspect actual readback; never redispatch automatically.
+- Operation receipts: 117 · [Latest recorded receipt](../operations/receipts/op_440a1588e51b41308cd99018177c49bd.json); historical outcomes are not current host proof.
 
 ## Lifecycle investigation
 
@@ -50,7 +49,7 @@ Recorded branch events: 175. Use the machine-readable index, historical_timeline
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 1
+Live inventory: unverified by saved view | Pending operations: 0
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -88,10 +87,10 @@ Each identity appears once below. Open its record or context for detail; exact o
   - Purpose / disposition / historical role: Documentation / Unknown / Snapshot
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
   - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip c6f57e665445f9324ffa031ac5faef495fd64816 · [context](../history/events/evt_993085d9db324170bc30abdab18da089.json) · 3 event(s) · [Context](../history/events/evt_993085d9db324170bc30abdab18da089.json): Architecture Revision 1 and frozen requirement traceability&#46; (recorded_current_revision)
-- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — present / fresh / identity observed / metadata_operation_reconciliation_required
+- [development&#47;self&#45;dogfood](../branches/records/br_e8450803e84147e2ac121c67798b7595.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Experiment / Active / Audit Evidence
   - Activity / completion / integration / restrictions: Idle / Unknown / Unintegrated / Unknown
-  - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip d0b83f0c36f65863208ac4d11c171507e2d58501 · [context](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json) · 24 event(s) · [Unresolved metadata operation](../operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json) · [Context](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
+  - [Observation](../observations/runs/obs_9d98f197499b422398cbb126855fb48a.json) · tip d0b83f0c36f65863208ac4d11c171507e2d58501 · [context](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json) · 24 event(s) · [Context](../history/events/evt_b62faaafd22f465481e278a7f4dccf07.json): One&#45;time production adoption evidence&#59; not recurring development&#46; (recorded_current_revision)
 - [development&#47;v0&#46;0&#46;0&#46;10](../branches/records/br_2a159259faa74af5afeee9c5ceaa1ace.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Feature / Unknown / Snapshot
   - Activity / completion / integration / restrictions: Unknown / Unknown / Integrated / Unknown
