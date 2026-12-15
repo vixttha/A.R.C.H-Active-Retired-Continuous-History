@@ -40,6 +40,8 @@ def prior_replay(parent, directory, refs, at):
     # Pin the historical driver's clock only. The prior driver already scopes
     # older test clocks; its ordinary child suites retain their own fixture strategy.
     bootstrap = """import datetime, runpy, sys
+from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[3]).parent))
 sys.path.insert(0,sys.argv[1])
 import arch_core as c
 stamp=datetime.datetime.fromisoformat(sys.argv[2])
@@ -183,17 +185,21 @@ def main():
         parent=storage.BareGitStore(path)
         refs=storage.inventory_heads(parent)["refs"]
         assert refs==remote_refs() and refs[LANE]==sha and refs["main"] in (BASE,sha)
-        assert refs["Provenistem"]==CATALOG and refs["A.R.C.H"]==CANONICAL
+        assert refs["Provenistem"]==CATALOG
+        live_head=refs["A.R.C.H"]
+        live_source=json.loads(parent.tree(live_head)["manifest.json"])["source_revision"]
+        assert live_source in (BASE,sha)
         saved=parent.tree(CANONICAL)
         old_view=json.loads(saved["views/workspace-index.json"])
         assert old_view["observation_path"]==OBS
         observation=json.loads(saved[OBS])
         historical={**observation["refs"],"A.R.C.H":CANONICAL}
         assert len(historical)==32 and historical["main"]==BASE
-        assert refs=={**historical,LANE:sha,"main":refs["main"]}
+        if os.environ["GITHUB_REF"]!="refs/heads/main" or live_source==BASE:
+            assert live_head==CANONICAL and refs=={**historical,LANE:sha,"main":refs["main"]}
         prior=runtime(parent,BASE,directory/"current-predecessor-runtime")
-        current=installed_check(parent,CANONICAL,BASE,prior,core.now())
-        emit("current_readback",status="PASS",source=BASE,head=CANONICAL,health=current["operational_health"])
+        current=installed_check(parent,live_head,live_source,prior if live_source==BASE else ROOT/"distribution/tools",core.now())
+        emit("current_readback",status="PASS",source=live_source,head=live_head,health=current["operational_health"])
         prior_replay(parent,directory,historical,old_view["generated_at"])
         candidate(parent,directory,sha,historical)
         validate_catalog(parent,directory,refs["Provenistem"])
