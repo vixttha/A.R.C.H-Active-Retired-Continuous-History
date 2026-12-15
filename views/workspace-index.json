@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "94ecde2aedf8dbfabf5a03ed6738789fc95820da2144962b7c0fd09fdb07b875",
+  "canonical_digest": "18771a66eca2251dd944014c3f0692056654d89adf7023bb6e94d74d4845a4db",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,16 +8,22 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T08:37:48.777199+00:00",
+  "generated_at": "2026-12-15T08:37:53.150946+00:00",
   "installed_source_revision": "d0db55309d899c062eabe78b4e20bd6f1c1d0b83",
   "investigation": {
     "history_count": 167,
     "latest_event_path": "history/events/evt_3bf761769b8641a58ce95e5c409b37fd.json",
     "latest_receipt_path": "operations/receipts/op_5f4d5e1720be4ac9bded2394738dd07f.json",
-    "latest_request_path": "operations/requests/op_6e850cdfb3cb46e7ab5186c7ff3c5920.json",
-    "pending": [],
+    "latest_request_path": "operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json",
+    "pending": [
+      {
+        "outcome": "pending",
+        "receipt_paths": [],
+        "request_path": "operations/requests/op_73c9c1e2daec46f3ac1b2e355f14e779.json"
+      }
+    ],
     "receipt_count": 113,
-    "request_count": 112
+    "request_count": 113
   },
   "last_observed_at": "2026-12-15T08:37:05.763249+00:00",
   "last_successful_observation_at": "2026-12-15T08:37:05.763249+00:00",
@@ -186,7 +192,7 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 0
+    "pending_operations": 1
   },
   "participating": [
     {
@@ -939,7 +945,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "a5dda297364b565069f43eb7dead46341629e6ed",
+  "source_head": "a7191754ff5b63493a607deb026f4e3de69df0a7",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -1335,7 +1341,8 @@
       ],
       "tip": "5f6a74870b63b8286644c29da41a62e4d382a663",
       "uncertainty": [
-        "decision_tip_changed"
+        "decision_tip_changed",
+        "metadata_operation_reconciliation_required"
       ]
     },
     {
