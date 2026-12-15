@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "00178b6df768957330fe927a10a5eff2cefac2a094bdd228cc04bdd5b790fc6b",
+  "canonical_digest": "898dfd18869133c95b8a0940abb2272a68e82fba326284aabd48eb80b6c934ee",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T07:04:34.813470+00:00",
+  "generated_at": "2026-12-15T07:04:43.867852+00:00",
   "last_observed_at": "2026-12-15T07:04:14.780100+00:00",
   "last_successful_observation_at": "2026-12-15T07:04:14.780100+00:00",
   "last_successful_observation_id": "obs_cca9845f194c4b60a1eb5b5b081ed302",
@@ -925,7 +925,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "7e28dd174cf11af8c04b8cf99decf1d524b13d8d",
+  "source_head": "d083cec26ac341c30c00eedfdc84722fdc4cc9f4",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -2257,10 +2257,50 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Integrated v0.0.1.5 Lifecycle Operations Maturity checkpoint; unreleased.",
+          "next_context": "Read issue #6; no new assignment, classification, participation or release inferred.",
+          "pull_requests": [],
+          "relationships": [
+            {
+              "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+              "evidence": {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-15T07:04:34.813470+00:00",
+                "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+                "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+                "source": "GitHub pinned repository evidence"
+              },
+              "kind": "related"
+            }
+          ],
+          "remaining": "Read issue #6; no new assignment, classification, participation or release inferred.",
+          "source_references": [
+            {
+              "path": "DEVELOPMENT.md",
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+              "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+            },
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+              "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+            },
+            {
+              "path": null,
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+              "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+            }
+          ],
+          "what_happened": "Exact engineering acceptance and main CI verified. No lifecycle classification or membership decision authorized."
+        },
+        "event_id": "evt_2b325084e2dd4544929900344a72f574",
+        "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+      },
       "branch_id": "br_7d4e9bcdf8c3455183efab01a7c4e79f",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,

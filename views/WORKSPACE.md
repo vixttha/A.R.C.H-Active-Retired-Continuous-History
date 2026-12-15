@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 7e28dd174cf11af8c04b8cf99decf1d524b13d8d
+Source head: d083cec26ac341c30c00eedfdc84722fdc4cc9f4
 
-Generated: 2026&#45;12&#45;15T07&#58;04&#58;34&#46;813470&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T07&#58;04&#58;43&#46;867852&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -198,6 +198,9 @@ None recorded.
     - Earlier or unresolved scope recorded blocker (reconcile) — not a current assignment; consult evidence and later authorized context: Separate first functional release authorization and applicable reuse rights remain pending&#46;
     - Earlier or unresolved scope next context: Review actual permanent installation and Workspace readback&#59; retain manual observation and frozen feature catalog&#46;
 - [development&#47;v0&#46;0&#46;1&#46;5](../branches/records/br_7d4e9bcdf8c3455183efab01a7c4e79f.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 078c1d74e4d9a4ca225a83d175fa3f725b57eaaf
+  - [Branch context](../history/events/evt_2b325084e2dd4544929900344a72f574.json): Integrated v0&#46;0&#46;1&#46;5 Lifecycle Operations Maturity checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Read issue &#35;6&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
+  - Recorded continuation at current revision: Read issue &#35;6&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)

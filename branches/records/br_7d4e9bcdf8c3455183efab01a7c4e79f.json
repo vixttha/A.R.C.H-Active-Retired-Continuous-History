@@ -1,6 +1,47 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Integrated v0.0.1.5 Lifecycle Operations Maturity checkpoint; unreleased.",
+      "next_context": "Read issue #6; no new assignment, classification, participation or release inferred.",
+      "pull_requests": [],
+      "relationships": [
+        {
+          "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
+          "evidence": {
+            "kind": "host_evidence",
+            "recorded_at": "2026-12-15T07:04:34.813470+00:00",
+            "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+            "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+            "source": "GitHub pinned repository evidence"
+          },
+          "kind": "related"
+        }
+      ],
+      "remaining": "Read issue #6; no new assignment, classification, participation or release inferred.",
+      "source_references": [
+        {
+          "path": "DEVELOPMENT.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/078c1d74e4d9a4ca225a83d175fa3f725b57eaaf",
+          "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6",
+          "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201",
+          "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+        }
+      ],
+      "what_happened": "Exact engineering acceptance and main CI verified. No lifecycle classification or membership decision authorized."
+    },
+    "event_id": "evt_2b325084e2dd4544929900344a72f574",
+    "revision": "078c1d74e4d9a4ca225a83d175fa3f725b57eaaf"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-15T07:04:14.780100+00:00",
   "historical_role": "Unknown",
