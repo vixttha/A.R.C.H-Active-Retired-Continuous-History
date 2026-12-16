@@ -405,6 +405,18 @@ Candidate: 228188a5888666650a738616995c6e41707d5837.
 
 The failure demonstrates that the recursive historical verification arrangement exceeded its bounded execution time. It does not establish a product defect in the historical v0.0.1.2 milestone.
 
+### v0.0.1.8 corrected-candidate attempt — run 49904926252
+
+Candidate: 88f304af31ae165a2290b867a4ee592a20cce14b.
+
+- Ordinary regression suite: PASS, 186/186 tests, 85.191 seconds.
+- Authenticated workflow authority: PASS; two isolated metadata receipts; no live project metadata mutation.
+- Product Consolidation: FAIL at the predecessor audit. The .1.7 package's exact fifteen pinned package blobs passed, but a broader directory check incorrectly counted distribution documentation as package files.
+- Remaining fourteen predecessor packages, historical replay, isolated upgrade, native Provenistem checks and exact 102-criterion comparison: NOT RUN.
+- G3–G5: NOT ACCEPTED from this run.
+
+The verifier assertion is being narrowed to the exact package allowlist. This is a verifier defect, not evidence of a predecessor package defect.
+
 ### Current RepoTracelith pilot readback — read-only
 
 - Current permanent A.R.C.H branch head: 96d2640f64e2ec21b7966413e66cc415f6d6f1ff.

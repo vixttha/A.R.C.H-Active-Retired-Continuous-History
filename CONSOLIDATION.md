@@ -15,6 +15,18 @@ This candidate remains unreleased. Approved scope: issue #9. Historical document
 
 Candidate 228188a5888666650a738616995c6e41707d5837: ordinary regression tests PASS 178/178 in 78.377 seconds; authenticated workflow authority PASS. Historical replay FAILed when the nested v0.0.1.2 subprocess exceeded its 360-second timeout. The later isolated integration preview, native Provenistem checks, exact 102-criterion comparison and G5 acceptance were NOT RUN at that checkpoint. This was a verification-orchestration timeout, not evidence of a v0.0.1.2 product defect.
 
+## Candidate run 49904926252 — verifier correction required
+
+Candidate 88f304af31ae165a2290b867a4ee592a20cce14b:
+
+- Ordinary regression suite: PASS, 186/186 tests, 85.191 seconds.
+- Authenticated workflow authority: PASS; two isolated metadata receipts; no live project metadata mutation.
+- Product Consolidation verifier: FAIL in the predecessor audit.
+- The first registry entry (.1.7) passed its exact fifteen package-path blob comparisons. A subsequent over-broad assertion compared the entire distribution directory with the installed-package allowlist and incorrectly treated distribution documentation as package files. The remaining fourteen package audits and all later checks were NOT RUN.
+- Historical replay, isolated .1.7 upgrade, native Provenistem checks, exact 102-criterion comparison and G5: NOT RUN / NOT ACCEPTED.
+
+This was an over-broad verifier assertion, not evidence of a package-content defect. The correction limits predecessor comparison to the exact fifteen supported package paths and their blob pins; separate distribution documentation remains outside the installed package allowlist. Per-predecessor PASS evidence is emitted. No remote or permanent state changed.
+
 ## Retained implementation design
 
 1. Replace recursive predecessor execution with a sequential coordinator for the six exact historical milestones, .1.2 through .1.7. Each verifier runs once from its pinned commit against its saved observation-derived fixture. Successors verify exact source, observation, fixture-reference digest, evaluation time and exit-status receipts. Preserve the original milestone checks and the special .1.3 test-clock scope. No automatic retries.

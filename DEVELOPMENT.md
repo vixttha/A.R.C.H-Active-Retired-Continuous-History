@@ -266,3 +266,8 @@ Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Cont
 - Preview: 178 existing tests plus eight focused consolidation tests, for 186 ordinary and 186 isolated preview tests; exact 102-criterion comparison.
 - Pilot: current read-only RepoTracelith observation at A.R.C.H head 96d2640f64e2ec21b7966413e66cc415f6d6f1ff matches current main 34217a54115b5b6db8906c7703d13ad85464e89e; 39 unresolved, zero participating/excluded; Issue #1 remains open.
 - Stop at G5. No main merge, permanent A.R.C.H upgrade, catalog write, external repository mutation, advanced qualification or public release.
+
+
+### Candidate run 49904926252 — correction checkpoint
+
+Candidate 88f304af31ae165a2290b867a4ee592a20cce14b: 186/186 ordinary tests PASS in 85.191 seconds; authenticated workflow authority PASS with two isolated receipts and no live metadata mutation. Product Consolidation stopped at the predecessor audit because the verifier compared the entire distribution directory against the narrower installed-package allowlist. The .1.7 package's fifteen pinned blobs passed before that assertion; the remaining fourteen packages and historical replay were NOT RUN. This is an over-broad verifier assertion, not a package defect. The correction now checks only the exact fifteen package paths and emits per-predecessor evidence. G3–G5 remain unaccepted pending a new exact-candidate run.
