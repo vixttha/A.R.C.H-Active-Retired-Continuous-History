@@ -31,7 +31,10 @@ def candidate(parent, directory, sha, historical):
     original = store.tree(CANONICAL)
     old = package_at(store, BASE)
     prior = storage._read_predecessor(original, old)
-    assert len(prior) - 2 == 461
+    # The 461 count was the pre-.1.7 upgrade baseline. The current .1.7
+    # production tree contains 478 canonical paths, including manifest and
+    # repository binding; the other 476 paths are preserved byte-for-byte.
+    assert len(prior) == 478
     assert prior["manifest.json"]["source_revision"] == BASE
     assert blobs(old) == storage.RELIABILITY_PREDECESSOR_BLOBS
     assert len(storage.SUPPORTED_PREDECESSOR_BLOBS) == 15
@@ -69,7 +72,7 @@ def candidate(parent, directory, sha, historical):
         expected_inventory=storage.inventory_heads(store), source_revision=sha, package=package, blobs=pins, as_of=core.now())
     assert verified["status"] == "verified", verified
     assert prior["config/policy.json"]["observation_mode"] == "manual"
-    emit("upgrade", status="PASS", preserved_records=len(prior)-2, receipts=len(receipts), schemas=9, package_blobs=15, predecessors=15)
+    emit("upgrade", status="PASS", preserved_canonical_files=len(prior), preserved_record_paths=len(prior)-2, receipts=len(receipts), schemas=9, package_blobs=15, predecessors=15)
     state = storage.load_tree(after)
     snapshot = core.deepcopy(state)
     saved = json.loads(after["views/branch-index.json"])

@@ -261,7 +261,7 @@ Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Cont
 ### v0.0.1.8 implementation design retained
 
 - Historical replay: run the six exact .1.2–.1.7 verifier revisions once each, in order, against their original saved observation-derived fixtures. Successors consume source-, fixture-, observation- and time-bound predecessor receipts instead of recursively launching old verifiers. Preserve all original checks and the .1.3 fixed-date test scope; no automatic retries.
-- Predecessors: verify all fifteen supported source commits against all fifteen package paths (225 exact blob pins), including the nine schemas, license and allowlist. Rehearse the exact .1.7 upgrade in a disconnected store; preserve 461 prior canonical records and all existing requests, receipts and history.
+- Predecessors: verify all fifteen supported source commits against all fifteen package paths (225 exact blob pins), including the nine schemas, license and allowlist. Rehearse the exact .1.7 upgrade in a disconnected store; preserve all 478 current canonical state files (476 excluding manifest and repository binding), all 116 requests, 117 receipt files and all prior history.
 - Provenistem: disconnected native check/build/check; preserve the master idea identity and original summary, twelve feature identities and all 102 ordered criteria. No permanent catalog writes.
 - Preview: 178 existing tests plus eight focused consolidation tests, for 186 ordinary and 186 isolated preview tests; exact 102-criterion comparison.
 - Pilot: current read-only RepoTracelith observation at A.R.C.H head 96d2640f64e2ec21b7966413e66cc415f6d6f1ff matches current main 34217a54115b5b6db8906c7703d13ad85464e89e; 39 unresolved, zero participating/excluded; Issue #1 remains open.
@@ -276,3 +276,8 @@ Candidate 88f304af31ae165a2290b867a4ee592a20cce14b: 186/186 ordinary tests PASS 
 ### Candidate run 49905575229 — coordinator wiring correction
 
 Candidate 03a96c6ea0b0fb7fc4e9f63284e7ed0560c143ea: 186/186 ordinary tests PASS; authenticated workflow authority PASS; all fifteen predecessor packages PASS (225 exact blob comparisons, nine schemas). Historical replay stopped before stage one because the coordinator passed an eleven-field dictionary where the helper required the exact twelve-field stage tuple. No historical milestone, upgrade preview, native catalog validation or 102-criterion comparison ran. The correction passes the exact pinned tuple and adds a test asserting all six stage specs contain twelve fields. G3–G5 remain unaccepted pending the next exact-candidate run.
+
+
+### Candidate run 49906117703 — current canonical inventory correction
+
+Candidate 8b517ca44a832cd4eb683dbb113ddf39999d95f3: 186/186 ordinary tests PASS; authenticated workflow authority PASS; all 15 predecessor packages / 225 blob pins PASS; all six historical verifiers PASS in 783.193 seconds with zero nested executions and zero retries. The isolated upgrade stopped because the verifier reused the historical pre-.1.7 count of 461. Actual current .1.7 production tree contains 478 canonical state files (476 excluding manifest and repository binding), 116 requests and 117 receipt files. The exact upgrade, .1.8 preview and current native catalog/102-criterion checks were not reached. The assertion is corrected to the actual current inventory; all 478 paths are preserved and the 476 non-metadata paths are compared byte-for-byte. G3–G5 remain unaccepted pending the next exact-candidate run.

@@ -432,6 +432,20 @@ The package audit now passes completely. The remaining issue is a coordinator wi
 
 
 
+### v0.0.1.8 canonical inventory reconciliation — run 49906117703
+
+Candidate: 8b517ca44a832cd4eb683dbb113ddf39999d95f3.
+
+- Ordinary regression suite: PASS, 186/186.
+- Authenticated workflow authority: PASS.
+- All fifteen predecessor packages: PASS; 225 exact package-path blob comparisons, including nine schemas.
+- Historical replay: PASS, six of six exact historical verifiers; 783.193 seconds; zero nested predecessor executions; zero automatic retries.
+- The isolated upgrade preview stopped at an incorrect expected count of 461. That count was the pre-.1.7 production-upgrade inventory, not the current .1.7 installed state.
+- Actual current .1.7 tree: 497 files total; 15 package files; four derived views; 478 canonical state files (476 excluding manifest and repository binding); 116 requests and 117 receipt files.
+- The isolated .1.7 upgrade, current .1.8 preview, current native catalog checks and final exact 102-criterion comparison were NOT RUN. G3–G5 were not accepted from this run.
+
+The correction is to validate all 478 actual canonical state files and preserve the 476 non-manifest/non-repository paths byte-for-byte, while retaining the separate 116/117 operation counts.
+
 ### Current RepoTracelith pilot readback — read-only
 
 - Current permanent A.R.C.H branch head: 96d2640f64e2ec21b7966413e66cc415f6d6f1ff.

@@ -39,11 +39,25 @@ Candidate 03a96c6ea0b0fb7fc4e9f63284e7ed0560c143ea:
 
 The predecessor package verification is now fully passing. The remaining failure is a coordinator wiring defect. The correction passes each exact pinned twelve-field stage tuple directly and adds a regression assertion for the stage-spec shape. No product or production state changed.
 
+## Candidate run 49906117703 — historical replay passes; canonical count corrected
+
+Candidate 8b517ca44a832cd4eb683dbb113ddf39999d95f3:
+
+- Ordinary regression suite: PASS, 186/186.
+- Authenticated workflow authority: PASS.
+- All fifteen predecessor packages: PASS; 225 exact package-path blob comparisons, including nine schemas.
+- Historical replay: PASS, all six exact verifiers (.1.2–.1.7) executed once in sequence; zero nested predecessor executions; zero automatic retries; six source/fixture/observation-bound receipts. Elapsed 783.193 seconds.
+- Isolated .1.7-to-.1.8 upgrade stopped before mutation because the verifier expected 461 paths. That number describes the records present before the .1.7 production upgrade, not the current .1.7 installation.
+- Exact current permanent .1.7 tree readback: 497 files total; 15 package files; four derived views; 478 canonical state files, comprising 476 paths excluding manifest and repository binding; 116 operation requests and 117 receipt files.
+- The isolated upgrade, current .1.8 preview suite, current native catalog check/build/check and final exact 102-criterion comparison were NOT RUN. G3–G5 were not accepted from this run.
+
+The correction uses the actual current .1.7 inventory: require all 478 canonical state files and report the 476 non-manifest/non-repository paths separately. The upgrade must preserve every prior canonical file byte-for-byte except the explicitly permitted source-revision metadata fields. No permanent or external state changed.
+
 ## Retained implementation design
 
 1. Replace recursive predecessor execution with a sequential coordinator for the six exact historical milestones, .1.2 through .1.7. Each verifier runs once from its pinned commit against its saved observation-derived fixture. Successors verify exact source, observation, fixture-reference digest, evaluation time and exit-status receipts. Preserve the original milestone checks and the special .1.3 test-clock scope. No automatic retries.
 2. Reconcile ACCEPTANCE.md and this file with run 49701341790 and the current read-only RepoTracelith pilot observation.
-3. Verify all fifteen supported predecessor commits against all fifteen package-path blob pins (225 exact blob comparisons), including the nine schema files, package allowlist and license. Rehearse the exact .1.7 upgrade in an isolated store. Preserve all 461 prior canonical records, 116 operation requests, 117 recorded receipt entries, prior history and refs; no permanent upgrade.
+3. Verify all fifteen supported predecessor commits against all fifteen package-path blob pins (225 exact blob comparisons), including the nine schema files, package allowlist and license. Rehearse the exact .1.7 upgrade in an isolated store. Preserve all 478 current canonical state files (476 paths excluding manifest and repository binding), 116 operation requests, 117 receipt files, prior history and refs; no permanent upgrade.
 4. Run the full ordinary suite and isolated candidate preview (178 existing tests plus eight focused consolidation tests = 186), native Provenistem check/build/check, and exact identity/102-criterion comparison.
 5. Complete the same-agent Internal Auditor → Head review. This is not independent third-party verification.
 6. Stop at G5 and merge review. No main merge, permanent A.R.C.H upgrade, catalog write, external repository mutation or public release.
