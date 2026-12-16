@@ -458,6 +458,23 @@ Candidate `c8642eea231ff4b4b3d45234da0235ed952f87a6`; job `153818451559`; Linux 
 - The .1.8 isolated upgrade, candidate preview, final native catalog check/build/check and exact 12-feature/102-criterion comparison: NOT RUN because the stale assertion stopped execution.
 - G3–G5: NOT ACCEPTED from this run. The next candidate validates 115 metadata/canonical-migration receipt chains, all 116 requests and all 117 receipt records through operation-history and native-rename checks. No request or receipt is discarded or reclassified.
 
+### v0.0.1.8 exact candidate run 49914290215
+
+Candidate `f7bacea2eff83bd8cda1a74c96ee565772ac5341`; job `153835662481`; Linux x64; run attempt 1.
+
+- Ordinary regression suite: PASS, 186/186 tests in 41.792 seconds.
+- Authenticated workflow authority: PASS.
+- All 15 supported predecessor packages: PASS, 225 exact package-path blob comparisons, including nine schemas.
+- Sequential historical replay: PASS, all six pinned verifiers (.1.2–.1.7), 772.672 seconds, zero nested predecessor executions, zero automatic retries.
+- Isolated .1.7-to-.1.8 upgrade: PASS; all 478 canonical files preserved, including 476 non-metadata record paths byte-for-byte; 115 metadata/canonical-migration receipt chains, 116 requests and 117 receipt records; all 15 package blobs and nine schemas preserved.
+- Navigation: PASS; 35 branch identities, 440 history events, exact links and no mutation.
+- Exact candidate preview: PASS, 186/186 tests.
+- Native Provenistem check/build/check: PASS structurally, one idea and twelve features. This does not itself establish external evidence or authority.
+- Final frozen identity comparison failed because the verifier counted tracked `.gitkeep` placeholders as feature/idea records. Both frozen and current feature directories contain twelve JSON records plus `.gitkeep`; both idea directories contain one JSON record plus `.gitkeep`.
+- Read-only comparison of all twelve feature JSON blobs confirms identical feature IDs and ordered acceptance criteria (102 total); every current feature retains `release_membership=NOT_ASSERTED`. The master `IDEA-000001` ID is unchanged and its original summary remains an exact prefix.
+- The catalog itself is not shown to be defective. The verifier must compare JSON record paths separately from the identical non-record support paths. The next candidate adds this filter and a regression test.
+- G3–G5: NOT ACCEPTED. Final identity verification, AC01–20 reconciliation and same-agent Internal Auditor → Head review must pass on the next exact candidate.
+
 ### Current RepoTracelith pilot readback — read-only
 
 The following readback was checked against the live public RepoTracelith repository without changing it:

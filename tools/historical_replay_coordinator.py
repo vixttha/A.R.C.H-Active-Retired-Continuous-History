@@ -121,18 +121,35 @@ def verify_master_idea_record(frozen, current):
     return True
 
 
+def catalog_path_inventory(paths):
+    """Separate JSON catalog records from tracked directory support files."""
+    ordered = tuple(sorted(paths))
+    return (
+        tuple(path for path in ordered if path.endswith(".json")),
+        tuple(path for path in ordered if not path.endswith(".json")),
+    )
+
+
 def verify_catalog_identity(parent, revision, emit):
-    frozen_features = sorted(parent.git("ls-tree", "-r", "--name-only", FROZEN, "--", FEATURE_PREFIX).decode().splitlines())
-    current_features = sorted(parent.git("ls-tree", "-r", "--name-only", revision, "--", FEATURE_PREFIX).decode().splitlines())
-    frozen_ideas = sorted(parent.git("ls-tree", "-r", "--name-only", FROZEN, "--", IDEA_PREFIX).decode().splitlines())
-    current_ideas = sorted(parent.git("ls-tree", "-r", "--name-only", revision, "--", IDEA_PREFIX).decode().splitlines())
-    core.require(len(frozen_features) == len(current_features) == 12 and frozen_features == current_features,
+    frozen_feature_records, frozen_feature_support = catalog_path_inventory(
+        parent.git("ls-tree", "-r", "--name-only", FROZEN, "--", FEATURE_PREFIX).decode().splitlines())
+    current_feature_records, current_feature_support = catalog_path_inventory(
+        parent.git("ls-tree", "-r", "--name-only", revision, "--", FEATURE_PREFIX).decode().splitlines())
+    frozen_idea_records, frozen_idea_support = catalog_path_inventory(
+        parent.git("ls-tree", "-r", "--name-only", FROZEN, "--", IDEA_PREFIX).decode().splitlines())
+    current_idea_records, current_idea_support = catalog_path_inventory(
+        parent.git("ls-tree", "-r", "--name-only", revision, "--", IDEA_PREFIX).decode().splitlines())
+    core.require(len(frozen_feature_records) == len(current_feature_records) == 12
+                 and frozen_feature_records == current_feature_records
+                 and frozen_feature_support == current_feature_support,
                  "feature identity inventory changed")
-    core.require(frozen_ideas == current_ideas == [IDEA_PATH], "master idea inventory changed")
+    core.require(frozen_idea_records == current_idea_records == [IDEA_PATH]
+                 and frozen_idea_support == current_idea_support,
+                 "master idea inventory changed")
     verify_master_idea_record(json.loads(parent.git("show", FROZEN + ":" + IDEA_PATH)),
                               json.loads(parent.git("show", revision + ":" + IDEA_PATH)))
     count = 0
-    for path in frozen_features:
+    for path in frozen_feature_records:
         old = json.loads(parent.git("show", FROZEN + ":" + path))
         current = json.loads(parent.git("show", revision + ":" + path))
         core.require(current.get("id") == old.get("id"), "feature identity changed")

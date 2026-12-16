@@ -263,7 +263,7 @@ Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Cont
 - Historical replay: run the six exact .1.2–.1.7 verifier revisions once each, in order, against their original saved observation-derived fixtures. Successors consume source-, fixture-, observation- and time-bound predecessor receipts instead of recursively launching old verifiers. Preserve all original checks and the .1.3 fixed-date test scope; no automatic retries.
 - Predecessors: verify all fifteen supported source commits against all fifteen package paths (225 exact blob pins), including the nine schemas, license and allowlist. Rehearse the exact .1.7 upgrade in a disconnected store; preserve all 478 current canonical state files (476 excluding manifest and repository binding), validate 115 metadata/canonical-migration receipt chains, all 116 requests and all 117 receipt files, including native rename history.
 - Provenistem: disconnected native check/build/check; preserve the master idea identity and original summary, twelve feature identities and all 102 ordered criteria. No permanent catalog writes.
-- Preview: 178 existing tests plus eight focused consolidation tests, for 186 ordinary and 186 isolated preview tests; exact 102-criterion comparison.
+- Preview: 178 existing tests plus nine focused consolidation tests, for 187 ordinary and 187 isolated preview tests; exact 102-criterion comparison.
 - Pilot: RepoTracelith's installed A.R.C.H head 96d2640f64e2ec21b7966413e66cc415f6d6f1ff is the one-commit observation-refresh child of saved input 7ae584b94a6ec1342774d14e634aef95ac1133ae. Observation main 34217a54115b5b6db8906c7703d13ad85464e89e matches current RepoTracelith main; the other 38 refs match live inventory. Observation blob dbb374129f43a1b2eea2115368621d0ef386685f; complete coverage, no limitations, 39 refs, zero participating, zero not-participating, 39 unresolved. A.R.C.H Issue #1 remains open; no membership or next action inferred.
 - Stop at G5. No main merge, permanent A.R.C.H upgrade, catalog write, external repository mutation, advanced qualification or public release.
 
@@ -294,3 +294,19 @@ Candidate `c8642eea231ff4b4b3d45234da0235ed952f87a6`; job `153818451559`; Linux 
 - Product Consolidation then failed at the stale assertion `len(receipts) == 116`. The current .1.7 inventory contains 116 operation requests and 117 receipt files, but only 115 requests of kinds `metadata` or `canonical_migration`. The earlier .1.6 baseline had 112 such requests; .1.7 added three `context_decision` request/receipt pairs. The candidate had conflated total requests with metadata/canonical-migration requests.
 - The .1.8 isolated upgrade, candidate preview, final native catalog check/build/check and exact 12-feature/102-criterion comparison: NOT RUN because the stale assertion stopped execution.
 - G3–G5: NOT ACCEPTED from this run. The next candidate validates 115 metadata/canonical-migration receipt chains, all 116 requests and all 117 receipt records through operation-history and native-rename checks. No request or receipt is discarded or reclassified.
+
+
+### Candidate run 49914290215 — catalog path-filter correction
+
+Candidate `f7bacea2eff83bd8cda1a74c96ee565772ac5341`; job `153835662481`; [run 49914290215](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49914290215).
+
+- 186/186 ordinary tests PASS; authenticated workflow authority PASS.
+- All fifteen predecessor packages / 225 blob pins PASS; nine schemas.
+- All six historical verifiers (.1.2–.1.7) PASS in 772.672 seconds; zero nested executions and zero retries.
+- Isolated upgrade PASS: 478 canonical files, 476 non-metadata records preserved, 115 metadata/canonical-migration receipt chains, 116 requests, 117 receipt records.
+- Navigation PASS: 35 branches, 440 history events, exact links and no mutation.
+- Candidate preview PASS, 186/186 tests; native Provenistem check/build/check PASS structurally.
+- Final identity check failed because `git ls-tree` includes `.gitkeep` placeholders in feature and idea record directories. The verifier counted support placeholders as records. Read-only comparison confirms the twelve feature IDs and all 102 ordered criteria match the frozen catalog; all feature release-membership fields remain NOT_ASSERTED. IDEA-000001 identity and original summary prefix are preserved.
+- Corrective change separates JSON record paths from non-JSON support paths for both feature and idea inventories and adds a regression test. The frozen and current support paths must still match exactly.
+- G3–G5 remain NOT ACCEPTED pending a new exact-candidate run, final catalog identity verification, AC01–20 reconciliation and same-agent Internal Auditor → Head review.
+

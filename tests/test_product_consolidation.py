@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from historical_replay_coordinator import (  # noqa: E402
+    FEATURE_PREFIX,
     HISTORICAL_STAGES,
+    IDEA_PATH,
+    catalog_path_inventory,
     core,
     fixture_refs_digest,
     validate_replay_receipt,
@@ -23,6 +26,26 @@ class ProductConsolidationTests(unittest.TestCase):
         self.assertTrue(all(len(stage) == 12 for stage in HISTORICAL_STAGES))
         self.assertEqual(len(sources), len(set(sources)))
         self.assertEqual([stage[8] for stage in HISTORICAL_STAGES], [30, 31, 32, 33, 34, 35])
+
+    def test_catalog_path_inventory_excludes_placeholders_and_preserves_support_paths(self):
+        feature_paths = [f"{FEATURE_PREFIX}/.gitkeep"] + [
+            f"{FEATURE_PREFIX}/FEAT-{index:06d}.json" for index in range(1, 13)
+        ]
+        feature_records, feature_support = catalog_path_inventory(feature_paths)
+        self.assertEqual(len(feature_records), 12)
+        self.assertEqual(feature_support, (f"{FEATURE_PREFIX}/.gitkeep",))
+
+        idea_prefix = IDEA_PATH.rsplit("/", 1)[0]
+        idea_records, idea_support = catalog_path_inventory([
+            f"{idea_prefix}/.gitkeep", IDEA_PATH
+        ])
+        self.assertEqual(idea_records, (IDEA_PATH,))
+        self.assertEqual(idea_support, (f"{idea_prefix}/.gitkeep",))
+
+        _, changed_support = catalog_path_inventory([
+            *feature_paths, f"{FEATURE_PREFIX}/README.md"
+        ])
+        self.assertNotEqual(feature_support, changed_support)
 
     def test_fixture_digest_is_independent_of_mapping_order(self):
         first = {"main": "a" * 40, "A.R.C.H": "b" * 40}
