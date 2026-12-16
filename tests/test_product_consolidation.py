@@ -20,6 +20,7 @@ class ProductConsolidationTests(unittest.TestCase):
         versions = [stage[0] for stage in HISTORICAL_STAGES]
         sources = [stage[1] for stage in HISTORICAL_STAGES]
         self.assertEqual(versions, [f"v0.0.1.{n}" for n in range(2, 8)])
+        self.assertTrue(all(len(stage) == 12 for stage in HISTORICAL_STAGES))
         self.assertEqual(len(sources), len(set(sources)))
         self.assertEqual([stage[8] for stage in HISTORICAL_STAGES], [30, 31, 32, 33, 34, 35])
 

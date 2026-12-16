@@ -27,6 +27,18 @@ Candidate 88f304af31ae165a2290b867a4ee592a20cce14b:
 
 This was an over-broad verifier assertion, not evidence of a package-content defect. The correction limits predecessor comparison to the exact fifteen supported package paths and their blob pins; separate distribution documentation remains outside the installed package allowlist. Per-predecessor PASS evidence is emitted. No remote or permanent state changed.
 
+## Candidate run 49905575229 — coordinator correction required
+
+Candidate 03a96c6ea0b0fb7fc4e9f63284e7ed0560c143ea:
+
+- Ordinary regression suite: PASS, 186/186 tests.
+- Authenticated workflow authority: PASS.
+- All fifteen predecessor packages: PASS, 225 exact package-path blob comparisons; nine schemas included.
+- Historical replay coordinator: FAILed before the first stage because the stage-input helper expected the exact twelve-field tuple but was passed an eleven-field dictionary.
+- No historical milestone, isolated upgrade, preview, native catalog check or exact 102-criterion comparison was reached.
+
+The predecessor package verification is now fully passing. The remaining failure is a coordinator wiring defect. The correction passes each exact pinned twelve-field stage tuple directly and adds a regression assertion for the stage-spec shape. No product or production state changed.
+
 ## Retained implementation design
 
 1. Replace recursive predecessor execution with a sequential coordinator for the six exact historical milestones, .1.2 through .1.7. Each verifier runs once from its pinned commit against its saved observation-derived fixture. Successors verify exact source, observation, fixture-reference digest, evaluation time and exit-status receipts. Preserve the original milestone checks and the special .1.3 test-clock scope. No automatic retries.

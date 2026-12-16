@@ -271,3 +271,8 @@ Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Cont
 ### Candidate run 49904926252 — correction checkpoint
 
 Candidate 88f304af31ae165a2290b867a4ee592a20cce14b: 186/186 ordinary tests PASS in 85.191 seconds; authenticated workflow authority PASS with two isolated receipts and no live metadata mutation. Product Consolidation stopped at the predecessor audit because the verifier compared the entire distribution directory against the narrower installed-package allowlist. The .1.7 package's fifteen pinned blobs passed before that assertion; the remaining fourteen packages and historical replay were NOT RUN. This is an over-broad verifier assertion, not a package defect. The correction now checks only the exact fifteen package paths and emits per-predecessor evidence. G3–G5 remain unaccepted pending a new exact-candidate run.
+
+
+### Candidate run 49905575229 — coordinator wiring correction
+
+Candidate 03a96c6ea0b0fb7fc4e9f63284e7ed0560c143ea: 186/186 ordinary tests PASS; authenticated workflow authority PASS; all fifteen predecessor packages PASS (225 exact blob comparisons, nine schemas). Historical replay stopped before stage one because the coordinator passed an eleven-field dictionary where the helper required the exact twelve-field stage tuple. No historical milestone, upgrade preview, native catalog validation or 102-criterion comparison ran. The correction passes the exact pinned tuple and adds a test asserting all six stage specs contain twelve fields. G3–G5 remain unaccepted pending the next exact-candidate run.

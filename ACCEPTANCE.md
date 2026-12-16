@@ -417,6 +417,21 @@ Candidate: 88f304af31ae165a2290b867a4ee592a20cce14b.
 
 The verifier assertion is being narrowed to the exact package allowlist. This is a verifier defect, not evidence of a predecessor package defect.
 
+### v0.0.1.8 coordinator attempt — run 49905575229
+
+Candidate: 03a96c6ea0b0fb7fc4e9f63284e7ed0560c143ea.
+
+- Ordinary regression suite: PASS, 186/186 tests.
+- Authenticated workflow authority: PASS.
+- All fifteen predecessor packages: PASS; 225 exact package-path blob comparisons, including all nine schemas.
+- Historical replay: FAILed before the first stage because the coordinator passed an eleven-field dictionary to a helper requiring the exact twelve-field pinned stage tuple.
+- Historical stages, isolated upgrade, preview, native catalog checks and exact 102-criterion comparison: NOT RUN.
+- G3–G5: NOT ACCEPTED from this run.
+
+The package audit now passes completely. The remaining issue is a coordinator wiring defect; the correction passes the exact stage tuple and adds a regression assertion for its shape.
+
+
+
 ### Current RepoTracelith pilot readback — read-only
 
 - Current permanent A.R.C.H branch head: 96d2640f64e2ec21b7966413e66cc415f6d6f1ff.

@@ -320,10 +320,7 @@ def run_historical_replay_coordinator(parent, directory, current_refs, current_a
     for index, raw in enumerate(HISTORICAL_STAGES):
         (version, source, verifier, verifier_pin, canonical, observation_path, lane,
          expected_main, expected_refs, ref, mode, timeout) = raw
-        spec = {"version": version, "source": source, "verifier": verifier, "verifier_blob": verifier_pin,
-                "canonical": canonical, "observation": observation_path, "lane": lane,
-                "expected_main": expected_main, "expected_refs": expected_refs, "ref": ref, "mode": mode}
-        refs, at, canonical, observation_blob, verifier_blob = _stage_input(parent, spec, current_refs, current_at)
+        refs, at, canonical, observation_blob, verifier_blob = _stage_input(parent, raw, current_refs, current_at)
         fixture = disconnected(parent, directory / ("historical-" + version + ".git"), refs)
         fixture.git("fetch", "--no-tags", str(parent.directory), DOSSIER)
         fixture.git("config", "uploadpack.allowAnySHA1InWant", "true")
