@@ -143,7 +143,7 @@ def verify_catalog_identity(parent, revision, emit):
                  and frozen_feature_records == current_feature_records
                  and frozen_feature_support == current_feature_support,
                  "feature identity inventory changed")
-    core.require(frozen_idea_records == current_idea_records == [IDEA_PATH]
+    core.require(frozen_idea_records == current_idea_records == (IDEA_PATH,)
                  and frozen_idea_support == current_idea_support,
                  "master idea inventory changed")
     verify_master_idea_record(json.loads(parent.git("show", FROZEN + ":" + IDEA_PATH)),

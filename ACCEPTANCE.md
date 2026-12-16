@@ -475,6 +475,22 @@ Candidate `f7bacea2eff83bd8cda1a74c96ee565772ac5341`; job `153835662481`; Linux 
 - The catalog itself is not shown to be defective. The verifier must compare JSON record paths separately from the identical non-record support paths. The next candidate adds this filter and a regression test.
 - G3–G5: NOT ACCEPTED. Final identity verification, AC01–20 reconciliation and same-agent Internal Auditor → Head review must pass on the next exact candidate.
 
+### v0.0.1.8 exact candidate run 49918331476
+
+Candidate `3c3e5d9661c0e46cac1adb2d14ebb5faeca70652`; job `153849944129`; Linux x64; run attempt 1.
+
+- Ordinary regression suite: PASS, 187/187 tests in 40.029 seconds.
+- Authenticated workflow authority: PASS.
+- All 15 supported predecessor packages: PASS, 225 exact package-path blob comparisons, including nine schemas.
+- Sequential historical replay: PASS, all six pinned verifiers (.1.2–.1.7), 768.929 seconds, zero nested predecessor executions, zero automatic retries.
+- Isolated .1.7-to-.1.8 upgrade: PASS; all 478 canonical files preserved, including 476 non-metadata record paths byte-for-byte; 115 metadata/canonical-migration receipt chains, 116 requests and 117 receipt records; all 15 package blobs and nine schemas preserved.
+- Navigation: PASS; 35 branch identities, 440 history events, exact links and no mutation.
+- Exact candidate preview: PASS, 187/187 tests.
+- Native Provenistem check/build/check: PASS structurally, one idea, twelve features and 102 criteria; this is not external evidence or authority verification.
+- Final identity check failed at the master idea inventory assertion. The helper returns a tuple of JSON record paths, but the expected singleton was expressed as a list. Feature JSON record and support-path inventory checks passed. Read-only comparisons confirm all twelve feature IDs and all 102 ordered acceptance criteria match; every current feature retains `release_membership=NOT_ASSERTED`. `IDEA-000001` retains its identity and original summary as an exact prefix.
+- This is a verifier type mismatch, not evidence of a catalog identity change. The next candidate changes the expected singleton to `(IDEA_PATH,)`; no catalog or criteria changes are authorized or needed.
+- G3–G5: NOT ACCEPTED. Final identity verification, AC01–20 reconciliation and same-agent Internal Auditor → Head review remain required.
+
 ### Current RepoTracelith pilot readback — read-only
 
 The following readback was checked against the live public RepoTracelith repository without changing it:

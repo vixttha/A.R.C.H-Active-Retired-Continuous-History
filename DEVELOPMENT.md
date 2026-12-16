@@ -310,3 +310,23 @@ Candidate `f7bacea2eff83bd8cda1a74c96ee565772ac5341`; job `153835662481`; [run 4
 - Corrective change separates JSON record paths from non-JSON support paths for both feature and idea inventories and adds a regression test. The frozen and current support paths must still match exactly.
 - G3–G5 remain NOT ACCEPTED pending a new exact-candidate run, final catalog identity verification, AC01–20 reconciliation and same-agent Internal Auditor → Head review.
 
+
+
+### Candidate run 49918331476 — master idea singleton type correction
+
+Candidate `3c3e5d9661c0e46cac1adb2d14ebb5faeca70652`; job `153849944129`; [run 49918331476](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49918331476).
+
+- 187/187 ordinary tests PASS; authenticated workflow authority PASS.
+- All fifteen predecessor packages / 225 blob pins PASS; nine schemas.
+- All six historical verifiers (.1.2–.1.7) PASS in 768.929 seconds; zero nested executions and zero retries.
+- Isolated upgrade PASS: 478 canonical files, 476 non-metadata records preserved, 115 metadata/canonical-migration receipt chains, 116 requests, 117 receipt records.
+- Navigation PASS: 35 branches, 440 history events, exact links and no mutation.
+- Candidate preview PASS, 187/187 tests; native Provenistem check/build/check PASS structurally.
+- JSON record/support-path filtering passed for both feature and idea directories. Final master idea inventory check failed only because a tuple was compared with a list. Read-only frozen/current blob comparison confirms the idea path, ID and original summary are preserved; all twelve feature IDs and 102 ordered criteria remain identical.
+- Corrective change uses `(IDEA_PATH,)` for the expected singleton. No catalog data changes.
+- G3–G5 remain NOT ACCEPTED pending a new exact-candidate run, final identity verification, AC01–20 reconciliation and same-agent Internal Auditor → Head review.
+
+### BNAI operating-reference refresh
+
+The original .1.8 approval-time BNAI pin was `d74ef6446c0f23ed5e2b54745ab59bc6b76dd5c8`. During continuation, current owner-approved BNAI main was verified as v0.0.0.7.3 at `63f0652cc1c6b89a4dd2d9acdddc59a6d954af08`. Current AGENTS, STANDARD, WORKFLOW, GATE, applicable development-planning/evidence guides, and Layers 1–3 were read at that exact revision. This refresh does not change A.R.C.H scope, the single-agent lane, public-runner requirement or G1–G5 stopping point. Layers 4–5, VIB assignment, advanced qualification, integration and release remain outside this authorization.
+
