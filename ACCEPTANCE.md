@@ -493,14 +493,73 @@ Candidate `3c3e5d9661c0e46cac1adb2d14ebb5faeca70652`; job `153849944129`; Linux 
 
 ### Current RepoTracelith pilot readback — read-only
 
-The following readback was checked against the live public RepoTracelith repository without changing it:
+The following readback was checked against the live public RepoTracelith repository without changing it. It is evidence about the installed pilot, not a current .1.7 adoption or .1.8 upgrade.
 
-- RepoTracelith's installed `A.R.C.H` branch head: `96d2640f64e2ec21b7966413e66cc415f6d6f1ff`.
-- Installed A.R.C.H source revision: `9f16a06ec4b844f97b8b95fde442df78db03c632`.
-- Saved observation: `obs_26ccfd4c4a7e4d5fb7ceb6c4dcb791a1`, blob `dbb374129f43a1b2eea2115368621d0ef386685f`, recorded `2026-12-16T15:57:31Z`.
-- The observation's A.R.C.H input ref is `7ae584b94a6ec1342774d14e634aef95ac1133ae`. The installed A.R.C.H head `96d264...` is exactly one commit ahead (direct child), with commit message `A.R.C.H observation refresh`; this is the expected self-publication update.
-- The observation's main ref and actual current RepoTracelith main are both `34217a54115b5b6db8906c7703d13ad85464e89e`. The other 38 observed refs also match the current live branch inventory.
-- Coverage complete; no recorded limitations; workspace view freshness `fresh`; 39 observed refs; zero participating; zero not-participating; 39 unresolved.
-- [Current workspace view](https://github.com/vixttha/RepoTracelith/blob/96d2640f64e2ec21b7966413e66cc415f6d6f1ff/views/WORKSPACE.md), [workspace index](https://github.com/vixttha/RepoTracelith/blob/96d2640f64e2ec21b7966413e66cc415f6d6f1ff/views/workspace-index.json), [observation](https://github.com/vixttha/RepoTracelith/blob/96d2640f64e2ec21b7966413e66cc415f6d6f1ff/observations/runs/obs_26ccfd4c4a7e4d5fb7ceb6c4dcb791a1.json), and [current RepoTracelith main](https://github.com/vixttha/RepoTracelith/commit/34217a54115b5b6db8906c7703d13ad85464e89e).
+- Installed package source remains `9f16a06ec4b844f97b8b95fde442df78db03c632`; the `VERSION` file at that exact source revision is `v0.0.0.9`. The manifest records installation on `2026-12-08`. The RepoTracelith `A.R.C.H` branch head is now `7d61dbcea39b0a78ed2490be1be7d7406fb23a2a`.
+- Installed policy remains `observation_mode=interval`, `interval_seconds=3600`; provider writes and automatic membership are false. The workspace-index projection still says `host_schedule_activation=unverified`.
+- A real scheduled event is independently verified: [RepoTracelith Actions run 49927284949](https://github.com/vixttha/RepoTracelith/actions/runs/49927284949), event `schedule`, job `153881336167`, completed successfully at `2026-12-16T23:02:59Z`. Its workflow is `.github/workflows/arch-observation.yml` on RepoTracelith main, configured with `cron: '17 * * * *'`. The job log emitted `ARCH_OBSERVATION_PUBLICATION` with event `schedule`, new head `7d61db...`, previous head `96d264...`, source revision `9f16a06...`, 38 unrelated refs preserved, complete/fresh coverage and valid Library/Workspace integrity. This verifies one scheduled event, not uninterrupted hourly cadence.
+- The projection's `host_schedule_activation=unverified` value has not been reconciled with that successful scheduled event. Both facts are retained; no external policy or projection field was changed.
+- Current saved observation `obs_7386db6089f84464b65693e9a39ea09f`, blob `35b3b1f21d03e9d221805ac10a1e9c012efce986`, recorded `2026-12-16T23:02:54Z`. Coverage is complete, limitations are empty, and workspace freshness is `fresh`.
+- The observation records 39 visible refs. The observed `main` ref `34217a54115b5b6db8906c7703d13ad85464e89e` matches current RepoTracelith main. Thirty-eight of the 39 refs match current live inventory; the sole difference is the A.R.C.H self-reference: the observation input is `96d2640f64e2ec21b7966413e66cc415f6d6f1ff`, while current RepoTracelith A.R.C.H head `7d61db...` is its direct child with commit message `A.R.C.H observation refresh`. This is the expected self-publication advance, not unexplained external drift.
+- The generated workspace reports 0 participating, 0 not-participating and 39 unresolved. All visible branch contexts are unrecorded/Unknown; there is no confirmed current work item or grounded next action. No membership, branch assignment or next action is inferred.
+- [Current workspace view](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/views/WORKSPACE.md), [workspace index](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/views/workspace-index.json), [observation](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/observations/runs/obs_7386db6089f84464b65693e9a39ea09f.json), and [current RepoTracelith main](https://github.com/vixttha/RepoTracelith/commit/34217a54115b5b6db8906c7703d13ad85464e89e).
+- [A.R.C.H Issue #1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/1), “Make the RepoTracelith pilot show one actionable workspace entry,” remains open. Its requested actionable entry is not supported by the current snapshot; it is reconciled as unresolved, not claimed fixed. The separate [RepoTracelith Issue #1](https://github.com/vixttha/RepoTracelith/issues/1), “Add a Resume work card to the dashboard,” is also open and is a dashboard feature request, not the A.R.C.H pilot issue.
+- No external repository write, branch change, issue update or pilot upgrade was performed by this .1.8 task. The independent owner-approved RepoTracelith scheduled workflow performed the observation publication described above.
 
-[A.R.C.H Issue #1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/1) remains open. The current observation still provides no confirmed participating branch, current work item or grounded next action; no membership or next action is inferred. No external repository writes or issue update.
+## v0.0.1.8 — G5 engineering acceptance
+
+**G5 — PASS**
+
+Exact candidate: `2ac8dffcfdb650ed1c57c81f427cb35f6d26dfe2`, branch `development/v0.0.1.8`, based on main `bb83501c4519a69084a02c4f88edb57e5949c197`. Exact public-runner evidence: [GitHub Actions run 49921445838](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49921445838), job `153860863093`, attempt 1, Linux x64. The run completed successfully and checked out the exact candidate.
+
+| Approved acceptance criterion | Result | Evidence and disposition |
+|---|---|---|
+| AC01 — exact prior production documents | PASS | Prior documentation and records retained; current README, acceptance and consolidation evidence reconciled. No historical file deletion. |
+| AC02 — historical claims and decisions | PASS | Earlier versions, failed runs, owner decisions, original criteria and prior evidence remain in Git history and retained records. |
+| AC03 — simplification benefit and equivalence | PASS | Six pinned historical verifiers run once in sequence; successors validate exact predecessor receipts rather than recursively re-executing them. |
+| AC04 — APIs, paths and nine schema bytes | PASS | Existing tests pass; all 15 supported packages match 225 exact blob pins, including nine schema files and LICENSE. No API or schema change. |
+| AC05 — inventory and stable identities | PASS | Isolated upgrade preserves 478 canonical files, including 476 non-metadata paths byte-for-byte; 35 branch identities and 440 history events read back. |
+| AC06 — historical evidence and reachability | PASS | All 440 timeline events and their canonical links resolve; six exact historical milestone sources, observations and fixture receipts validate. |
+| AC07 — supported routing and obligations | PASS | Full/compact routes preserve branch and Library identities; pagination, history, unresolved obligations and no-execution-authority behavior pass. |
+| AC08 — pilot Issue #1 reconciliation | PASS — reconciled, not resolved | Read-only RepoTracelith pilot readback is complete. A.R.C.H Issue #1 remains open because no current work item or grounded next action is supported. No membership is inferred. The independent RepoTracelith scheduled run 49927284949 published its observation; no external write was performed by this .1.8 task. |
+| AC09 — uncertainty and classification | PASS | Unknown/Unresolved states remain explicit; no inferred membership, lifecycle decision, release membership or execution authority. |
+| AC10 — exact .1.7 isolated upgrade | PASS | Disconnected .1.7-to-.1.8 rehearsal preserves all 478 canonical files (476 non-metadata paths byte-for-byte), with only the two explicitly permitted source-revision fields changed. |
+| AC11 — earlier predecessors, records, receipts and history | PASS | 15/15 predecessor revisions, 225/225 package blobs, nine schemas; 115 metadata/canonical-migration receipt chains, 116 requests and 117 receipt records verified. |
+| AC12 — fail-closed recovery, authority and pending operations | PASS | No pending metadata/rename operations; tamper, unsupported predecessor, stale authority, revoked grant and pending-rename denial regressions pass. Actual workflow authority check passed with owner trigger verified, Operator/Reporter/Approver grants checked, Reporter escalation denied and no live project metadata mutation. |
+| AC13 — Option C and no automatic retry | PASS | Manual policy retained; no product-owned scheduled workflow; zero nested predecessor executions and zero automatic retries. |
+| AC14 — master idea and twelve feature identities | PASS | `IDEA-000001` identity and original summary prefix preserved; one master idea and twelve feature identities retained. |
+| AC15 — exact 102 ordered criteria | PASS | All 102 ordered acceptance criteria match the frozen catalog exactly; every feature retains `release_membership=NOT_ASSERTED`. |
+| AC16 — exact evidence proposals and no release assertion | PASS | Exact append-only evidence proposal recorded in `CONSOLIDATION.md`; not applied. Structural catalog validation is not represented as external evidence, qualification or release. |
+| AC17 — existing regressions plus focused tests | PASS | 178 existing tests plus nine focused consolidation tests: 187/187 ordinary regressions and 187/187 isolated candidate-preview regressions. |
+| AC18 — historical replay, authority and exact preview | PASS | Six of six exact historical verifiers emitted PASS; authenticated workflow authority PASS; isolated candidate preview PASS. Legacy per-version workflow steps are branch-gated on .1.8, but the coordinator executed all six required verifiers; no historical check was omitted. |
+| AC19 — Internal Auditor findings | PASS | Same-agent adversarial review completed; documentation discrepancies were corrected. No actionable in-scope implementation defect remains. The external pilot's unresolved workspace entry and schedule-status projection are retained as external follow-up findings, not modified by this task. This is not independent third-party verification. |
+| AC20 — maturity and remaining authority | PASS | Engineering acceptance is limited to G5. G6 requires a separate owner decision for the exact candidate and base. No merge, permanent upgrade, catalog write, external change, advanced qualification or public release is authorized. |
+
+### Exact candidate run details
+
+- Ordinary regression suite: **187/187 PASS** in 78.494 seconds.
+- Authenticated workflow authority: **PASS**; two isolated metadata receipts; no live project metadata mutation.
+- Supported predecessors: **15/15 PASS**, 225 exact package-path blob comparisons, nine schemas.
+- Historical replay: **6/6 PASS** in 935.345 seconds; zero nested predecessor executions; zero automatic retries. Each stage emitted a source-, verifier-, fixture-, observation- and evaluation-time-bound receipt.
+- Isolated .1.7 upgrade: **PASS**; 478 canonical files preserved, 476 non-metadata record paths byte-for-byte; 115 metadata/canonical-migration receipt chains; 116 requests; 117 receipt records; no pending metadata or rename operations.
+- Navigation: **PASS**; 35 branch identities, 440 history events, exact links, no mutation.
+- Isolated candidate preview: **187/187 PASS** in 78.076 seconds.
+- Native Provenistem check/build/check: **PASS — STRUCTURE ONLY**; one idea and twelve features. It does not verify external evidence or authority.
+- Catalog identity: **PASS**; `IDEA-000001`, twelve feature identities and all 102 ordered criteria retained; master-idea original summary preserved and evidence append-only; release membership remains unasserted.
+- Final verifier emitted `release=false` and `remote_write=false`.
+
+### Same-agent Internal Auditor → Head disposition
+
+The adversarial review examined historical replay source pins and execution order, fixture/receipt binding, subprocess timeouts, shell quoting, Git isolation, expected-head ancestry, package allowlists, byte-preservation assertions, metadata and native-rename history, API/schema compatibility, routing, pagination, uncertainty, workflow permissions, no-retry behavior and release boundaries.
+
+**Findings and dispositions:**
+
+1. Stale acceptance and README status: corrected in the current documentation record.
+2. RepoTracelith pilot provenance: clarified that the installed package is v0.0.0.9, not .1.7. A scheduled event run 49927284949 succeeded, while the workspace-index projection still says host-schedule activation is unverified; this discrepancy is retained without external edits.
+3. A.R.C.H pilot Issue #1: read-only state reconciled; remains open because the snapshot supports no actionable workspace entry. No membership or next action inferred.
+4. RepoTracelith Issue #1: separately identified as a dashboard “Resume work” card request; remains open and is not conflated with A.R.C.H Issue #1.
+5. Historical workflow step labels: individual milestone steps are intentionally branch-gated on .1.8; the consolidated coordinator executed and passed all six exact historical verifiers.
+
+Non-blocking warnings retained: Python `SyntaxWarning` in pinned historical verifier source, Python `PurePath.is_reserved` deprecation in the pinned Provenistem library, and the GitHub checkout action's Node.js 20 deprecation notice. None caused a failed check; no unrelated historical or external dependency was changed.
+
+**Head decision: G5 PASS.** The exact candidate is accepted for engineering merge review only. G6 integration authorization is not granted by this decision. Main and permanent A.R.C.H remain on v0.0.1.7; the candidate remains unreleased. Generalized distribution/adoption rights remain unresolved.
