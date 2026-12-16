@@ -359,3 +359,14 @@ Documentation findings were corrected: the latest candidate/G5 status is now ref
 Non-blocking warnings: pinned historical verifier `SyntaxWarning`, pinned Provenistem `PurePath.is_reserved` deprecation, and GitHub checkout action Node.js 20 deprecation notice. They did not fail any check and were not changed because they are outside this bounded scope.
 
 **Head disposition: G5 PASS.** Candidate is accepted for merge review only. Main remains `bb83501c4519a69084a02c4f88edb57e5949c197`; permanent A.R.C.H remains `6ea952716d6e43541179594082b04485fb0f7d31`. G6 integration approval, permanent upgrade, catalog write, external changes, advanced qualification and public release remain unauthorized.
+
+
+### Current BNAI reference at final merge review
+
+BNAI main subsequently advanced from v0.0.0.7.3 (`63f0652cc1c6b89a4dd2d9acdddc59a6d954af08`) to v0.0.0.7.4 (`eb40e047454ad450afe0973244258ac97eb7c91c`; [Issue #96](https://github.com/vixttha/BNAI-Branch-native-agent-infrastructure/issues/96)). The .7.3-to-.7.4 change set contains only `CHANGELOG.md`, `README.md`, `VERSION`, `examples/catalog.json` and `scripts/check_foundation.py`; the governing AGENTS, STANDARD, WORKFLOW, GATE and applicable planning/evidence guides are unchanged. The .1.8 implementation candidate was executed under the recorded .7.3 pin; this final review reads and follows current .7.4 guidance. No A.R.C.H scope or authority changes.
+
+### Final branch-tip validation and merge-review boundary
+
+The implementation candidate `2ac8dffcfdb650ed1c57c81f427cb35f6d26dfe2` passed G5 in [run 49921445838](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49921445838). Documentation-only follow-up `8971d963bd1ee9478603aa5ebf790cb530103e44` was fully revalidated by [run 49928478367](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49928478367). That run passed 187/187 ordinary tests, 187/187 isolated-preview tests, all 15 predecessor packages/225 exact blob pins, all six historical verifiers, 478-file isolated preservation, 115 metadata receipt chains, 116 requests, 117 receipt records, 35 branch identities, 440 history events, structural Provenistem check/build/check, and exact 12-feature/102-criterion identity. It reported `release=false` and `remote_write=false`.
+
+The final status-consistency correction is limited to existing documentation files. Its exact current branch-tip SHA and final validation run are recorded in issue #9. G5 remains accepted for merge review only; G6 requires explicit owner approval. No merge, permanent upgrade, catalog write, external mutation, advanced qualification or public release.

@@ -171,4 +171,19 @@ The following readback was checked against the live public RepoTracelith reposit
 - The generated workspace reports 0 participating, 0 not-participating and 39 unresolved. All visible branch contexts are unrecorded/Unknown; there is no confirmed current work item or grounded next action. No membership, branch assignment or next action is inferred.
 - [Current workspace view](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/views/WORKSPACE.md), [workspace index](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/views/workspace-index.json), [observation](https://github.com/vixttha/RepoTracelith/blob/7d61dbcea39b0a78ed2490be1be7d7406fb23a2a/observations/runs/obs_7386db6089f84464b65693e9a39ea09f.json), and [current RepoTracelith main](https://github.com/vixttha/RepoTracelith/commit/34217a54115b5b6db8906c7703d13ad85464e89e).
 - [A.R.C.H Issue #1](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/1), “Make the RepoTracelith pilot show one actionable workspace entry,” remains open. Its requested actionable entry is not supported by the current snapshot; it is reconciled as unresolved, not claimed fixed. The separate [RepoTracelith Issue #1](https://github.com/vixttha/RepoTracelith/issues/1), “Add a Resume work card to the dashboard,” is also open and is a dashboard feature request, not the A.R.C.H pilot issue.
-- No external repository write, branch change, issue update or pilot upgrade was performed by this .1.8 task. The independent owner-approved RepoTracelith scheduled workflow performed the observation publication described above.
+- No RepoTracelith external write, branch change, issue update or pilot upgrade was performed by this .1.8 task; its independent owner-approved scheduled workflow published the observation described above. The independent owner-approved RepoTracelith scheduled workflow performed the observation publication described above.
+
+
+## Final branch-tip validation and merge-review boundary
+
+The implementation candidate `2ac8dffcfdb650ed1c57c81f427cb35f6d26dfe2` passed G5 in [run 49921445838](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49921445838). The documentation-only follow-up `8971d963bd1ee9478603aa5ebf790cb530103e44` changed only `README.md`, `ACCEPTANCE.md`, `CONSOLIDATION.md` and `DEVELOPMENT.md`; its exact branch-tip run [49928478367](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49928478367) also passed.
+
+- Ordinary regression: 187/187 PASS; isolated candidate preview: 187/187 PASS.
+- Supported predecessor packages: 15/15 PASS; 225 exact package-path blob comparisons, including nine schemas and LICENSE.
+- Historical replay: six of six exact verifiers PASS in 942.936 seconds; zero nested predecessor executions and zero automatic retries.
+- Isolated upgrade: 478 canonical files preserved, including 476 non-metadata paths byte-for-byte; 115 metadata/canonical-migration receipt chains, 116 operation requests and 117 receipt records.
+- Navigation: 35 branch identities and 440 history events; exact links and no mutation.
+- Native Provenistem check/build/check: PASS, STRUCTURE ONLY; one idea, twelve features. Frozen identity: one master idea, twelve feature identities and 102 ordered criteria; release membership remains `NOT_ASSERTED`.
+- Final run explicitly reported `release=false` and `remote_write=false`.
+
+The current exact branch tip after the final documentation consistency correction, and its final public-runner result, are recorded in [A.R.C.H Issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9). G5 is PASS for engineering merge review only. G6 is not authorized. Main, permanent A.R.C.H and Provenistem remain unchanged; no RepoTracelith external write, branch change, issue update or pilot upgrade was performed by this task. The independent owner-approved RepoTracelith scheduled workflow published the observation described above.
