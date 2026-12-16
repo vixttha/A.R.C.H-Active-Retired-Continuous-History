@@ -64,15 +64,19 @@ def candidate(parent, directory, sha, historical):
         else:
             assert after[p] == original[p], p
     assert store.tree(CANONICAL) == original
-    receipts = [v["id"] for _, v in core.entries(prior, "operations/requests/") if v["kind"] in ("metadata", "canonical_migration")]
-    assert len(receipts) == 116
+    requests = list(core.entries(prior, "operations/requests/"))
+    receipt_records = list(core.entries(prior, "operations/receipts/"))
+    receipts = [v["id"] for _, v in requests if v["kind"] in ("metadata", "canonical_migration")]
+    assert len(requests) == 116
+    assert len(receipt_records) == 117
+    assert len(receipts) == 115
     for rid in receipts:
         assert storage.verify_metadata_receipt(store, expected_head=head, request_id=rid)["historical_commit_tree_verified"]
     verified = storage.verify_consumer(store, provider_id=PID, repository=R, expected_head=head,
         expected_inventory=storage.inventory_heads(store), source_revision=sha, package=package, blobs=pins, as_of=core.now())
     assert verified["status"] == "verified", verified
     assert prior["config/policy.json"]["observation_mode"] == "manual"
-    emit("upgrade", status="PASS", preserved_canonical_files=len(prior), preserved_record_paths=len(prior)-2, receipts=len(receipts), schemas=9, package_blobs=15, predecessors=15)
+    emit("upgrade", status="PASS", preserved_canonical_files=len(prior), preserved_record_paths=len(prior)-2, requests=len(requests), receipt_records=len(receipt_records), metadata_receipts=len(receipts), schemas=9, package_blobs=15, predecessors=15)
     state = storage.load_tree(after)
     snapshot = core.deepcopy(state)
     saved = json.loads(after["views/branch-index.json"])
@@ -84,6 +88,12 @@ def candidate(parent, directory, sha, historical):
     for p in ("views/REPOSITORY-OVERVIEW.md","views/WORKSPACE.md"):
         links(after,p)
     stamp = core.now()
+    ops = core.operation_history(state,head,stamp,limit=1000)
+    assert ops["match_count"] == 116 and len(ops["operations"]) == 116
+    assert sum(len(operation["receipts"]) for operation in ops["operations"]) == 117
+    rename = next(operation for operation in ops["operations"] if operation["kind"] == "rename")
+    assert rename["destination"] == "arch-validation/native-integrated-v0.0.0.9"
+    assert rename["receipts"][-1]["record"]["new_tip"] == rename["expected_tip"]
     full = core.route_workspace(state,head,stamp,include_unresolved=True)
     compact = core.route_workspace(state,head,stamp,include_unresolved=True,compact=True,explain=True)
     assert [r["branch_id"] for r in full["branches"]] == [r["branch_id"] for r in compact["branches"]]
