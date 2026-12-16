@@ -13,6 +13,8 @@ from pathlib import Path
 from verify_workspace_intelligence import (ROOT, R, PID, URL, CATALOG, core, storage,
     git, package_at, blobs, remote_refs, disconnected, runtime, installed_check, validate_catalog)
 from verify_operational_reliability import links
+from historical_replay_coordinator import (run_historical_replay_coordinator,
+    verify_all_predecessors, verify_catalog_identity)
 
 BASE = "bb83501c4519a69084a02c4f88edb57e5949c197"
 CANONICAL = "6ea952716d6e43541179594082b04485fb0f7d31"
@@ -24,50 +26,12 @@ def emit(stage, **fields):
     print("ARCH_CONSOLIDATION " + json.dumps({"stage": stage, **fields}, sort_keys=True), flush=True)
 
 
-def prior_replay(parent, directory, refs, at):
-    fixture = disconnected(parent, directory / "history.git", refs)
-    prior = runtime(parent, BASE, directory / "prior-runtime")
-    script = prior.parent.parent / "tools/verify_operational_reliability.py"
-    assert script.read_bytes() == parent.git("show", BASE + ":tools/verify_operational_reliability.py")
-    wrapper_dir = directory / "historical-bin"
-    wrapper_dir.mkdir()
-    wrapper = wrapper_dir / "git"
-    real = shutil.which("git")
-    assert real
-    wrapper.write_text("#!/bin/bash\nreal=" + shlex.quote(real) + "\nurl=" + shlex.quote(URL)
-        + "\nfixture=" + shlex.quote(str(fixture.directory))
-        + '\nargs=()\nfor a in "$@"; do if [[ "$a" == "$url" ]]; then args+=("$fixture"); else args+=("$a"); fi; done\nexec "$real" "${args[@]}"\n')
-    wrapper.chmod(0o755)
-    env = {**os.environ, "PATH": str(wrapper_dir) + os.pathsep + os.environ["PATH"],
-           "GITHUB_SHA": BASE, "GITHUB_REF": "refs/heads/main", "GITHUB_REF_NAME": "main", "GITHUB_REPOSITORY": R}
-    # Pin the historical driver's clock only. The prior driver already scopes
-    # older test clocks; its ordinary child suites retain their own fixture strategy.
-    bootstrap = """import datetime, runpy, sys
-from pathlib import Path
-sys.path.insert(0,str(Path(sys.argv[3]).parent))
-sys.path.insert(0,sys.argv[1])
-import arch_core as c
-stamp=datetime.datetime.fromisoformat(sys.argv[2])
-def fixture_now():
- global stamp
- stamp+=datetime.timedelta(seconds=1)
- return stamp.isoformat()
-c.now=fixture_now
-script=sys.argv[3]
-sys.argv=[script]
-runpy.run_path(script,run_name='__main__')"""
-    subprocess.run([sys.executable, "-B", "-c", bootstrap, str(prior), at, str(script)],
-                   cwd=script.parent.parent, env=env, check=True, timeout=2200)
-    assert storage.inventory_heads(fixture)["refs"] == refs
-    emit("historical_replay", status="PASS", source=BASE, canonical=CANONICAL, observation=OBS, evaluation_time=at)
-
-
-
 def candidate(parent, directory, sha, historical):
     store = disconnected(parent, directory / "candidate.git", {**historical, LANE: sha})
     original = store.tree(CANONICAL)
     old = package_at(store, BASE)
     prior = storage._read_predecessor(original, old)
+    assert len(prior) - 2 == 461
     assert prior["manifest.json"]["source_revision"] == BASE
     assert blobs(old) == storage.RELIABILITY_PREDECESSOR_BLOBS
     assert len(storage.SUPPORTED_PREDECESSOR_BLOBS) == 15
@@ -98,6 +62,7 @@ def candidate(parent, directory, sha, historical):
             assert after[p] == original[p], p
     assert store.tree(CANONICAL) == original
     receipts = [v["id"] for _, v in core.entries(prior, "operations/requests/") if v["kind"] in ("metadata", "canonical_migration")]
+    assert len(receipts) == 116
     for rid in receipts:
         assert storage.verify_metadata_receipt(store, expected_head=head, request_id=rid)["historical_commit_tree_verified"]
     verified = storage.verify_consumer(store, provider_id=PID, repository=R, expected_head=head,
@@ -167,12 +132,15 @@ def main():
         prior=runtime(parent,BASE,directory/"current-predecessor-runtime")
         current=installed_check(parent,live_head,live_source,prior if live_source==BASE else ROOT/"distribution/tools",core.now())
         emit("current_readback",status="PASS",source=live_source,head=live_head,health=current["operational_health"])
-        prior_replay(parent,directory,historical,view["generated_at"])
+        verify_all_predecessors(parent, emit)
+        run_historical_replay_coordinator(parent,directory,historical,view["generated_at"],emit)
         candidate(parent,directory,sha,historical)
         validate_catalog(parent,directory,refs["Provenistem"])
+        verify_catalog_identity(parent,refs["Provenistem"],emit)
         assert all("schedule:" not in p.read_text() for p in (ROOT/".github/workflows").glob("*.yml"))
         assert remote_refs()==refs, "live inventory changed; revalidate, never retry a write"
-        emit("FINAL",status="PASS",candidate=sha,remote_write=False,release=False)
+        emit("FINAL",status="PASS",candidate=sha,remote_write=False,release=False,
+             predecessor_packages=15,historical_milestones=6,features=12,criteria=102)
 
 
 if __name__=="__main__":

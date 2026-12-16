@@ -255,4 +255,14 @@ Exact v0.0.1.7 production baseline `bb83501c4519a69084a02c4f88edb57e5949c197`: [
 
 ## v0.0.1.8 — Product Consolidation
 
-Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9), WP01–08 and AC01–20, G1–G5 only. Exact base above; R1 c6f57e665445f9324ffa031ac5faef495fd64816; Provenistem 389eb46c34a2705b4bef6e798796118291664611; frozen eb954e2879a525a0e94e3cdb99bdded6b3832aba. Preserve nine schema bytes, existing APIs, all 102 ordered criteria, immutable evidence, historical drivers, manual Option C. Candidate checks NOT RUN until exact run evidence. No main merge, permanent catalog writes, live lifecycle, external writes, advanced qualification or public release. See [consolidation evidence and dispositions](CONSOLIDATION.md).
+Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9), WP01–08 and AC01–20, G1–G5 only. Exact base above; R1 c6f57e665445f9324ffa031ac5faef495fd64816; Provenistem 389eb46c34a2705b4bef6e798796118291664611; frozen eb954e2879a525a0e94e3cdb99bdded6b3832aba. Preserve nine schema bytes, existing APIs, all 102 ordered criteria, immutable evidence, historical drivers, manual Option C. Previous exact candidate run 49701341790 passed 178/178 ordinary tests and authenticated workflow authority, then failed when nested v0.0.1.2 replay exceeded 360 seconds. Later preview/catalog/102-criterion checks were NOT RUN; G3–G5 were not accepted.
+
+
+### v0.0.1.8 implementation design retained
+
+- Historical replay: run the six exact .1.2–.1.7 verifier revisions once each, in order, against their original saved observation-derived fixtures. Successors consume source-, fixture-, observation- and time-bound predecessor receipts instead of recursively launching old verifiers. Preserve all original checks and the .1.3 fixed-date test scope; no automatic retries.
+- Predecessors: verify all fifteen supported source commits against all fifteen package paths (225 exact blob pins), including the nine schemas, license and allowlist. Rehearse the exact .1.7 upgrade in a disconnected store; preserve 461 prior canonical records and all existing requests, receipts and history.
+- Provenistem: disconnected native check/build/check; preserve the master idea identity and original summary, twelve feature identities and all 102 ordered criteria. No permanent catalog writes.
+- Preview: 178 existing tests plus eight focused consolidation tests, for 186 ordinary and 186 isolated preview tests; exact 102-criterion comparison.
+- Pilot: current read-only RepoTracelith observation at A.R.C.H head 96d2640f64e2ec21b7966413e66cc415f6d6f1ff matches current main 34217a54115b5b6db8906c7703d13ad85464e89e; 39 unresolved, zero participating/excluded; Issue #1 remains open.
+- Stop at G5. No main merge, permanent A.R.C.H upgrade, catalog write, external repository mutation, advanced qualification or public release.

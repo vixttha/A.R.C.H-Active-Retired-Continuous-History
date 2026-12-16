@@ -6,14 +6,27 @@ This candidate remains unreleased. Approved scope: issue #9. Historical document
 
 - F01/F02/F05/F06: reconcile current README, development/acceptance closure, installation registry guidance and schema status; historical details remain in ancestry and retained sections.
 - F03: evidence proposal below; no catalog writes.
-- F04/F09: add exact milestone and authority route, replay the unmodified prior driver against saved observation and runtime; no replacement of prior checks.
-- F07/F08: issue #1 historical RepoTracelith view at 8ba608d230be85cf0e61ae4c8738899898e5fa19 showed zero participants and 12 unresolved. Read-only latest inspected permanent head df84932cd431aae12978353f04f1274bd458d771 shows zero participants and 39 unresolved, not an inferred failure of routing. [Historical view](https://github.com/vixttha/RepoTracelith/blob/8ba608d230be85cf0e61ae4c8738899898e5fa19/views/WORKSPACE.md) and [later view](https://github.com/vixttha/RepoTracelith/blob/df84932cd431aae12978353f04f1274bd458d771/views/WORKSPACE.md). Current host main at readback 34217a54115b5b6db8906c7703d13ad85464e89e; no supported participant may be inferred from that tip. Proposed next action: independently verify current work and exact scope, seek authorized membership only if supported. No external writes or issue #1 closure. Existing isolated tests cover routing, no inferred membership and historical scope obligations.
+- F04/F09: execute the six exact historical verifiers (.1.2–.1.7) once each in chronological order. Each successor validates the preceding stage's source-bound receipt instead of launching the predecessor again. Preserve original verifier source, milestone checks, saved observations, fixture refs and historical clock behavior; no skipped check or automatic retry.
+- F07/F08: current read-only RepoTracelith pilot evidence is reconciled in the dedicated section below. The saved main observation matches current main. A.R.C.H Issue #1 remains open; no membership or next action is inferred, and no external repository is modified.
 - F10: internal production acceptance is not public release, reuse permission, generalized adoption or formal qualification.
 - No arbitrary core refactoring: no concrete benefit has been established that warrants changing shared Library/Workspace algorithms. Preserve existing tested behavior. The runtime change adds the exact fifteenth supported predecessor only. Current installation instructions use the registry as the one source of supported package pins.
 
+## Historical run 49701341790
+
+Candidate 228188a5888666650a738616995c6e41707d5837: ordinary regression tests PASS 178/178 in 78.377 seconds; authenticated workflow authority PASS. Historical replay FAILed when the nested v0.0.1.2 subprocess exceeded its 360-second timeout. The later isolated integration preview, native Provenistem checks, exact 102-criterion comparison and G5 acceptance were NOT RUN at that checkpoint. This was a verification-orchestration timeout, not evidence of a v0.0.1.2 product defect.
+
+## Retained implementation design
+
+1. Replace recursive predecessor execution with a sequential coordinator for the six exact historical milestones, .1.2 through .1.7. Each verifier runs once from its pinned commit against its saved observation-derived fixture. Successors verify exact source, observation, fixture-reference digest, evaluation time and exit-status receipts. Preserve the original milestone checks and the special .1.3 test-clock scope. No automatic retries.
+2. Reconcile ACCEPTANCE.md and this file with run 49701341790 and the current read-only RepoTracelith pilot observation.
+3. Verify all fifteen supported predecessor commits against all fifteen package-path blob pins (225 exact blob comparisons), including the nine schema files, package allowlist and license. Rehearse the exact .1.7 upgrade in an isolated store. Preserve all 461 prior canonical records, 116 operation requests, 117 recorded receipt entries, prior history and refs; no permanent upgrade.
+4. Run the full ordinary suite and isolated candidate preview (178 existing tests plus eight focused consolidation tests = 186), native Provenistem check/build/check, and exact identity/102-criterion comparison.
+5. Complete the same-agent Internal Auditor → Head review. This is not independent third-party verification.
+6. Stop at G5 and merge review. No main merge, permanent A.R.C.H upgrade, catalog write, external repository mutation or public release.
+
 ## Provenistem evidence proposal (not applied)
 
-At 389eb46c34a2705b4bef6e798796118291664611, all twelve feature records are implemented/tested/pass with release_membership NOT_ASSERTED; their ordered 102 criteria match frozen eb954e2879a525a0e94e3cdb99bdded6b3832aba. Keep existing evidence and statuses. Proposed append-only evidence, after owner authorizes the catalog write: add exact source revision, source path ACCEPTANCE.md, and matching actual CI/production closure references below. No new identity or altered criterion. Claims limited to the named ordinary scoped evidence; no claim of generalized qualification.
+At 389eb46c34a2705b4bef6e798796118291664611, the twelve feature identities and ordered 102 criteria match frozen eb954e2879a525a0e94e3cdb99bdded6b3832aba; release_membership remains NOT_ASSERTED. IDEA-000001 retains its identity and original summary text as a prefix, with the owner-approved Option C clarification, decision, evidence and implementation/testing status reconciled in the current catalog. It is not byte-identical to the frozen record. The .1.8 verifier checks identity, original-summary preservation and append-only evidence, plus all twelve feature IDs and exact criteria. Keep existing evidence and statuses. Proposed append-only evidence, after owner authorizes the catalog write: add exact source revision, source path ACCEPTANCE.md, and matching actual CI/production closure references below. No new identity or altered criterion. Claims limited to the named ordinary scoped evidence; no claim of generalized qualification.
 
 | Existing IDs | Proposed evidence basis |
 |---|---|
@@ -26,4 +39,22 @@ Each proposed record append must be reconciled against existing references befor
 
 ## Candidate acceptance
 
-AC01–20 remain NOT RUN until exact candidate execution and same-agent review. All 178 ordinary regressions, prior milestone driver replay, candidate upgrade and preview, authority check, native catalog validation and original criteria equality are required. Main integration, controlled production upgrade, catalog writes and release remain separate owner decisions. Public distribution rights and generalized adoption remain unresolved; issue #1 remains open.
+At run 49701341790, the ordinary suite passed 178/178 and authenticated workflow authority passed, but historical replay failed at the nested v0.0.1.2 timeout. The isolated preview, candidate upgrade, native catalog validation and exact 102-criterion comparison were NOT RUN; G3–G5 were not accepted from that run.
+
+The corrected candidate must pass all six sequential historical stages, all fifteen predecessor package audits, the exact .1.7 isolated upgrade, 186 ordinary and 186 isolated preview tests, authenticated authority, native Provenistem check/build/check, exact 12-feature/102-criterion comparison and same-agent Internal Auditor → Head review. AC01–20 are not accepted until exact-candidate evidence passes. Final run, exact candidate SHA and G5 disposition are recorded in issue #9. Main integration, controlled production upgrade, catalog writes and release remain separate owner decisions. Public distribution rights and generalized adoption remain unresolved; issue #1 remains open.
+
+
+## Current RepoTracelith pilot readback — read-only
+
+The following readback was checked against the live public repository without changing it:
+
+- Current permanent A.R.C.H branch head: 96d2640f64e2ec21b7966413e66cc415f6d6f1ff.
+- Installed source revision: 9f16a06ec4b844f97b8b95fde442df78db03c632.
+- Saved observation: obs_26ccfd4c4a7e4d5fb7ceb6c4dcb791a1, blob dbb37467f1259b3e8c9d56cc0eebf6e7cbb96e36, recorded 2026-12-16T15:57:31Z.
+- Observation expected A.R.C.H input head: 7ae584b94a6ec1342774d14e634aef95ac1133ae.
+- Observation main ref: 34217a54115b5b6db8906c7703d13ad85464e89e.
+- Actual current RepoTracelith main: 34217a54115b5b6db8906c7703d13ad85464e89e — exact match.
+- Coverage complete; no recorded limitations; 39 observed refs; zero participating; zero excluded; 39 unresolved.
+- [Current A.R.C.H workspace view](https://github.com/vixttha/RepoTracelith/blob/96d2640f64e2ec21b7966413e66cc415f6d6f1ff/views/WORKSPACE.md), [workspace index](https://github.com/vixttha/RepoTracelith/blob/96d2640f64e2ec21b7966413e66cc415f6d6f1ff/views/workspace-index.json), [observation](https://github.com/vixttha/RepoTracelith/blob/96d2640f64e2ec21b7966413e66cc415f6d6f1ff/observations/runs/obs_26ccfd4c4a7e4d5fb7ceb6c4dcb791a1.json), and [current main](https://github.com/vixttha/RepoTracelith/commit/34217a54115b5b6db8906c7703d13ad85464e89e).
+
+The 7ae584b9... SHA is the saved A.R.C.H snapshot input, not RepoTracelith main. Any comparison of it with current main as if both were the same branch is invalid and withdrawn. A.R.C.H Issue #1 remains open; no participant, current work item or next action is inferred. No external writes or issue closure.

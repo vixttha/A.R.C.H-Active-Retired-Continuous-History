@@ -390,4 +390,30 @@ Exact v0.0.1.7 production baseline `bb83501c4519a69084a02c4f88edb57e5949c197`: [
 
 ## v0.0.1.8 — Product Consolidation
 
-Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9), WP01–08 and AC01–20, G1–G5 only. Exact base above; R1 c6f57e665445f9324ffa031ac5faef495fd64816; Provenistem 389eb46c34a2705b4bef6e798796118291664611; frozen eb954e2879a525a0e94e3cdb99bdded6b3832aba. Preserve nine schema bytes, existing APIs, all 102 ordered criteria, immutable evidence, historical drivers, manual Option C. Candidate checks NOT RUN until exact run evidence. No main merge, permanent catalog writes, live lifecycle, external writes, advanced qualification or public release. See [consolidation evidence and dispositions](CONSOLIDATION.md).
+Owner-approved [issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9), WP01–08 and AC01–20, G1–G5 only. Exact base above; R1 c6f57e665445f9324ffa031ac5faef495fd64816; Provenistem 389eb46c34a2705b4bef6e798796118291664611; frozen eb954e2879a525a0e94e3cdb99bdded6b3832aba. Preserve nine schema bytes, existing APIs, all 102 ordered criteria, immutable evidence, historical drivers, manual Option C. The prior candidate's exact run 49701341790 is recorded below; G3–G5 were not accepted at that checkpoint. Corrected candidate execution remains required. No main merge, permanent catalog writes, live lifecycle, external writes, advanced qualification or public release. See [consolidation evidence and dispositions](CONSOLIDATION.md).
+
+
+### v0.0.1.8 historical execution evidence — run 49701341790
+
+Candidate: 228188a5888666650a738616995c6e41707d5837.
+
+- Ordinary regression suite: PASS, 178/178 tests, 78.377 seconds.
+- Authenticated workflow authority: PASS.
+- Historical replay: FAIL; the nested v0.0.1.2 subprocess exceeded its 360-second timeout.
+- Isolated integration preview, candidate upgrade, native Provenistem checks and exact 102-criterion comparison: NOT RUN.
+- G3–G5: NOT ACCEPTED from this run.
+
+The failure demonstrates that the recursive historical verification arrangement exceeded its bounded execution time. It does not establish a product defect in the historical v0.0.1.2 milestone.
+
+### Current RepoTracelith pilot readback — read-only
+
+- Current permanent A.R.C.H branch head: 96d2640f64e2ec21b7966413e66cc415f6d6f1ff.
+- Installed source revision: 9f16a06ec4b844f97b8b95fde442df78db03c632.
+- Observation: obs_26ccfd4c4a7e4d5fb7ceb6c4dcb791a1, recorded 2026-12-16T15:57:31Z.
+- Observation expected A.R.C.H input head: 7ae584b94a6ec1342774d14e634aef95ac1133ae.
+- Observed main ref: 34217a54115b5b6db8906c7703d13ad85464e89e.
+- Actual current RepoTracelith main: 34217a54115b5b6db8906c7703d13ad85464e89e; exact match.
+- Coverage complete; no recorded limitations; 39 refs; zero participating; zero excluded; 39 unresolved.
+- A.R.C.H Issue #1 remains open. No membership or next action is inferred. No external writes.
+
+The 7ae584b9... SHA is the saved A.R.C.H snapshot input, not RepoTracelith main. A comparison of it with current main as if they were the same ref is invalid and withdrawn.
