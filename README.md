@@ -6,7 +6,7 @@ A Repository Branch Library and Workspace Coordination System.
 
 A.R.C.H is designed to give developers and AI agents a durable, repository-native understanding of Git branches: why they exist, how they relate, what work remains, and where previous decisions and implementations can be found.
 
-**Project status: v0.0.1.7 Operational Reliability development candidate (unreleased).** v0.0.1.6 is integrated, installed and operationally closed. This candidate addresses bounded operational reliability and interruption investigation. A.R.C.H is not a scheduler. Both pillars, twelve features and 102 original criteria remain frozen. Generalized live adoption remains gated; no product release is claimed. See [acceptance evidence](ACCEPTANCE.md).
+**Project status: v0.0.1.8 Product Consolidation candidate (unreleased).** v0.0.1.7 is integrated, installed and operationally closed. This candidate consolidates existing behavior and evidence without adding features or schemas. A.R.C.H is not a scheduler. Generalized live adoption and public distribution remain separately gated. See [acceptance evidence](ACCEPTANCE.md).
 
 ## Two pillars, one source of branch knowledge
 
@@ -78,7 +78,7 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | --- | --- |
 | Requirements-to-architecture mapping | Documented; [pinned matrix](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/blob/c6f57e665445f9324ffa031ac5faef495fd64816/architecture/TRACEABILITY-R1.md) |
 | Architecture approval | Implementation direction authorized in owner conversation; canonical architecture approval record unchanged |
-| Product implementation | v0.0.1.6 integrated and installed; v0.0.1.7 candidate in development |
+| Product implementation | v0.0.1.7 integrated and installed; v0.0.1.8 candidate in development |
 | Historical .9 product acceptance | 102 PASS — ordinary scoped acceptance; [criterion matrix](ACCEPTANCE.md) |
 | .12 corrective acceptance | Historical: 102 criteria reconciled and 20 scoped checks supported. Former scheduled witness is owner-superseded, not passed. |
 | Clean consumer adoption | [RepoTracelith pilot](https://github.com/vixttha/RepoTracelith/tree/7e96048077a203321c3ff8dd58cb9c7a270d5eb4); verified by [run 48177656766](https://github.com/vixttha/RepoTracelith/actions/runs/48177656766) |
@@ -89,7 +89,8 @@ The current requirements baseline contains one idea, twelve features and 102 acc
 | v0.0.1.4 production | [Closed issue #5](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/5); unreleased. |
 | v0.0.1.5 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49482125201), [adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49484545154), [closure](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/6#issuecomment-7726795604); unreleased. |
 | v0.0.1.6 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49492553866), [production](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49498938883), [closed issue #7](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/7#issuecomment-7729151943); unreleased. |
-| v0.0.1.7 development | [Issue #8](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/8); acceptance pending. |
+| v0.0.1.7 production | [Main CI](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49645087498), [adoption](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49650122845), [closed issue #8](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/8); unreleased. |
+| v0.0.1.8 development | [Issue #9](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9); acceptance pending. |
 | Product release | Not published |
 
 The [development plan](DEVELOPMENT.md) records the implementation scope and pinned baselines. The [acceptance reconciliation](ACCEPTANCE.md) records remaining release gates. Do not promote or merge a new candidate without exact owner approval; publication remains separate.

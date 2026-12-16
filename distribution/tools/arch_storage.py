@@ -762,7 +762,28 @@ USABILITY_PREDECESSOR_BLOBS = {
     "tools/arch_storage.py": "eccf046a8d529f8007cf2d6d36cf76930976bfc4"
 }
 
+RELIABILITY_PREDECESSOR = "bb83501c4519a69084a02c4f88edb57e5949c197"
+RELIABILITY_PREDECESSOR_BLOBS = {
+    "LICENSE": "90abd0e6c64a135f42451762337a397bf27f4862",
+    "AGENTS.md": "ec9869471b30df882a687a2a9870ed42bee2ea9a",
+    "README.md": "e2590d64a7f01abe7d1374af3bd39f1539b5b5e9",
+    "schemas/v1/branch-record.schema.json": "956b392b3c42a06e3a904ae800a2da5938bcb6d5",
+    "schemas/v1/event.schema.json": "8798bd0a32a3c3c3ff6e6e17bfaf3727a312c72f",
+    "schemas/v1/observation.schema.json": "28c290c6d85c6c337ca86d24b2f1e3a834fa6d0f",
+    "schemas/v1/operation.schema.json": "cf1ad6862d9898532ccfcd16a1eaa7d24a73b46a",
+    "schemas/v1/policy.schema.json": "8112baf8a6212bd4d98bb998b1aa1916a63bec83",
+    "schemas/v1/report.schema.json": "1fd4665f459398931804f3e13c856441f1d3f510",
+    "schemas/v1/repository.schema.json": "bbf705691ffd89061c917273ef6c2bbdecb14c7c",
+    "schemas/v1/work-scope.schema.json": "e067985b687a4a2965e23787d08d5e248feb35d3",
+    "schemas/v1/workspace-membership.schema.json": "304d0fbc9802fc98eaea81f1582ab712857706f7",
+    "tools/README.md": "aba1272a5ac5adab4f9ce4afa3d760f9903d54db",
+    "tools/arch_core.py": "730d14ce91476db8c1849848facba951c7da631a",
+    "tools/arch_storage.py": "5a84ba007582d4c62765cbeb2d28d2e8501a3b5a"
+}
+
+
 SUPPORTED_PREDECESSOR_BLOBS = {
+    RELIABILITY_PREDECESSOR: RELIABILITY_PREDECESSOR_BLOBS,
     USABILITY_PREDECESSOR: USABILITY_PREDECESSOR_BLOBS,
     LIFECYCLE_MATURITY_PREDECESSOR: LIFECYCLE_MATURITY_PREDECESSOR_BLOBS,
     HISTORICAL_INTELLIGENCE_PREDECESSOR: HISTORICAL_INTELLIGENCE_PREDECESSOR_BLOBS,

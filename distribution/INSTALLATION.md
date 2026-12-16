@@ -1,4 +1,4 @@
-# Installation, upgrade and recovery — v0.0.1.7 candidate
+# Installation, upgrade and recovery — v0.0.1.8 candidate
 
 This is an agent-driven pre-release procedure, not a public release or live adoption receipt. Only use with explicit target authorization and verified reuse rights. PolyForm Strict does not grant general redistribution or modification rights. No paid hosting or local computer is required; development execution uses public GitHub-hosted runners.
 
@@ -21,6 +21,8 @@ Pin actual installed manifest source and all package blobs; never infer version 
 Use install_consumer in tools/arch_storage.py against a trusted isolated bare SHA-1 Git store. Supply the exact verified complete inventory, default head, source package and blob map, actor, authorization, reuse-rights reference and trusted exact-request verifier. The helper stages the fresh tree, verifies existing refs in one Git transaction, creates only A.R.C.H at a child of the host default head and verifies readback. Bootstrap is not a completed observation. Run an independently authorized refresh_observation against the verified canonical ref and a new complete inventory. Use verify_consumer against the actual canonical head and a fresh complete ref inventory. This checks installed bytes, identity, canonical records and both saved views against the actual parent revision. Observation freshness remains separate from package/view integrity; do not infer participation.
 
 ## Upgrade
+
+Current exact predecessor registry: `tools/arch_storage.py`, `SUPPORTED_PREDECESSOR_BLOBS`. The registry pins all 15 package blobs for each supported source, including integrated v0.0.1.7 `bb83501c4519a69084a02c4f88edb57e5949c197` (fifteenth predecessor). The historical checkpoint notes below explain how support evolved; they do not override the registry or current manual policy. No live installation or pending-operation migration follows from compatibility.
 The exact v0.0.0.6 source commit 53de42e9cd500641b024a597828ed4a26a4b6f02 and exact v0.0.0.8 pilot source f9ba0bb52885a204b0271962914a80604d39b8d9 and initial v0.0.0.9 source 9f16a06ec4b844f97b8b95fde442df78db03c632 and self-installation source 0af1359131119b16bd2ddfc1a486fdf48efb2f41, .10 closure 5d3061a4731a11e468e69d8708eb54df33f1a259 and integrated .11 e2e3e49a8d69d4194dbab64f1649d8aebdc3145e installed .12 cae26f8d9a13ac7df3287bc9cb1b91c20277ea1d and integrated v0.0.1 b56ebfbe5a4e7e6e727f0f6798f5632c904a82fa and integrated v0.0.1.1 ab3a32080b1f15bcebc48cc90cd534299c04caf2 and integrated v0.0.1.2 f8325416758a4b7e58fd7eb670bef5b997fd7285 and integrated v0.0.1.3 65cc1633844b2ce98b6308d41a3623e4935e5893 are supported as predecessors. Read the exact package from the selected revision. upgrade_consumer checks installed bytes against the pinned predecessor blobs, same repository identity and compatible schemas. It changes only installed package, source revision in the two identity records and derived views; all other canonical record bytes and prior commits survive. No arbitrary older package migration is implied. Recheck the exact canonical head and host inventory. Never reinstall over an existing canonical ref.
 
 ## Recovery
@@ -33,7 +35,7 @@ A live adapter must obtain the exact source tree and blobs from the independentl
 
 ### Acceptance continuation — exact predecessor compatibility
 
-The historical .8 pilot compatibility added exact source f9ba0bb52885a204b0271962914a80604d39b8d9 alongside .6. The current supported list is above; all 15 package blobs per predecessor are pinned. Backward-compatible R1 extensions to branch, observation, event, operation and policy contracts are validated against every prior canonical record before publication. Other schemas must remain identical. Upgrade retains old canonical bytes except source-revision metadata and retains prior commit ancestry; arbitrary migrations remain unsupported. This is not permission to update a live consumer. No canonical branch relocation is implied.
+The historical .8 pilot compatibility added exact source f9ba0bb52885a204b0271962914a80604d39b8d9 alongside .6. The current supported registry is identified above; all 15 package blobs per predecessor are pinned. Backward-compatible R1 extensions to branch, observation, event, operation and policy contracts are validated against every prior canonical record before publication. Other schemas must remain identical. Upgrade retains old canonical bytes except source-revision metadata and retains prior commit ancestry; arbitrary migrations remain unsupported. This is not permission to update a live consumer. No canonical branch relocation is implied.
 
 
 ## Canonical generation migration and receipts

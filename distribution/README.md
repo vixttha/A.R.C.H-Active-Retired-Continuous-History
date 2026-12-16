@@ -1,6 +1,6 @@
-# A.R.C.H — v0.0.1.7 consumer candidate
+# A.R.C.H — v0.0.1.8 consumer candidate
 
-This is an unreleased candidate, not a supported public distribution. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
+This is an unreleased candidate, not a supported public distribution. The manifest identifies the actual installed source; source documentation alone does not establish installation. A manifest with verified repository identity and canonical branch readback distinguishes an authorized trial installation from the uninitialized source template.
 
 The shared record foundation prepares a Repository Branch Library and Workspace view from repository-local records. Read the manifest, configuration, generated views, then the relevant canonical record. Generated views are navigation only. No live provider write operation is authorized by this candidate; a guarded native rename dispatch interface requires independently established host authority and an exclusive one-use claim. Active canonical record shapes have strict versioned schemas. An internal bare-Git publisher is limited to isolated, authorized stores.
 

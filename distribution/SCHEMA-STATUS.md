@@ -1,4 +1,6 @@
-# R1 pre-release record contract — v0.0.0.9
+# R1 pre-release record contract — v0.0.1.8 candidate
+
+The nine shipped schema blobs are unchanged from integrated v0.0.1.7. The historical implementation notes below are retained; the current supported predecessor registry is documented in INSTALLATION.md. Option C uses manual/on-demand observation and separately authorized external invocation, not a product-owned recurring schedule.
 
 All nine shipped schemas have active validation within the implemented subset. The bounded validator is not a general JSON Schema engine. Canonical records use the existing R1 paths; the requirements and architecture remain unchanged. Historical schema-status versions remain available in Git history.
 
