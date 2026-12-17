@@ -4,11 +4,11 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Projection input head: f082b82806978a48a082540e4fa85dc405f9dd03
+Projection input head: 0bc00025293dcb5b8f60df9c7804de34e31c78ce
 
 Installed source revision: f4f288ecbce7af4741ee250a18e3374c7f5b548e
 
-Generated: 2026&#45;12&#45;17T01&#58;06&#58;15&#46;591275&#43;00&#58;00
+Generated: 2026&#45;12&#45;17T01&#58;06&#58;19&#46;185085&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -18,7 +18,7 @@ Last complete observation: 2026&#45;12&#45;17T01&#58;05&#58;42&#46;570830&#43;00
 
 Observation source: github&#58;rest
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -31,8 +31,9 @@ Recorded acceptance references are not independently authenticated. Integration 
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
 - [Latest recorded event](../history/events/evt_07ae4f2abbce4c6ea501afc7b9a7f746.json) — use the branch record and machine-readable index to select other events.
-- [Latest operation request](../operations/requests/op_caba834559354abbb7a3eee3a67e4fff.json) — 117 recorded requests; use operations/requests/ or operation_history for others.
+- [Latest operation request](../operations/requests/op_d8ff89a3056d42a0bada5208c818d84a.json) — 118 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 118 · [Latest recorded receipt](../operations/receipts/op_8665216d8fea4c6b865e1cc2c3f41e0b.json); historical outcomes are not current host proof.
+- [Request requiring reconciliation](../operations/requests/op_d8ff89a3056d42a0bada5208c818d84a.json) — pending; inspect actual readback; never redispatch automatically.
 
 ## Lifecycle investigation
 
@@ -224,7 +225,7 @@ None recorded.
   - Recorded continuation at current revision / recorded remaining context (does not discharge scope obligations): Read issue &#35;8&#59; no new assignment&#44; classification&#44; participation or release inferred&#46;
   - Uncertainty: membership_not_evidenced
 - [development&#47;v0&#46;0&#46;1&#46;8](../branches/records/br_aacb9225c6bd4c6bbd197e367b0bcf0b.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip f4f288ecbce7af4741ee250a18e3374c7f5b548e
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Documentation; disposition Unknown; completion Unknown; integration Unknown; tip 74ecbd36b9cab8ed827de2168a3962c42643e21c
   - [Branch context](../history/events/evt_0d8e248d48c64f0fbd33459922d35853.json): README adoption and owner&#45;selected license history&#46; (recorded_current_revision)
   - Recorded continuation at current revision: Use pinned documentation and license evidence&#59; no current assignment established&#46;
