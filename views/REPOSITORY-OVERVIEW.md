@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: 62d193ba69702b6a5db62b1be1382a291a4a2db4
+Projection input head: e4e278404d0ac5ddf205a8f5ba5d289c14f3cf99
 
 Installed source revision: f4f288ecbce7af4741ee250a18e3374c7f5b548e
 
-Generated: 2026&#45;12&#45;17T01&#58;06&#58;37&#46;540987&#43;00&#58;00
+Generated: 2026&#45;12&#45;17T01&#58;06&#58;44&#46;269965&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -34,8 +34,7 @@ Known identities: 36 | Present: 36 | Absent: 0 | Unresolved: 0
 
 - [Latest recorded event](../history/events/evt_1ebb582fd2a043ce8492019a34c0283a.json) — use the branch record and machine-readable index to select other events.
 - [Latest operation request](../operations/requests/op_d8ff89a3056d42a0bada5208c818d84a.json) — 118 recorded requests; use operations/requests/ or operation_history for others.
-- Operation receipts: 118 · [Latest recorded receipt](../operations/receipts/op_8665216d8fea4c6b865e1cc2c3f41e0b.json); historical outcomes are not current host proof.
-- [Request requiring reconciliation](../operations/requests/op_d8ff89a3056d42a0bada5208c818d84a.json) — pending; inspect actual readback; never redispatch automatically.
+- Operation receipts: 119 · [Latest recorded receipt](../operations/receipts/op_cd38d99335aa4c63bff0b69ba0018e83.json); historical outcomes are not current host proof.
 
 ## Lifecycle investigation
 
@@ -50,7 +49,7 @@ Recorded branch events: 181. Use the machine-readable index, historical_timeline
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 1
+Live inventory: unverified by saved view | Pending operations: 0
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -172,10 +171,10 @@ Each identity appears once below. Open its record or context for detail; exact o
   - Purpose / disposition / historical role: Unknown / Unknown / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
   - [Observation](../observations/runs/obs_ac7e0f5b2c874c1f85f272bd775701e9.json) · tip bb83501c4519a69084a02c4f88edb57e5949c197 · [context](../history/events/evt_91e1b7b29f40483ba694fb90b3261517.json) · 2 event(s) · [Context](../history/events/evt_91e1b7b29f40483ba694fb90b3261517.json): Integrated v0&#46;0&#46;1&#46;7 Operational Reliability checkpoint&#59; unreleased&#46; (recorded_current_revision)
-- [development&#47;v0&#46;0&#46;1&#46;8](../branches/records/br_aacb9225c6bd4c6bbd197e367b0bcf0b.json) — present / fresh / identity observed / metadata_operation_reconciliation_required
+- [development&#47;v0&#46;0&#46;1&#46;8](../branches/records/br_aacb9225c6bd4c6bbd197e367b0bcf0b.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Unknown / Unknown / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
-  - [Observation](../observations/runs/obs_ac7e0f5b2c874c1f85f272bd775701e9.json) · tip f4f288ecbce7af4741ee250a18e3374c7f5b548e · [context](../history/events/evt_1ebb582fd2a043ce8492019a34c0283a.json) · 2 event(s) · [Unresolved metadata operation](../operations/requests/op_d8ff89a3056d42a0bada5208c818d84a.json) · [Context](../history/events/evt_1ebb582fd2a043ce8492019a34c0283a.json): Integrated v0&#46;0&#46;1&#46;8 Product Consolidation checkpoint&#59; unreleased&#46; (recorded_current_revision)
+  - [Observation](../observations/runs/obs_ac7e0f5b2c874c1f85f272bd775701e9.json) · tip f4f288ecbce7af4741ee250a18e3374c7f5b548e · [context](../history/events/evt_1ebb582fd2a043ce8492019a34c0283a.json) · 2 event(s) · [Context](../history/events/evt_1ebb582fd2a043ce8492019a34c0283a.json): Integrated v0&#46;0&#46;1&#46;8 Product Consolidation checkpoint&#59; unreleased&#46; (recorded_current_revision)
 - [docs&#47;readme&#45;adoption](../branches/records/br_9b46020b4ce44ca587adb5404b6f95c9.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Documentation / Unknown / Previous Implementation
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
