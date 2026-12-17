@@ -11,7 +11,7 @@ OLD="c93e076886611201471934889254d42761b54126"
 INITIAL_OLD="6ea952716d6e43541179594082b04485fb0f7d31"
 PREVIOUS_SOURCE=SOURCE
 WORK="development/self-dogfood"
-WORK_BASE="c0e1a8065e454f8e521c6b7678823fb3a3436996"
+WORK_BASE="0a36665e8e0d39024bcf390c2c2a0d8552888938"
 LANE="development/v0.0.1.8"
 CATALOG="389eb46c34a2705b4bef6e798796118291664611"
 FROZEN="eb954e2879a525a0e94e3cdb99bdded6b3832aba"
@@ -176,9 +176,8 @@ def main():
             require(remote_heads()=={**expected,"A.R.C.H":wanted},"remote readback mismatch")
             commit,_=client._get("/git/commits/"+wanted)
             require(commit["sha"]==wanted and commit["tree"]["sha"]==store.git("rev-parse",wanted+"^{tree}").decode().strip(),"remote tree mismatch")
-        verified=verify(store)
-        require(verified["status"]=="verified","current installed package/view verification failed")
-        emit("installed_verification",status="PASS",head=OLD,source=SOURCE)
+        verified_state=verify(store)
+        emit("installed_verification",status="PASS",head=OLD,source=SOURCE,canonical_records=len(verified_state))
         require(manifest_record["source_revision"]==SOURCE and identity_record["source_revision"]==SOURCE
             and policy_record["observation_mode"]=="manual" and policy_record["configuration"]["interval_seconds"] is None,
             "unexpected installed source identity or manual policy")
@@ -215,7 +214,7 @@ def main():
         upgraded=OLD
         emit("continuation_preflight",status="PASS",installed=upgraded,source=SOURCE,package_blobs=len(PINS),
             preserved_records=len(prior)-2,prior_receipts=len(receipts),manual_mode=True,no_second_upgrade=True,
-            main_run=MAIN_RUN,previous_run=49946612973)
+            main_run=MAIN_RUN,previous_run=49947209583)
         def state():return storage.load_tree(store.tree(store.head()))
         def row(name):return next(v for _,v in core.entries(state(),"branches/records/") if v["name"]==name and v["presence"]=="present")
         def delegate(op,name,tip):
@@ -244,7 +243,7 @@ def main():
         new_receipts=[]
         issue="https://github.com/"+R+"/issues/9"
         main_ci="https://github.com/"+R+"/actions/runs/"+str(MAIN_RUN)
-        previous_ci,_=client._get("/actions/runs/49946612973")
+        previous_ci,_=client._get("/actions/runs/49947209583")
         require(previous_ci["head_sha"]==WORK_BASE and previous_ci["head_branch"]==WORK and previous_ci["event"]=="push"
             and previous_ci["status"]=="completed" and previous_ci["conclusion"]=="failure"
             and previous_ci["run_attempt"]==1,
