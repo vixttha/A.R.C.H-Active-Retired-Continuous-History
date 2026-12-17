@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: 6d6cd1e4fa5f56429804b2faa1275f1a974bcb7c
+Projection input head: 6ea952716d6e43541179594082b04485fb0f7d31
 
-Installed source revision: bb83501c4519a69084a02c4f88edb57e5949c197
+Installed source revision: f4f288ecbce7af4741ee250a18e3374c7f5b548e
 
-Generated: 2026&#45;12&#45;15T21&#58;21&#58;59&#46;584743&#43;00&#58;00
+Generated: 2026&#45;12&#45;17T00&#58;54&#58;27&#46;033526&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
