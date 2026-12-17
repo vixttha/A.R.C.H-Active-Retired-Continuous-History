@@ -1,0 +1,68 @@
+{
+  "actor": "github-actions:arch-v0018-production-continuation",
+  "after": {
+    "name": "development/v0.0.1.8",
+    "presence": "present",
+    "tip": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+  },
+  "after_context": {
+    "description": "Integrated v0.0.1.8 Product Consolidation checkpoint; unreleased.",
+    "next_context": "Read issue #9; no new assignment, classification, participation or release inferred.",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Read issue #9; no new assignment, classification, participation or release inferred.",
+    "source_references": [
+      {
+        "path": "DEVELOPMENT.md",
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f4f288ecbce7af4741ee250a18e3374c7f5b548e",
+        "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9",
+        "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+      },
+      {
+        "path": null,
+        "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49941034145",
+        "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+      }
+    ],
+    "what_happened": "Exact G5 engineering acceptance, G6/G7 integration and actual main CI, and permanent package upgrade verified. No lifecycle classification or Workspace membership decision authorized."
+  },
+  "authority_reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49947297693; bounded context_decision for development/v0.0.1.8; verified owner-triggered GitHub Actions run 49947297693/1",
+  "authorization": "Owner-approved continuation of exact v0.0.1.8 production adoption after the package upgrade; on-demand manual observation and revision-bound descriptive context only; no repeated upgrade, classification, lifecycle operation, membership decision, release or recurring scheduler",
+  "before": {
+    "name": "development/v0.0.1.8",
+    "presence": "present",
+    "tip": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+  },
+  "before_context": null,
+  "branch_id": "br_aacb9225c6bd4c6bbd197e367b0bcf0b",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-17T01:06:19.185085+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9",
+      "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e",
+      "source": "GitHub pinned repository evidence"
+    },
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-17T01:06:19.185085+00:00",
+      "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49941034145",
+      "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e",
+      "source": "GitHub pinned repository evidence"
+    }
+  ],
+  "expected_head": "0bc00025293dcb5b8f60df9c7804de34e31c78ce",
+  "id": "evt_1ebb582fd2a043ce8492019a34c0283a",
+  "kind": "context",
+  "observation_id": "obs_ac7e0f5b2c874c1f85f272bd775701e9",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Revision-bound descriptive context for exact owner-approved production closure only",
+  "recorded_at": "2026-12-17T01:06:19.185085+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}

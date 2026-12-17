@@ -1,6 +1,35 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Integrated v0.0.1.8 Product Consolidation checkpoint; unreleased.",
+      "next_context": "Read issue #9; no new assignment, classification, participation or release inferred.",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": "Read issue #9; no new assignment, classification, participation or release inferred.",
+      "source_references": [
+        {
+          "path": "DEVELOPMENT.md",
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f4f288ecbce7af4741ee250a18e3374c7f5b548e",
+          "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9",
+          "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+        },
+        {
+          "path": null,
+          "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49941034145",
+          "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+        }
+      ],
+      "what_happened": "Exact G5 engineering acceptance, G6/G7 integration and actual main CI, and permanent package upgrade verified. No lifecycle classification or Workspace membership decision authorized."
+    },
+    "event_id": "evt_1ebb582fd2a043ce8492019a34c0283a",
+    "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-17T01:05:42.570830+00:00",
   "historical_role": "Unknown",
