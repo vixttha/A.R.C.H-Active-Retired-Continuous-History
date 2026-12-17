@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "6ef071cf053f24087efa2bff651739b6019e95693a0c43053e35244fed4e411d",
+  "canonical_digest": "6de3e791ea4f7e6ef6ebbeec4a37f40abbc4c5263a111a949feff7352f5d3ddf",
   "counts": {
     "not_participating": 0,
     "participating": 4,
@@ -8,11 +8,11 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-17T01:05:52.780563+00:00",
+  "generated_at": "2026-12-17T01:06:12.042110+00:00",
   "installed_source_revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e",
   "investigation": {
-    "history_count": 179,
-    "latest_event_path": "history/events/evt_e65944272e0448d78c0d5615152203cc.json",
+    "history_count": 180,
+    "latest_event_path": "history/events/evt_07ae4f2abbce4c6ea501afc7b9a7f746.json",
     "latest_receipt_path": "operations/receipts/op_440a1588e51b41308cd99018177c49bd.json",
     "latest_request_path": "operations/requests/op_caba834559354abbb7a3eee3a67e4fff.json",
     "pending": [
@@ -953,7 +953,7 @@
   ],
   "repository": "vixttha/A.R.C.H-Active-Retired-Continuous-History",
   "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
-  "source_head": "0d326656ffbde43182a2ddb9e4bef0b45902365d",
+  "source_head": "e1158fb856b92e101f004a1d96dc1e25f4850edf",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -2600,36 +2600,36 @@
       "authority_status": "external_verification_required",
       "branch_context": {
         "data": {
-          "description": "Authoritative integrated A.R.C.H v0.0.1.7 source; unreleased.",
-          "next_context": "Read issue #8 production closure; retain manual observation and separate release authority.",
+          "description": "Authoritative integrated A.R.C.H v0.0.1.8 source; unreleased.",
+          "next_context": "Read issue #9 production closure; retain manual observation and separate release authority.",
           "pull_requests": [],
           "relationships": [],
-          "remaining": "Read issue #8 production closure; retain manual observation and separate release authority.",
+          "remaining": "Read issue #9 production closure; retain manual observation and separate release authority.",
           "source_references": [
             {
               "path": "ACCEPTANCE.md",
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/bb83501c4519a69084a02c4f88edb57e5949c197",
-              "revision": "bb83501c4519a69084a02c4f88edb57e5949c197"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/commit/f4f288ecbce7af4741ee250a18e3374c7f5b548e",
+              "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/8",
-              "revision": "bb83501c4519a69084a02c4f88edb57e5949c197"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/issues/9",
+              "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
             },
             {
               "path": null,
-              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49645087498",
-              "revision": "bb83501c4519a69084a02c4f88edb57e5949c197"
+              "reference": "https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History/actions/runs/49941034145",
+              "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
             }
           ],
-          "what_happened": "Exact main CI passed and permanent package upgrade verified."
+          "what_happened": "Exact v0.0.1.8 main CI passed and permanent package upgrade verified."
         },
-        "event_id": "evt_20b1920c53764d3a85454629c04f1621",
-        "revision": "bb83501c4519a69084a02c4f88edb57e5949c197"
+        "event_id": "evt_07ae4f2abbce4c6ea501afc7b9a7f746",
+        "revision": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
       },
       "branch_id": "br_aa4d7f3ce3354a0380de5a44d8dee16d",
       "completion": "Unknown",
-      "context_status": "recorded_prior_revision",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,
