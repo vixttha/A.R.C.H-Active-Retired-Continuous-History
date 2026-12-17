@@ -4,11 +4,11 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;A&#46;R&#46;C&#46;H&#45;Active&#45;Retired&#45;Continuous&#45;History
 
-Projection input head: c93e076886611201471934889254d42761b54126
+Projection input head: 0d326656ffbde43182a2ddb9e4bef0b45902365d
 
 Installed source revision: f4f288ecbce7af4741ee250a18e3374c7f5b548e
 
-Generated: 2026&#45;12&#45;17T01&#58;05&#58;42&#46;570830&#43;00&#58;00
+Generated: 2026&#45;12&#45;17T01&#58;05&#58;52&#46;780563&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -33,8 +33,9 @@ Known identities: 36 | Present: 36 | Absent: 0 | Unresolved: 0
 - Pin the actual A.R.C.H branch head through the host. The projection input below is not the containing output commit; observation freshness is evaluated at generation time, not live.
 
 - [Latest recorded event](../history/events/evt_e65944272e0448d78c0d5615152203cc.json) — use the branch record and machine-readable index to select other events.
-- [Latest operation request](../operations/requests/op_66cbb7bd49824c2aba7a2b222f8ac719.json) — 116 recorded requests; use operations/requests/ or operation_history for others.
+- [Latest operation request](../operations/requests/op_caba834559354abbb7a3eee3a67e4fff.json) — 117 recorded requests; use operations/requests/ or operation_history for others.
 - Operation receipts: 117 · [Latest recorded receipt](../operations/receipts/op_440a1588e51b41308cd99018177c49bd.json); historical outcomes are not current host proof.
+- [Request requiring reconciliation](../operations/requests/op_caba834559354abbb7a3eee3a67e4fff.json) — pending; inspect actual readback; never redispatch automatically.
 
 ## Lifecycle investigation
 
@@ -49,7 +50,7 @@ Recorded branch events: 179. Use the machine-readable index, historical_timeline
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -183,10 +184,10 @@ Each identity appears once below. Open its record or context for detail; exact o
   - Purpose / disposition / historical role: Infrastructure / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
   - [Observation](../observations/runs/obs_ac7e0f5b2c874c1f85f272bd775701e9.json) · tip cecf7b1751e044a498661575334f11a48f32d67b · [context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json) · 3 event(s) · [Context](../history/events/evt_dc0138875caf482aae3084dd3a7144c0.json): Permanent Instructions HQ package and A&#46;R&#46;C&#46;H project profile&#46; (recorded_current_revision)
-- [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) — present / fresh / identity observed
+- [main](../branches/records/br_aa4d7f3ce3354a0380de5a44d8dee16d.json) (default branch) — present / fresh / identity observed / metadata_operation_reconciliation_required
   - Purpose / disposition / historical role: Unknown / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
-  - [Observation](../observations/runs/obs_ac7e0f5b2c874c1f85f272bd775701e9.json) · tip f4f288ecbce7af4741ee250a18e3374c7f5b548e · [tip_changed](../history/events/evt_9fb6f74aeca44f86bb3da5fd434cc1c7.json) · 22 event(s) · [Context](../history/events/evt_20b1920c53764d3a85454629c04f1621.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;7 source&#59; unreleased&#46; (recorded_prior_revision)
+  - [Observation](../observations/runs/obs_ac7e0f5b2c874c1f85f272bd775701e9.json) · tip f4f288ecbce7af4741ee250a18e3374c7f5b548e · [tip_changed](../history/events/evt_9fb6f74aeca44f86bb3da5fd434cc1c7.json) · 22 event(s) · [Unresolved metadata operation](../operations/requests/op_caba834559354abbb7a3eee3a67e4fff.json) · [Context](../history/events/evt_20b1920c53764d3a85454629c04f1621.json): Authoritative integrated A&#46;R&#46;C&#46;H v0&#46;0&#46;1&#46;7 source&#59; unreleased&#46; (recorded_prior_revision)
 - [Provenistem](../branches/records/br_5b2eb0e2719f4447bd2ca7456047f094.json) — present / fresh / identity observed
   - Purpose / disposition / historical role: Infrastructure / Active / Unknown
   - Activity / completion / integration / restrictions: Unknown / Unknown / Unknown / Unknown
