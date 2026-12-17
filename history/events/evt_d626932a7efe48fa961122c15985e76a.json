@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "development/v0.0.1.8",
+    "presence": "present",
+    "tip": "f4f288ecbce7af4741ee250a18e3374c7f5b548e"
+  },
+  "before": null,
+  "branch_id": "br_aacb9225c6bd4c6bbd197e367b0bcf0b",
+  "id": "evt_d626932a7efe48fa961122c15985e76a",
+  "kind": "discovered",
+  "observation_id": "obs_ac7e0f5b2c874c1f85f272bd775701e9",
+  "recorded_at": "2026-12-17T01:05:42.570830+00:00",
+  "repository_id": "repo_d62d6ea2b51e4fc396ea7a9d94276af2",
+  "schema_version": 1
+}
