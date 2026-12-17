@@ -1,8 +1,8 @@
-name: A.R.C.H one-time v0.0.1.8 production adoption
+name: A.R.C.H v0.0.1.8 production adoption continuation
 on:
   push:
     branches: ['development/self-dogfood']
-    paths: ['tools/production_v0018.py']
+    paths: ['tools/complete_production_v0018.py']
 permissions:
   contents: write
   actions: read
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify and publish exact authorized v0.0.1.8 upgrade and manual observation
+      - name: Verify and publish the remaining manual observation and continuity records
         env:
           ARCH_TOKEN: ${{ github.token }}
-        run: python3 -m py_compile tools/production_v0018.py && python3 -B tools/production_v0018.py
+        run: python3 -m py_compile tools/complete_production_v0018.py && python3 -B tools/complete_production_v0018.py
