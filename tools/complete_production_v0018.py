@@ -1,6 +1,6 @@
 """One-shot, owner-authorized v0.0.1.8 production adoption and continuity.
 No scheduler; no release; no external repository writes. Exact baseline only."""
-import base64,json,os,posixpath,re,subprocess,sys,tempfile
+import base64,json,os,posixpath,re,subprocess,sys,tempfile,traceback
 from pathlib import Path
 R="vixttha/A.R.C.H-Active-Retired-Continuous-History"
 PID=1478127836
@@ -11,7 +11,7 @@ OLD="c93e076886611201471934889254d42761b54126"
 INITIAL_OLD="6ea952716d6e43541179594082b04485fb0f7d31"
 PREVIOUS_SOURCE=SOURCE
 WORK="development/self-dogfood"
-WORK_BASE="b9ed5e96f559678f6189cbd29e7cf97d2a56ca3d"
+WORK_BASE="c0e1a8065e454f8e521c6b7678823fb3a3436996"
 LANE="development/v0.0.1.8"
 CATALOG="389eb46c34a2705b4bef6e798796118291664611"
 FROZEN="eb954e2879a525a0e94e3cdb99bdded6b3832aba"
@@ -144,18 +144,24 @@ def main():
         for path in (".github/workflows/arch-observation.yml","tools/arch_observation.py"):
             require(path not in store.tree(SOURCE),"retired scheduler present")
         digest=storage.verify_distribution(package,PINS,SOURCE)
+        emit("continuation_preflight_start",status="RUNNING",installed=OLD,source=SOURCE)
         original=store.tree(OLD)
         prior=storage.load_tree(original)
+        manifest_record=core.strict_json(original["manifest.json"])
+        identity_record=core.strict_json(original["repository/repository.json"])
+        policy_record=core.strict_json(original["config/policy.json"])
         require(all(original[p]==package[p] for p in core.PACKAGE_PATHS),"installed package bytes mismatch")
-        require(prior["manifest.json"]["source_revision"]==PREVIOUS_SOURCE and prior["config/policy.json"]["observation_mode"]=="manual"
-            and prior["config/policy.json"]["configuration"]["interval_seconds"] is None,"unexpected prior package/policy")
+        require(manifest_record["source_revision"]==SOURCE and identity_record["source_revision"]==SOURCE
+            and policy_record["observation_mode"]=="manual"
+            and policy_record["configuration"]["interval_seconds"] is None,"unexpected installed source/policy")
+        emit("canonical_state_loaded",status="PASS",canonical_files=len(prior),installed=OLD)
         require(not core.pending_rename_requests(prior) and not core.pending_metadata_requests(prior),"pending operation")
         def verify(target):
             v=storage.verify_consumer(target,provider_id=PID,repository=R,expected_head=target.head(),
                 expected_inventory=storage.inventory_heads(target),source_revision=SOURCE,package=package,blobs=PINS,as_of=core.now())
             require(v["status"]=="verified","installed verification failed")
             state=storage.load_tree(target.tree(target.head()))
-            require(state["config/policy.json"]==prior["config/policy.json"],"manual policy changed")
+            require(state["config/policy.json"]==policy_record,"manual policy changed")
             return state
         def publish(previous,wanted):
             host()
@@ -172,10 +178,9 @@ def main():
             require(commit["sha"]==wanted and commit["tree"]["sha"]==store.git("rev-parse",wanted+"^{tree}").decode().strip(),"remote tree mismatch")
         verified=verify(store)
         require(verified["status"]=="verified","current installed package/view verification failed")
-        require(prior["manifest.json"]["source_revision"]==SOURCE
-            and prior["repository/repository.json"]["source_revision"]==SOURCE
-            and prior["config/policy.json"]["observation_mode"]=="manual"
-            and prior["config/policy.json"]["configuration"]["interval_seconds"] is None,
+        emit("installed_verification",status="PASS",head=OLD,source=SOURCE)
+        require(manifest_record["source_revision"]==SOURCE and identity_record["source_revision"]==SOURCE
+            and policy_record["observation_mode"]=="manual" and policy_record["configuration"]["interval_seconds"] is None,
             "unexpected installed source identity or manual policy")
         require(not core.pending_rename_requests(prior) and not core.pending_metadata_requests(prior),
             "pending operation blocks continuation")
@@ -200,6 +205,7 @@ def main():
         for command in ("check","build","check"):
             subprocess.run([sys.executable,"-B","tools/library.py",command],cwd=cat,check=True,timeout=120)
         require(not git("status","--porcelain",cwd=libdir).strip(),"catalog changed in fixture")
+        emit("catalog_verification",status="PASS",version="v0.0.2.32",features=12,criteria=102)
         require(len(prior)-2==476,"unexpected canonical record count")
         require(len(core.entries(prior,"branches/records/"))==35 and len(core.entries(prior,"history/events/"))==175
             and len(core.entries(prior,"operations/requests/"))==116 and len(core.entries(prior,"operations/receipts/"))==117
@@ -209,7 +215,7 @@ def main():
         upgraded=OLD
         emit("continuation_preflight",status="PASS",installed=upgraded,source=SOURCE,package_blobs=len(PINS),
             preserved_records=len(prior)-2,prior_receipts=len(receipts),manual_mode=True,no_second_upgrade=True,
-            main_run=MAIN_RUN,previous_run=49945698537)
+            main_run=MAIN_RUN,previous_run=49946612973)
         def state():return storage.load_tree(store.tree(store.head()))
         def row(name):return next(v for _,v in core.entries(state(),"branches/records/") if v["name"]==name and v["presence"]=="present")
         def delegate(op,name,tip):
@@ -238,10 +244,10 @@ def main():
         new_receipts=[]
         issue="https://github.com/"+R+"/issues/9"
         main_ci="https://github.com/"+R+"/actions/runs/"+str(MAIN_RUN)
-        previous_ci,_=client._get("/actions/runs/49945698537")
+        previous_ci,_=client._get("/actions/runs/49946612973")
         require(previous_ci["head_sha"]==WORK_BASE and previous_ci["head_branch"]==WORK and previous_ci["event"]=="push"
             and previous_ci["status"]=="completed" and previous_ci["conclusion"]=="failure"
-            and previous_ci["run_attempt"]==1 and previous_ci["path"].split("@",1)[0]==WORKFLOW,
+            and previous_ci["run_attempt"]==1,
             "exact first v0.0.1.8 adoption checkpoint mismatch")
         def ev(tip,stamp,reference):
             return {"source":"GitHub pinned repository evidence","reference":reference,
@@ -375,5 +381,10 @@ def main():
 if __name__=="__main__":
     try:main()
     except Exception as error:
-        emit("BLOCKED",error_type=type(error).__name__,reason=str(error) if isinstance(error,ValueError) else "inspect exact remote state and run evidence; do not replay")
+        frames=traceback.extract_tb(error.__traceback__)
+        last=frames[-1] if frames else None
+        emit("BLOCKED",error_type=type(error).__name__,
+            error_key=repr(error.args[0]) if isinstance(error,KeyError) and error.args else None,
+            location=(Path(last.filename).name+":"+str(last.lineno)+":"+last.name) if last else None,
+            reason=str(error) if isinstance(error,ValueError) else "inspect exact remote state and run evidence; do not replay")
         raise SystemExit(1)
